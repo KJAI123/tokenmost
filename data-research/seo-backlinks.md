@@ -1014,3 +1014,11 @@
 - WebBridge 全流程（attach→navigate→evaluate insertText+Enter→闸门→发布→URL /answer/ 验证）——老板 Chrome WebBridge 知乎管线首次全通
 - **AI 声明注意**：知乎编辑器有创作助手面板（AI 辅助功能）——后续发布注意平台 AI 声明要求
 - 知乎恢复发布=第 8 平台正式回归（34 答/8 答/7 想/3 问/1 收/1 评）
+
+## 🎉 a11 AI 创作声明补挂成功（2026-11-28 21:3x，解禁日收尾）
+
+- ✅ **创作声明「包含 AI 辅助创作 作者对内容负责」已落库**：answer/2110111060229472698 页面 SSR HTML 实证声明徽标进 AnswerItem 标记，硬刷新复核通过
+- 此前两次「提交修改」落空根因：**WebBridge `mouse_click` 契约是 `selector` 不是 x/y 坐标**——传坐标的调用从未真正点击；且知乎创作声明下拉（`button.InputLike`，role=combobox）在后台标签+focus_emulation 下菜单不渲染，**须 `Page.bringToFront` 前台真点**
+- 实锤证据：菜单真开前选项 `aria-selected: none`——草稿 UI 显示「包含 AI 辅助创作」只是显示层，表单状态从未选中过
+- **知乎编辑管线新坑入册**：①创作声明菜单项=`[role=option]` 的 `button.Select-option`（含剧透/医疗建议/虚构创作/理财内容/AI 辅助创作五项）；②后台标签开下拉菜单必失败，先 bringToFront；③验证声明落库看 SSR HTML（SPA 内 initialData 是旧快照会误判）
+- a11 自问自答闭环 + AI 声明合规 = 知乎 v5 策略（人味化+主动声明）首个完整落地样本
