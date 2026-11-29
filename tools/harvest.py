@@ -144,9 +144,12 @@ def fetch(url: str) -> str:
 
 import os as _os
 PS_BIN = _os.environ.get("PAGESIFT_BIN") or str(Path.home() / "Library" / "Python" / "3.9" / "bin" / "pagesift")
+USE_PAGESIFT = _os.environ.get("TOKENMOST_HARVEST_HTML_ONLY") != "1"
 def fetch_md(url: str) -> str:
     """pagesift 增强：LLM 级干净 Markdown（对表格/结构页抽取质量显著优于 regex）。
     仅用于关键词上下文增强，失败时静默回退原 HTML。"""
+    if not USE_PAGESIFT:
+        return ""
     try:
         r = subprocess.run([PS_BIN, "scrape", url, "--format", "md"], capture_output=True, timeout=30)
         if r.returncode == 0 and len(r.stdout) > 2000:
@@ -216,7 +219,8 @@ def save(results: list, only=None) -> Path:
     latest_name = "latest-partial.json" if partial else "latest.json"
     md_name = f"harvest-{today}{'-partial' if partial else ''}.md"
     (OUTDIR / latest_name).write_text(
-        json.dumps({"harvested_at": now, "results": results, "scope": f"--only {only}" if partial else "full"},
+        json.dumps({"harvested_at": now, "results": results, "scope": f"--only {only}" if partial else "full",
+                    "extractor": "html_with_optional_pagesift" if USE_PAGESIFT else "html"},
                    ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [f"# 采集快照 {today}{'（部分：--only ' + only + '）' if partial else ''}", "",
              f"- 采集时间: {now}（零 LLM 参与）",
