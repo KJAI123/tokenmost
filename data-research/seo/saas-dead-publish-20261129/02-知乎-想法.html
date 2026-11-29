@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>想法｜2026，SaaS 已死：黄金时代到此为止 · 发布页</title>
+<style>
+body{margin:0;background:#f5f4f1;color:#1c1b1a;font:15px/1.9 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:26px 18px 60px}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e1dc;padding:12px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5}
+.bar b{font-size:15px}
+button{font:inherit;cursor:pointer;padding:8px 16px;border-radius:6px;border:1px solid #1c1b1a;background:#1c1b1a;color:#fff}
+button.ghost{background:#fff;color:#1c1b1a}
+#st{color:#2f7d4a;font-size:13px}
+a{color:#1c5fd6}
+.art{background:#fff;border:1px solid #e3e1dc;border-radius:10px;padding:34px 38px;margin-top:16px}
+.art h1{font-size:22px;line-height:1.5;margin:0 0 18px}
+.art h3{font-size:17px;margin:26px 0 10px}
+.art p{margin:0 0 14px}
+.art hr{border:none;border-top:1px solid #e3e1dc;margin:22px 0}
+.small{font-size:12px;color:#6b6964}
+.note{background:#fff8e6;border:1px solid #e8d9a0;border-radius:8px;padding:10px 14px;font-size:13px;margin-top:14px}
+.meta{font-size:12px;color:#6b6964;margin-top:16px}
+</style></head><body>
+<div class="bar"><b>【想法】想法｜2026，SaaS 已死：黄金时代到此为止</b>
+<button onclick="cpAll()">一键复制全文</button>
+<button class="ghost" onclick="cpTitle()">复制标题</button>
+<a href="https://www.zhihu.com/follow" target="_blank" rel="noopener"><button class="ghost">打开想法编辑器 ↗</button></a>
+<span id="st"></span></div>
+<div class="wrap">
+<div class="art" id="art"><h1>想法｜2026，SaaS 已死：黄金时代到此为止</h1>
+<p>一句话判断：2026，SaaS 已死——不是消失，是「买套软件管好公司」的时代结束了。微软 365 宕机、领星海外仓 WMS 故障，一个月内两起事故把这个问题摆上了台面：企业把全部流程放在别人的系统里，风险其实一直由自己扛。</p>
+<p>更根本的变化是 AI 把定制开发的成本打到了地板上。Retool 2026 年调查（2026-11-29 核对）：35% 的团队已经用自建工具替代至少一种 SaaS，78% 还要继续加码。</p>
+<p>过去 SaaS 赢在「开发很贵、个性 化是奢侈品」。现在小团队今天提需求、明天出原型，SaaS 厂商还在走排期和审计。创新速度倒挂了。</p>
+<p>这不是危言耸听：软件可以购买，企业的命运不应该被出租。</p>
+<p>你们公司还在为哪个 SaaS 的「不可替代」买单？</p><p>公众号：<b>跨氪</b>｜AI 额度情报：TokenMost.com</p></div>
+<p class="note">知乎「想法」入口发布；短内容，不配图。</p>
+<p class="meta">生成 2026-11-29 · 发布动作由你完成（粘贴 → 核对 → 点发布） · 富文本样式随复制保留</p>
+</div>
+<script>
+function sel(){
+  var el=document.getElementById('art');
+  var r=document.createRange();r.selectNodeContents(el);
+  var s=window.getSelection();s.removeAllRanges();s.addRange(r);return s;
+}
+function cpAll(){
+  var s=sel();var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  s.removeAllRanges();
+  if(!ok){var t=document.getElementById('art').innerText;navigator.clipboard.writeText(t);}
+  document.getElementById('st').textContent=ok?'已复制全文 ✓ 去编辑器粘贴':'已复制（剪贴板API）';
+}
+function cpTitle(){
+  var t=document.querySelector('.art h1').innerText;
+  navigator.clipboard.writeText(t);
+  document.getElementById('st').textContent='已复制标题 ✓';
+}
+</script></body></html>

@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>2026，SaaS 已死？软件可以买，命不能租 · 发布页</title>
+<style>
+body{margin:0;background:#f5f4f1;color:#1c1b1a;font:15px/1.9 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:26px 18px 60px}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e1dc;padding:12px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5}
+.bar b{font-size:15px}
+button{font:inherit;cursor:pointer;padding:8px 16px;border-radius:6px;border:1px solid #1c1b1a;background:#1c1b1a;color:#fff}
+button.ghost{background:#fff;color:#1c1b1a}
+#st{color:#2f7d4a;font-size:13px}
+a{color:#1c5fd6}
+.art{background:#fff;border:1px solid #e3e1dc;border-radius:10px;padding:34px 38px;margin-top:16px}
+.art h1{font-size:22px;line-height:1.5;margin:0 0 18px}
+.art h3{font-size:17px;margin:26px 0 10px}
+.art p{margin:0 0 14px}
+.art hr{border:none;border-top:1px solid #e3e1dc;margin:22px 0}
+.small{font-size:12px;color:#6b6964}
+.note{background:#fff8e6;border:1px solid #e8d9a0;border-radius:8px;padding:10px 14px;font-size:13px;margin-top:14px}
+.meta{font-size:12px;color:#6b6964;margin-top:16px}
+</style></head><body>
+<div class="bar"><b>【头条】2026，SaaS 已死？软件可以买，命不能租</b>
+<button onclick="cpAll()">一键复制全文</button>
+<button class="ghost" onclick="cpTitle()">复制标题</button>
+<a href="https://mp.toutiao.com/profile_v4/graphic/publish" target="_blank" rel="noopener"><button class="ghost">打开头条编辑器 ↗</button></a>
+<span id="st"></span></div>
+<div class="wrap">
+<div class="art" id="art"><h1>2026，SaaS 已死？软件可以买，命不能租</h1>
+<p>有人喊出「2026，SaaS 已死」，先别急着反驳，看两件事：2026 年 11 月，微软 365 全球性宕机，邮件、协作、AI 助手同时中断；领星海外仓 WMS 故障，跨境卖家订单处理和仓库发货直接受影响。</p>
+<p>如果把过去几年的类似事件连起来看，会发现一个规律：企业的数字化程度越高，被单个平台「一锅端」的能力越强。</p>
+<h3>这笔账原来一直算错了</h3>
+<p>很多老板觉得，一年几万块的订阅费换来了大企业级的系统，很划算。但真实的风险账是这样记的：平台故障，厂商赔几天服务费；你损失的订单、客户信任、员工空转，全部自己消化。</p>
+<h3>AI 改变的不只是效率，是「所有权」</h3>
+<p>过去自建系统是少数大公司的特权。现在，中小企业老板用自然语言描述需求，AI 就能生成可运行的业务工具。Retool 2026 年调查：35% 的受访团队已经这么做，78% 计划继续增加。</p>
+<p>于是出现了一个新现象：大厂商因为要照顾所有客户，创新越来越保守；小团队反而越来越快。<b>软件行业第一次出现了「客户比厂商跑得快」。</b></p>
+<h3>给普通老板的三条建议</h3>
+<p>第一，把客户数据、订单数据的导出权限攥在自己手里；第二，关键流程（接单、发货、收款）准备一套不依赖任何平台的备份方案；第三，新需求先花一天让 AI 试做，再决定要不要采购。</p>
+<p>软件可以购买，企业的命运不应该被出租。你家每月的 SaaS 账单里，有几项其实可以自己做了？评论区聊聊。</p>
+<p class="small">本文为产业趋势评论，观点属作者；文中系统故障与网络攻击事件类型不同，不应混为一谈。</p><p>——<br>关注本账号，公众号搜索 <b>跨氪</b>，每周拆解真实的 AI 赚钱案例。</p></div>
+
+<p class="meta">生成 2026-11-29 · 发布动作由你完成（粘贴 → 核对 → 点发布） · 富文本样式随复制保留</p>
+</div>
+<script>
+function sel(){
+  var el=document.getElementById('art');
+  var r=document.createRange();r.selectNodeContents(el);
+  var s=window.getSelection();s.removeAllRanges();s.addRange(r);return s;
+}
+function cpAll(){
+  var s=sel();var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  s.removeAllRanges();
+  if(!ok){var t=document.getElementById('art').innerText;navigator.clipboard.writeText(t);}
+  document.getElementById('st').textContent=ok?'已复制全文 ✓ 去编辑器粘贴':'已复制（剪贴板API）';
+}
+function cpTitle(){
+  var t=document.querySelector('.art h1').innerText;
+  navigator.clipboard.writeText(t);
+  document.getElementById('st').textContent='已复制标题 ✓';
+}
+</script></body></html>

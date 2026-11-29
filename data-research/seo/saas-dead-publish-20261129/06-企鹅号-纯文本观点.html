@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>2026，SaaS 已死：别再把整个公司「出租」给软件 · 发布页</title>
+<style>
+body{margin:0;background:#f5f4f1;color:#1c1b1a;font:15px/1.9 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:26px 18px 60px}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e1dc;padding:12px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5}
+.bar b{font-size:15px}
+button{font:inherit;cursor:pointer;padding:8px 16px;border-radius:6px;border:1px solid #1c1b1a;background:#1c1b1a;color:#fff}
+button.ghost{background:#fff;color:#1c1b1a}
+#st{color:#2f7d4a;font-size:13px}
+a{color:#1c5fd6}
+.art{background:#fff;border:1px solid #e3e1dc;border-radius:10px;padding:34px 38px;margin-top:16px}
+.art h1{font-size:22px;line-height:1.5;margin:0 0 18px}
+.art h3{font-size:17px;margin:26px 0 10px}
+.art p{margin:0 0 14px}
+.art hr{border:none;border-top:1px solid #e3e1dc;margin:22px 0}
+.small{font-size:12px;color:#6b6964}
+.note{background:#fff8e6;border:1px solid #e8d9a0;border-radius:8px;padding:10px 14px;font-size:13px;margin-top:14px}
+.meta{font-size:12px;color:#6b6964;margin-top:16px}
+</style></head><body>
+<div class="bar"><b>【企鹅号】2026，SaaS 已死：别再把整个公司「出租」给软件</b>
+<button onclick="cpAll()">一键复制全文</button>
+<button class="ghost" onclick="cpTitle()">复制标题</button>
+<a href="https://om.qq.com/article/articlePublish" target="_blank" rel="noopener"><button class="ghost">打开企鹅号编辑器 ↗</button></a>
+<span id="st"></span></div>
+<div class="wrap">
+<div class="art" id="art"><h1>2026，SaaS 已死：别再把整个公司「出租」给软件</h1>
+<p>「2026，SaaS 已死」，不是吓唬人。这个 11 月发生了两件事：微软 365 大宕机，Outlook、Teams、Copilot 一起罢工；领星海外仓系统故障，跨境卖家的订单和仓库一起卡住。</p>
+<p>很多老板这才发现：公司看起来是自己的，跑业务的系统全是别人的。平台一宕机，你只能等；平台一改规则，你只能认。</p>
+<p>SaaS 时代有个没说破的交易：软件公司承担合同责任，企业承担真实损失。系统停三小时，厂商赔你几天服务时长；你丢掉的旺季订单，没人赔。</p>
+<p>为什么以前忍了？因为定制软件太贵。现在不一样了，AI 可以直接按你的需求生成业务系统。Retool 2026 年的调查显示，35% 的团队已经用自建工具替掉了至少一款 SaaS，78% 还要继续加自建。</p>
+<p>更扎心的是速度：小团队今天提需求、明天就能测，SaaS 厂商改个功能还要走排期和审计。等你等到的新版本，可能自己早就做出来了。</p>
+<p>我的建议就一句话：数据抓在自己手里，关键流程留一套「离线方案」，上新系统之前先问问 AI 能不能自己做。软件可以买，公司的命不能租。</p>
+<p>你们公司被哪个 SaaS「绑架」得最深？评论区说说。</p><p>——<br>关注本账号，公众号搜索 <b>跨氪</b>，每周拆解真实的 AI 赚钱案例。</p></div>
+<p class="note">纯文本，正文无 markdown 痕迹；如样式丢失直接粘贴纯文本即可。</p>
+<p class="meta">生成 2026-11-29 · 发布动作由你完成（粘贴 → 核对 → 点发布） · 富文本样式随复制保留</p>
+</div>
+<script>
+function sel(){
+  var el=document.getElementById('art');
+  var r=document.createRange();r.selectNodeContents(el);
+  var s=window.getSelection();s.removeAllRanges();s.addRange(r);return s;
+}
+function cpAll(){
+  var s=sel();var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  s.removeAllRanges();
+  if(!ok){var t=document.getElementById('art').innerText;navigator.clipboard.writeText(t);}
+  document.getElementById('st').textContent=ok?'已复制全文 ✓ 去编辑器粘贴':'已复制（剪贴板API）';
+}
+function cpTitle(){
+  var t=document.querySelector('.art h1').innerText;
+  navigator.clipboard.writeText(t);
+  document.getElementById('st').textContent='已复制标题 ✓';
+}
+</script></body></html>

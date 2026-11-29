@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>2026，SaaS 已死？AI 时代自建 vs 采购的重新定价 · 发布页</title>
+<style>
+body{margin:0;background:#f5f4f1;color:#1c1b1a;font:15px/1.9 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:26px 18px 60px}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e1dc;padding:12px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5}
+.bar b{font-size:15px}
+button{font:inherit;cursor:pointer;padding:8px 16px;border-radius:6px;border:1px solid #1c1b1a;background:#1c1b1a;color:#fff}
+button.ghost{background:#fff;color:#1c1b1a}
+#st{color:#2f7d4a;font-size:13px}
+a{color:#1c5fd6}
+.art{background:#fff;border:1px solid #e3e1dc;border-radius:10px;padding:34px 38px;margin-top:16px}
+.art h1{font-size:22px;line-height:1.5;margin:0 0 18px}
+.art h3{font-size:17px;margin:26px 0 10px}
+.art p{margin:0 0 14px}
+.art hr{border:none;border-top:1px solid #e3e1dc;margin:22px 0}
+.small{font-size:12px;color:#6b6964}
+.note{background:#fff8e6;border:1px solid #e8d9a0;border-radius:8px;padding:10px 14px;font-size:13px;margin-top:14px}
+.meta{font-size:12px;color:#6b6964;margin-top:16px}
+</style></head><body>
+<div class="bar"><b>【CSDN】2026，SaaS 已死？AI 时代自建 vs 采购的重新定价</b>
+<button onclick="cpAll()">一键复制全文</button>
+<button class="ghost" onclick="cpTitle()">复制标题</button>
+<a href="https://mp.csdn.net/mp-blog/creation/nowrite" target="_blank" rel="noopener"><button class="ghost">打开CSDN编辑器 ↗</button></a>
+<span id="st"></span></div>
+<div class="wrap">
+<div class="art" id="art"><h1>2026，SaaS 已死？AI 时代自建 vs 采购的重新定价</h1>
+<p>「2026，SaaS 已死」不是标题党——2026 年 11 月（核实日期：2026-11-29），微软 Microsoft 365 发生大规模宕机，Outlook、Teams、Copilot 核心服务受影响；同月，领星海外仓 WMS 系统故障影响跨境卖家订单履约。再加上韩国银行业网络攻击中发现的 AI 辅助攻击痕迹，三件事把同一个问题推到技术管理者面前：</p>
+<p><b>企业的数字命脉，为什么要集中托管在少数几个自己无法控制的平台上？</b></p>
+<h3>1. 风险归属错位</h3>
+<p>SaaS 合同赔的是服务信用，企业亏的是真实业务：订单、信任、现金流。集中式架构还让平台成为高价值攻击目标——攻击者不需要逐家破门，只需要找到共享系统的薄弱环节。</p>
+<h3>2. 定制成本坍塌</h3>
+<p>SaaS 的商业模式建立在「开发很贵」上。Vibe Coding 之后，描述需求即可生成界面、代码、库表与业务逻辑。Retool《Build vs. Buy》调查（2026 年，2026-11-29 核对）：35% 受访团队已用自建替代至少一种 SaaS，78% 计划增加内部定制工具。</p>
+<h3>3. 创新速度倒挂</h3>
+<p>小企业今天提需求、明天测原型；SaaS 厂商受制于排期、兼容、审计，越成功越谨慎。当客户实现需求的速度超过厂商交付速度，产品路线图就失去了「必须等待」的约束力。</p>
+<h3>4. 计费基础动摇</h3>
+<p>按账号收费的前提是人在操作软件。AI Agent 接管重复工作后，企业更愿意为「完成某件事」付费，而非为「拥有某个功能」付费。</p>
+<h3>工程侧的务实结论</h3>
+<p>核心交易与合规系统继续交给专业厂商；数据自主权优先的内部工具优先自建：集中能力，分散数据；统一体验，隔离风险。</p>
+<p>你们团队最近一次「自建替代采购」是什么？欢迎评论区交流。</p>
+<p class="small">本文为技术产业评论，观点属作者；所引事件类型不同，不应混为一谈。</p><p>——<br><b>关注我</b><br>CSDN：<a href="https://blog.csdn.net/2402_84764726">blog.csdn.net/2402_84764726</a><br>公众号：<b>跨氪</b>（每周拆解真实的 AI 赚钱案例）<br>AI 额度情报站：TokenMost.com</p></div>
+
+<p class="meta">生成 2026-11-29 · 发布动作由你完成（粘贴 → 核对 → 点发布） · 富文本样式随复制保留</p>
+</div>
+<script>
+function sel(){
+  var el=document.getElementById('art');
+  var r=document.createRange();r.selectNodeContents(el);
+  var s=window.getSelection();s.removeAllRanges();s.addRange(r);return s;
+}
+function cpAll(){
+  var s=sel();var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  s.removeAllRanges();
+  if(!ok){var t=document.getElementById('art').innerText;navigator.clipboard.writeText(t);}
+  document.getElementById('st').textContent=ok?'已复制全文 ✓ 去编辑器粘贴':'已复制（剪贴板API）';
+}
+function cpTitle(){
+  var t=document.querySelector('.art h1').innerText;
+  navigator.clipboard.writeText(t);
+  document.getElementById('st').textContent='已复制标题 ✓';
+}
+</script></body></html>
