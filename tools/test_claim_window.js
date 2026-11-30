@@ -51,11 +51,17 @@ for(const lang of ['zh-CN','en']){
  assert.deepEqual(Array.from(wb.featuredDeals(catalogue,new Date('2026-11-23T00:00:00+08:00')),d=>d.id),['opendesign-reset-card-invite','cline-pass-deepseek'],'Expired boost leaves the recommendations.');
  assert.deepEqual(Array.from(wb.featuredDeals(catalogue,new Date('2026-11-30T00:00:00+08:00')),d=>d.id),['opendesign-reset-card-invite']);
  assert.equal(wb.featuredDeals(catalogue,new Date('2026-12-06T00:00:00+08:00')).length,0);
- const pinnedBefore=wb.pinnedInvites(liveCatalogue,new Date('2026-11-29T23:59:59+08:00'));
- const pinnedAfter=wb.pinnedInvites(liveCatalogue,new Date('2026-11-30T00:00:00+08:00'));
+ // Replay the TRAE boundary independently of the catalogue's current expired flag.
+ const pinSnapshot=liveCatalogue.map(d=>d.id==='trae-code-fission'?{...d,verify_status:'verified'}:d);
+ const pinnedBefore=wb.pinnedInvites(pinSnapshot,new Date('2026-11-29T23:59:59+08:00'));
+ const pinnedAfter=wb.pinnedInvites(pinSnapshot,new Date('2026-11-30T00:00:00+08:00'));
  assert.match(pinnedBefore,/QPBS8AX98ZQM/);
  assert.doesNotMatch(pinnedAfter,/QPBS8AX98ZQM/);
- assert.match(pinnedAfter,/s\.qiniu\.com\/EnYbIb/);
+ assert.doesNotMatch(pinnedAfter,/s\.qiniu\.com\/EnYbIb/);
+ const monkeyCode = liveCatalogue.find(item => item.id === 'monkeycode-referral');
+ assert.equal(monkeyCode.type,'invite_bonus');
+ assert.ok(pinnedAfter.includes(monkeyCode.url));
+ assert.doesNotMatch(wb.pinnedInvites([{...monkeyCode,published:false}]),/monkeycode-ai\.com/);
  assert.equal(math.catalogue(featured).total.typical,0,'Paid recommendations do not enter the free ledger.');
  assert.match(wb.subscriptionCell(featured[0]),lang==='en'?/\$8 first mo/:/\$8 首月/);
  assert.match(wb.subscriptionCell(featured[0]),/\$10/);
