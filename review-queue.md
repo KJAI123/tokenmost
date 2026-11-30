@@ -57,7 +57,7 @@
 - **待复核** `deep-windsurf-devin`（Windsurf（并入Devin/Cognition））：源 devin-official-pricing 页面于 2026-11-29 变更（连续 2 次观测一致） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `deep-xai-grok-code-status`（xAI（Grok））：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `deep-xai-grok-code-status-r3`（xAI（Grok））：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes 并改 `verify_status:"verified"`
-- **待复核** `deep-anthropic-code-limits-r4`（Anthropic）：源 terms-f61234c4ee64 页面于 2026-11-27 变更（连续 2 次观测一致） → 核实后更新 value/notes 并改 `verify_status:"verified"`
+- **待复核** `deep-anthropic-code-limits-r4`（Anthropic）：源 terms-f61234c4ee64 页面于 2026-11-30 变更（连续 2 次观测一致） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `deep-gemini-cli-retired-r4`（Google Gemini CLI）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `deep-qoder-daily-credits`（Qoder 国际版）：源 qoder-daily-eligibility 页面于 2026-11-29 变更（连续 2 次观测一致） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `deep-together-nofree-r5`（Together AI）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes 并改 `verify_status:"verified"`
@@ -90,7 +90,6 @@
 - **待复核** `workbuddy-intl-pro`（WorkBuddy 国际版）：源 workbuddy-global-credit-estimates 页面于 2026-11-29 变更（连续 2 次观测一致） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `huawei-codearts-daily`（华为云码道 CodeArts）：源 codearts-current-pricing 页面于 2026-11-28 变更（连续 2 次观测一致） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `doubao-pro-invite`（豆包电脑版）：源 doubao-original-trial 页面于 2026-11-30 变更（连续 2 次观测一致） → 核实后更新 value/notes 并改 `verify_status:"verified"`
-- **待复核** `zhiyun-xj-aistore`（智云新疆 AI Store）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `claude-for-oss`（Anthropic）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `openai-pro-api-credits`（OpenAI）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `modelscope-gpu-free`（魔搭 ModelScope）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes 并改 `verify_status:"verified"`
@@ -152,16 +151,15 @@
 - **待复核** `zhipu-hangzhou-personal-discount`（智谱 BigModel）：源 zhipu-hangzhou-personal-discount-terms 页面于 2026-11-29 变更（连续 2 次观测一致） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `experiential-core-free`（Experiential Labs）：源 terms-2e4ddb13448d 页面于 2026-11-30 变更（连续 2 次观测一致） → 核实后更新 value/notes 并改 `verify_status:"verified"`
 - **待复核** `regolo-core-trial`（Regolo.ai）：源 terms-f36b673693af 页面于 2026-11-26 变更（连续 2 次观测一致） → 核实后更新 value/notes 并改 `verify_status:"verified"`
-- **源失联** `linuxdo-rss`：连续 75 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `scaleway-generative-new-customer`：连续 6 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `terms-96612fe5b9e2`：连续 13 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **领取入口需检查** ace-music-daily-20：连续 5 次未确认可达（http_error）；权益保持原核验状态
-- **领取入口需检查** zhiyun-xj-aistore：连续 5 次未确认可达（unreachable）；权益保持原核验状态
-- **领取入口需检查** ant-bailing-monthly-10, ant-bailing-new-20：连续 5 次未确认可达（unreachable）；权益保持原核验状态
-- **领取入口需检查** digitalplat-dpdns-free：连续 5 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** quwork-free-points：连续 4 次未确认可达（http_error）；权益保持原核验状态
-- **领取入口需检查** unicom-cloud-6m：连续 5 次未确认可达（unreachable）；权益保持原核验状态
-- **领取入口需检查** oracle-cloud-always-free：连续 5 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** comet-free：连续 5 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** perplexity-education-pro：连续 5 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** vultr-trial-250：连续 5 次未确认可达（access_limited）；权益保持原核验状态
+- **源失联** `linuxdo-rss`：连续 76 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `scaleway-generative-new-customer`：连续 7 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-96612fe5b9e2`：连续 14 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **领取入口需检查** ace-music-daily-20：连续 6 次未确认可达（http_error）；权益保持原核验状态
+- **领取入口需检查** ant-bailing-monthly-10, ant-bailing-new-20：连续 6 次未确认可达（unreachable）；权益保持原核验状态
+- **领取入口需检查** digitalplat-dpdns-free：连续 6 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** quwork-free-points：连续 5 次未确认可达（http_error）；权益保持原核验状态
+- **领取入口需检查** unicom-cloud-6m：连续 6 次未确认可达（unreachable）；权益保持原核验状态
+- **领取入口需检查** oracle-cloud-always-free：连续 6 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** comet-free：连续 6 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** perplexity-education-pro：连续 6 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** vultr-trial-250：连续 6 次未确认可达（access_limited）；权益保持原核验状态
