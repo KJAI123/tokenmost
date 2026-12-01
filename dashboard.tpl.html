@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenMost 运营中台</title>
+<style>
+__CSS__</style>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <div class="masthead__brand">
+      <p class="eyebrow">Operations Console</p>
+      <h1><span class="wordmark">TokenMost</span><span class="wordmark-cn">运营中台</span></h1>
+    </div>
+    <div class="masthead__meta">
+      <span class="meta-label">Data Snapshot</span>
+      <div class="sub"></div>
+    </div>
+  </header>
+
+  <section class="metrics" aria-label="核心指标">
+    <div class="metrics__head">
+      <span class="kicker">01 / 核心指标</span>
+    </div>
+    <div class="grid">
+      <article class="kpi">
+        <div class="kpi__top"><span class="kpi__idx">01</span><span class="kpi__label">累计发布(4天)</span></div>
+        <div class="v" id="k-pub"></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi__top"><span class="kpi__idx">02</span><span class="kpi__label">CSDN 总阅读</span></div>
+        <div class="v" id="k-reads"></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi__top"><span class="kpi__idx">03</span><span class="kpi__label">弹药库(人味化)</span></div>
+        <div class="v" id="k-ammo"></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi__top"><span class="kpi__idx">04</span><span class="kpi__label">外链管道</span></div>
+        <div class="v" id="k-bl"></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi__top"><span class="kpi__idx">05</span><span class="kpi__label">掘金矿石</span></div>
+        <div class="v" id="k-ore"></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi__top"><span class="kpi__idx">06</span><span class="kpi__label">GEO 矩阵有号</span></div>
+        <div class="v" id="k-geo"></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="workspace">
+    <section class="panel" aria-labelledby="platform-title">
+      <div class="panel__head">
+        <div class="heading">
+          <span class="kicker">02 / 平台矩阵</span>
+          <h2 id="platform-title">平台矩阵状态</h2>
+        </div>
+        <div class="legend" aria-label="状态说明">
+          <span class="legend__item"><i class="legend__dot legend__dot--ok"></i>正常运转</span>
+          <span class="legend__item"><i class="legend__dot legend__dot--warn"></i>待动作(扫码/迁移/审核)</span>
+          <span class="legend__item"><i class="legend__dot legend__dot--bad"></i>禁言/受限</span>
+          <span class="legend__item"><i class="legend__dot legend__dot--todo"></i>待注册</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table data-table--platform" id="acc"></table>
+      </div>
+    </section>
+
+    <div class="columns">
+      <div class="column">
+        <section class="panel" aria-labelledby="articles-title">
+          <div class="panel__head">
+            <div class="heading">
+              <span class="kicker">03 / 内容表现</span>
+              <h2 id="articles-title">CSDN · AI 案例分享系列</h2>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table data-table--articles" id="art"></table>
+          </div>
+          <p class="note note--divider" id="coupon-note"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="timeline-title">
+          <div class="panel__head">
+            <div class="heading">
+              <span class="kicker">04 / 事件记录</span>
+              <h2 id="timeline-title">知乎事件线</h2>
+            </div>
+          </div>
+          <ul class="timeline" id="tl"></ul>
+        </section>
+      </div>
+
+      <aside class="column">
+        <section class="panel panel--action" aria-labelledby="boss-title">
+          <div class="panel__head">
+            <div class="heading">
+              <span class="kicker">05 / 待办</span>
+              <h2 id="boss-title">待老板配合</h2>
+            </div>
+          </div>
+          <div id="boss"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="backlinks-title">
+          <div class="panel__head">
+            <div class="heading">
+              <span class="kicker">06 / 外链</span>
+              <h2 id="backlinks-title">外链管道 (GitHub)</h2>
+            </div>
+          </div>
+          <div class="pill-row">
+            <span class="pill g" id="bl-merged"></span><span class="pill b" id="bl-open"></span>
+          </div>
+          <div class="note note--pre" id="bl-note"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="ammo-title">
+          <div class="panel__head">
+            <div class="heading">
+              <span class="kicker">07 / 内容资产</span>
+              <h2 id="ammo-title">弹药库</h2>
+            </div>
+          </div>
+          <div class="note note--pre note--inset" id="ammo-note"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</div>
+<script>
+const D = __DATA__;
+document.querySelector('.sub').textContent = '数据快照: ' + D.updated + ' · 刷新: python3 tools/dashboard_refresh.py';
+document.getElementById('k-pub').textContent = D.kpis.total_published;
+document.getElementById('k-reads').textContent = D.kpis.reads_total.toLocaleString();
+document.getElementById('k-ammo').textContent = D.ammo.total;
+document.getElementById('k-bl').textContent = D.backlinks.total;
+document.getElementById('k-ore').textContent = D.kpis.ore.toLocaleString();
+document.getElementById('k-geo').textContent = D.kpis.geo_accounts;
+document.getElementById('coupon-note').textContent = D.coupons.total + ' coupons, ' + D.coupons.active + ' active; ' + D.coupons.faceValue + '; ' + D.coupons.note + '; ' + D.coupons.policyNote;
+document.getElementById('bl-merged').textContent = D.backlinks.merged + ' merged';
+document.getElementById('bl-open').textContent = D.backlinks.open + ' open';
+document.getElementById('bl-note').textContent = 'Merged: ' + D.backlinks.mergedName + '\nPending: ' + D.backlinks.top.join(' · ') + '\n' + D.backlinks.pendingNote;
+document.getElementById('ammo-note').textContent = D.ammo.total + ' articles, ' + D.ammo.humanized + ' humanized. ' + D.ammo.note + '\n' + D.ammo.breakdown + '\n' + D.ammo.schedule;
+
+const cls = {ok:'st-ok', warn:'st-warn', banned:'st-banned', todo:'st-todo'};
+document.getElementById('acc').innerHTML = '<thead><tr><th scope="col">平台</th><th scope="col">状态</th><th scope="col">备注</th></tr></thead><tbody>' +
+  D.accounts.map(a => `<tr><td>${a.platform}</td><td><span class="status ${cls[a.status]||'st-todo'}">${a.statusText}</span></td><td>${a.note}</td></tr>`).join('') + '</tbody>';
+document.getElementById('art').innerHTML = '<thead><tr><th scope="col">文章</th><th scope="col">阅读</th><th scope="col">赞/收</th><th scope="col">趋势</th></tr></thead><tbody>' +
+  D.csdn_articles.map(a => {
+    const trend = a.delta.replace(/[🚀❌]/g, '').trim();
+    return `<tr><td>${a.title}</td><td>${a.reads}</td><td>${a.likes}/${a.collects}</td><td><span class="${a.delta.includes('❌')?'delta-rej':'delta-up'}">${trend}</span></td></tr>`;
+  }).join('') + '</tbody>';
+document.getElementById('tl').innerHTML = D.zhihu_timeline.map(x => `<li><span class="tl-date">${x.date}</span><p>${x.event}</p></li>`).join('');
+document.getElementById('boss').innerHTML = '<ol class="task-list">' + D.pending_boss.map(x => `<li>${x}</li>`).join('') + '</ol>';
+</script>
+</body>
+</html>
