@@ -1112,3 +1112,13 @@
 - **边界**：未声称推荐/背书、未声称全部提交过模型、未声称端到端实测；PR 保持开放未关闭；未编造任何功能
 - **八笔在途申请现状**（12-02 00:2x 核）：#13 closed 不重投；#44/#63/#98/#527/#2827/#2333 open 无维护者反馈不催审（GitHub 匿名 REST 中途限流，后半用登录态核完）；#205 见上。另 aitoolslist.io / CrewHub 两笔 directory 提交 submitted_confirmed 待审
 - 回执：`~/Documents/Codex/.../work/backlinks-1000/tokenmost/tokenmost-zcode-push-20261202T001516+0800/`（receipt-recv / receipt-final / comment-response / review-scrape）
+
+## 🔗 外链新渠道：chid/awesome-free-ai patch-ready（2026-12-02 00:32-00:55，GG1 派单 9f262e57）
+
+- **目标核过**：chid/awesome-free-ai（72 免费资源 CSV 驱动目录，自称「dated edition：准确于写就之时」）——Search & Research 栏目已列 models.dev 参考站先例；TokenMost（en.html 免费额度/资格对照，条目带核实日期、过期批次保留）性质同类，适配成立
+- **查重全净**：resources / paid / local 三通路 CSV、history.csv、该仓 open/closed issues+PRs、新旧两本台账——均无 TokenMost
+- **材料就绪**（`~/Documents/Codex/.../work/backlinks-1000/tokenmost/chid-free-ai-20261202T003200+0800/`）：resources.csv 追加行（7 列校验，category=Search / Research 精确匹配）· history.csv 追加行（6 列）· README 三编辑（徽章 72→73 / 计数 / S&R 条目）· PR 文本（含关系披露）· 一键脚本；模拟合并通过（73 行唯一）
+- **用户精确修订已落**：措辞去掉「removed/dropped when it expires」暗示（正式目录保留到期批次），改为「reader can compare source links, eligibility and dates; distinguish recurring quotas from one-time trials」——三处同步修订并验证
+- **统一补丁**：`tokenmost-add-tokenmost-63a489b.patch`（7289 字节，SHA256 0d00dff5…，基底=上游确切 commit 63a489b3f29c99dc40cc9b1c0fe24a305e36f483）——`git apply --check` 在干净 63a489b 树上通过；无脚本、无凭据需求
+- **未外发精确原因**：①用户指示先不外发（团队有其它原生表单在处理，错峰）；②GitHub 认证路径不可用——老板 Chrome 的 GitHub 为登出状态且本任务线禁提令牌。恢复即发：材料齐，commit 63a489b 基底未动
+- 过程坑：history.csv notes 含逗号破列（去逗号）；混行尾文件全量重写产生 5 行噪音 diff（改字节级编辑保留原行尾）；heredoc 里的真实 em-dash 传输损坏成 \x97 单字节导致断言误报（断言 needle 改用 \u2014 转义构造）
