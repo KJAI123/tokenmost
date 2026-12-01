@@ -55,6 +55,11 @@ for(const lang of ['zh-CN','en']){
  const pinSnapshot=liveCatalogue.map(d=>d.id==='trae-code-fission'?{...d,verify_status:'verified'}:d);
  const pinnedBefore=wb.pinnedInvites(pinSnapshot,new Date('2026-11-29T23:59:59+08:00'));
  const pinnedAfter=wb.pinnedInvites(pinSnapshot,new Date('2026-11-30T00:00:00+08:00'));
+ const raccoon=liveCatalogue.find(item => item.id === 'deep-sensenova-xiaohuanxiong');
+ assert.equal(raccoon.via,'register');
+ assert.ok(pinnedAfter.indexOf(raccoon.url) >= 0);
+ assert.ok(pinnedAfter.indexOf(raccoon.url) < pinnedAfter.indexOf('autoglm.zhipuai.cn/misc/autoclaw-invite'));
+ assert.doesNotMatch(wb.pinnedInvites([{...raccoon,placeholder:true}]),/xiaohuanxiong\.com/);
  assert.match(pinnedBefore,/QPBS8AX98ZQM/);
  assert.doesNotMatch(pinnedAfter,/QPBS8AX98ZQM/);
  assert.doesNotMatch(pinnedAfter,/s\.qiniu\.com\/EnYbIb/);
