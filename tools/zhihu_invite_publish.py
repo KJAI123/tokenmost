@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""zhihu_invite_publish.py — 知乎邀答批量发布器（11-30/12-01 两天实战定型版）
+
+用法:
+  python3 tools/zhihu_invite_publish.py --answers answers.json --tab <tabId> [--gap 480] [--out results.json]
+  answers.json: {"<question_id>": "<正文>", ...}，按文件顺序逐题发布。
+  依赖 Kimi WebBridge（127.0.0.1:10086）与老板 Chrome 里已登录的知乎标签页。
+
+每题流程:
+  前置查重 → 点「写回答 / 编辑回答」→ 清掉残留草稿 → 逐行重聚焦打字 → 闸门 → 创作声明 → 发布 → 回读验证
+定型原因（每条都踩过）:
+  - 「写回答」用合成 click：真点会被题头的统计面板遮挡吞掉。
+  - 逐行打字前重新聚焦编辑器：创作助手面板会抢焦点，insertText 打到一半断流。
+  - 查重看按钮三态：「写回答」=未答 ·「查看我的回答」=已答 ·「编辑回答」=只有草稿、尚未发布。
+  - 页面假死时 evaluate 返回 None：退避后重试，连续导航太快会触发连接层拦截。
+  - 声明下拉是受控组件，必须真点选项；只改显示层提交后会丢。
+停机: 出现验证码 / 安全验证 / 异常流程提示即整批停止（退出码 3），写台账后交人处理，不硬闯。
+"""
+import argparse, json, re, sys, time, urllib.request
+
+BRIDGE = "http://127.0.0.1:10086/command"
+RISK = ("安全验证", "异常流量", "请完成验证", "拖动滑块")        # 页面出现即整批停止
+STOP = ("禁言状态", "账号异常提醒", "帐号异常提醒")
+
+FOCUS_ED = """(() => {
+  const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
+  if (!eds.length) return 'no-editor';
+  eds[0].focus();
+  return 'focused';
+})()"""
+ED_LEN = """(() => {
+  const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
+  return eds.length ? eds[0].innerText.length : -1;
+})()"""
+PROBE_BTN = """(() => {
+  const norm = s => (s||'').replace(/\\u200b/g,'').trim();
+  const btns = [...document.querySelectorAll('a.Button, button')].filter(e => e.offsetWidth > 0).map(e => norm(e.textContent));
+  if (btns.includes('查看我的回答')) return 'already';
+  const w = [...document.querySelectorAll('a.Button, button')].filter(e => e.offsetWidth > 0 && (norm(e.textContent) === '编辑回答' || norm(e.textContent) === '写回答' || norm(e.textContent) === '继续回答')).pop();
+  if (!w) return 'no-write';
+  w.setAttribute('data-tmp', 'wr');
+  return 'ready';
+})()"""
+MINE = """(() => {
+  const norm = s => (s||'').replace(/\\u200b/g,'').trim();
+  const m = [...document.querySelectorAll('a.Button')].find(e => e.offsetWidth > 0 && norm(e.textContent) === '查看我的回答');
+  return m ? (m.href.match(/answer\\/(\\d+)/) ? m.href.match(/answer\\/(\\d+)/)[1] : 'draft') : 'none';
+})()"""
+
+
+def log(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+class Runner:
+    def __init__(self, session, tab):
+        self.s, self.tab = session, tab
+
+    def wb(self, req):
+        r = urllib.request.Request(BRIDGE, data=json.dumps(req, ensure_ascii=False).encode("utf-8"),
+                                   headers={"Content-Type": "application/json"}, method="POST")
+        return json.loads(urllib.request.urlopen(r, timeout=40).read())
+
+    def data(self, req):
+        r = self.wb(req)
+        return r.get("data", {}) if r.get("ok") else {}
+
+    def ev(self, code, tries=3):
+        for _ in range(tries):
+            v = self.data({"action": "evaluate", "args": {"code": code}, "session": self.s}).get("value")
+            if v is not None:
+                return v
+            time.sleep(30)                      # 页面假死 / 断连：退避后重试
+        return None
+
+    def cdp(self, method, **params):
+        return self.data({"action": "cdp", "args": {"method": method, "params": params}, "session": self.s})
+
+    def key(self, k, vk):
+        for t in ("keyDown", "keyUp"):
+            self.cdp("Input.dispatchKeyEvent", type=t, windowsVirtualKeyCode=vk, code=k, key=k)
+
+    def nav(self, url):
+        for t in range(4):
+            self.data({"action": "navigate", "args": {"url": url}, "session": self.s})
+            time.sleep(8)
+            if self.risk():
+                log("⚠️ 风控/验证信号，整批停止"); sys.exit(3)
+            u = self.ev("location.href")
+            if u and "chrome-error" not in str(u):
+                return True
+            log("页面未就绪，重试", t + 1); time.sleep(60)
+        return False
+
+    def risk(self):
+        t = str(self.ev("(document.body.innerText||'').slice(0, 4000)") or "")
+        return any(w in t for w in RISK) or any(w in t for w in STOP)
+
+    def published(self, qid):
+        if not self.nav("https://www.zhihu.com/question/" + qid):
+            return None
+        time.sleep(2)
+        v = self.ev(MINE)
+        return v if v and v not in ("none", "draft", None) else None
+
+    def declare(self):
+        """创作声明：知乎选「包含 AI 辅助创作」。"""
+        for dtry in range(3):
+            self.cdp("Page.bringToFront")
+            time.sleep(1)
+            self.data({"action": "mouse_click", "args": {"selector": "button.InputLike"}, "session": self.s})
+            time.sleep(1.8)
+            v = self.ev("""(() => {
+              const norm = s => (s||'').replace(/\\u200b/g,'').replace(/\\s+/g,'').trim();
+              const tgt = [...document.querySelectorAll('[role=option]')].filter(e => e.offsetWidth > 0).find(e => norm(e.textContent).includes('包含AI辅助创作'));
+              if (!tgt) return 'no-opt';
+              tgt.setAttribute('data-tmp', 'dopt');
+              return 'marked';
+            })()""")
+            if v != "marked":
+                log("  声明下拉未开，重试", dtry + 1, v); time.sleep(1.5); continue
+            self.data({"action": "mouse_click", "args": {"selector": "[data-tmp=dopt]"}, "session": self.s})
+            time.sleep(1.5)
+            ok = self.ev("""(() => { const b = document.querySelector('button.InputLike'); return b ? (b.textContent||'').includes('包含 AI 辅助创作') : false; })()""")
+            if ok:
+                return True
+        return False
+
+    def type_lines(self, lines):
+        for i, ln in enumerate(lines):
+            if i > 0:
+                self.key("Enter", 13); time.sleep(0.3)
+            if not ln.strip():
+                continue
+            landed = False
+            for _ in range(3):
+                self.ev(FOCUS_ED)                    # 每行前重聚焦：防创作助手面板抢焦点
+                time.sleep(0.2)
+                self.cdp("Input.insertText", text=ln.strip())
+                time.sleep(0.35)
+                if isinstance(self.ev(ED_LEN), int):
+                    landed = True
+                    break
+            if not landed:
+                return False
+        return True
+
+    def publish_one(self, qid, body):
+        lines = body.strip().split("\n")
+        marker = lines[0].strip()[:10]
+        for attempt in (1, 2):
+            if not self.nav("https://www.zhihu.com/question/" + qid):
+                continue
+            v = self.ev(PROBE_BTN)
+            if v == "already":
+                return "already", None
+            if v != "ready":
+                log(qid, "无写回答入口:", v); continue
+            self.data({"action": "click", "args": {"selector": "[data-tmp=wr]"}, "session": self.s})
+            time.sleep(6)
+            if self.ev(FOCUS_ED) != "focused":
+                log(qid, "编辑器未开"); continue
+            if isinstance(self.ev(ED_LEN), int) and self.ev(ED_LEN) > 5:
+                self.ev("""(() => { const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
+                  eds[0].focus(); document.execCommand('selectAll'); document.execCommand('delete'); })()""")
+                time.sleep(1)
+            if not self.type_lines(lines):
+                log(qid, "打字断流，重试"); continue
+            time.sleep(1)
+            g = json.loads(self.ev("""(() => {
+              const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
+              const t = eds.length ? eds[0].innerText : '';
+              return JSON.stringify({len: t.length, ok: t.includes(%s)});
+            })()""" % json.dumps(marker)))
+            if not (g["len"] > 320 and g["ok"]):
+                log(qid, "闸门未过:", g); continue      # 闸门不过严禁点发布
+            decl = self.declare()
+            if not decl:
+                log(qid, "声明未勾上，本题不发（避免无声明发布）"); continue
+            v = self.ev("""(() => {
+              const norm = s => (s||'').replace(/\\u200b/g,'').trim();
+              const b = [...document.querySelectorAll('button')].find(x => x.offsetWidth > 0 && norm(x.textContent) === '发布回答');
+              if (!b) return 'no-pub';
+              b.setAttribute('data-tmp', 'pub');
+              return 'marked';
+            })()""")
+            if v != "marked":
+                log(qid, "无发布按钮"); continue
+            self.data({"action": "mouse_click", "args": {"selector": "[data-tmp=pub]"}, "session": self.s})
+            done = None
+            for _ in range(6):                          # 服务端可能已完成而界面悬挂：轮询 URL
+                time.sleep(15)
+                m = re.search(r"/answer/(\d+)", str(self.ev("location.href") or ""))
+                if m:
+                    done = m.group(1); break
+            if not done:
+                done = self.published(qid)
+            if done:
+                return "ok", done
+            log(qid, "发布后未能验证")
+            time.sleep(20)
+        return "fail", None
+
+
+def main():
+    ap = argparse.ArgumentParser(description="知乎邀答批量发布器")
+    ap.add_argument("--answers", required=True, help="{question_id: 正文} 的 JSON")
+    ap.add_argument("--tab", type=int, required=True, help="老板 Chrome 里已登录知乎的标签页 tabId")
+    ap.add_argument("--session", default="tokenmost-ops-1128")
+    ap.add_argument("--gap", type=int, default=480, help="两题之间的间隔秒数（默认 8 分钟）")
+    ap.add_argument("--out", default="", help="结果 JSON 输出路径")
+    a = ap.parse_args()
+    answers = json.load(open(a.answers, encoding="utf-8"))
+    r = Runner(a.session, a.tab)
+    if not r.data({"action": "attach_tab", "args": {"tabId": a.tab}, "session": a.s}).get("success"):
+        sys.exit("attach_tab 失败：WebBridge 不可达或标签页不存在")
+    results, fails = {}, 0
+    for n, (qid, body) in enumerate(answers.items()):
+        if n:
+            time.sleep(a.gap)
+        if r.published(qid):
+            results[qid] = "already"; log(qid, "已答过，跳过"); continue
+        state, aid = r.publish_one(qid, body)
+        results[qid] = aid if aid else state
+        log(qid, "→", state, aid or "")
+        fails += state == "fail"
+        if fails >= 2:
+            log("连续失败 2 题，整批停止"); break
+    if a.out:
+        json.dump(results, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("=== SUMMARY ===")
+    for k, v in results.items():
+        print(k, "->", v)
+
+
+if __name__ == "__main__":
+    main()

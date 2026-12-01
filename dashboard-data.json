@@ -1,190 +1,414 @@
 {
-  "updated": "2026-11-28T22:11+08:00",
+  "updated": "2026-12-01T23:45+08:00",
+  "updated_label": "12-01 23:45",
+  "kpis": [
+    {
+      "label": "CSDN 已发布阅读",
+      "value": "1,968",
+      "sub": "7 篇在架 · 同四篇较 11-28 +17"
+    },
+    {
+      "label": "知乎解禁后新回答",
+      "value": "14",
+      "sub": "阅读 74 · 均已勾 AI 声明"
+    },
+    {
+      "label": "知乎创作分",
+      "value": "2,058",
+      "sub": "Lv 3 · 11-28 为 1,647"
+    },
+    {
+      "label": "在架内容",
+      "value": "84",
+      "sub": "知乎 64 · CSDN 7 · 百家 5 · 头条 1 · 企鹅 7"
+    },
+    {
+      "label": "待发弹药",
+      "value": "19",
+      "sub": "知乎 8 · CSDN 3 · 掘金 5 · 企鹅 2 · 简书 1"
+    },
+    {
+      "label": "GEO 矩阵有号",
+      "value": "8/19",
+      "sub": "11-28 核 · 本轮未复核"
+    }
+  ],
   "accounts": [
     {
       "platform": "知乎",
       "status": "ok",
-      "statusText": "已解禁·v5执行中",
-      "score": "创作分 1,647",
-      "note": "a11已发布+AI声明落库(SSR实证)·日1动作"
+      "statusText": "已解禁·邀答答满",
+      "data": "解禁后新回答 14 篇（阅读 74）· 在架 64 条 · 创作分 2,058",
+      "note": "v5：AI 声明必勾 + 软植入；1 条 11-17 旧答正文混合待处理",
+      "checked": "12-01"
     },
     {
       "platform": "CSDN",
       "status": "ok",
-      "statusText": "解禁·零提及新规",
-      "note": "c6/c7驳回, c8/c11/c12/c13通过"
-    },
-    {
-      "platform": "企鹅号",
-      "status": "warn",
-      "statusText": "正式运营·需扫码恢复",
-      "note": "6篇已发+封面齐, o6待发(剩4额度)"
+      "statusText": "正常·零提及新规",
+      "data": "已发布 7 篇（阅读 1,968）· 审核未通过 8 篇",
+      "note": "流量券 10 张「推广中」，实际曝光未回传",
+      "checked": "12-01"
     },
     {
       "platform": "百家号",
       "status": "ok",
       "statusText": "正常·隔天日更",
-      "note": "b2/b3/b4已发, b4审核中"
-    },
-    {
-      "platform": "掘金",
-      "status": "warn",
-      "statusText": "有号·cookie待迁",
-      "note": "j2-j6库存, 9222断链"
+      "data": "已发布 5 篇，其中 4 篇「已推荐」",
+      "note": "后台列表各项指标近 0（列义未核实）",
+      "checked": "12-01"
     },
     {
       "platform": "头条号",
       "status": "ok",
-      "statusText": "首稿已公开·过审",
-      "note": "toutiao.com/item/7713170817638466098 19:28公开可读·完善信息系误判"
+      "statusText": "首篇已公开",
+      "data": "展现 1 · 阅读 0 · 粉丝 0",
+      "note": "创作第 3 天；仍挂「完善账号信息」横幅",
+      "checked": "12-01"
+    },
+    {
+      "platform": "简书",
+      "status": "ok",
+      "statusText": "写文章页可用",
+      "data": "已有文集可见",
+      "note": "js1 待发；首发前再核登录身份",
+      "checked": "12-01"
+    },
+    {
+      "platform": "企鹅号",
+      "status": "warn",
+      "statusText": "会话过期·需微信扫码",
+      "data": "在架 7 篇（11-28 核，含醒目封面）",
+      "note": "7 篇为 11-28 核；当前读数无法读取，保持未知",
+      "checked": "12-01"
+    },
+    {
+      "platform": "掘金",
+      "status": "warn",
+      "statusText": "有号·本轮未复核",
+      "data": "矿石 15,001（11-28 核）",
+      "note": "库存 j2–j6",
+      "checked": "11-28"
     },
     {
       "platform": "博客园",
       "status": "ok",
       "statusText": "已注册登录",
-      "note": "发文权限审核中"
+      "data": "",
+      "note": "发文权限审核中",
+      "checked": "11-28"
     },
     {
       "platform": "腾讯云",
       "status": "ok",
       "statusText": "已注册登录",
-      "note": "SEO第一梯队, 入驻后发文"
+      "data": "",
+      "note": "SEO 第一梯队 · 入驻后发文",
+      "checked": "11-28"
     },
     {
       "platform": "思否",
       "status": "warn",
-      "statusText": "半成品·滑块待拖",
-      "note": "9223登录页开着"
+      "statusText": "未登录·滑块待拖",
+      "data": "用户面板返回 404",
+      "note": "需滑块 + 手机码",
+      "checked": "12-01"
     },
     {
-      "platform": "开源中国/51CTO",
+      "platform": "搜狐号",
+      "status": "warn",
+      "statusText": "会话过期",
+      "data": "停在未登录首页",
+      "note": "需重新登录后恢复发文",
+      "checked": "12-01"
+    },
+    {
+      "platform": "网易号",
+      "status": "todo",
+      "statusText": "登录页",
+      "data": "",
+      "note": "未入驻",
+      "checked": "12-01"
+    },
+    {
+      "platform": "开源中国 / 51CTO",
       "status": "todo",
       "statusText": "待注册",
-      "note": "需手机码"
+      "data": "",
+      "note": "需手机码",
+      "checked": "11-28"
     },
     {
-      "platform": "简书",
-      "status": "warn",
-      "statusText": "需老板扫码",
-      "note": "js1稿件就绪"
-    },
-    {
-      "platform": "公众号/微博/B站/抖音/小红书",
+      "platform": "公众号 / 微博 / B站 / 抖音 / 小红书",
       "status": "todo",
-      "statusText": "待注册/待实名",
-      "note": "GEO矩阵 8/19"
+      "statusText": "待注册 / 待实名",
+      "data": "",
+      "note": "GEO 矩阵 8/19",
+      "checked": "11-28"
     }
   ],
-  "csdn_articles": [
-    {
-      "title": "同一个号:两拒三过差别一处",
-      "reads": 130,
-      "likes": 0,
-      "collects": 5,
-      "date": "11-27",
-      "delta": "新发"
-    },
-    {
-      "title": "AI帮我发了6篇全0流量",
-      "reads": 525,
-      "likes": 2,
-      "collects": 3,
-      "date": "11-25",
-      "delta": "+370 🚀"
-    },
-    {
-      "title": "滑块验证折腾记录",
-      "reads": 465,
-      "likes": 1,
-      "collects": 4,
-      "date": "11-24",
-      "delta": "+97"
-    },
-    {
-      "title": "Python一行命令处理JSON",
-      "reads": 299,
-      "likes": 3,
-      "collects": 6,
-      "date": "11-24",
-      "delta": "+70"
-    },
-    {
-      "title": "Coding Plan横评",
-      "reads": 0,
-      "likes": 0,
-      "collects": 0,
-      "date": "11-23",
-      "delta": "❌驳回"
-    },
-    {
-      "title": "学生党AI权益盘点",
-      "reads": 0,
-      "likes": 0,
-      "collects": 0,
-      "date": "11-22",
-      "delta": "❌驳回"
-    }
-  ],
-  "coupons": {
-    "total": 10,
-    "active": 10,
-    "faceValue": "6000+曝光标称",
-    "note": "全部推广中, 实际曝光未知待平台回传",
-    "policyNote": "零提及新规验证: 带提及 0% 通过 vs 零提及 100% 通过"
+  "csdn": {
+    "rows": [
+      {
+        "title": "被同一个弹窗拦了三次",
+        "reads": 159,
+        "lc": "1/4",
+        "date": "11-30",
+        "delta": "新发",
+        "deltaType": "up"
+      },
+      {
+        "title": "aria-selected 里的实锤",
+        "reads": 172,
+        "lc": "3/4",
+        "date": "11-29",
+        "delta": "新发",
+        "deltaType": "up"
+      },
+      {
+        "title": "去重拦截立功",
+        "reads": 201,
+        "lc": "5/2",
+        "date": "11-28",
+        "delta": "新发",
+        "deltaType": "up"
+      },
+      {
+        "title": "两拒三过差别一处",
+        "reads": 140,
+        "lc": "0/5",
+        "date": "11-27",
+        "delta": "+10",
+        "deltaType": "up"
+      },
+      {
+        "title": "6 篇全 0 流量复盘",
+        "reads": 527,
+        "lc": "2/3",
+        "date": "11-25",
+        "delta": "+2",
+        "deltaType": "up"
+      },
+      {
+        "title": "滑块验证折腾记录",
+        "reads": 467,
+        "lc": "1/4",
+        "date": "11-24",
+        "delta": "+2",
+        "deltaType": "up"
+      },
+      {
+        "title": "一行命令处理 JSON",
+        "reads": 302,
+        "lc": "3/6",
+        "date": "11-24",
+        "delta": "+3",
+        "deltaType": "up"
+      }
+    ],
+    "rejected": 8,
+    "reads": 1968,
+    "note": "后台「内容管理」12-01 23:28 实测；「较 11-28」为同四篇对照 11-28 06:42 读数"
   },
+  "zhihu": {
+    "answers": [
+      {
+        "q": "我刚开始用云服务器，有哪些新手常踩的坑可以提前避开吗？",
+        "reads": 3,
+        "date": "12-01",
+        "url": "https://www.zhihu.com/answer/2110999671778842257"
+      },
+      {
+        "q": "你有使用过AI工具吗?用的什么工具可以详细说说吗？",
+        "reads": 2,
+        "date": "12-01",
+        "url": "https://www.zhihu.com/answer/2110997713949147763"
+      },
+      {
+        "q": "初次使用云服务器，有哪些意想不到的「坑」需要避开？",
+        "reads": 2,
+        "date": "12-01",
+        "url": "https://www.zhihu.com/answer/2110995766231700208"
+      },
+      {
+        "q": "当 AI 开始懂「内容」，普通人也能做爆款视频，这将如何改变内容生态？",
+        "reads": 1,
+        "date": "12-01",
+        "url": "https://www.zhihu.com/answer/2110993799967152065"
+      },
+      {
+        "q": "市面上的AI软件都有哪些？",
+        "reads": 2,
+        "date": "12-01",
+        "url": "https://www.zhihu.com/answer/2110991858671281702"
+      },
+      {
+        "q": "AI相关软件需要花费多少？有免费的吗？",
+        "reads": 3,
+        "date": "12-01",
+        "url": "https://www.zhihu.com/answer/2110989901617435298"
+      },
+      {
+        "q": "对于普通人，有哪些免费好用的 AI 工具可以提升工作和学习效率？",
+        "reads": 6,
+        "date": "12-01",
+        "url": "https://www.zhihu.com/answer/2110987945758954632"
+      },
+      {
+        "q": "请问大家有没有好用的AI软件或者网站啊？",
+        "reads": 2,
+        "date": "11-30 12:35",
+        "url": "https://www.zhihu.com/answer/2110713628806603962"
+      },
+      {
+        "q": "AI 辅助编程工具，真的能让程序员更「摸鱼」吗？",
+        "reads": 10,
+        "date": "11-30 12:26",
+        "url": "https://www.zhihu.com/answer/2110711292851966110"
+      },
+      {
+        "q": "目前有哪些免费使用AI工具的方法？",
+        "reads": 6,
+        "date": "11-30 11:37",
+        "url": "https://www.zhihu.com/answer/2110699004103234266"
+      },
+      {
+        "q": "首次购买云服务器，如何选择配置和提供商才最划算？",
+        "reads": 4,
+        "date": "11-30 11:23",
+        "url": "https://www.zhihu.com/answer/2110695491436537270"
+      },
+      {
+        "q": "AI 真的能大幅提升办公效率吗？",
+        "reads": 2,
+        "date": "11-30 10:54",
+        "url": "https://www.zhihu.com/answer/2110688248213270576"
+      },
+      {
+        "q": "对于一个技术小白来说，第一次租用云服务器应该注意哪些坑？",
+        "reads": 5,
+        "date": "11-30 10:20",
+        "url": "https://www.zhihu.com/answer/2110679532390838878"
+      },
+      {
+        "q": "2026 年有哪些长期免费的云服务器推荐？",
+        "reads": 26,
+        "date": "11-28",
+        "url": "https://www.zhihu.com/answer/2110111060229472698"
+      }
+    ],
+    "live": 64,
+    "breakdown": "回答 48 · 想法 8 · 提问 4 · 文章 4",
+    "note": "后台「内容管理」12-01 23:33 实测。另：1 条 11-17 旧答（token 焦虑题，阅读 11）正文新旧混合待处理；1 条残缺回答已于 12-01 撤回，待冷静期重发"
+  },
+  "timeline": [
+    {
+      "date": "11-14 → 11-16",
+      "event": "CSDN 首批铺稿；多篇带站名/链接的稿件此后被判「审核未通过」（现余 8 篇）"
+    },
+    {
+      "date": "11-17",
+      "event": "CSDN 禁言 5 天（营销判定）"
+    },
+    {
+      "date": "11-18",
+      "event": "知乎想法「羊毛快讯」判违规删除（首次违规）"
+    },
+    {
+      "date": "11-21 19:43",
+      "event": "知乎禁言 7 天，判定原因：使用 AI 工具批量生成内容"
+    },
+    {
+      "date": "11-22",
+      "event": "CSDN 解禁，立「零提及」新规：正文不带站名与链接"
+    },
+    {
+      "date": "11-24 → 11-27",
+      "event": "AI 案例系列 c8、c11–c13 连续过审；流量券 10 张转入「推广中」"
+    },
+    {
+      "date": "11-28 19:43",
+      "event": "知乎解禁，当晚自答 a11 并补挂 AI 创作声明；头条号首篇过审公开（提交到公开不到 1 小时）"
+    },
+    {
+      "date": "11-29",
+      "event": "CSDN c15 发布，首次勾选「部分内容由 AI 辅助生成」"
+    },
+    {
+      "date": "11-30",
+      "event": "老板令「软植入 + 邀答答满」：知乎邀答池 7/7 发布并勾声明；CSDN c16 发布"
+    },
+    {
+      "date": "12-01",
+      "event": "邀答池换血再答满 7/7 + 提问 1 条 + 评论转想法；撤回 1 条正文残缺的回答，待冷静期重发"
+    }
+  ],
+  "pending_boss": [
+    "企鹅号微信扫码：会话已过期，在架 7 篇的读数现在读不到",
+    "天翼 TeleAI 登录：控制台仍卡登录页（券活动 12-15 截止，领取后 10 日内核销）",
+    "《2026，SaaS 已死》7 渠道版：发布包已备，等你粘贴发布；CSDN 本周第 2 篇额度留给它",
+    "token 焦虑题的 11-17 旧答是否删除：正文新旧混合，删后我重发干净版",
+    "思否滑块 · 公众号注册 · 搜狐号 / 网易号重新登录"
+  ],
+  "rules": [
+    {
+      "t": "AI 声明必勾",
+      "d": "知乎选「包含 AI 辅助创作」，CSDN 选「部分内容由 AI 辅助生成」；勾了声明的正文不写「亲测 / 亲历」"
+    },
+    {
+      "t": "软植入",
+      "d": "TokenMost 当普通平台混进推荐列表，位置每篇轮换，不用固定结尾话术"
+    },
+    {
+      "t": "查重三态",
+      "d": "「写回答」= 未答 · 「查看我的回答」= 已答 · 「编辑回答」= 只有草稿、尚未发布"
+    },
+    {
+      "t": "CSDN 零提及",
+      "d": "正文出现站名或链接即被拒；每周 2 篇"
+    },
+    {
+      "t": "节奏",
+      "d": "邀答间隔 ≥ 8 分钟，发布器逐行重聚焦打字；出现验证码或风控信号立即停"
+    },
+    {
+      "t": "残缺内容",
+      "d": "先撤回、留冷静期；不做「发布 → 删除 → 重发」三连"
+    }
+  ],
+  "next": [
+    {
+      "t": "12-02 晨",
+      "d": "知乎邀答池巡检答满 + 提问 1 条 + 评论转想法"
+    },
+    {
+      "t": "12-02",
+      "d": "自答 12-01 的提问「2026 年还有哪些免费 AI 额度可以领？」"
+    },
+    {
+      "t": "冷静期后",
+      "d": "重发 12-01 撤回的那条回答（干净稿已存）"
+    },
+    {
+      "t": "本周 / 下周",
+      "d": "CSDN 第 2 篇 =《SaaS 已死》版；下周发 c17《自动化跑到实名认证那一步》"
+    },
+    {
+      "t": "待恢复后",
+      "d": "企鹅号扫码后读 7 篇数据；TeleAI 登录后按四条件核销券"
+    }
+  ],
   "backlinks": {
     "total": 14,
     "merged": 1,
     "open": 13,
-    "top": [
-      "awesome-ai-tools 6604★",
-      "awesome-free-models 2664★",
-      "freeStuffDev 1976★",
-      "awesome-free-ai-tools 1107★"
-    ],
-    "mergedName": "ai-megalist (88★)",
-    "pendingNote": "#171 维护者要英文版链接——已响应待回"
+    "mergedName": "ai-megalist（88★）",
+    "checked": "11-28",
+    "note": "待办：#171 维护者要英文版链接，已响应待回"
   },
   "ammo": {
-    "total": 26,
-    "humanized": 26,
-    "note": "全量人味化收官, 原稿备份/tmp/tokenmost_orig",
-    "breakdown": "知乎 a4-a16(13) · CSDN c6-c13(8) · 掘金 j2-j6(5) · 企鹅 o3-o7(5) · 百家 b2-b4(3) · 简书 js1",
-    "schedule": "排期覆盖至 11-30+ · 原稿备份 /tmp/tokenmost_orig"
-  },
-  "zhihu_timeline": [
-    {
-      "date": "11-18",
-      "event": "羊毛快讯判垃圾营销删除(首次违规)"
-    },
-    {
-      "date": "11-19~21",
-      "event": "全功能静默拦截(禁言前兆)"
-    },
-    {
-      "date": "11-21 19:43",
-      "event": "正式禁言7天(AI批量生成判定)"
-    },
-    {
-      "date": "11-28 19:43",
-      "event": "解禁复验通过(编辑器实测)·v5生效"
-    },
-    {
-      "date": "11-28 21:3x",
-      "event": "a11自答发布 answer/2110111060229472698·AI创作声明落库(26bd224)"
-    }
-  ],
-  "pending_boss": [
-    "企鹅号扫码(o6)",
-    "简书扫码",
-    "思否滑块+手机码",
-    "公众号注册"
-  ],
-  "kpis": {
-    "total_published": 14,
-    "platforms_active": 5,
-    "reads_total": 1419,
-    "ore": 15001,
-    "geo_accounts": "8/19"
+    "total": 19,
+    "parts": "知乎 8（a8–a10 / a12 / a13 / a15–a17，通用题稿待配题）· CSDN 3（c9 / c10 / c17）· 掘金 5（j2–j6）· 企鹅 2（o6 / o7）· 简书 1（js1）",
+    "note": "c9 / c10 是零提及新规前的稿件，启用前须先过零提及检查。"
   }
 }
