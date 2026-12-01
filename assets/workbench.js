@@ -193,7 +193,8 @@ const Workbench = (() => {
 
   function pinnedInvites(deals, now = new Date()) {
     const invites = deals.filter(deal => deal.published !== false && deal.pinned_invite_rank > 0
-      && ['coupon', 'invite_bonus'].includes(deal.type) && deal.via === 'invite' && !deal.placeholder && /^https:\/\//i.test(deal.url || '')
+      && (deal.type === 'coupon' || (deal.type === 'invite_bonus' && deal.via === 'invite'))
+      && !deal.placeholder && /^https:\/\//i.test(deal.url || '')
       && TokenMath.phase(deal, now) === 'active')
       .sort((a,b) => a.pinned_invite_rank - b.pinned_invite_rank);
     if (!invites.length) return '';
@@ -201,15 +202,22 @@ const Workbench = (() => {
       +'<div class="layer-head featured-heading">'+icon('bookmark')
       +'<h3 id="pinnedInviteTitle">'+msg('置顶优惠与邀请链接','Pinned offers and invites')+'</h3></div>'
       +'<div class="pinned-invite-list">'
-      +invites.map(deal => `<div class="pinned-invite">
+      +invites.map(deal => {
+        const isInvite = deal.via === 'invite';
+        const linkLabel = isInvite ? msg('邀请链接','Invite link') : msg('折扣链接','Get offer');
+        const accessibleLabel = isInvite
+          ? msg('打开 '+deal.provider+' 邀请链接','Open '+deal.provider+' invite link')
+          : msg('打开 '+deal.provider+' 折扣链接','Open '+deal.provider+' offer');
+        return `<div class="pinned-invite">
         <div class="pinned-invite-text">
           <b>${esc(deal.provider)}</b>
           ${deal.invite_code ? '<span class="chip">'+msg('邀请码 ','Code ')+esc(deal.invite_code)+'</span>' : ''}
-          <p>${esc(summary(deal))}</p>
+          <p>${esc(isInvite ? summary(deal) : headline(deal))}</p>
         </div>
         <div class="r-ops"><a class="go cgo" href="${esc(deal.url)}" target="_blank" rel="noopener nofollow sponsored"
-          aria-label="${esc(msg('打开 '+deal.provider+' 邀请链接','Open '+deal.provider+' invite link'))}">${msg('邀请链接','Invite link')}</a></div>
-      </div>`).join('')+'</div></section>';
+          aria-label="${esc(accessibleLabel)}">${linkLabel}</a></div>
+      </div>`;
+      }).join('')+'</div></section>';
   }
 
   function featuredHeading(count) {
