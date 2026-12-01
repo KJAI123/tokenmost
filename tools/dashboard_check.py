@@ -67,8 +67,8 @@ def main(tpl_path=dr.TPL_PATH, css_path=dr.CSS_PATH):
     ids = set(scan.ids)
     if len(scan.ids) != len(ids):
         problems.append("存在重复 id: %s" % sorted({i for i in ids if scan.ids.count(i) > 1}))
-    for need in ("k-pub k-reads k-ammo k-bl k-ore k-geo coupon-note bl-merged bl-open bl-note "
-                 "ammo-note acc art tl boss").split():
+    for need in ("kpis acc csdn zhihu tl boss next rules bl-total bl-merged bl-note "
+                 "ammo-note").split():
         if need not in ids:
             problems.append("缺少 id=%s" % need)
     if "sub" not in scan._classes:
