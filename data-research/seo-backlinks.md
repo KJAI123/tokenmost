@@ -1104,3 +1104,11 @@
 - **每日队列全面校订** `daily-queue.md`：旧文件停在 11-16 口径（回答 2/天、CSDN 2 篇/天、申诉跟进、羊毛快讯式想法——后者正是 11-18 判违规的内容类型），重写为现行口径并声明覆盖任务模板里的旧指令；规则手册补三态查重 / 发布器 / 想法不发促销合集 / 残缺内容四条
 - **TeleAI 券**：券页是公开活动页，控制台仍跳登录墙——**未登录**（过程中曾误判一次，只读核实后更正，未做任何操作）；继续待老板登录
 - **口算纠错**：CSDN 增量初算 +214 用错了基线（拿 11-26 的 c11=368），脚本按旧看板同口径重算为 +17——数字一律走脚本
+
+## 🔗 外链续单：AI-Catalog #205 沿原 PR 回复维护者（2026-12-02 00:26，GG1 派单 5b2831be）
+
+- **背景**：mehmetkahya0/AI-Catalog PR #205（open）获维护者 review——质疑 TokenMost 是优惠/额度追踪目录、本身不用 AI/ML，不符合「Tool actually uses AI/ML technology」收录标准；同时给出路径：若站点有 AI 驱动功能可从该角度更新 PR，他会复检
+- **诚实核查后回复**（HTTP 201，[comment #7317620919](https://github.com/mehmetkahya0/AI-Catalog/pull/205#issuecomment-7317620919)）：说明已存在的 AI 辅助初审功能——用户提交折扣码经 GLM-4.7-Flash 预审（有降级链）、失败/无 Key 转人工、存在拒绝与转人工情形；附开源实现链接（server/app.py flash_review ~L143-182，pinned 7651358）与公开说明/在线状态（首页 200 含「AI 初审 + 人工复核」、/api/health 200 flash:true，12-02 核）；**询问是否符合收录标准**，符合则按其建议更新 PR
+- **边界**：未声称推荐/背书、未声称全部提交过模型、未声称端到端实测；PR 保持开放未关闭；未编造任何功能
+- **八笔在途申请现状**（12-02 00:2x 核）：#13 closed 不重投；#44/#63/#98/#527/#2827/#2333 open 无维护者反馈不催审（GitHub 匿名 REST 中途限流，后半用登录态核完）；#205 见上。另 aitoolslist.io / CrewHub 两笔 directory 提交 submitted_confirmed 待审
+- 回执：`~/Documents/Codex/.../work/backlinks-1000/tokenmost/tokenmost-zcode-push-20261202T001516+0800/`（receipt-recv / receipt-final / comment-response / review-scrape）
