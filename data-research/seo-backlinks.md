@@ -1122,3 +1122,10 @@
 - **统一补丁**：`tokenmost-add-tokenmost-63a489b.patch`（7289 字节，SHA256 0d00dff5…，基底=上游确切 commit 63a489b3f29c99dc40cc9b1c0fe24a305e36f483）——`git apply --check` 在干净 63a489b 树上通过；无脚本、无凭据需求
 - **未外发精确原因**：①用户指示先不外发（团队有其它原生表单在处理，错峰）；②GitHub 认证路径不可用——老板 Chrome 的 GitHub 为登出状态且本任务线禁提令牌。恢复即发：材料齐，commit 63a489b 基底未动
 - 过程坑：history.csv notes 含逗号破列（去逗号）；混行尾文件全量重写产生 5 行噪音 diff（改字节级编辑保留原行尾）；heredoc 里的真实 em-dash 传输损坏成 \x97 单字节导致断言误报（断言 needle 改用 \u2014 转义构造）
+
+## ✅ chid/awesome-free-ai 状态同步：PR #19 已投稿·待编辑审核（2026-12-02 00:5x）
+
+- 用户指示承认正式路径：本会话准备的候选（patch/CSV 行/README 编辑/PR 文本）经运营核对并缩短说明后，由**本机 GitHub Desktop + 已登录 Safari** 正常提交
+- **正式 PR**：[chid/awesome-free-ai #19](https://github.com/chid/awesome-free-ai/pull/19)，head `e1cebec24e6ce6c5c38da4d308f7e89cfdaa931d`，**Open 未合并**
+- 独立公网回读：原工作目录 `controller-submitted.json`
+- **结单**：不再投稿/评论/改站/另发；状态记「已投稿·待编辑审核」
