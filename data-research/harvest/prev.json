@@ -1,5 +1,5 @@
 {
-  "harvested_at": "2026-11-30T21:14:48Z",
+  "harvested_at": "2026-12-01T11:10:47Z",
   "results": [
     {
       "id": "zhipu-pricing",
@@ -551,7 +551,7 @@
       "findings": [
         {
           "match": "免费推理额度",
-          "context": "接入指南（LLM） - 性能评测 模型接入指南（LLM） - 常见问题 热门活动 Seedance 2.0-2.5 模型资源包使用规则 Seedance 2.5 系列与 Seedance 2.0 系列模型开通、使用与退订说明 协作奖励计划 免费推理额度 实践教程 Managed Agent [基础] 构建连续对话的工单分诊助手 [基础] 工单分诊 Agent 系统提示词版本管理 [基础] Custom Tool 使用教程 [基础] 使用 Viking 知识库检索构建知识问答 Agent"
+          "context": "升级公告 API 兼容性升级公告 上线到生产 模型接入指南（LLM） - 标准流程 模型接入指南（LLM） - 性能评测 模型接入指南（LLM） - 常见问题 热门活动 Seedance 2.0-2.5 模型资源包使用规则 协作奖励计划 免费推理额度 实践教程 Managed Agent [基础] 构建连续对话的工单分诊助手 [基础] 工单分诊 Agent 系统提示词版本管理 [基础] Custom Tool 使用教程 [基础] 使用 Viking 知识库检索构建知识问答 Agent"
         },
         {
           "match": "免费资源包，该资源包可用于抵扣按 tokens 后付费用量，奖励额度",
@@ -591,7 +591,7 @@
         },
         {
           "match": "协作奖励",
-          "context": "标准流程 模型接入指南（LLM） - 性能评测 模型接入指南（LLM） - 常见问题 热门活动 Seedance 2.0-2.5 模型资源包使用规则 Seedance 2.5 系列与 Seedance 2.0 系列模型开通、使用与退订说明 协作奖励计划 免费推理额度 实践教程 Managed Agent [基础] 构建连续对话的工单分诊助手 [基础] 工单分诊 Agent 系统提示词版本管理 [基础] Custom Tool 使用教程 [基础] 使用 Viking 知识库检索构建知识"
+          "context": "舟官方 SDK 升级公告 API 兼容性升级公告 上线到生产 模型接入指南（LLM） - 标准流程 模型接入指南（LLM） - 性能评测 模型接入指南（LLM） - 常见问题 热门活动 Seedance 2.0-2.5 模型资源包使用规则 协作奖励计划 免费推理额度 实践教程 Managed Agent [基础] 构建连续对话的工单分诊助手 [基础] 工单分诊 Agent 系统提示词版本管理 [基础] Custom Tool 使用教程 [基础] 使用 Viking 知识库检索构建知识"
         },
         {
           "match": "协作奖励",
@@ -1152,11 +1152,11 @@
       "findings": [
         {
           "match": "$10 | | **Tier 2** | $200 | | **T",
-          "context": "account standing.  | Usage tier | Spend rate limit (per 10 minutes) | | :--- | :--- | | **Free** | N/A | | **Tier 1** | $10 | | **Tier 2** | $200 | | **Tier 3** | $200 |  If you hit a spend-based rate limit, the API returns a `429 RESOURCE_EXHAUSTED` error. To resolve this"
+          "context": "account standing.  | Usage tier | Spend rate limit (per 10 minutes) | | :--- | :--- | | **Free** | N/A | | **Tier 1** | $10 | | **Tier 2** | $200 | | **Tier 3** | $200 |  Toward the rolling 10-minute spend limit, cache-hit input tokens (`cached_content_token_count` or `tot"
         },
         {
-          "match": "$200 |  If you hit a spend-based r",
-          "context": "e limit (per 10 minutes) | | :--- | :--- | | **Free** | N/A | | **Tier 1** | $10 | | **Tier 2** | $200 | | **Tier 3** | $200 |  If you hit a spend-based rate limit, the API returns a `429 RESOURCE_EXHAUSTED` error. To resolve this:  * Wait and retry after a short period. *"
+          "match": "$200 |  Toward the rolling 10-minu",
+          "context": "e limit (per 10 minutes) | | :--- | :--- | | **Free** | N/A | | **Tier 1** | $10 | | **Tier 2** | $200 | | **Tier 3** | $200 |  Toward the rolling 10-minute spend limit, cache-hit input tokens (`cached_content_token_count` or `total_cached_tokens`) count at the discounted c"
         },
         {
           "match": "$250 | | **Tier 2** | Paid $100 + ",
@@ -1456,8 +1456,130 @@
       "id": "sambanova-rate-limits",
       "name": "SambaNova 限流",
       "url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "hits": 30,
+      "findings": [
+        {
+          "match": "RPM: Requests per minute   RPD: Requests pe",
+          "context": "y limit how many times each user can call the SambaNova API within a given interval.   Rate limits are measured in:     RPM: Requests per minute   RPD: Requests per day   TPD: Tokens per day (Free tier only)     Basics     A request is defined by a call to the SambaNova API   You ca"
+        },
+        {
+          "match": "RPM or RPD) depending on which one you reac",
+          "context": "ay (Free tier only)     Basics     A request is defined by a call to the SambaNova API   You can hit either limit type (RPM or RPD) depending on which one you reach first   You will be notified in every request response what the status of your rate limits are ( see rate limit respon"
+        },
+        {
+          "match": "Requests per minute (RPM) Requests per day (RPD) OpenAI gpt",
+          "context": "s. These models have limited capacity and may be removed at short notice.   Developer Tier Free Tier Developer Model ID Requests per minute (RPM) Requests per day (RPD) OpenAI gpt-oss-120b 60 12000 Google gemma-4-31B-it 60 12000 Developer Model ID RPM RPD TPD OpenAI gpt-oss-120b 20 20 200000 Google"
+        },
+        {
+          "match": "RPM RPD TPD OpenAI gpt-oss-120b 20 20 20000",
+          "context": "per minute (RPM) Requests per day (RPD) OpenAI gpt-oss-120b 60 12000 Google gemma-4-31B-it 60 12000 Developer Model ID RPM RPD TPD OpenAI gpt-oss-120b 20 20 200000 Google gemma-4-31B-it 20 20 200000     Rate limit response headers   These headers are found in every request response"
+        },
+        {
+          "match": "RPM (Requests per minute)     x-ratelimit-l",
+          "context": "These headers are found in every request response and give information about the current status of rate limit usage.   RPM (Requests per minute)     x-ratelimit-limit-requests – Maximum requests allowed per minute   x-ratelimit-remaining-requests – Remaining requests in current min"
+        },
+        {
+          "match": "RPD (Requests per day)     x-ratelimit-limi",
+          "context": "ratelimit-remaining-requests – Remaining requests in current minute   x-ratelimit-reset-requests – Time until reset     RPD (Requests per day)     x-ratelimit-limit-requests-day – Maximum requests allowed per day   x-ratelimit-remaining-requests-day – Remaining requests in current d"
+        },
+        {
+          "match": "RPM: Requests per minute`}),`\\n`,_jsx(_comp",
+          "context": "s.p,{children:`Rate limits are measured in:`}),`\\n`,_jsxs(_components.ul,{children:[`\\n`,_jsx(_components.li,{children:`RPM: Requests per minute`}),`\\n`,_jsx(_components.li,{children:`RPD: Requests per day`}),`\\n`,_jsxs(_components.li,{children:[`TPD: `,_jsx(_components.a,{href:`/en"
+        },
+        {
+          "match": "RPD: Requests per day`}),`\\n`,_jsxs(_compon",
+          "context": "nents.ul,{children:[`\\n`,_jsx(_components.li,{children:`RPM: Requests per minute`}),`\\n`,_jsx(_components.li,{children:`RPD: Requests per day`}),`\\n`,_jsxs(_components.li,{children:[`TPD: `,_jsx(_components.a,{href:`/en/resources/glossary#token`,children:`Tokens`}),` per day (Free t"
+        },
+        {
+          "match": "RPM or RPD) depending on which one you reac",
+          "context": "t`}),` is defined by a call to the SambaNova API`]}),`\\n`,_jsx(_components.li,{children:`You can hit either limit type (RPM or RPD) depending on which one you reach first`}),`\\n`,_jsxs(_components.li,{children:[`You will be notified in every request response what the status of your"
+        },
+        {
+          "match": "Requests per minute (RPM)`})}),_jsx(_components.th,{style:{",
+          "context": "rong,{children:`Model ID`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Requests per minute (RPM)`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Requests per day (RPD)`})})]})}),_jsxs(_components.tbody,{"
+        },
+        {
+          "match": "Requests per day (RPD)`})})]})}),_jsxs(_components.tbody",
+          "context": "equests per minute (RPM)`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Requests per day (RPD)`})})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{style:{textAlign:`left`},children:_jsx(_components.stro"
+        },
+        {
+          "match": "RPD`})}),_jsx(_components.th,{style:{textAl",
+          "context": "ts.strong,{children:`RPM`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`RPD`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`TPD`})})]})}),_jsxs(_components.tbody,{children:[_jsxs(_componen"
+        },
+        {
+          "match": "rpm-requests-per-minute`,children:`RPM (Req",
+          "context": "request response and give information about the current status of rate limit usage.`}),`\\n`,_jsx(Heading,{level:`3`,id:`rpm-requests-per-minute`,children:`RPM (Requests per minute)`}),`\\n`,_jsxs(_components.ul,{children:[`\\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{ch"
+        },
+        {
+          "match": "rpd-requests-per-day`,children:`RPD (Reques",
+          "context": "ponents.code,{children:`x-ratelimit-reset-requests`}),` – Time until reset`]}),`\\n`]}),`\\n`,_jsx(Heading,{level:`3`,id:`rpd-requests-per-day`,children:`RPD (Requests per day)`}),`\\n`,_jsxs(_components.ul,{children:[`\\n`,_jsxs(_components.li,{children:[_jsx(_components.code,{children"
+        },
+        {
+          "match": "RPM (Requests per minute)\",\"slug\":\"rpm-requ",
+          "context": "ildren\":[]},{\"title\":\"Rate limit response headers\",\"slug\":\"rate-limit-response-headers\",\"depth\":2,\"children\":[{\"title\":\"RPM (Requests per minute)\",\"slug\":\"rpm-requests-per-minute\",\"depth\":3,\"children\":[]},{\"title\":\"RPD (Requests per day)\",\"slug\":\"rpd-requests-per-day\",\"depth\":3,\"chi"
+        },
+        {
+          "match": "RPD (Requests per day)\",\"slug\":\"rpd-request",
+          "context": ":2,\"children\":[{\"title\":\"RPM (Requests per minute)\",\"slug\":\"rpm-requests-per-minute\",\"depth\":3,\"children\":[]},{\"title\":\"RPD (Requests per day)\",\"slug\":\"rpd-requests-per-day\",\"depth\":3,\"children\":[]}]}],\"codeExamples\":{}},\"jsLinks\":[],\"subdomain\":\"sambanova-systems\",\"siteName\":\"Samba"
+        },
+        {
+          "match": "Free tier",
+          "context": "en interval.   Rate limits are measured in:     RPM: Requests per minute   RPD: Requests per day   TPD: Tokens per day (Free tier only)     Basics     A request is defined by a call to the SambaNova API   You can hit either limit type (RPM or RPD) d"
+        },
+        {
+          "match": "Free Tier",
+          "context": "by the administrator.   SambaCloud rate limit tiers   SambaNova provides a few different rate limit tier offerings:     Free Tier : Applied when there is no payment method linked with your account   Developer Tier : Applied when a payment method is"
+        },
+        {
+          "match": "Free Tier",
+          "context": "sed in production environments. These models have limited capacity and may be removed at short notice.   Developer Tier Free Tier Developer Model ID Requests per minute (RPM) Requests per day (RPD) OpenAI gpt-oss-120b 60 12000 Google gemma-4-31B-it"
+        },
+        {
+          "match": "Free tier",
+          "context": "components.li,{children:[`TPD: `,_jsx(_components.a,{href:`/en/resources/glossary#token`,children:`Tokens`}),` per day (Free tier only)`]}),`\\n`]}),`\\n`,_jsx(Heading,{level:`2`,id:`basics`,children:`Basics`}),`\\n`,_jsxs(_components.ul,{children:[`\\n"
+        },
+        {
+          "match": "Free Tier",
+          "context": "erings:`}),`\\n`,_jsxs(_components.ul,{children:[`\\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Free Tier`}),`: Applied when there is no payment method linked with your account`]}),`\\n`,_jsxs(_components.li,{children:[_jsx(_c"
+        },
+        {
+          "match": "Free Tier",
+          "context": "}),_jsx(_components.td,{\\\"data-numeric\\\":`true`,style:{textAlign:`left`},children:`12000`})]})]})]})}),_jsx(Tab,{title:`Free Tier`,id:`free-tier`,children:_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_jsx(_"
+        },
+        {
+          "match": "Developer Tier",
+          "context": "different rate limit tier offerings:     Free Tier : Applied when there is no payment method linked with your account   Developer Tier : Applied when a payment method is linked with your account     For higher rate limit access, please contact the SambaN"
+        },
+        {
+          "match": "Developer Tier",
+          "context": "ss, please contact the SambaNova sales team .   Please see the Billing page to link a payment method to your account.   Developer Tier accounts are limited to 20M tokens per day across all models.     SambaCloud model rate limits   All SambaCloud models"
+        },
+        {
+          "match": "Developer Tier",
+          "context": "should not be used in production environments. These models have limited capacity and may be removed at short notice.   Developer Tier Free Tier Developer Model ID Requests per minute (RPM) Requests per day (RPD) OpenAI gpt-oss-120b 60 12000 Google gemma"
+        },
+        {
+          "match": "Developer Tier",
+          "context": "no payment method linked with your account`]}),`\\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{children:`Developer Tier`}),`: Applied when a payment method is linked with your account`]}),`\\n`]}),`\\n`,_jsxs(_components.p,{children:[`For hi"
+        },
+        {
+          "match": "Developer Tier",
+          "context": "illing page`}),` to link a payment method to your account.`]})}),`\\n`,_jsx(Note,{children:_jsx(_components.p,{children:`Developer Tier accounts are limited to 20M tokens per day across all models.`})}),`\\n`,_jsx(_components.hr,{}),`\\n`,_jsx(Heading,{leve"
+        },
+        {
+          "match": "Developer Tier",
+          "context": ". These models have limited capacity and may be removed at short notice.`}),`\\n`,_jsxs(Tabs,{children:[_jsx(Tab,{title:`Developer Tier`,id:`developer-tier`,children:_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_components.tr,{children:[_"
+        },
+        {
+          "match": "RPM",
+          "context": "limited capacity and may be removed at short notice.   Developer Tier Free Tier Developer Model ID Requests per minute (RPM) Requests per day (RPD) OpenAI gpt-oss-120b 60 12000 Google gemma-4-31B-it 60 12000 Developer Model ID RPM RPD TPD Open"
+        },
+        {
+          "match": "RPM",
+          "context": "ID`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Requests per minute (RPM)`})}),_jsx(_components.th,{style:{textAlign:`left`},children:_jsx(_components.strong,{children:`Requests per day (RPD)`"
+        }
+      ]
     },
     {
       "id": "together-pricing",
@@ -1888,7 +2010,7 @@
       "name": "ZCode 官网更新日志",
       "url": "https://zcode.z.ai/changelog",
       "status": "ok",
-      "hits": 5,
+      "hits": 2,
       "findings": [
         {
           "match": "活动",
@@ -1897,18 +2019,6 @@
         {
           "match": "活动",
           "context": "修复代码块横向滚动后划线错位、引用代码丢失空行   插件页面在深色主题下不再白闪   修复日文界面反馈窗口截断与中日文字体混排   远端传输进度合并显示，日志不再刷屏   修复状态区在窄窗口和页面切换时的显示问题   修复重启后子代理与活动记录丢失的问题   修复子代理停止瞬间误恢复，并兼容升级前的历史数据   修复 MCP 应用打开总提示连接不可用的问题   修复侧聊显示父会话时间线标记的问题   修复工作流侧栏在特定宽度下崩溃的问题   修复语音输入快捷键在输入框内误触发"
-        },
-        {
-          "match": "活动",
-          "context": "进入主界面。   修复多个 Agent 并行执行或连续调用模型时，部分请求异常失败的问题，提升并行任务的稳定性。   3.15.1 发布于 2026年10月12日 Release v3.15.1 新功能     邀请好友·免费蹬蹬，共得权益活动上线。   支持订阅用户随机获得 GLM HighSpeed 体验。   更新“自主模式”，危险命令执行前会先征求确认。   新增可视化交互界面，在消息流中更直观的展示信息。   新增支持 UI 插件（MCP App）。   工作流支持创建"
-        },
-        {
-          "match": "体验",
-          "context": "部分请求异常失败的问题，提升并行任务的稳定性。   3.15.1 发布于 2026年10月12日 Release v3.15.1 新功能     邀请好友·免费蹬蹬，共得权益活动上线。   支持订阅用户随机获得 GLM HighSpeed 体验。   更新“自主模式”，危险命令执行前会先征求确认。   新增可视化交互界面，在消息流中更直观的展示信息。   新增支持 UI 插件（MCP App）。   工作流支持创建前调参、运行中改并发和保存复跑。   工作流可为每个子代理单独指定"
-        },
-        {
-          "match": "邀请",
-          "context": "再因引导判断被卡住，可以及时进入主界面。   修复多个 Agent 并行执行或连续调用模型时，部分请求异常失败的问题，提升并行任务的稳定性。   3.15.1 发布于 2026年10月12日 Release v3.15.1 新功能     邀请好友·免费蹬蹬，共得权益活动上线。   支持订阅用户随机获得 GLM HighSpeed 体验。   更新“自主模式”，危险命令执行前会先征求确认。   新增可视化交互界面，在消息流中更直观的展示信息。   新增支持 UI 插件（MCP A"
         }
       ]
     },
@@ -2183,15 +2293,11 @@
       "name": "Alibaba Cloud Model Stud",
       "url": "https://www.alibabacloud.com/en/product/modelstudio",
       "status": "ok",
-      "hits": 11,
+      "hits": 10,
       "findings": [
         {
           "match": "$3/mo, plus more price drops and",
           "context": "ies, and a one-million-token context window. Get Qwen4 Now Contact Us Token Plan Special Offer New users get plans from $3/mo, plus more price drops and credit boosts. Wan3.0-Video Native 30-second AI video generation from any input. One-Click CLI for Token Plan Token Pla"
-        },
-        {
-          "match": "free",
-          "context": "r local agents. Decision Model Preview Parallel classification, judgment, scoring with confidence outputs. Limited-time free. Playground Qwen4-Max: Text Reasoning Model Qwen4-Max with deeper multimodal reasoning, broader agent control, and evol"
         },
         {
           "match": "free",
@@ -2474,7 +2580,7 @@
         },
         {
           "match": "$1.32/$3.96 text+image+video->text ",
-          "context": "ion\" : \"16.00\"   }   ]   } ⌄ 顯示全部 15 行 可用模型 ( 205 ) 以下是目前 BazaarLink 上可用的模型，從資料庫動態載入： Qwen qwen/qwen3.8-max 1000K ctx · $1.32/$3.96 text+image+video->text qwen/qwen4-max 1000K ctx · $1.41/$4.24 text+image+video->text qwen/qwen3.7-plus 1000K ctx · $0.26/$1.02 text+image->text"
+          "context": "ion\" : \"16.00\"   }   ]   } ⌄ 顯示全部 15 行 可用模型 ( 207 ) 以下是目前 BazaarLink 上可用的模型，從資料庫動態載入： Qwen qwen/qwen3.8-max 1000K ctx · $1.32/$3.96 text+image+video->text qwen/qwen4-max 1000K ctx · $1.41/$4.24 text+image+video->text qwen/qwen3.7-plus 1000K ctx · $0.26/$1.02 text+image->text"
         },
         {
           "match": "$1.41/$4.24 text+image+video->text ",
@@ -2542,23 +2648,23 @@
         },
         {
           "match": "$1.60/$4.80 text->text qwen/qwen3.8",
-          "context": "xt+image+video->text qwen/qwen3.8-27b 1024K ctx · $0.40/$2.40 text+image+video->text qwen/qwen3.8-2.4t-a95b 1000K ctx · $1.60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen"
+          "context": "xt+image+video->text qwen/qwen3.8-27b 1024K ctx · $0.40/$2.40 text+image+video->text qwen/qwen3.8-2.4t-a95b 1000K ctx · $1.60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/q"
         },
         {
           "match": "$2.40/$18.00 text->text qwen/qwen3-",
-          "context": "text+image+video->text qwen/qwen3.8-2.4t-a95b 1000K ctx · $1.60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwe"
-        },
-        {
-          "match": "$0.07/$0.00 text->embeddings qwen/q",
-          "context": ".60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+vid"
+          "context": "text+image+video->text qwen/qwen3.8-2.4t-a95b 1000K ctx · $1.60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwe"
         },
         {
           "match": "$0.01/$0.00 text->embeddings qwen/q",
-          "context": "40/$18.00 text->text qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+video->text qwen/qwen3-coder-30b-a3b-instruct 262K ctx · $0.07/$0."
+          "context": "$1.60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+v"
+        },
+        {
+          "match": "$0.07/$0.00 text->embeddings qwen/q",
+          "context": "40/$18.00 text->text qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+video->text qwen/qwen3-coder-30b-a3b-instruct 262K ctx · $0.07/$0."
         },
         {
           "match": "$0.07/$0.26 text+image+video->text ",
-          "context": "00 text->embeddings qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+video->text qwen/qwen3-coder-30b-a3b-instruct 262K ctx · $0.07/$0.28 text->text qwen/qwen3-coder-next 262K ctx · $0.12/$0.80 text->t"
+          "context": "text->embeddings qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+video->text qwen/qwen3-coder-30b-a3b-instruct 262K ctx · $0.07/$0.28 text->text qwen/qwen3-coder-next 262K ctx · $0.12/$0.80 text->t"
         },
         {
           "match": "$0.07/$0.28 text->text qwen/qwen3-c",
@@ -2570,19 +2676,19 @@
         },
         {
           "match": "$0.15/$0.60 text+image->text qwen/q",
-          "context": "0.07/$0.28 text->text qwen/qwen3-coder-next 262K ctx · $0.12/$0.80 text->text qwen/qwen3-vl-30b-a3b-instruct 262K ctx · $0.15/$0.60 text+image->text qwen/qwen3.5-plus-02-15 1000K ctx · $0.26/$1.56 text+image+video->text qwen/qwen3-coder 262K ctx · $0.30/$1.00 text->text qwen"
+          "context": "0.07/$0.28 text->text qwen/qwen3-coder-next 262K ctx · $0.12/$0.80 text->text qwen/qwen3-vl-30b-a3b-instruct 262K ctx · $0.15/$0.60 text+image->text qwen/qwen3.5-plus-02-15 1000K ctx · $0.26/$1.56 text+image+video->text qwen/qwen3.5-plus-20260420 1000K ctx · $0.30/$1.80 text"
         },
         {
           "match": "$0.26/$1.56 text+image+video->text ",
-          "context": "0 text->text qwen/qwen3-vl-30b-a3b-instruct 262K ctx · $0.15/$0.60 text+image->text qwen/qwen3.5-plus-02-15 1000K ctx · $0.26/$1.56 text+image+video->text qwen/qwen3-coder 262K ctx · $0.30/$1.00 text->text qwen/qwen3.5-plus-20260420 1000K ctx · $0.30/$1.80 text+image+video->"
-        },
-        {
-          "match": "$0.30/$1.00 text->text qwen/qwen3.5",
-          "context": ".60 text+image->text qwen/qwen3.5-plus-02-15 1000K ctx · $0.26/$1.56 text+image+video->text qwen/qwen3-coder 262K ctx · $0.30/$1.00 text->text qwen/qwen3.5-plus-20260420 1000K ctx · $0.30/$1.80 text+image+video->text qwen/qwen-2.5-72b-instruct 33K ctx · $0.36/$0.40 text->tex"
+          "context": "0 text->text qwen/qwen3-vl-30b-a3b-instruct 262K ctx · $0.15/$0.60 text+image->text qwen/qwen3.5-plus-02-15 1000K ctx · $0.26/$1.56 text+image+video->text qwen/qwen3.5-plus-20260420 1000K ctx · $0.30/$1.80 text+image+video->text qwen/qwen3-coder 262K ctx · $0.30/$1.00 text->"
         },
         {
           "match": "$0.30/$1.80 text+image+video->text ",
-          "context": "/$1.56 text+image+video->text qwen/qwen3-coder 262K ctx · $0.30/$1.00 text->text qwen/qwen3.5-plus-20260420 1000K ctx · $0.30/$1.80 text+image+video->text qwen/qwen-2.5-72b-instruct 33K ctx · $0.36/$0.40 text->text qwen/qwen-image-3 · $0.00/$0.00 text+image->image qwen/qwen-"
+          "context": "age->text qwen/qwen3.5-plus-02-15 1000K ctx · $0.26/$1.56 text+image+video->text qwen/qwen3.5-plus-20260420 1000K ctx · $0.30/$1.80 text+image+video->text qwen/qwen3-coder 262K ctx · $0.30/$1.00 text->text qwen/qwen-2.5-72b-instruct 33K ctx · $0.36/$0.40 text->text qwen/qwen"
+        },
+        {
+          "match": "$0.30/$1.00 text->text qwen/qwen-2.",
+          "context": "image+video->text qwen/qwen3.5-plus-20260420 1000K ctx · $0.30/$1.80 text+image+video->text qwen/qwen3-coder 262K ctx · $0.30/$1.00 text->text qwen/qwen-2.5-72b-instruct 33K ctx · $0.36/$0.40 text->text qwen/qwen-image-3-pro · $0.00/$0.00 text+image->image qwen/qwen-image-3"
         }
       ]
     },
@@ -2732,11 +2838,11 @@
         },
         {
           "match": "pricing",
-          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"s"
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
         },
         {
           "match": "pricing",
-          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"treatment\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"treatment\"},\"feature_e"
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
         },
         {
           "match": "pricing",
@@ -2825,8 +2931,110 @@
       "id": "cursor-enpricing",
       "name": "Cursor · Pricing",
       "url": "https://cursor.com/en/pricing",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 308: Permanent Redirect"
+      "status": "ok",
+      "hits": 25,
+      "findings": [
+        {
+          "match": "$ 0 Plus $ 8 Premium $ 30 Super $",
+          "context": "rok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent"
+        },
+        {
+          "match": "$ 200 Free $ 0 /month Get started L",
+          "context": "nefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent requests X features Post, reply, and follow P"
+        },
+        {
+          "match": "$ 8 /month Get Plus Everything in",
+          "context": "ed AI usage AI features Limited Chat requests Limited Grok Build agent requests X features Post, reply, and follow Plus $ 8 /month Get Plus Everything in Free, and: Shared AI usage pool AI features Grok Chat Grok Build Grok API access X features Premium checkmark Less time"
+        },
+        {
+          "match": "$ 30 /month Get Premium Everything",
+          "context": "Build Grok API access X features Premium checkmark Less timeline ads Enhanced creator tools Advanced Analytics Premium $ 30 /month Get Premium Everything in Plus, and: 4x more usage compared to Plus AI features Grok Bot Latest Grok models Make stunning AI images & videos C"
+        },
+        {
+          "match": "$ 100 /month Get Super Everything i",
+          "context": "surfaces Preferred @handle Higher reply boost Third-party models in Grok Build are billed separately Most popular Super $ 100 /month Get Super Everything in Premium, and: 15x more usage compared to Plus AI features Higher usage limits Early access to new features Faster resp"
+        },
+        {
+          "match": "$ 200 /month Get Ultra Everything i",
+          "context": "nses at peak times X features Reduced ads on most surfaces Third-party models in Grok Build are billed separately Ultra $ 200 /month Get Ultra Everything in Super, and: 50x more usage compared to Plus AI features Highest usage limits Earliest access to new features Priority"
+        },
+        {
+          "match": "$0 /month Get started Plus $8 /m",
+          "context": "avoid additional charges. Prices subject to change. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra U"
+        },
+        {
+          "match": "$30 /month Get Premium Super $100",
+          "context": "cross plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok C"
+        },
+        {
+          "match": "$200 /month Get Ultra Usage Limite",
+          "context": "Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok Chat Limited Included Included Included Included Image generation Limited Include"
+        },
+        {
+          "match": "free",
+          "context": "g One subscription. Access to everything. Grok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Lim"
+        },
+        {
+          "match": "Free",
+          "context": "ng. Grok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat"
+        },
+        {
+          "match": "Free",
+          "context": "on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent requests X features"
+        },
+        {
+          "match": "Free",
+          "context": "at requests Limited Grok Build agent requests X features Post, reply, and follow Plus $ 8 /month Get Plus Everything in Free, and: Shared AI usage pool AI features Grok Chat Grok Build Grok API access X features Premium checkmark Less timeline"
+        },
+        {
+          "match": "free",
+          "context": "Earliest access to new features Priority access at peak times A team of experts for the hardest questions X features Ad-free scrolling on most surfaces Third-party models in Grok Build are billed separately Prices shown do not include applicabl"
+        },
+        {
+          "match": "Free",
+          "context": "l to avoid additional charges. Prices subject to change. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month"
+        },
+        {
+          "match": "Free",
+          "context": "ange. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month G"
+        },
+        {
+          "match": "Free",
+          "context": "Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok Chat Limited Included I"
+        },
+        {
+          "match": "free",
+          "context": "my plan? What models are supported? Are prices inclusive of taxes? Can I purchase from a reseller or third party? Start free, right here. Auto Try Grok for free Contact Sales Manage your subscription Help center Building with Grok? The Grok mod"
+        },
+        {
+          "match": "free",
+          "context": "Are prices inclusive of taxes? Can I purchase from a reseller or third party? Start free, right here. Auto Try Grok for free Contact Sales Manage your subscription Help center Building with Grok? The Grok models, priced by usage. API pricing Do"
+        },
+        {
+          "match": "Free",
+          "context": "ing with Grok? The Grok models, priced by usage. API pricing Docs Grok Chat, search, reason, and create — in one place. Free to try on the web, iOS and Android. Grok is on Web , iOS , Android and in X . Try Grok Get the app Products Grok Grok B"
+        },
+        {
+          "match": "Pricing",
+          "context": "Pricing | Grok Products Business Developer Resources Pricing Contact Sales Try Grok Try Grok Grok Plans and pricing Pricing One"
+        },
+        {
+          "match": "pricing",
+          "context": "an? Talk to our sales team about custom rate limits, dedicated infrastructure, SSO, compliance requirements, and volume pricing for your organization. Contact Sales Custom rate limits Tailored throughput for your workload. Dedicated support Named"
+        },
+        {
+          "match": "pricing",
+          "context": "ount team and onboarding. SSO & SCIM Bring your identity provider. Data residency Control where your data lives. Volume pricing Discounts at scale. FAQ Frequently asked questions. Help center Help center What is the right plan for me? What are my"
+        },
+        {
+          "match": "pricing",
+          "context": "k for free Contact Sales Manage your subscription Help center Building with Grok? The Grok models, priced by usage. API pricing Docs Grok Chat, search, reason, and create — in one place. Free to try on the web, iOS and Android. Grok is on Web , iO"
+        },
+        {
+          "match": "Pricing",
+          "context": "in X . Try Grok Get the app Products Grok Grok Bot Grok Build Grok Voice Grokipedia Model Marketplace Explore Download Pricing Business Overview Startups Support Sales Marketing Finance Legal Security Product Contact Sales Developers API overview"
+        }
+      ]
     },
     {
       "id": "developer-radeontokenfac",
@@ -2845,7 +3053,7 @@
       "findings": [
         {
           "match": "免费",
-          "context": "区 圈层 工具 MCP广场 文章/答案/技术大牛 搜索 搜索 关闭 发布 技术专区 链接腾讯云产品团队，掌握产品最新动态 38 个技术专区 搜索专区 搜索 搜索 关闭 EdgeOne AI 安全实战专区 威胁趋势报告 × 行业防护案例 × 免费开启安全防护 粉丝 18 内容 15 讨论 1 进入专区 精选文章 EdgeOne Bot 管理 × AI 升级：当攻击者用 AI 伪装成“真人”，防护靠什么分辨真假？ 任何一个有网页业务的网站，流量里都混着两拨\"看起来一样\"的人：一拨是用"
+          "context": "例如：企业微信智能机器人、QQ、飞书、钉钉等）、自动决策与任务执行能力、预设的技能（Skills）能力。它能控制您的终端执行操作，而不是只出主意。 点击展开 进入专区 EdgeOne AI 安全实战专区 威胁趋势报告 × 行业防护案例 × 免费开启安全防护 粉丝 18 内容 15 讨论 1 进入专区 精选文章 EdgeOne Bot 管理 × AI 升级：当攻击者用 AI 伪装成“真人”，防护靠什么分辨真假？ 任何一个有网页业务的网站，流量里都混着两拨\"看起来一样\"的人：一拨是用"
         },
         {
           "match": "免费",
@@ -2853,11 +3061,11 @@
         },
         {
           "match": "free",
-          "context": "2024-07-03 3.4K 22分55秒 点击展开 进入专区 腾讯云生态技术赋能专区 帮助腾讯云构建一个更加繁荣、高效的生态系统，促进合作伙伴和客户的共同成长、互利共赢 粉丝 2 内容 3 讨论 0 进入专区 精选文章 银河麒麟操作系统free查看服务器的内存，为什么比实际物理内存少很多？ 银河麒麟操作系统创建成功后，free -m命令查询内存大小，查询结果比实际物理内存小很多。 进入专区 腾讯混元-Dit专区 腾讯混元文生图大模型采用了与 Sora 一致的 DiT 架构,不仅支"
+          "context": "2024-07-03 3.4K 22分55秒 点击展开 进入专区 腾讯云生态技术赋能专区 帮助腾讯云构建一个更加繁荣、高效的生态系统，促进合作伙伴和客户的共同成长、互利共赢 粉丝 2 内容 3 讨论 0 进入专区 精选文章 银河麒麟操作系统free查看服务器的内存，为什么比实际物理内存少很多？ 银河麒麟操作系统创建成功后，free -m命令查询内存大小，查询结果比实际物理内存小很多。 进入专区 腾讯云轻量应用服务器专区 新一代开箱即用、面向轻量应用场景的云服务器 粉丝 113 内容"
         },
         {
           "match": "free",
-          "context": "专区 帮助腾讯云构建一个更加繁荣、高效的生态系统，促进合作伙伴和客户的共同成长、互利共赢 粉丝 2 内容 3 讨论 0 进入专区 精选文章 银河麒麟操作系统free查看服务器的内存，为什么比实际物理内存少很多？ 银河麒麟操作系统创建成功后，free -m命令查询内存大小，查询结果比实际物理内存小很多。 进入专区 腾讯混元-Dit专区 腾讯混元文生图大模型采用了与 Sora 一致的 DiT 架构,不仅支持文生图,也可作为视频等多模态视觉生成基础。 粉丝 3 内容 17 讨论 10 进入"
+          "context": "专区 帮助腾讯云构建一个更加繁荣、高效的生态系统，促进合作伙伴和客户的共同成长、互利共赢 粉丝 2 内容 3 讨论 0 进入专区 精选文章 银河麒麟操作系统free查看服务器的内存，为什么比实际物理内存少很多？ 银河麒麟操作系统创建成功后，free -m命令查询内存大小，查询结果比实际物理内存小很多。 进入专区 腾讯云轻量应用服务器专区 新一代开箱即用、面向轻量应用场景的云服务器 粉丝 113 内容 103 讨论 1 进入专区 精选文章 不写代码，用Lighthouse轻松搭建知识库"
         }
       ]
     },
@@ -3264,19 +3472,19 @@
         },
         {
           "match": "Free",
-          "context": "e Credits for Pro+ Renewal offer: Receive up to 3,000 bonus Credits Qoder Developer Pass HungerG: Try the Stealth Model Free for a Limited Time Invite Friends to Complete Tasks and Earn Rewards Limited-Time Offer: Double Credits on Your First S"
+          "context": "oder Developer Pass Invite Friends to Complete Tasks and Earn Rewards Claim 100 Credits Every Day Efficient Model Tier: Free for Paid Users for a Limited Time Premium Model Discount Rates [Ended] HungerG: Try the Stealth Model Free for a Limite"
         },
         {
           "match": "Free",
-          "context": "on Your First Subscription, Plus Bonus Credits on Renewal and Upgrade Claim 100 Credits Every Day Efficient Model Tier: Free for Paid Users for a Limited Time Premium Model Discount Rates [Ended] Qoduck: Try the Stealth Model Free for a Limited"
+          "context": "Model Tier: Free for Paid Users for a Limited Time Premium Model Discount Rates [Ended] HungerG: Try the Stealth Model Free for a Limited Time [Ended] Limited-Time Offer: Double Credits on Your First Subscription, Plus Bonus Credits on Renewal"
         },
         {
           "match": "Free",
-          "context": "t Model Tier: Free for Paid Users for a Limited Time Premium Model Discount Rates [Ended] Qoduck: Try the Stealth Model Free for a Limited Time [Ended] Double First-Month Credits and 1,000 Bonus Credits on Renewal Home Qoder Series Product Over"
+          "context": "ble Credits on Your First Subscription, Plus Bonus Credits on Renewal and Upgrade [Ended] Qoduck: Try the Stealth Model Free for a Limited Time [Ended] Double First-Month Credits and 1,000 Bonus Credits on Renewal Home Qoder Series Product Over"
         },
         {
           "match": "Pricing",
-          "context": "erence Factor Adjustment Notice Qoder IDE Quest window retirement notice Removal of the Lite model tier Account Credits Pricing Billing Events Limited-time offer: USD 4.9 for your first monthly Lite subscription, USD 9.9 for Pro, and double Credit"
+          "context": "erence Factor Adjustment Notice Qoder IDE Quest window retirement notice Removal of the Lite model tier Account Credits Pricing Billing Events Step 5: 40% Off for a Limited Time Limited-time offer: USD 4.9 for your first monthly Lite subscription,"
         }
       ]
     },
@@ -3310,7 +3518,7 @@
       "name": "HTTP API Calls - Overvie",
       "url": "https://docs.z.ai/guides/develop/http/introduction",
       "status": "ok",
-      "hits": 4,
+      "hits": 6,
       "findings": [
         {
           "match": "$18/month—fast, reliable code gen",
@@ -3319,6 +3527,14 @@
         {
           "match": "Pricing",
           "context": "API Calls Guides API Reference Coding Plan Released Notes Terms and Policy Help Center Get Started Quick Start Overview Pricing Core Parameters SDKs Guide HTTP API Calls Official Python SDK Official Java SDK OpenAI Python SDK LangChain Integration"
+        },
+        {
+          "match": "pricing",
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
+        },
+        {
+          "match": "pricing",
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
         },
         {
           "match": "Pricing",
@@ -3334,138 +3550,15 @@
       "id": "ecloud-main",
       "name": "移动云官网-智能新空间",
       "url": "https://ecloud.10086.cn/",
-      "status": "ok",
-      "hits": 0,
-      "findings": []
+      "status": "error",
+      "error": "RemoteDisconnected: Remote end closed connection without response"
     },
     {
       "id": "endpoints-main",
       "name": "AI Endpoints - Powerful,",
       "url": "https://endpoints.ai.cloud.ovh.net",
-      "status": "ok",
-      "hits": 30,
-      "findings": [
-        {
-          "match": "$0.7888 / h Licence : Proprietary (Gl",
-          "context": "ameters (descending) Parameters (ascending) Price (ascending) Price (descending) Speech To Text New solaria-3 Streaming $0.7888 / h Licence : Proprietary (Gladia) Translates to : Any language Quantization : — Max Audio Duration : 3h Try this model Text Generation New Olala-v1."
-        },
-        {
-          "match": "$0.15 / Mtoken (input) $0.58 / Mtok",
-          "context": "x. context : 8K Try this model Text Generation New qwen3-vl-30b-a3b Function Calling Streaming Structured Output Vision $0.15 / Mtoken (input) $0.58 / Mtoken ( output ) Licence : Apache 2.0 Parameters : 30B Quantization : int4 Max. context : 32K Try this model Text Generatio"
-        },
-        {
-          "match": "$0.19 / Mtoken (input) $0.57 / Mtok",
-          "context": "32K Try this model Text Generation New nemotron3-omni-30b Function Calling Reasoning Streaming Structured Output Vision $0.19 / Mtoken (input) $0.57 / Mtoken ( output ) Licence : NVIDIA Open Model Agreement Parameters : 30B Quantization : int4 Max. context : 128K Try this mo"
-        },
-        {
-          "match": "$0.06 / Mtoken (input) $0.23 / Mtok",
-          "context": "ext : 128K Try this model Text Generation New nemotron3-nano-30b Function Calling Reasoning Streaming Structured Output $0.06 / Mtoken (input) $0.23 / Mtoken ( output ) Licence : NVIDIA Open Model License Parameters : 30B Quantization : fp4 Max. context : 256K Try this model"
-        },
-        {
-          "match": "$0.20 / Mtoken (input) $1.33 / Mtok",
-          "context": "ontext : 256K Try this model Text Generation New qwen3.6-35b-a3b Function Calling Reasoning Streaming Structured Output $0.20 / Mtoken (input) $1.33 / Mtoken ( output ) Licence : Apache 2.0 Parameters : 35B Quantization : fp4 Max. context : 256K Try this model Decision New c"
-        },
-        {
-          "match": "$0.04 / Mtoken Licence : Apache 2.0",
-          "context": "t ) Licence : Apache 2.0 Parameters : 35B Quantization : fp4 Max. context : 256K Try this model Decision New clef-flash $0.04 / Mtoken Licence : Apache 2.0 Parameters : 9B Quantization : bf16 Max. context : 16K Try this model Text Generation New laguna-xs-2.1 Function Callin"
-        },
-        {
-          "match": "$0.06 / Mtoken (input) $0.12 / Mtok",
-          "context": ". context : 16K Try this model Text Generation New laguna-xs-2.1 Function Calling Reasoning Streaming Structured Output $0.06 / Mtoken (input) $0.12 / Mtoken ( output ) Licence : OpenMDW-1.1 Parameters : 33B Quantization : int4 Max. context : 128K Try this model Text Generat"
-        },
-        {
-          "match": "$0.10 / Mtoken (input) $0.41 / Mtok",
-          "context": "ontext : 128K Try this model Text Generation New gemma-4-26b-a4b Function Calling Reasoning Streaming Structured Output $0.10 / Mtoken (input) $0.41 / Mtoken ( output ) Licence : Apache 2.0 Parameters : 26B Quantization : fp4 Max. context : 256K Try this model Text Generatio"
-        },
-        {
-          "match": "$0.31 / Mtoken (input) $1.25 / Mtok",
-          "context": "y this model Text Generation New DeepSeek-V4.1-Flash-1017 Function Calling Reasoning Streaming Structured Output Vision $0.31 / Mtoken (input) $1.25 / Mtoken ( output ) Licence : MIT Parameters : 748B Quantization : fp4 Max. context : 1000K Try this model Text Generation Qwe"
-        },
-        {
-          "match": "$0.47 / Mtoken (input) $3.19 / Mtok",
-          "context": "ontext : 1000K Try this model Text Generation Qwen3.8-27B Function Calling Reasoning Streaming Structured Output Vision $0.47 / Mtoken (input) $3.19 / Mtoken ( output ) Licence : Apache 2.0 Parameters : 27B Quantization : fp8 Max. context : 262K Try this model Text Generatio"
-        },
-        {
-          "match": "$0.71 / Mtoken (input) $4.25 / Mtok",
-          "context": "t : 262K Try this model Text Generation Qwen3.5-397B-A17B Function Calling Reasoning Streaming Structured Output Vision $0.71 / Mtoken (input) $4.25 / Mtoken ( output ) Licence : Apache 2.0 Parameters : 397B Quantization : fp8 Max. context : 262K Try this model Text Generati"
-        },
-        {
-          "match": "$0.47 / Mtoken (input) $3.19 / Mtok",
-          "context": "Try this model Text Generation Being retired Qwen3.6-27B Function Calling Reasoning Streaming Structured Output Vision $0.47 / Mtoken (input) $3.19 / Mtoken ( output ) Licence : Apache 2.0 Parameters : 27B Quantization : fp8 Max. context : 262K End of life on Feb 10, 2027 T"
-        },
-        {
-          "match": "$0.12 / Mtoken (input) $0.18 / Mtok",
-          "context": "on Feb 10, 2027 Try this model Text Generation Qwen3.5-9B Function Calling Reasoning Streaming Structured Output Vision $0.12 / Mtoken (input) $0.18 / Mtoken ( output ) Licence : Apache 2.0 Parameters : 9.7B Quantization : int4 Max. context : 262K Try this model Embeddings Q"
-        },
-        {
-          "match": "$0.12 / Mtoken Licence : Apache 2.0",
-          "context": "nce : Apache 2.0 Parameters : 9.7B Quantization : int4 Max. context : 262K Try this model Embeddings Qwen3-Embedding-8B $0.12 / Mtoken Licence : Apache 2.0 Parameters : 7.6B Max Sequence Length : 32768 tokens Max Batch Size : 25 samples Output Dimensions : 16 – 4096 dimensio"
-        },
-        {
-          "match": "$0.05 / Mtoken (input) $0.18 / Mtok",
-          "context": "16 Max. context : 32K Try this model Text Generation gpt-oss-20b Function Calling Reasoning Streaming Structured Output $0.05 / Mtoken (input) $0.18 / Mtoken ( output ) Licence : Apache 2.0 Parameters : 21B Quantization : fp4 Max. context : 131K Try this model Text Generatio"
-        },
-        {
-          "match": "$0.09 / Mtoken (input) $0.47 / Mtok",
-          "context": "Max. context : 131K Try this model Text Generation gpt-oss-120b Function Calling Reasoning Streaming Structured Output $0.09 / Mtoken (input) $0.47 / Mtoken ( output ) Licence : Apache 2.0 Parameters : 117B Quantization : fp4 Max. context : 131K Try this model Speech To Tex"
-        },
-        {
-          "match": "$0.05087 / h Licence : Apache 2.0 Para",
-          "context": "pache 2.0 Parameters : 117B Quantization : fp4 Max. context : 131K Try this model Speech To Text whisper-large-v3-turbo $0.05087 / h Licence : Apache 2.0 Parameters : 0.81B Translates to : Any language Quantization : fp16 Max Audio Duration : 3h Try this model Speech To Text wh"
-        },
-        {
-          "match": "$0.1626 / h Licence : Apache 2.0 Para",
-          "context": "Translates to : Any language Quantization : fp16 Max Audio Duration : 3h Try this model Speech To Text whisper-large-v3 $0.1626 / h Licence : Apache 2.0 Parameters : 1.54B Translates to : Any language Quantization : fp16 Max Audio Duration : 3h Try this model Text Generation M"
-        },
-        {
-          "match": "$0.10 / Mtoken (input) $0.31 / Mtok",
-          "context": "Try this model Text Generation Mistral-Small-3.2-24B-Instruct-2506 Function Calling Streaming Structured Output Vision $0.10 / Mtoken (input) $0.31 / Mtoken ( output ) Licence : Apache 2.0 Parameters : 24B Quantization : bf16 Max. context : 128K Try this model Text Generati"
-        },
-        {
-          "match": "$1.01 / Mtoken (input) $1.01 / Mtok",
-          "context": "context : 128K Try this model Text Generation Being retired Qwen2.5-VL-72B-Instruct Streaming Structured Output Vision $1.01 / Mtoken (input) $1.01 / Mtoken ( output ) Licence : Qwen Parameters : 72B Quantization : fp8 Max. context : 32K End of life on Feb 10, 2027 Try this"
-        },
-        {
-          "match": "$0.01 / Mtoken Licence : Gemma Para",
-          "context": "on : fp8 Max. context : 32K End of life on Feb 10, 2027 Try this model Embeddings Being retired bge-multilingual-gemma2 $0.01 / Mtoken Licence : Gemma Parameters : 0.567B Max Sequence Length : 8192 tokens Max Batch Size : 25 samples Output Dimensions : 3584 dimensions End of"
-        },
-        {
-          "match": "$0.74 / Mtoken (input) $0.74 / Mtok",
-          "context": "7 Try this model Text Generation Being retired Meta-Llama-3_3-70B-Instruct Function Calling Streaming Structured Output $0.74 / Mtoken (input) $0.74 / Mtoken ( output ) Licence : Llama 3.3 Community Parameters : 70B Quantization : fp8 Max. context : 131K End of life on Feb 1"
-        },
-        {
-          "match": "$0.01 / Mtoken Licence : MIT Parame",
-          "context": "ty Parameters : 70B Quantization : fp8 Max. context : 131K End of life on Feb 10, 2027 Try this model Embeddings bge-m3 $0.01 / Mtoken Licence : MIT Parameters : 0.567B Max Sequence Length : 8192 tokens Max Batch Size : 25 samples Output Dimensions : 1024 dimensions Try this"
-        },
-        {
-          "match": "Free",
-          "context": "one place Hardware Security Module (HSM) Hardware security module for protecting cryptographic keys Encryption-at-rest Free hardware-based protection for your servers&#x27; NVMe drives Documentation Roadmap & Changelog Become an OVHcloud partn"
-        },
-        {
-          "match": "Free",
-          "context": "ion : 3h Try this model Text Generation New Olala-v1.0-mini-7A1B Function Calling Reasoning Streaming Structured Output Free Licence : Apache 2.0 Parameters : 6.8B Quantization : bf16 Max. context : 32K Try this model Text Generation New Olala-"
-        },
-        {
-          "match": "Free",
-          "context": "xt : 32K Try this model Text Generation New Olala-v1.0-summarise Function Calling Reasoning Streaming Structured Output Free Licence : Apache 2.0 Parameters : 6.8B Quantization : bf16 Max. context : 62K Try this model Text Generation New Olala-"
-        },
-        {
-          "match": "Free",
-          "context": "ameters : 6.8B Quantization : bf16 Max. context : 62K Try this model Text Generation New Olala-v1.0-translate Streaming Free Licence : Apache 2.0 Parameters : 6.8B Quantization : bf16 Max. context : 8K Try this model Text Generation New qwen3-v"
-        },
-        {
-          "match": "Free",
-          "context": "25 samples Output Dimensions : 16 – 4096 dimensions Try this model Safety & Moderation Beta Qwen3Guard-Gen-8B Streaming Free Licence : Apache 2.0 Parameters : 8B Quantization : fp16 Max. context : 32K Try this model Safety & Moderation Beta Qwe"
-        },
-        {
-          "match": "Free",
-          "context": "eters : 8B Quantization : fp16 Max. context : 32K Try this model Safety & Moderation Beta Qwen3Guard-Gen-0.6B Streaming Free Licence : Apache 2.0 Parameters : 0.6B Quantization : fp16 Max. context : 32K Try this model Text Generation gpt-oss-20"
-        },
-        {
-          "match": "Free",
-          "context": "samples Output Dimensions : 1024 dimensions Try this model Image Generation Being retired stable-diffusion-xl-base-v10 Free Licence : OpenRail++ Parameters : 3.5B Quantization : fp32 End of life on Feb 10, 2027 Try this model Text To Speech nv"
-        }
-      ]
+      "status": "error",
+      "error": "HTTPError: HTTP Error 307: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nTemporary Redirect"
     },
     {
       "id": "gh-aipmandy-freetoken-blob-daf",
@@ -3600,19 +3693,129 @@
       "id": "cursor-pricing",
       "name": "Cursor 定价",
       "url": "https://cursor.com/pricing",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 308: Permanent Redirect"
+      "status": "ok",
+      "hits": 27,
+      "findings": [
+        {
+          "match": "$ 0 Plus $ 8 Premium $ 30 Super $",
+          "context": "rok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent"
+        },
+        {
+          "match": "$ 200 Free $ 0 /month Get started L",
+          "context": "nefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent requests X features Post, reply, and follow P"
+        },
+        {
+          "match": "$ 8 /month Get Plus Everything in",
+          "context": "ed AI usage AI features Limited Chat requests Limited Grok Build agent requests X features Post, reply, and follow Plus $ 8 /month Get Plus Everything in Free, and: Shared AI usage pool AI features Grok Chat Grok Build Grok API access X features Premium checkmark Less time"
+        },
+        {
+          "match": "$ 30 /month Get Premium Everything",
+          "context": "Build Grok API access X features Premium checkmark Less timeline ads Enhanced creator tools Advanced Analytics Premium $ 30 /month Get Premium Everything in Plus, and: 4x more usage compared to Plus AI features Grok Bot Latest Grok models Make stunning AI images & videos C"
+        },
+        {
+          "match": "$ 100 /month Get Super Everything i",
+          "context": "surfaces Preferred @handle Higher reply boost Third-party models in Grok Build are billed separately Most popular Super $ 100 /month Get Super Everything in Premium, and: 15x more usage compared to Plus AI features Higher usage limits Early access to new features Faster resp"
+        },
+        {
+          "match": "$ 200 /month Get Ultra Everything i",
+          "context": "nses at peak times X features Reduced ads on most surfaces Third-party models in Grok Build are billed separately Ultra $ 200 /month Get Ultra Everything in Super, and: 50x more usage compared to Plus AI features Highest usage limits Earliest access to new features Priority"
+        },
+        {
+          "match": "$0 /month Get started Plus $8 /m",
+          "context": "avoid additional charges. Prices subject to change. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra U"
+        },
+        {
+          "match": "$30 /month Get Premium Super $100",
+          "context": "cross plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok C"
+        },
+        {
+          "match": "$200 /month Get Ultra Usage Limite",
+          "context": "Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok Chat Limited Included Included Included Included Image generation Limited Include"
+        },
+        {
+          "match": "free",
+          "context": "g One subscription. Access to everything. Grok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Lim"
+        },
+        {
+          "match": "Free",
+          "context": "ng. Grok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat"
+        },
+        {
+          "match": "Free",
+          "context": "on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent requests X features"
+        },
+        {
+          "match": "Free",
+          "context": "at requests Limited Grok Build agent requests X features Post, reply, and follow Plus $ 8 /month Get Plus Everything in Free, and: Shared AI usage pool AI features Grok Chat Grok Build Grok API access X features Premium checkmark Less timeline"
+        },
+        {
+          "match": "free",
+          "context": "Earliest access to new features Priority access at peak times A team of experts for the hardest questions X features Ad-free scrolling on most surfaces Third-party models in Grok Build are billed separately Prices shown do not include applicabl"
+        },
+        {
+          "match": "Free",
+          "context": "l to avoid additional charges. Prices subject to change. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month"
+        },
+        {
+          "match": "Free",
+          "context": "ange. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month G"
+        },
+        {
+          "match": "Free",
+          "context": "Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok Chat Limited Included I"
+        },
+        {
+          "match": "free",
+          "context": "my plan? What models are supported? Are prices inclusive of taxes? Can I purchase from a reseller or third party? Start free, right here. Auto Try Grok for free Contact Sales Manage your subscription Help center Building with Grok? The Grok mod"
+        },
+        {
+          "match": "free",
+          "context": "Are prices inclusive of taxes? Can I purchase from a reseller or third party? Start free, right here. Auto Try Grok for free Contact Sales Manage your subscription Help center Building with Grok? The Grok models, priced by usage. API pricing Do"
+        },
+        {
+          "match": "Free",
+          "context": "ing with Grok? The Grok models, priced by usage. API pricing Docs Grok Chat, search, reason, and create — in one place. Free to try on the web, iOS and Android. Grok is on Web , iOS , Android and in X . Try Grok Get the app Products Grok Grok B"
+        },
+        {
+          "match": "Pricing",
+          "context": "Pricing | Grok Products Business Developer Resources Pricing Contact Sales Try Grok Try Grok Grok Plans and pricing Pricing One"
+        },
+        {
+          "match": "pricing",
+          "context": "an? Talk to our sales team about custom rate limits, dedicated infrastructure, SSO, compliance requirements, and volume pricing for your organization. Contact Sales Custom rate limits Tailored throughput for your workload. Dedicated support Named"
+        },
+        {
+          "match": "pricing",
+          "context": "ount team and onboarding. SSO & SCIM Bring your identity provider. Data residency Control where your data lives. Volume pricing Discounts at scale. FAQ Frequently asked questions. Help center Help center What is the right plan for me? What are my"
+        },
+        {
+          "match": "pricing",
+          "context": "k for free Contact Sales Manage your subscription Help center Building with Grok? The Grok models, priced by usage. API pricing Docs Grok Chat, search, reason, and create — in one place. Free to try on the web, iOS and Android. Grok is on Web , iO"
+        },
+        {
+          "match": "Pricing",
+          "context": "in X . Try Grok Get the app Products Grok Grok Bot Grok Build Grok Voice Grokipedia Model Marketplace Explore Download Pricing Business Overview Startups Support Sales Marketing Finance Legal Security Product Contact Sales Developers API overview"
+        },
+        {
+          "match": "$8",
+          "context": "rices subject to change. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultr"
+        },
+        {
+          "match": "$100",
+          "context": "eatures Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok C"
+        }
+      ]
     },
     {
       "id": "windsurf-pricing",
       "name": "Devin 定价(Windsurf 已并入)",
       "url": "https://devin.ai/pricing",
       "status": "ok",
-      "hits": 24,
+      "hits": 30,
       "findings": [
         {
           "match": "$0  [Download](https://devin.ai/",
-          "context": "your journey  [SWE-2, our latest model, is now available →](https://cognition.com/blog/swe-2)  INDIVIDUAL PLANS  Free  $0  [Download](https://devin.ai/download)  Light quota to code with agents  Limited model availability  Unlimited inline edits  Unlimited Tab completion"
+          "context": "r journey  [SWE-2.1, our latest model, is now available →](https://cognition.com/blog/swe-2-1)  INDIVIDUAL PLANS  Free  $0  [Download](https://devin.ai/download)  Light quota to code with agents  Limited model availability  Unlimited inline edits  Unlimited Tab completion"
         },
         {
           "match": "$20per month  [Select plan](https",
@@ -3620,11 +3823,11 @@
         },
         {
           "match": "$200per month  [Select plan](https",
-          "context": "use of SWE-2  Access to cloud agents (Devin Cloud)  Purchase extra usage at API pricing  Use your ChatGPT plan  MaxNEW  $200per month  [Select plan](https://app.devin.ai/signup)  Everything in Pro, plus:  ![](https://devin.ai/_next/image?url=%2Fimages%2Fpricing%2Fplan-card-"
+          "context": "(Devin Cloud)  Purchase extra usage at API pricing  2 concurrent sessions in Free mode  Use your ChatGPT plan  MaxNEW  $200per month  [Select plan](https://app.devin.ai/signup)  Everything in Pro, plus:  ![](https://devin.ai/_next/image?url=%2Fimages%2Fpricing%2Fplan-card-"
         },
         {
           "match": "$80per month  [Select plan](https",
-          "context": "i3EwLyCqrS4aW8MVwr1eb8yY83)Access to Devin Bots  Significantly higher quotas  Use your ChatGPT plan  TEAM PLANS  Teams  $80per month  [Select plan](https://app.devin.ai/signup)  Everything in Pro, plus:  ![](https://devin.ai/_next/image?url=%2Fimages%2Fpricing%2Fplan-card-"
+          "context": "Devin Bots  Significantly higher quotas  4 concurrent sessions in Free mode  Use your ChatGPT plan  TEAM PLANS  Teams  $80per month  [Select plan](https://app.devin.ai/signup)  Everything in Pro, plus:  ![](https://devin.ai/_next/image?url=%2Fimages%2Fpricing%2Fplan-card-"
         },
         {
           "match": "$0/month  Pro$20/month  Max$200/",
@@ -3635,8 +3838,12 @@
           "context": ")  First class support for every major model provider  ## Compare Plans  Free$0/month  Pro$20/month  Max$200/month  Team$80/month  EnterpriseLet's talk  Members  1  1  1  Up to 100 users  Unlimited  Devin Desktop  Tab  Unlimited  Unlimited  Unlimited  Unlimited  Unlimited"
         },
         {
+          "match": "$80/month for up to 100 members, ",
+          "context": "quotas. It includes everything in Pro, plus significantly higher quotas.  How does Teams pricing work?  Teams is a flat $80/month for up to 100 members, with no per-seat price. The subscription is added to your team's shared on-demand credits each month, and any usage beyo"
+        },
+        {
           "match": "Free",
-          "context": "an for your journey  [SWE-2, our latest model, is now available →](https://cognition.com/blog/swe-2)  INDIVIDUAL PLANS  Free  $0  [Download](https://devin.ai/download)  Light quota to code with agents  Limited model availability  Unlimited inli"
+          "context": "or your journey  [SWE-2.1, our latest model, is now available →](https://cognition.com/blog/swe-2-1)  INDIVIDUAL PLANS  Free  $0  [Download](https://devin.ai/download)  Light quota to code with agents  Limited model availability  Unlimited inli"
         },
         {
           "match": "Free",
@@ -3644,11 +3851,19 @@
         },
         {
           "match": "Free",
-          "context": "to frontier models from OpenAI, Claude, Gemini, and SpaceXAI, plus leading open source models  Full model availability  Free use of SWE-2  Access to cloud agents (Devin Cloud)  Purchase extra usage at API pricing  Use your ChatGPT plan  MaxNEW"
+          "context": "to frontier models from OpenAI, Claude, Gemini, and SpaceXAI, plus leading open source models  Full model availability  Free use of SWE-2  Access to cloud agents (Devin Cloud)  Purchase extra usage at API pricing  2 concurrent sessions in Free"
         },
         {
           "match": "Free",
-          "context": "b8yY83)Access to Devin Bots  Up to 100 users  Share and collaborate with multiplayer sessions  2 concurrent sessions in Free mode per user  SAML/OIDC SSO  Cost controls with 3 usage tiers  Centralized billing  Slack channel support  Use your Ch"
+          "context": "Free use of SWE-2  Access to cloud agents (Devin Cloud)  Purchase extra usage at API pricing  2 concurrent sessions in Free mode  Use your ChatGPT plan  MaxNEW  $200per month  [Select plan](https://app.devin.ai/signup)  Everything in Pro, plus"
+        },
+        {
+          "match": "Free",
+          "context": "&q=75\\&dpl=dpl_8tgWVZdiqwFqCpcufZMndDvWb8yA)Access to Devin Bots  Significantly higher quotas  4 concurrent sessions in Free mode  Use your ChatGPT plan  TEAM PLANS  Teams  $80per month  [Select plan](https://app.devin.ai/signup)  Everything in"
+        },
+        {
+          "match": "Free",
+          "context": "vWb8yA)Access to Devin Bots  Up to 100 users  Share and collaborate with multiplayer sessions  2 concurrent sessions in Free mode per user  SAML/OIDC SSO  Cost controls with 3 usage tiers  Centralized billing  Slack channel support  Use your Ch"
         },
         {
           "match": "Free",
@@ -3660,31 +3875,55 @@
         },
         {
           "match": "Free",
-          "context": "Sharing and collaboration  Concurrent sessions limit  Up to 10  Up to 10  Unlimited  Unlimited  Concurrent sessions in Free mode  2 per user  Integrations  Slack and Teams  Linear and Jira  GitHub, GitLab, and Bitbucket  Custom git provider su"
+          "context": "d collaboration  Concurrent sessions limit  Up to 150  Up to 150  Up to 150 per user  Unlimited  Concurrent sessions in Free mode  2  4  2 per user  Integrations  Slack  Microsoft Teams  Linear  Jira  GitHub, GitLab, and Bitbucket  Custom git p"
         },
         {
           "match": "Free",
-          "context": "ficantly higher usage quotas. It includes everything in Pro, plus significantly higher quotas.  What is included in the Free plan?  The Free plan includes a light quota to code with agents, limited model availability, unlimited inline edits, an"
+          "context": "ch month, and any usage beyond that draws from on-demand credits that admins top up as needed.  What is included in the Free plan?  The Free plan includes a light quota to code with agents, limited model availability, unlimited inline edits, an"
         },
         {
           "match": "Free",
-          "context": "usage quotas. It includes everything in Pro, plus significantly higher quotas.  What is included in the Free plan?  The Free plan includes a light quota to code with agents, limited model availability, unlimited inline edits, and unlimited Tab"
+          "context": "y usage beyond that draws from on-demand credits that admins top up as needed.  What is included in the Free plan?  The Free plan includes a light quota to code with agents, limited model availability, unlimited inline edits, and unlimited Tab"
         },
         {
           "match": "Pricing",
-          "context": "# Devin Plans and Pricing  Choose the perfect plan for your journey  [SWE-2, our latest model, is now available →](https://cognition.com/blog/swe"
+          "context": "# Devin Plans and Pricing  Choose the perfect plan for your journey  [SWE-2.1, our latest model, is now available →](https://cognition.com/blog/s"
         },
         {
           "match": "pricing",
-          "context": "e models  Full model availability  Free use of SWE-2  Access to cloud agents (Devin Cloud)  Purchase extra usage at API pricing  Use your ChatGPT plan  MaxNEW  $200per month  [Select plan](https://app.devin.ai/signup)  Everything in Pro, plus:  !["
+          "context": "e models  Full model availability  Free use of SWE-2  Access to cloud agents (Devin Cloud)  Purchase extra usage at API pricing  2 concurrent sessions in Free mode  Use your ChatGPT plan  MaxNEW  $200per month  [Select plan](https://app.devin.ai/s"
         },
         {
           "match": "pricing",
-          "context": "[Select plan](https://app.devin.ai/signup)  Everything in Pro, plus:  ![](https://devin.ai/_next/image?url=%2Fimages%2Fpricing%2Fplan-card-bot.png\\&w=48\\&q=75\\&dpl=dpl_9Ui3EwLyCqrS4aW8MVwr1eb8yY83)Access to Devin Bots  Significantly higher quotas"
+          "context": "[Select plan](https://app.devin.ai/signup)  Everything in Pro, plus:  ![](https://devin.ai/_next/image?url=%2Fimages%2Fpricing%2Fplan-card-bot.png\\&w=48\\&q=75\\&dpl=dpl_8tgWVZdiqwFqCpcufZMndDvWb8yA)Access to Devin Bots  Significantly higher quotas"
         },
         {
           "match": "pricing",
-          "context": "r limits. If you do go beyond your included usage on a paid plan, you can purchase extra usage which is consumed at API pricing.  How can I make my usage limits last longer?  **Control the size of your prompts.** Be precise with your instructions,"
+          "context": "age limit?  On Pro and Max, once you use up your allowance you can keep working with on-demand credits, consumed at API pricing. On Teams, admins can top up the team's shared on-demand credits or turn on auto-reload at any time, and can cap each m"
+        },
+        {
+          "match": "pricing",
+          "context": "eed significantly higher usage quotas. It includes everything in Pro, plus significantly higher quotas.  How does Teams pricing work?  Teams is a flat $80/month for up to 100 members, with no per-seat price. The subscription is added to your team'"
+        },
+        {
+          "match": "credits",
+          "context": "y on Pro, weekly on Max. Teams has no per-member allowance: every member's usage draws from the team's shared on-demand credits. Cost per message varies based on the model used, the task size and complexity, and the reasoning required.  What happe"
+        },
+        {
+          "match": "credits",
+          "context": "appens when I reach my usage limit?  On Pro and Max, once you use up your allowance you can keep working with on-demand credits, consumed at API pricing. On Teams, admins can top up the team's shared on-demand credits or turn on auto-reload at any"
+        },
+        {
+          "match": "credits",
+          "context": "n keep working with on-demand credits, consumed at API pricing. On Teams, admins can top up the team's shared on-demand credits or turn on auto-reload at any time, and can cap each member's usage with up to 3 usage tiers.  How can I make my usage"
+        },
+        {
+          "match": "credits",
+          "context": "flat $80/month for up to 100 members, with no per-seat price. The subscription is added to your team's shared on-demand credits each month, and any usage beyond that draws from on-demand credits that admins top up as needed.  What is included in t"
+        },
+        {
+          "match": "credits",
+          "context": "ubscription is added to your team's shared on-demand credits each month, and any usage beyond that draws from on-demand credits that admins top up as needed.  What is included in the Free plan?  The Free plan includes a light quota to code with ag"
         },
         {
           "match": "$20",
@@ -3693,18 +3932,6 @@
         {
           "match": "$200",
           "context": "ogos/logo-04.svg)  First class support for every major model provider  ## Compare Plans  Free$0/month  Pro$20/month  Max$200/month  Team$80/month  EnterpriseLet's talk  Members  1  1  1  Up to 100 users  Unlimited  Devin Desktop  Tab  Unlimited"
-        },
-        {
-          "match": "tier",
-          "context": "[Select plan](https://app.devin.ai/auth/signup)  Everything in Free, plus:  Increased quotas, including access to frontier models from OpenAI, Claude, Gemini, and SpaceXAI, plus leading open source models  Full model availability  Free use of"
-        },
-        {
-          "match": "tier",
-          "context": "orate with multiplayer sessions  2 concurrent sessions in Free mode per user  SAML/OIDC SSO  Cost controls with 3 usage tiers  Centralized billing  Slack channel support  Use your ChatGPT plan  Enterprise  Let's talk  [Get a Demo](https://devin"
-        },
-        {
-          "match": "tier",
-          "context": "Custom terms  Enterprise accountsCentralized management of multiple Devin organizations  Cost controls  Usage limits  3 tiers  By team and per user  Security  Deploy in your virtual private cloud (VPC)  SAML/OIDC SSO  SCIM provisioning  Central"
         }
       ]
     },
@@ -4175,7 +4402,7 @@
         },
         {
           "match": "Free",
-          "context": "ettings Fork 14.3k  ( 14.3k ) Star 91.5k  ( 91.5k ) You must be signed in to star a repository About Never stop coding. Free MIT AI gateway: one endpoint, 375 providers (150+ free), 1,400+ models Kimi, Claude, GPT, Gemini, GLM, DeepSeek, MiniMa"
+          "context": "ettings Fork 14.3k  ( 14.3k ) Star 91.6k  ( 91.6k ) You must be signed in to star a repository About Never stop coding. Free MIT AI gateway: one endpoint, 375 providers (150+ free), 1,400+ models Kimi, Claude, GPT, Gemini, GLM, DeepSeek, MiniMa"
         },
         {
           "match": "free",
@@ -4361,35 +4588,35 @@
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "即可，不绑卡、不充值。额度按「积分」计，每 5 小时滚动刷新，通用池与 Flash-Lite 专属池各自独立；兼容 OpenAI 协议，Base URL 换成 https://api.sensenova.cn/v1 即可接。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-10-27 34 天前 点赞 收藏 需注册 查看详情 直接去官方领取 UnoRouter 长期有效 UnoRouter：GLM-5.3 等约 140 个模型免费 API（OpenAI 兼容，免信用卡） UnoR"
+          "context": "即可，不绑卡、不充值。额度按「积分」计，每 5 小时滚动刷新，通用池与 Flash-Lite 专属池各自独立；兼容 OpenAI 协议，Base URL 换成 https://api.sensenova.cn/v1 即可接。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-10-27 35 天前 点赞 收藏 需注册 查看详情 直接去官方领取 UnoRouter 长期有效 UnoRouter：GLM-5.3 等约 140 个模型免费 API（OpenAI 兼容，免信用卡） UnoR"
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "I（OpenAI 兼容，免信用卡） UnoRouter 聚合路由 2026-09-08 起开放 GLM-5.3、GLM-5.2、Qwen-3.8-27b 等免费 API：一个 Key 调 248+ 模型，免信用卡零注册成本。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-10-27 34 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免"
+          "context": "I（OpenAI 兼容，免信用卡） UnoRouter 聚合路由 2026-09-08 起开放 GLM-5.3、GLM-5.2、Qwen-3.8-27b 等免费 API：一个 Key 调 248+ 模型，免信用卡零注册成本。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-10-27 35 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免"
         },
         {
           "match": "免费 API Token 专区 注册赠送、每日/每月额度",
-          "context": "免费 API：一个 Key 调 248+ 模型，免信用卡零注册成本。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-10-27 34 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免费档 API 每天 1000 次请求（gpt-oss / Qwen3.8 / Whisper） 注册即用的免费档（Free Plan）：gpt-oss-12"
+          "context": "免费 API：一个 Key 调 248+ 模型，免信用卡零注册成本。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-10-27 35 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免费档 API 每天 1000 次请求（gpt-oss / Qwen3.8 / Whisper） 注册即用的免费档（Free Plan）：gpt-oss-12"
         },
         {
           "match": "免费档 API 每天 1000 次",
-          "context": "度 见官方说明 核实 2026-10-27 34 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免费档 API 每天 1000 次请求（gpt-oss / Qwen3.8 / Whisper） 注册即用的免费档（Free Plan）：gpt-oss-120b 与 20b、Qwen3.8-27B 等对话模型 30 RPM / 1000 RPD / 8000 TPM /"
+          "context": "度 见官方说明 核实 2026-10-27 35 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免费档 API 每天 1000 次请求（gpt-oss / Qwen3.8 / Whisper） 注册即用的免费档（Free Plan）：gpt-oss-120b 与 20b、Qwen3.8-27B 等对话模型 30 RPM / 1000 RPD / 8000 TPM /"
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "wen3.8-27B 等对话模型 30 RPM / 1000 RPD / 8000 TPM / 20 万 TPD；Whisper 语音转写 20 RPM / 2000 RPD。OpenAI 兼容，推理速度是它的招牌。 Token 额度 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 1000 请求/天（免费档速率限额） 核实 2026-10-27 34 天前 点赞 收藏 需注册 查看详情 直接去官方领取 MiniMax 日期未公布 MiniMax Code：每日签到送 400 积分，连续第 4 / 7 天各 1000"
+          "context": "wen3.8-27B 等对话模型 30 RPM / 1000 RPD / 8000 TPM / 20 万 TPD；Whisper 语音转写 20 RPM / 2000 RPD。OpenAI 兼容，推理速度是它的招牌。 Token 额度 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 1000 请求/天（免费档速率限额） 核实 2026-10-27 35 天前 点赞 收藏 需注册 查看详情 直接去官方领取 MiniMax 日期未公布 MiniMax Code：每日签到送 400 积分，连续第 4 / 7 天各 1000"
         },
         {
           "match": "免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "1000 MiniMax Code 官方文档「Daily Check-In」：每天签到 400 积分，第 4 天和第 7 天各 1000 积分，完整签到一周合计 4000 积分；积分可累积，自到账日起 30 天有效。 Token 额度 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-07 23 天前 点赞 收藏 需注册 查看详情 直接去官方领取 OpenRouter 日期未公布 OpenRouter 免费模型池：每日 50 次，买过 $10 永久升到 1000 OpenRouter"
+          "context": "1000 MiniMax Code 官方文档「Daily Check-In」：每天签到 400 积分，第 4 天和第 7 天各 1000 积分，完整签到一周合计 4000 积分；积分可累积，自到账日起 30 天有效。 Token 额度 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-07 24 天前 点赞 收藏 需注册 查看详情 直接去官方领取 OpenRouter 日期未公布 OpenRouter 免费模型池：每日 50 次，买过 $10 永久升到 1000 OpenRouter"
         },
         {
           "match": "免费模型池：每日 50 次",
-          "context": "。 Token 额度 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-07 23 天前 点赞 收藏 需注册 查看详情 直接去官方领取 OpenRouter 日期未公布 OpenRouter 免费模型池：每日 50 次，买过 $10 永久升到 1000 OpenRouter 的 :free 模型按请求数计限流：20 次/分钟、50 次/天，账户历史上买过 $10 额度后永久升到 1000 次/天。 Token 额度 每日免费额度 厂商页 开始 官方未公布"
+          "context": "。 Token 额度 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-07 24 天前 点赞 收藏 需注册 查看详情 直接去官方领取 OpenRouter 日期未公布 OpenRouter 免费模型池：每日 50 次，买过 $10 永久升到 1000 OpenRouter 的 :free 模型按请求数计限流：20 次/分钟、50 次/天，账户历史上买过 10 美元额度后永久升到 1000 次/天；2026-12-01 复核免费池为 13 款零价模型。"
         },
         {
           "match": "免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 50 次",
-          "context": "ter 免费模型池：每日 50 次，买过 $10 永久升到 1000 OpenRouter 的 :free 模型按请求数计限流：20 次/分钟、50 次/天，账户历史上买过 $10 额度后永久升到 1000 次/天。 Token 额度 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 50 次/天 核实 2026-10-27 34 天前 点赞 收藏 需注册 查看详情 直接去官方领取 未来两个月发布预告 2026-10-20 — 2026-12-20 · 更新至 2026-10-24 · 共 10 条 完整时间表 → 10月21日"
+          "context": "到 1000 OpenRouter 的 :free 模型按请求数计限流：20 次/分钟、50 次/天，账户历史上买过 10 美元额度后永久升到 1000 次/天；2026-12-01 复核免费池为 13 款零价模型。 Token 额度 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 50 次/天 核实 2026-10-27 35 天前 点赞 收藏 需注册 查看详情 直接去官方领取 未来两个月发布预告 2026-10-20 — 2026-12-20 · 更新至 2026-10-24 · 共 10 条 完整时间表 → 10月21日"
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
@@ -4397,23 +4624,23 @@
         },
         {
           "match": "免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "8 元奶茶券 Qoder 中国版个人用户每天可在桌面端「用量 → 礼物」手动领 100 积分（每天 10 点更新，30 天有效）；9/30 起注册的新用户完成新手任务可另领 18 元奶茶券，10/29 23:59 前兑换。 开发者福利 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 100 积分/天 核实 2026-10-27 34 天前 点赞 收藏 需注册 含推广链接 查看详情 直接去官方领取 腾 腾讯云 日期未公布 腾讯元宝搜索 WSA：每月 2000 次免费（10–11 月邀请码可到 6000 次） 腾讯云把元"
+          "context": "8 元奶茶券 Qoder 中国版个人用户每天可在桌面端「用量 → 礼物」手动领 100 积分（每天 10 点更新，30 天有效）；9/30 起注册的新用户完成新手任务可另领 18 元奶茶券，10/29 23:59 前兑换。 开发者福利 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 100 积分/天 核实 2026-10-27 35 天前 点赞 收藏 需注册 含推广链接 查看详情 直接去官方领取 腾 腾讯云 日期未公布 腾讯元宝搜索 WSA：每月 2000 次免费（10–11 月邀请码可到 6000 次） 腾讯云把元"
         },
         {
           "match": "免费（10–11 月邀请码可到 6000 次",
-          "context": "免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 100 积分/天 核实 2026-10-27 34 天前 点赞 收藏 需注册 含推广链接 查看详情 直接去官方领取 腾 腾讯云 日期未公布 腾讯元宝搜索 WSA：每月 2000 次免费（10–11 月邀请码可到 6000 次） 腾讯云把元宝 / WorkBuddy / ima 背后的联网搜索能力开放为「元宝搜索 WSA」，开通即每月 2000 次免费额度，10–11 月凭邀请码可提升到 6000 次/月。支持 API / MCP / Skill 三种接入，适合"
+          "context": "免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 100 积分/天 核实 2026-10-27 35 天前 点赞 收藏 需注册 含推广链接 查看详情 直接去官方领取 腾 腾讯云 日期未公布 腾讯元宝搜索 WSA：每月 2000 次免费（10–11 月邀请码可到 6000 次） 腾讯云把元宝 / WorkBuddy / ima 背后的联网搜索能力开放为「元宝搜索 WSA」，开通即每月 2000 次免费额度，10–11 月凭邀请码可提升到 6000 次/月。支持 API / MCP / Skill 三种接入，适合"
         },
         {
           "match": "免费额度，10–11 月凭邀请码可提升到 6000 次",
-          "context": "方领取 腾 腾讯云 日期未公布 腾讯元宝搜索 WSA：每月 2000 次免费（10–11 月邀请码可到 6000 次） 腾讯云把元宝 / WorkBuddy / ima 背后的联网搜索能力开放为「元宝搜索 WSA」，开通即每月 2000 次免费额度，10–11 月凭邀请码可提升到 6000 次/月。支持 API / MCP / Skill 三种接入，适合给 Agent 补联网检索。 开发者福利 每月免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 2000 次/月（免费额度） 核实 2026-10-24 37 天前 点"
+          "context": "方领取 腾 腾讯云 日期未公布 腾讯元宝搜索 WSA：每月 2000 次免费（10–11 月邀请码可到 6000 次） 腾讯云把元宝 / WorkBuddy / ima 背后的联网搜索能力开放为「元宝搜索 WSA」，开通即每月 2000 次免费额度，10–11 月凭邀请码可提升到 6000 次/月。支持 API / MCP / Skill 三种接入，适合给 Agent 补联网检索。 开发者福利 每月免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 2000 次/月（免费额度） 核实 2026-10-24 38 天前 点"
         },
         {
           "match": "免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 2000 次/月（免费额度",
-          "context": "ima 背后的联网搜索能力开放为「元宝搜索 WSA」，开通即每月 2000 次免费额度，10–11 月凭邀请码可提升到 6000 次/月。支持 API / MCP / Skill 三种接入，适合给 Agent 补联网检索。 开发者福利 每月免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 2000 次/月（免费额度） 核实 2026-10-24 37 天前 点赞 收藏 需注册 查看详情 直接去官方领取 白嫖云 GPU 注册/实名能领多少、主流卡型什么价，谁家算力最值 进入板块 优 优云智算 UCloud 优刻得 重点 实名认证送 5 元体验金，教育/"
+          "context": "ima 背后的联网搜索能力开放为「元宝搜索 WSA」，开通即每月 2000 次免费额度，10–11 月凭邀请码可提升到 6000 次/月。支持 API / MCP / Skill 三种接入，适合给 Agent 补联网检索。 开发者福利 每月免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 2000 次/月（免费额度） 核实 2026-10-24 38 天前 点赞 收藏 需注册 查看详情 直接去官方领取 白嫖云 GPU 注册/实名能领多少、主流卡型什么价，谁家算力最值 进入板块 优 优云智算 UCloud 优刻得 重点 实名认证送 5 元体验金，教育/"
         },
         {
           "match": "免费额度",
-          "context": "ree 下线） 2026-11-17 21:46 Qoder：Qwen4-Max 预览版（原 Qoduck）限时 2 折，0.1× Credits Qoduck 于 11/11 由 Qoder 官方揭晓为 Qwen4-Max 预览版；匿名期免费额度结束、改为限时 2 折（0.1×），同步卡片标题/正文/奖励明细/披露，free_type 由 limited_time 改为 discount。 2026-11-11 20:10 商汤小浣熊：9000 积分三端领满 + 每天 300 11"
+          "context": "媒体同日报道） 2026-11-16 17:39 Qoder：Qwen4-Max 预览版（原 Qoduck）限时 2 折，0.1× Credits Qoduck 于 11/11 由 Qoder 官方揭晓为 Qwen4-Max 预览版；匿名期免费额度结束、改为限时 2 折（0.1×），同步卡片标题/正文/奖励明细/披露，free_type 由 limited_time 改为 discount。 2026-11-11 20:10 商汤小浣熊：9000 积分三端领满 + 每天 300 11"
         },
         {
           "match": "免费额度",
@@ -4421,11 +4648,7 @@
         },
         {
           "match": "免费领 10 亿 Tokens",
-          "context": "原文纠正，并补 90 天有效期与华北2 地域限制 2026-11-11 10:12 即将结束 有截止的优先，无固定截止标长期 看全部 即将结束 最近截止 · 无截止标「长期」 全部 1 中 中国电信天翼AI：Xing4.1-Preview 免费领 10 亿 Tokens（需实名，11/27–12/15） 5 中国电信 TeleAgent · 模型体验 剩 15 天 2 腾 微信小程序云开发「小程序成长计划」：10 亿 Token + 10 万张生图（至 12/31） 腾讯云 · Token 额度 剩 31"
-        },
-        {
-          "match": "免费领 + AI 应用限免 国家超算互联网 · Token 额度",
-          "context": "· Token 额度 剩 31 天 4 移动云 MoMA：新用户领 2500 万 Tokens（限自营模型，30 天有效） 移动云 MoMA · 模型体验 剩 31 天 5 国家超算互联网 11.11 年终钜惠：新人 1 亿 Tokens 免费领 + AI 应用限免 国家超算互联网 · Token 额度 剩 31 天 我们怎么保证信息可信 来源可查 每条活动附官方公告链接与证据摘录，点击即可核对。 日期准确 开始/结束/领取截止/权益有效期分开建模；官方未公布就显示未公布，不猜。 人工审核 AI 只负责发现与整理，发布前必须经管理员核验关"
+          "context": "原文纠正，并补 90 天有效期与华北2 地域限制 2026-11-11 10:12 即将结束 有截止的优先，无固定截止标长期 看全部 即将结束 最近截止 · 无截止标「长期」 全部 1 中 中国电信天翼AI：Xing4.1-Preview 免费领 10 亿 Tokens（需实名，11/27–12/15） 5 中国电信 TeleAgent · 模型体验 剩 15 天 2 混元 Hy4 flash：WorkBuddy 国内/国际版限时免费延至 12/31 腾讯混元（Hunyuan） · 模型体验 剩 31 天"
         },
         {
           "match": "免费 Token/API 额度",
@@ -4441,7 +4664,11 @@
         },
         {
           "match": "赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免",
-          "context": "8+ 模型，免信用卡零注册成本。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-10-27 34 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免费档 API 每天 1000 次请求（gpt-oss / Qwen3.8 / Whisper） 注册即用的免费档（Free Plan）：gpt-oss-120b 与 20b、Qwen3.8-27B 等对话模型 30 RPM / 1000 R"
+          "context": "8+ 模型，免信用卡零注册成本。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-10-27 35 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免费档 API 每天 1000 次请求（gpt-oss / Qwen3.8 / Whisper） 注册即用的免费档（Free Plan）：gpt-oss-120b 与 20b、Qwen3.8-27B 等对话模型 30 RPM / 1000 R"
+        },
+        {
+          "match": "新用户完成新手任务可另领 18 元奶茶券，10/29 23:59 前兑换",
+          "context": "接去官方领取 Qoder 日期未公布 Qoder 中国版：每天领 100 积分 + 新人 18 元奶茶券 Qoder 中国版个人用户每天可在桌面端「用量 → 礼物」手动领 100 积分（每天 10 点更新，30 天有效）；9/30 起注册的新用户完成新手任务可另领 18 元奶茶券，10/29 23:59 前兑换。 开发者福利 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 100 积分/天 核实 2026-10-27 35 天前 点赞 收藏 需注册 含推广链接 查看详情 直接去官方领取 腾 腾讯云 日期未公布 腾讯元宝搜索 WSA"
         }
       ]
     },
@@ -5366,8 +5593,14 @@
       "id": "xai-pricing",
       "name": "xAI 定价",
       "url": "https://console.x.ai",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "hits": 1,
+      "findings": [
+        {
+          "match": "credit",
+          "context": "Manage your team Invite members and set roles. Access latest models Grok, voice, and image. Centralized billing Usage, credits, and invoices."
+        }
+      ]
     },
     {
       "id": "ov-kilo-pricing",
@@ -5608,7 +5841,7 @@
       "findings": [
         {
           "match": "$0 / month Try Token Harbor with",
-          "context": "e with a pass, and move up as your monthly AI usage grows. Just want to chat? Try Rudder for free → Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Fl"
+          "context": "Holiday promotion — invite a friend, when they buy a Pass you both get 1 month free. Until Dec 25. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Fl"
         },
         {
           "match": "$0.99 $1.99 / month First month onl",
@@ -5676,23 +5909,27 @@
         },
         {
           "match": "free",
-          "context": "Models Models Pricing Pricing Connect Blog Blog Docs Docs One API · Every model Choose how far you want to build. Start free, save more with a pass, and move up as your monthly AI usage grows. Just want to chat? Try Rudder for free → Monthly Ye"
+          "context": "Models Models Pricing Pricing Connect Blog Blog Docs Docs One API · Every model Choose how far you want to build. Start free, save more with a pass, and move up as your monthly AI usage grows. Just want to chat? Try Rudder for free → Holiday pr"
         },
         {
           "match": "free",
-          "context": "build. Start free, save more with a pass, and move up as your monthly AI usage grows. Just want to chat? Try Rudder for free → Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Res"
-        },
-        {
-          "match": "Free",
-          "context": "e more with a pass, and move up as your monthly AI usage grows. Just want to chat? Try Rudder for free → Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day"
+          "context": "build. Start free, save more with a pass, and move up as your monthly AI usage grows. Just want to chat? Try Rudder for free → Holiday promotion — invite a friend, when they buy a Pass you both get 1 month free. Until Dec 25. Monthly Yearly Fre"
         },
         {
           "match": "free",
-          "context": "monthly AI usage grows. Just want to chat? Try Rudder for free → Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Flash MiM"
+          "context": "Just want to chat? Try Rudder for free → Holiday promotion — invite a friend, when they buy a Pass you both get 1 month free. Until Dec 25. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free"
         },
         {
           "match": "Free",
-          "context": "ry Rudder for free → Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Flash MiMo V2.6 Flash Free allowance on a rolling 7-d"
+          "context": "ree → Holiday promotion — invite a friend, when they buy a Pass you both get 1 month free. Until Dec 25. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day"
+        },
+        {
+          "match": "free",
+          "context": "d, when they buy a Pass you both get 1 month free. Until Dec 25. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Flash MiM"
+        },
+        {
+          "match": "Free",
+          "context": "free. Until Dec 25. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Flash MiMo V2.6 Flash Free allowance on a rolling 7-d"
         },
         {
           "match": "Free",
@@ -5721,10 +5958,6 @@
         {
           "match": "free",
           "context": "nce. A month here is 4 windows of 7 days: a quarter of the figure in each, and unused room does not carry forward. Your free allowance carries over Subscribing does not replace the free allowance you already have. It stays alongside the pass, w"
-        },
-        {
-          "match": "free",
-          "context": "gure in each, and unused room does not carry forward. Your free allowance carries over Subscribing does not replace the free allowance you already have. It stays alongside the pass, with its own bar on your dashboard. You choose what happens at"
         }
       ]
     },
@@ -6027,80 +6260,84 @@
       "hits": 30,
       "findings": [
         {
-          "match": "$0.20 muse-spark-1.3-contributor $1",
-          "context": "No session-bearing model rows matched this product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $1.32 deepseek-v4-flash Input $0.44 Output $1.32 Cached $0.44 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input token"
+          "match": "$0.20 muse-spark-1.3-contributor $0",
+          "context": "No session-bearing model rows matched this product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $0.26 deepseek-v4-flash Input $0.13 Output $0.26 Cached $0.03 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input token"
         },
         {
-          "match": "$0.44 Output $1.32 Cached $0.44 LEA",
-          "context": "SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $1.32 deepseek-v4-flash Input $0.44 Output $1.32 Cached $0.44 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 82% muse-spark-1."
+          "match": "$0.13 Output $0.26 Cached $0.03 LEA",
+          "context": "SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $0.26 deepseek-v4-flash Input $0.13 Output $0.26 Cached $0.03 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 82% muse-spark-1."
         },
         {
           "match": "$50/1M 02 Claude Opus 5 79.2 % $2",
-          "context": "Last Exam GPQA Diamond BrowseComp All Open Closed Rank Model Score (0–100%) Score Output $/1M 01 Claude Fable 5 80.3 % $50/1M 02 Claude Opus 5 79.2 % $25/1M 03 Beam 1.0 501B A23B 76.5 % Free 04 Claude Opus 4.8 69.2 % $25/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7"
+          "context": "Last Exam GPQA Diamond BrowseComp All Open Closed Rank Model Score (0–100%) Score Output $/1M 01 Claude Fable 5 80.3 % $50/1M 02 Claude Opus 5 79.2 % $25/1M 03 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $21/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 6"
         },
         {
-          "match": "$25/1M 05 Qwen3.8 Max 67.7 % $6.0",
-          "context": "Claude Fable 5 80.3 % $50/1M 02 Claude Opus 5 79.2 % $25/1M 03 Beam 1.0 501B A23B 76.5 % Free 04 Claude Opus 4.8 69.2 % $25/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $30/1M 08 Claude Opus 4.7 64.3 % $25/1M 09 GPT-5.6 Terra 63.4 % $"
+          "match": "$1.00/1M 04 Claude Opus 4.8 69.2 % ",
+          "context": "(0–100%) Score Output $/1M 01 Claude Fable 5 80.3 % $50/1M 02 Claude Opus 5 79.2 % $25/1M 03 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $21/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $20/1M 08 Claude Opus 4.7 64.3 %"
         },
         {
-          "match": "$6.00/1M 07 GPT-5.6 Sol 64.6 % $30/",
-          "context": "1M 03 Beam 1.0 501B A23B 76.5 % Free 04 Claude Opus 4.8 69.2 % $25/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $30/1M 08 Claude Opus 4.7 64.3 % $25/1M 09 GPT-5.6 Terra 63.4 % $15/1M 10 Claude Sonnet 5 63.2 % $10/1M # Model Speed . Outp"
+          "match": "$21/1M 05 Qwen3.8 Max 67.7 % $6.0",
+          "context": "de Fable 5 80.3 % $50/1M 02 Claude Opus 5 79.2 % $25/1M 03 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $21/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $20/1M 08 Claude Opus 4.7 64.3 % $21/1M 09 GPT-5.6 Terra 63.4 % $"
         },
         {
-          "match": "$25/1M 09 GPT-5.6 Terra 63.4 % $1",
-          "context": "25/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $30/1M 08 Claude Opus 4.7 64.3 % $25/1M 09 GPT-5.6 Terra 63.4 % $15/1M 10 Claude Sonnet 5 63.2 % $10/1M # Model Speed . Output speed and latency by model. TOK/S TTFT All Open Closed Rank"
+          "match": "$6.00/1M 07 GPT-5.6 Sol 64.6 % $20/",
+          "context": "3 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $21/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $20/1M 08 Claude Opus 4.7 64.3 % $21/1M 09 GPT-5.6 Terra 63.4 % $12/1M 10 Claude Sonnet 5 63.2 % $10/1M # Model Speed . Outp"
+        },
+        {
+          "match": "$21/1M 09 GPT-5.6 Terra 63.4 % $1",
+          "context": "21/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $20/1M 08 Claude Opus 4.7 64.3 % $21/1M 09 GPT-5.6 Terra 63.4 % $12/1M 10 Claude Sonnet 5 63.2 % $10/1M # Model Speed . Output speed and latency by model. TOK/S TTFT All Open Closed Rank"
         },
         {
           "match": "$10/1M # Model Speed . Output spe",
-          "context": "07 GPT-5.6 Sol 64.6 % $30/1M 08 Claude Opus 4.7 64.3 % $25/1M 09 GPT-5.6 Terra 63.4 % $15/1M 10 Claude Sonnet 5 63.2 % $10/1M # Model Speed . Output speed and latency by model. TOK/S TTFT All Open Closed Rank Model Output speed (higher is faster) Tok/s TTFT 01 Muse Spark"
+          "context": "07 GPT-5.6 Sol 64.6 % $20/1M 08 Claude Opus 4.7 64.3 % $21/1M 09 GPT-5.6 Terra 63.4 % $12/1M 10 Claude Sonnet 5 63.2 % $10/1M # Model Speed . Output speed and latency by model. TOK/S TTFT All Open Closed Rank Model Output speed (higher is faster) Tok/s TTFT 01 Muse Spark"
         },
         {
           "match": "DeepSeek",
-          "context": "ee which models are winning real usage, how the mix is shifting, and what that means for cost. As of November 30, 2026, DeepSeek V4 Flash led OpenCode usage over the past 7 days with 0 tokens, followed by Muse Spark 1.3 Contributor (0) and jev-1.13"
+          "context": "See which models are winning real usage, how the mix is shifting, and what that means for cost. As of December 1, 2026, DeepSeek V4 Flash led OpenCode usage over the past 7 days with 0 tokens, followed by Muse Spark 1.3 Contributor (0) and jev-1.13"
         },
         {
           "match": "deepseek",
-          "context": "0B NOV 26 NOV 26 0B NOV 27 NOV 27 0B NOV 28 NOV 28 0B NOV 29 NOV 29 0B NOV 30 NOV 30 Stacked top model usage chart Date deepseek-v4-flash muse-spark-1.3-contributor jev-1.13 Other total OCT 6 0B 0B 0B 0B 0B OCT 7 0B 0B 0B 0B 0B OCT 8 0B 0B 0B 0B 0B"
+          "context": "6 0B NOV 27 NOV 27 0B NOV 28 NOV 28 0B NOV 29 NOV 29 0B NOV 30 NOV 30 0B DEC 1 DEC 1 Stacked top model usage chart Date deepseek-v4-flash muse-spark-1.3-contributor jev-1.13 Other total OCT 7 0B 0B 0B 0B 0B OCT 8 0B 0B 0B 0B 0B OCT 9 1B 0B 0B 0B 1B"
         },
         {
           "match": "deepseek",
-          "context": "0B 0B NOV 27 0B 0B 0B 0B 0B NOV 28 0B 0B 0B 0B 0B NOV 29 0B 0B 0B 0B 0B NOV 30 0B 0B 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 0B tokens DeepSeek -38% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -78% vs previous week 03"
+          "context": "0B 0B NOV 28 0B 0B 0B 0B 0B NOV 29 0B 0B 0B 0B 0B NOV 30 0B 0B 0B 0B 0B DEC 1 0B 0B 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 0B tokens DeepSeek -8% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -82% vs previous week 03"
         },
         {
           "match": "DeepSeek",
-          "context": "NOV 28 0B 0B 0B 0B 0B NOV 29 0B 0B 0B 0B 0B NOV 30 0B 0B 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 0B tokens DeepSeek -38% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -78% vs previous week 03 jev-1.13 0B tokens -19% vs"
+          "context": "NOV 29 0B 0B 0B 0B 0B NOV 30 0B 0B 0B 0B 0B DEC 1 0B 0B 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 0B tokens DeepSeek -8% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -82% vs previous week 03 jev-1.13 0B tokens -19% vs p"
         },
         {
           "match": "deepseek",
-          "context": "week 02 muse-spark-1.3-contributor 0B tokens Meta -78% vs previous week 03 jev-1.13 0B tokens -19% vs previous week 01 deepseek-v4-flash 0B tokens DeepSeek -38% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -78% vs previous week 03"
+          "context": "week 02 muse-spark-1.3-contributor 0B tokens Meta -82% vs previous week 03 jev-1.13 0B tokens -19% vs previous week 01 deepseek-v4-flash 0B tokens DeepSeek -8% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -82% vs previous week 03"
         },
         {
           "match": "DeepSeek",
-          "context": "ributor 0B tokens Meta -78% vs previous week 03 jev-1.13 0B tokens -19% vs previous week 01 deepseek-v4-flash 0B tokens DeepSeek -38% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -78% vs previous week 03 jev-1.13 0B tokens -19% vs"
+          "context": "ributor 0B tokens Meta -82% vs previous week 03 jev-1.13 0B tokens -19% vs previous week 01 deepseek-v4-flash 0B tokens DeepSeek -8% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -82% vs previous week 03 jev-1.13 0B tokens -19% vs p"
         },
         {
           "match": "deepseek",
-          "context": "0 NOV 26 NOV 26 0 NOV 27 NOV 27 0 NOV 28 NOV 28 0 NOV 29 NOV 29 0 NOV 30 NOV 30 Stacked unique user chart by model Date deepseek-v4-flash muse-spark-1.3-contributor jev-1.13 Other total OCT 6 0 0 0 0 0 OCT 7 0 0 0 0 0 OCT 8 0 0 0 0 0 OCT 9 0 0 0 0"
+          "context": "6 0 NOV 27 NOV 27 0 NOV 28 NOV 28 0 NOV 29 NOV 29 0 NOV 30 NOV 30 0 DEC 1 DEC 1 Stacked unique user chart by model Date deepseek-v4-flash muse-spark-1.3-contributor jev-1.13 Other total OCT 7 0 0 0 0 0 OCT 8 0 0 0 0 0 OCT 9 0 0 0 0 0 OCT 10 0 0 0 0"
         },
         {
           "match": "deepseek",
-          "context": "his product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $1.32 deepseek-v4-flash Input $0.44 Output $1.32 Cached $0.44 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tokens served fro"
+          "context": "his product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $0.26 deepseek-v4-flash Input $0.13 Output $0.26 Cached $0.03 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tokens served fro"
         },
         {
           "match": "deepseek",
-          "context": "▸ # Cache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 82% muse-spark-1.3-contributor 29% deepseek-v4-flash 0% jev-1.13 Cache Ratio 0% Cached 0B Uncached 0B LEARN MORE CACHE RATIO ▸ # Market Share . Compare token share"
+          "context": "▸ # Cache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 82% muse-spark-1.3-contributor 37% deepseek-v4-flash 0% jev-1.13 Cache Ratio 0% Cached 0B Uncached 0B LEARN MORE CACHE RATIO ▸ # Market Share . Compare token share"
         },
         {
           "match": "DeepSeek",
-          "context": "1M NOV 26 NOV 26 3M NOV 27 NOV 27 3M NOV 28 NOV 28 4M NOV 29 NOV 29 4M NOV 30 NOV 30 Market share by model author Date DeepSeek Meta Other OCT 8 97.4% 0.0% 2.6% OCT 9 97.7% 2.3% 0.0% OCT 10 100.0% 0.0% 0.0% OCT 11 100.0% 0.0% 0.0% OCT 12 92.8% 7.2"
+          "context": "26 3M NOV 27 NOV 27 3M NOV 28 NOV 28 4M NOV 29 NOV 29 4M NOV 30 NOV 30 3M DEC 1 DEC 1 Market share by model author Date DeepSeek Meta Other OCT 8 97.4% 0.0% 2.6% OCT 9 97.7% 2.3% 0.0% OCT 10 100.0% 0.0% 0.0% OCT 11 100.0% 0.0% 0.0% OCT 12 92.8% 7.2"
         },
         {
           "match": "DeepSeek",
-          "context": "% NOV 26 99.9% 0.1% 0.0% NOV 27 99.3% 0.6% 0.1% NOV 28 94.3% 5.6% 0.0% NOV 29 99.9% 0.1% 0.0% NOV 30 99.9% 0.1% 0.0% 01 DeepSeek 4M tokens 99.9 % 02 Meta 0 tokens 0.1 % [*] Nov 30, 2026 LEARN MORE MARKET SHARE ▸ # Geographic Breakdown Share 01 Japa"
+          "context": "% NOV 27 99.3% 0.6% 0.1% NOV 28 94.3% 5.6% 0.0% NOV 29 99.9% 0.1% 0.0% NOV 30 99.9% 0.1% 0.0% DEC 1 100.0% 0.0% 0.0% 01 DeepSeek 3M tokens 100.0 % 02 Meta 0 tokens 0.0 % [*] Dec 1, 2026 LEARN MORE MARKET SHARE ▸ # Geographic Breakdown Share 01 Japa"
         },
         {
           "match": "DeepSeek",
-          "context": "TFT All Open Closed Rank Model Output speed (higher is faster) Tok/s TTFT 01 Muse Spark 1.3 Contributor 3097/s 6.76s 02 DeepSeek V4 Flash 171/s 750ms LEARN MORE MODEL SPEED ▸ # Methodology . How this data is collected. Updates Aggregated every hour"
+          "context": "TFT All Open Closed Rank Model Output speed (higher is faster) Tok/s TTFT 01 Muse Spark 1.3 Contributor 3174/s 6.79s 02 DeepSeek V4 Flash 174/s 744ms LEARN MORE MODEL SPEED ▸ # Methodology . How this data is collected. Updates Aggregated every hour"
         },
         {
           "match": "deepseek",
@@ -6120,7 +6357,7 @@
         },
         {
           "match": "Price",
-          "context": "Share No session cost data No session-bearing model rows matched this product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $1.32 deepseek-v4-flash Input $0.44 Output $1.32 Cached $0.44 LEA"
+          "context": "Share No session cost data No session-bearing model rows matched this product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $0.26 deepseek-v4-flash Input $0.13 Output $0.26 Cached $0.03 LEA"
         },
         {
           "match": "price",
@@ -6136,15 +6373,11 @@
         },
         {
           "match": "Token",
-          "context": "on Cost Token Cost Cache Ratio Market Share Geo Breakdown Try OpenCode Try OpenCode Top Models Leaderboard Session Cost Token Cost Cache Ratio Market Share Geo Breakdown Updated Nov 30, 09:06 PM UTC Updated Nov 30 Nov 30 , 09:06 PM UTC 09:06 PM"
+          "context": "on Cost Token Cost Cache Ratio Market Share Geo Breakdown Try OpenCode Try OpenCode Top Models Leaderboard Session Cost Token Cost Cache Ratio Market Share Geo Breakdown Updated Dec 1, 10:05 AM UTC Updated Dec 1 Dec 1 , 10:05 AM UTC 10:05 AM UTC"
         },
         {
           "match": "token",
-          "context": "and what that means for cost. As of November 30, 2026, DeepSeek V4 Flash led OpenCode usage over the past 7 days with 0 tokens, followed by Muse Spark 1.3 Contributor (0) and jev-1.13 (0). # Top Models . Usage of models across OpenCode. Daily We"
-        },
-        {
-          "match": "token",
-          "context": "0B 0B NOV 28 0B 0B 0B 0B 0B NOV 29 0B 0B 0B 0B 0B NOV 30 0B 0B 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 0B tokens DeepSeek -38% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -78% vs previous week 03 jev-1.13 0B token"
+          "context": "and what that means for cost. As of December 1, 2026, DeepSeek V4 Flash led OpenCode usage over the past 7 days with 0 tokens, followed by Muse Spark 1.3 Contributor (0) and jev-1.13 (0). # Top Models . Usage of models across OpenCode. Daily We"
         }
       ]
     },
@@ -6371,6 +6604,10 @@
         },
         {
           "match": "pricing",
+          "context": "ities\":[\"audio\",\"file\",\"image\",\"text\",\"video\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Router\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.0000015\",\"completion\":\"0.0000075\",\"image\":\"0.0000015\",\"audio\":\"0.0000015\",\"input_audio_cache\":\"0.00000007"
+        },
+        {
+          "match": "pricing",
           "context": "t\",\"input_modalities\":[\"text\",\"image\",\"video\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Router\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.0000002403\",\"completion\":\"0.0000081523\",\"input_cache_read\":\"0.0000002\"},\"top_provider\":{\"context_length\":"
         },
         {
@@ -6399,10 +6636,6 @@
         },
         {
           "match": "pricing",
-          "context": "ities\":[\"audio\",\"file\",\"image\",\"text\",\"video\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Gemini\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.000003\",\"completion\":\"0.000015\",\"image\":\"0.000003\",\"audio\":\"0.000003\",\"input_audio_cache\":\"0.00000015\",\"w"
-        },
-        {
-          "match": "pricing",
           "context": ">text\",\"input_modalities\":[\"file\",\"image\",\"text\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"GPT\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.000008\",\"completion\":\"0.00004\",\"web_search\":\"0.01\",\"input_cache_read\":\"0.0000004\",\"input_cache_write\":\"0."
         },
         {
@@ -6423,7 +6656,7 @@
         },
         {
           "match": "pricing",
-          "context": "e->text\",\"input_modalities\":[\"text\",\"image\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"DeepSeek\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.00000015\",\"completion\":\"0.0000006\",\"input_cache_read\":\"0.000000003\",\"overrides\":[{\"utc_days\":[\"saturday\","
+          "context": "e->text\",\"input_modalities\":[\"text\",\"image\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"DeepSeek\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.00000002\",\"completion\":\"0.0000002\",\"input_cache_read\":\"0.000000001\"},\"top_provider\":{\"context_length\":104"
         },
         {
           "match": "pricing",
@@ -6585,7 +6818,7 @@
         },
         {
           "match": "Free",
-          "context": "For the core reasoning model, Antigravity offers leading frontier models. Availability depends on your plan:   Model Free & Google AI Plus Google AI Pro Google AI Ultra Enterprise Gemini 4 Neon ❌ ✅ † ✅ ✅ Gemini 4 Carbon ❌ ✅ † ✅ ✅ Gemini 4 Ar"
+          "context": "For the core reasoning model, Antigravity offers leading frontier models. Availability depends on your plan:   Model Free & Google AI Plus Google AI Pro Google AI Ultra Enterprise Gemini 4 Neon ❌ ✅ † ✅ ✅ Gemini 4 Carbon ❌ ✅ † ✅ ✅ Gemini 4 Hy"
         },
         {
           "match": "Free",
@@ -6728,7 +6961,7 @@
         },
         {
           "match": "pricing",
-          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"s"
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
         },
         {
           "match": "pricing",
@@ -6837,15 +7070,27 @@
         },
         {
           "match": "$0.025 per 1M tokens Input $0.25 per",
-          "context": "81 for your workload DeepSeek-V4.1-Flash-1017-UNCENSORED dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Output $1.07 per 1M tokens Context 1.0M Est. cost $0.0328 for your workload Qwen3.5-27B Qwen/Qwen3.5-27B-TEE"
+          "context": "81 for your workload DeepSeek-V4.1-Flash-1017-UNCENSORED dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Output $1.07 per 1M tokens Context 1.0M Est. cost $0.0328 for your workload DeepSeek-V4.1-Flash-1017 deepseek"
         },
         {
           "match": "$1.07 per 1M tokens Context 1.0M Es",
-          "context": "ED dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Output $1.07 per 1M tokens Context 1.0M Est. cost $0.0328 for your workload Qwen3.5-27B Qwen/Qwen3.5-27B-TEE Cached input $0.02 per 1M tokens Input $0.20 per 1M t"
+          "context": "ED dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Output $1.07 per 1M tokens Context 1.0M Est. cost $0.0328 for your workload DeepSeek-V4.1-Flash-1017 deepseek-ai/DeepSeek-V4.1-Flash-1017-TEE Cached input $0.025"
+        },
+        {
+          "match": "$0.0328 for your workload DeepSeek-V4",
+          "context": "SORED-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Output $1.07 per 1M tokens Context 1.0M Est. cost $0.0328 for your workload DeepSeek-V4.1-Flash-1017 deepseek-ai/DeepSeek-V4.1-Flash-1017-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Outpu"
+        },
+        {
+          "match": "$0.025 per 1M tokens Input $0.25 per",
+          "context": "1.0M Est. cost $0.0328 for your workload DeepSeek-V4.1-Flash-1017 deepseek-ai/DeepSeek-V4.1-Flash-1017-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Output $1.07 per 1M tokens Context 1.0M Est. cost $0.0328 for your workload Qwen3.5-27B Qwen/Qwen3.5-27B-TEE"
+        },
+        {
+          "match": "$1.07 per 1M tokens Context 1.0M Es",
+          "context": "-Flash-1017 deepseek-ai/DeepSeek-V4.1-Flash-1017-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Output $1.07 per 1M tokens Context 1.0M Est. cost $0.0328 for your workload Qwen3.5-27B Qwen/Qwen3.5-27B-TEE Cached input $0.02 per 1M tokens Input $0.20 per 1M t"
         },
         {
           "match": "$0.0328 for your workload Qwen3.5-27B",
-          "context": "SORED-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Output $1.07 per 1M tokens Context 1.0M Est. cost $0.0328 for your workload Qwen3.5-27B Qwen/Qwen3.5-27B-TEE Cached input $0.02 per 1M tokens Input $0.20 per 1M tokens Output $1.75 per 1M tokens Context 262K"
+          "context": "-1017-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Output $1.07 per 1M tokens Context 1.0M Est. cost $0.0328 for your workload Qwen3.5-27B Qwen/Qwen3.5-27B-TEE Cached input $0.02 per 1M tokens Input $0.20 per 1M tokens Output $1.75 per 1M tokens Context 262K"
         },
         {
           "match": "$0.02 per 1M tokens Input $0.20 per",
@@ -6862,18 +7107,6 @@
         {
           "match": "$0.03 per 1M tokens Input $0.30 per",
           "context": "text 262K Est. cost $0.037 for your workload DeepSeek-V4.1-Flash-1017 deepseek-ai/DeepSeek-V4.1-Flash-1017 Cached input $0.03 per 1M tokens Input $0.30 per 1M tokens Output $1.20 per 1M tokens Context 1.0M Est. cost $0.0384 for your workload Qwen3.6-27B Qwen/Qwen3.6-27B-TEE"
-        },
-        {
-          "match": "$1.20 per 1M tokens Context 1.0M Es",
-          "context": "-V4.1-Flash-1017 deepseek-ai/DeepSeek-V4.1-Flash-1017 Cached input $0.03 per 1M tokens Input $0.30 per 1M tokens Output $1.20 per 1M tokens Context 1.0M Est. cost $0.0384 for your workload Qwen3.6-27B Qwen/Qwen3.6-27B-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M"
-        },
-        {
-          "match": "$0.0384 for your workload Qwen3.6-27B",
-          "context": "Flash-1017 Cached input $0.03 per 1M tokens Input $0.30 per 1M tokens Output $1.20 per 1M tokens Context 1.0M Est. cost $0.0384 for your workload Qwen3.6-27B Qwen/Qwen3.6-27B-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Output $2.00 per 1M tokens Context 262"
-        },
-        {
-          "match": "$0.025 per 1M tokens Input $0.25 per",
-          "context": "tput $1.20 per 1M tokens Context 1.0M Est. cost $0.0384 for your workload Qwen3.6-27B Qwen/Qwen3.6-27B-TEE Cached input $0.025 per 1M tokens Input $0.25 per 1M tokens Output $2.00 per 1M tokens Context 262K Est. cost $0.044 for your workload DeepSeek-V4-Flash-0731 deepseek-ai"
         }
       ]
     },
@@ -7015,11 +7248,11 @@
         },
         {
           "match": "pricing",
-          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"s"
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
         },
         {
           "match": "pricing",
-          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"treatment\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"treatment\"},\"feature_e"
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
         },
         {
           "match": "pricing",
@@ -7150,7 +7383,7 @@
         },
         {
           "match": "Pricing",
-          "context": "n fine-tuning Direct preference optimization Best practices Assistants API Migration guide Model catalog Choose a model Pricing Model selection Text and code Text generation Code generation Structured output Prompting Overview Prompt engineering C"
+          "context": "uning Direct preference optimization Best practices Graders Assistants API Migration guide Model catalog Choose a model Pricing Model selection Text and code Text generation Code generation Structured output Prompting Overview Prompt engineering C"
         },
         {
           "match": "Pricing",
@@ -7423,11 +7656,11 @@
         },
         {
           "match": "pricing",
-          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"s"
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
         },
         {
           "match": "pricing",
-          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"treatment\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"treatment\"},\"feature_e"
         },
         {
           "match": "pricing",
@@ -7773,8 +8006,17 @@
       "name": "Cloud - Ollama",
       "url": "https://docs.ollama.com/cloud",
       "status": "ok",
-      "hits": 0,
-      "findings": []
+      "hits": 2,
+      "findings": [
+        {
+          "match": "pricing",
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
+        },
+        {
+          "match": "pricing",
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
+        }
+      ]
     },
     {
       "id": "docs-mainendevelopm",
@@ -7909,7 +8151,7 @@
         },
         {
           "match": "pricing",
-          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"s"
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
         },
         {
           "match": "pricing",
@@ -7958,7 +8200,7 @@
         },
         {
           "match": "pricing",
-          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"s"
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
         },
         {
           "match": "pricing",
@@ -8015,11 +8257,11 @@
         },
         {
           "match": "pricing",
-          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"s"
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
         },
         {
           "match": "pricing",
-          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"treatment\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"treatment\"},\"feature_e"
         }
       ]
     },
@@ -8048,11 +8290,11 @@
         },
         {
           "match": "pricing",
-          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"s"
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
         },
         {
           "match": "pricing",
-          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"treatment\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"treatment\"},\"feature_e"
         },
         {
           "match": "pricing",
@@ -8122,11 +8364,11 @@
         },
         {
           "match": "Pricing",
-          "context": "cement - launch post with demos and full benchmark figures   Models - compare available models and their capabilities   Pricing - token pricing for all models   Last updated: November 23, 2026"
+          "context": "cement - launch post with demos and full benchmark figures   Models - compare available models and their capabilities   Pricing - token pricing for all models   Last updated: November 30, 2026"
         },
         {
           "match": "pricing",
-          "context": "post with demos and full benchmark figures   Models - compare available models and their capabilities   Pricing - token pricing for all models   Last updated: November 23, 2026"
+          "context": "post with demos and full benchmark figures   Models - compare available models and their capabilities   Pricing - token pricing for all models   Last updated: November 30, 2026"
         }
       ]
     },
@@ -8376,8 +8618,38 @@
       "id": "hermes-agent-docspluginscli",
       "name": "cliproxyapi-provider · P",
       "url": "https://hermes-agent.nousresearch.com/docs/plugins/cliproxyapi-provider",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 308: Permanent Redirect"
+      "status": "ok",
+      "hits": 7,
+      "findings": [
+        {
+          "match": "$3.00/$50.00 ) and a prepaid balanc",
+          "context": "hare of the weekly credits each product used ( grokbuild 30%, api 6% ), pay as you go ( payg off , or spend/cap as payg $3.00/$50.00 ) and a prepaid balance ( prepaid $25.00 ) Antigravity POST https://daily-cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary with"
+        },
+        {
+          "match": "$25.00 ) Antigravity POST https://da",
+          "context": "grokbuild 30%, api 6% ), pay as you go ( payg off , or spend/cap as payg $3.00/$50.00 ) and a prepaid balance ( prepaid $25.00 ) Antigravity POST https://daily-cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary with the account&#x27;s project_id ; the daily-cloud"
+        },
+        {
+          "match": "free",
+          "context": "locked out of CPA .     /cpa quota: live usage   pre quota · live 21:40  codex · 4 accounts: 3 have room · 1 out (next free 22:10)  codex-bd…@… pro wk 31%  codex-cu…@… pro wk 40%  codex-ab…@… plus 5h 23% · wk 85% → Oct 29 OUT codex-xy…@… plus"
+        },
+        {
+          "match": "free",
+          "context": "ps , cowork ); extra usage when on, with spend/limit; credit pools ( $ left ); plan ( team , max20 , max5 , max , pro , free ) Codex GET https://chatgpt.com/backend-api/wham/usage windows by their own length ( 5h , wk , mo ), plan, credits when"
+        },
+        {
+          "match": "free",
+          "context": "ST https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist for the plan per model group, 5h and wk ; plan ( free , pro , ultra , ultra-lite ) Devin POST https://server.codeium.com/exa.seat_management_pb.SeatManagementService/GetUser"
+        },
+        {
+          "match": "free",
+          "context": "accounts that can take work come first: the ones with   room, the least used on top, then the OUT accounts, the next to free first,   then the accounts that failed or were not checked. \"Least used\" goes by the   fullest window of the account; a"
+        },
+        {
+          "match": "pricing",
+          "context": "gin cannot see or prevent that.   The plugin uses only the gateway&#x27;s client endpoints, never its admin,   channel, pricing or billing APIs.   Known limit: Hermes strips from agent subprocesses only the key names a   registered provider declar"
+        }
+      ]
     },
     {
       "id": "ibm-productswatson",
@@ -8569,11 +8841,11 @@
         },
         {
           "match": "$20/seat/month and assign 2 or mo",
-          "context": "and enterprise customers that allows admins to share Kiro credits across teams. Admins purchase credit pooling seats at $20/seat/month and assign 2 or more seats to a credit pool that is shared by the assigned seats. For each seat assigned to a pool, 500 credits are added"
+          "context": "s teams. It is the default and only pricing model for new enterprise customers. Admins purchase credit pooling seats at $20/seat/month and assign 2 or more seats to a credit pool that is shared by the assigned seats. For each seat assigned to a pool, 500 credits are added"
         },
         {
-          "match": "$0.04 per credit and those add-on c",
-          "context": "credits are prioritized for use by any seat holder assigned to that pool. The admin can add more credits to the pool at $0.04 per credit and those add-on credits have 12-month expiry.  What is the difference between included credits and add-on credits? What is the difference"
+          "match": "$0.04 per credit, and those add-on ",
+          "context": "credits are prioritized for use by any seat holder assigned to that pool. The admin can add more credits to the pool at $0.04 per credit, and those add-on credits have 12-month expiry.  What is the difference between included credits and add-on credits? What is the differenc"
         },
         {
           "match": "$20 per seat per month fee is an ",
@@ -8670,7 +8942,7 @@
         },
         {
           "match": "Pricing",
-          "context": "n fine-tuning Direct preference optimization Best practices Assistants API Migration guide Model catalog Choose a model Pricing Model selection Text and code Text generation Code generation Structured output Prompting Overview Prompt engineering C"
+          "context": "uning Direct preference optimization Best practices Graders Assistants API Migration guide Model catalog Choose a model Pricing Model selection Text and code Text generation Code generation Structured output Prompting Overview Prompt engineering C"
         },
         {
           "match": "Pricing",
@@ -8723,15 +8995,11 @@
       "name": "阶跃星辰 Step Plan",
       "url": "https://platform.stepfun.com",
       "status": "ok",
-      "hits": 4,
+      "hits": 3,
       "findings": [
         {
           "match": "Plan",
-          "context": "阶跃星辰开放平台 全新旗舰模型现已上线 开放平台 模型 文档 开发者资源 Step Plan Step Code AI Studio 阶跃星辰官网 登录 EN Step 5 Preview 面向真实任务的新一代旗舰基模 了解 Step 5 Preview Step Plan 覆盖旗舰模型的订阅制服务 立即体验 StepAudio"
-        },
-        {
-          "match": "Plan",
-          "context": "模型现已上线 开放平台 模型 文档 开发者资源 Step Plan Step Code AI Studio 阶跃星辰官网 登录 EN Step 5 Preview 面向真实任务的新一代旗舰基模 了解 Step 5 Preview Step Plan 覆盖旗舰模型的订阅制服务 立即体验 StepAudio 3 Realtime 为自然交谈而生的语音模型 了解 StepAudio 3 Realtime 语言、语音、图像模型 同一套 API 接入 模型即服务，从前沿模型到语音图像，一套密钥"
+          "context": "阶跃星辰开放平台 全新旗舰模型现已上线 开放平台 模型 文档 开发者资源 Step Plan Step Code AI Studio 阶跃星辰官网 登录 EN Step 5 让前沿智能成为日常生产力 了解 Step 5 Step Plan 覆盖旗舰模型的订阅制服务 立即体验 StepAudio 3 Realtime 为自然交谈而生"
         },
         {
           "match": "Plan",
@@ -8956,11 +9224,11 @@
         },
         {
           "match": "API credits",
-          "context": "ions Learn eligibility, activation, monthly grants, API usage, billing, and subscription changes for the ChatGPT-linked API credits benefit. Updated: 4 hours ago Learn how to claim and use API credits included with eligible ChatGPT Pro and Business su"
+          "context": "ions Learn eligibility, activation, monthly grants, API usage, billing, and subscription changes for the ChatGPT-linked API credits benefit. Updated: 18 hours ago Learn how to claim and use API credits included with eligible ChatGPT Pro and Business s"
         },
         {
           "match": "API credits",
-          "context": "g, and subscription changes for the ChatGPT-linked API credits benefit. Updated: 4 hours ago Learn how to claim and use API credits included with eligible ChatGPT Pro and Business subscriptions. Overview Eligible paid ChatGPT Pro and ChatGPT Business"
+          "context": ", and subscription changes for the ChatGPT-linked API credits benefit. Updated: 18 hours ago Learn how to claim and use API credits included with eligible ChatGPT Pro and Business subscriptions. Overview Eligible paid ChatGPT Pro and ChatGPT Business"
         },
         {
           "match": "API credits",
@@ -9020,130 +9288,8 @@
       "id": "autoclaw-blog",
       "name": "AutoClaw 官方博客福利公告",
       "url": "https://autoclaw.z.ai/blog/news",
-      "status": "ok",
-      "hits": 30,
-      "findings": [
-        {
-          "match": "Token",
-          "context": ", with a reusable prompt for future reporting periods. AutoClaw Team Nov 26 2026 News Follow AutoClaw on X and Earn 10M Tokens！ Follow @AutoClawAIer on X, share your AutoClaw experience, and submit the form to earn 10M Tokens (1,000 Credits). On"
-        },
-        {
-          "match": "Token",
-          "context": "aw on X and Earn 10M Tokens！ Follow @AutoClawAIer on X, share your AutoClaw experience, and submit the form to earn 10M Tokens (1,000 Credits). One reward per person, valid for 7 days after receipt. AutoClaw Team Nov 26 2026 News From Lawyer's C"
-        },
-        {
-          "match": "Token",
-          "context": "is included, along with the one comment it took too far. AutoClaw Team Nov 24 2026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoClaw Team Nov 20 2026 News Every C"
-        },
-        {
-          "match": "Token",
-          "context": "026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoClaw Team Nov 20 2026 News Every Citation, Traceable: How AutoClaw Legal Researches Case Law AI-generated citatio"
-        },
-        {
-          "match": "Token",
-          "context": "f around client questions, keep human review, and run a 30-day pilot. AutoClaw Team Nov 17 2026 News Weekly Perk : 100M Tokens for You! From November 16 to November 22 , log in to AutoClaw and get 100 million Tokens. AutoClaw Team Nov 13 2026 Ne"
-        },
-        {
-          "match": "Token",
-          "context": "7 2026 News Weekly Perk : 100M Tokens for You! From November 16 to November 22 , log in to AutoClaw and get 100 million Tokens. AutoClaw Team Nov 13 2026 News AI Rewrites Your Research Note Summary: How to Keep the Numbers Intact This article ma"
-        },
-        {
-          "match": "Token",
-          "context": "ating first, rewrite only the rest, then check differences only. AutoClaw Team Nov 12 2026 News Weekly Perk: Claim 100M Tokens ! Log in to AutoClaw from November 9 to November 15 to claim 100M Tokens. AutoClaw Team Nov 6 2026 News AI in Finance"
-        },
-        {
-          "match": "Token",
-          "context": "Team Nov 12 2026 News Weekly Perk: Claim 100M Tokens ! Log in to AutoClaw from November 9 to November 15 to claim 100M Tokens. AutoClaw Team Nov 6 2026 News AI in Finance Pilot to Daily Use: 3 Deciding Conditions Financial AI often works once b"
-        },
-        {
-          "match": "Token",
-          "context": "t a smarter model but making all three hold at once. AutoClaw Team Nov 13 2026 News Halloween Surprise: Claim Up to 80M Tokens! From October 31 to November 8 , log in to AutoClaw and get 40 million Tokens ! AutoClaw Team Nov 3 2026 News Weekly P"
-        },
-        {
-          "match": "Token",
-          "context": "News Halloween Surprise: Claim Up to 80M Tokens! From October 31 to November 8 , log in to AutoClaw and get 40 million Tokens ! AutoClaw Team Nov 3 2026 News Weekly Perk : 40M Tokens Login to claim From October 26 to November 1 , log in to Auto"
-        },
-        {
-          "match": "Token",
-          "context": "tober 31 to November 8 , log in to AutoClaw and get 40 million Tokens ! AutoClaw Team Nov 3 2026 News Weekly Perk : 40M Tokens Login to claim From October 26 to November 1 , log in to AutoClaw and get 40 million Tokens. AutoClaw Team Nov 19 2026"
-        },
-        {
-          "match": "Token",
-          "context": "2026 News Weekly Perk : 40M Tokens Login to claim From October 26 to November 1 , log in to AutoClaw and get 40 million Tokens. AutoClaw Team Nov 19 2026 News Get 85M Tokens: Daily Login Event Get 85M Tokens, just by logging in! AutoClaw Team Oc"
-        },
-        {
-          "match": "Token",
-          "context": "im From October 26 to November 1 , log in to AutoClaw and get 40 million Tokens. AutoClaw Team Nov 19 2026 News Get 85M Tokens: Daily Login Event Get 85M Tokens, just by logging in! AutoClaw Team Oct 19 2026 News AutoClaw Weekly Perks: 132M Toke"
-        },
-        {
-          "match": "Token",
-          "context": "log in to AutoClaw and get 40 million Tokens. AutoClaw Team Nov 19 2026 News Get 85M Tokens: Daily Login Event Get 85M Tokens, just by logging in! AutoClaw Team Oct 19 2026 News AutoClaw Weekly Perks: 132M Tokens, Plus Member Rewards From Octob"
-        },
-        {
-          "match": "Token",
-          "context": "okens: Daily Login Event Get 85M Tokens, just by logging in! AutoClaw Team Oct 19 2026 News AutoClaw Weekly Perks: 132M Tokens, Plus Member Rewards From October 12 to 16, log in to AutoClaw to claim up to 132 Million GLM-5.3-Flash Tokens. Paid m"
-        },
-        {
-          "match": "Token",
-          "context": "ks: 132M Tokens, Plus Member Rewards From October 12 to 16, log in to AutoClaw to claim up to 132 Million GLM-5.3-Flash Tokens. Paid members can also unlock an additional daily reward based on their active membership tier. All times below are UT"
-        },
-        {
-          "match": "Token",
-          "context": "reward based on their active membership tier. All times below are UTC+8. AutoClaw Team Oct 10 2026 News Get 100M+ Free Tokens: Daily Login Event Get 100M+ Free Tokens, just by logging in! AutoClaw Team Oct 16 2026 View More Experience AutoClaw"
-        },
-        {
-          "match": "Token",
-          "context": "tier. All times below are UTC+8. AutoClaw Team Oct 10 2026 News Get 100M+ Free Tokens: Daily Login Event Get 100M+ Free Tokens, just by logging in! AutoClaw Team Oct 16 2026 View More Experience AutoClaw Download AutoClaw View all downloads Gett"
-        },
-        {
-          "match": "claim",
-          "context": "se matrix is included, along with the one comment it took too far. AutoClaw Team Nov 24 2026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoClaw Team Nov 20 2026 Ne"
-        },
-        {
-          "match": "Claim",
-          "context": "value and rating first, rewrite only the rest, then check differences only. AutoClaw Team Nov 12 2026 News Weekly Perk: Claim 100M Tokens ! Log in to AutoClaw from November 9 to November 15 to claim 100M Tokens. AutoClaw Team Nov 6 2026 News AI"
-        },
-        {
-          "match": "claim",
-          "context": "y. AutoClaw Team Nov 12 2026 News Weekly Perk: Claim 100M Tokens ! Log in to AutoClaw from November 9 to November 15 to claim 100M Tokens. AutoClaw Team Nov 6 2026 News AI in Finance Pilot to Daily Use: 3 Deciding Conditions Financial AI often w"
-        },
-        {
-          "match": "Claim",
-          "context": "ee. The fix isn't a smarter model but making all three hold at once. AutoClaw Team Nov 13 2026 News Halloween Surprise: Claim Up to 80M Tokens! From October 31 to November 8 , log in to AutoClaw and get 40 million Tokens ! AutoClaw Team Nov 3 20"
-        },
-        {
-          "match": "claim",
-          "context": "mber 8 , log in to AutoClaw and get 40 million Tokens ! AutoClaw Team Nov 3 2026 News Weekly Perk : 40M Tokens Login to claim From October 26 to November 1 , log in to AutoClaw and get 40 million Tokens. AutoClaw Team Nov 19 2026 News Get 85M To"
-        },
-        {
-          "match": "claim",
-          "context": "m Oct 19 2026 News AutoClaw Weekly Perks: 132M Tokens, Plus Member Rewards From October 12 to 16, log in to AutoClaw to claim up to 132 Million GLM-5.3-Flash Tokens. Paid members can also unlock an additional daily reward based on their active m"
-        },
-        {
-          "match": "Weekly",
-          "context": "stant. The real response matrix is included, along with the one comment it took too far. AutoClaw Team Nov 24 2026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoCla"
-        },
-        {
-          "match": "Weekly",
-          "context": "ct fact sheet, brief around client questions, keep human review, and run a 30-day pilot. AutoClaw Team Nov 17 2026 News Weekly Perk : 100M Tokens for You! From November 16 to November 22 , log in to AutoClaw and get 100 million Tokens. AutoClaw T"
-        },
-        {
-          "match": "Weekly",
-          "context": "ction, prior value and rating first, rewrite only the rest, then check differences only. AutoClaw Team Nov 12 2026 News Weekly Perk: Claim 100M Tokens ! Log in to AutoClaw from November 9 to November 15 to claim 100M Tokens. AutoClaw Team Nov 6 2"
-        },
-        {
-          "match": "Weekly",
-          "context": "0M Tokens! From October 31 to November 8 , log in to AutoClaw and get 40 million Tokens ! AutoClaw Team Nov 3 2026 News Weekly Perk : 40M Tokens Login to claim From October 26 to November 1 , log in to AutoClaw and get 40 million Tokens. AutoClaw"
-        },
-        {
-          "match": "Weekly",
-          "context": "2026 News Get 85M Tokens: Daily Login Event Get 85M Tokens, just by logging in! AutoClaw Team Oct 19 2026 News AutoClaw Weekly Perks: 132M Tokens, Plus Member Rewards From October 12 to 16, log in to AutoClaw to claim up to 132 Million GLM-5.3-Fl"
-        },
-        {
-          "match": "Perk",
-          "context": "The real response matrix is included, along with the one comment it took too far. AutoClaw Team Nov 24 2026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoClaw Tea"
-        }
-      ]
+      "status": "error",
+      "error": "TimeoutError: The read operation timed out"
     },
     {
       "id": "nvidia-nim",
@@ -10486,259 +10632,15 @@
       "id": "autoclaw-invite-guide",
       "name": "AutoClaw 官方邀请码指南",
       "url": "https://autoclaw.zhipuai.cn/blog/news/autoclaw-invite-code-guide",
-      "status": "ok",
-      "hits": 30,
-      "findings": [
-        {
-          "match": "免费Token",
-          "context": "law邀请码怎么查？官方获取渠道与完整使用指南 资讯 作者：AutoClaw Team 2026年10月21日 本文介绍autoclaw邀请码的查询与获取渠道：AutoClaw已全面公测，注册不再强制要求邀请码，但填写邀请码仍可获得更高初始免费Token与专业版体验时长；官方公众号、开发者社群、合作机构专属码与限时邀请活动是四大正规渠道，需警惕第三方付费邀请码骗局，并梳理无邀请码下的免费使用策略与注册流程。 AutoClaw（澳龙）目前已经全面进入公测阶段，注册使用不再强制要求邀请码。如果"
-        },
-        {
-          "match": "免费算力额度",
-          "context": "长；官方公众号、开发者社群、合作机构专属码与限时邀请活动是四大正规渠道，需警惕第三方付费邀请码骗局，并梳理无邀请码下的免费使用策略与注册流程。 AutoClaw（澳龙）目前已经全面进入公测阶段，注册使用不再强制要求邀请码。如果希望获得额外的免费算力额度或参与特定活动奖励，仍可通过邀请码完成账号激活。邀请码的官方获取渠道包括智谱AI官方公众号、开发者社群、合作机构专属活动以及限时运营活动等几类途径。 AutoClaw是什么 AutoClaw是智谱推出的本地化桌面AI Agent应用，中文名"
-        },
-        {
-          "match": "免费算力额度",
-          "context": "客户端并注册账号，无需邀请码即可使用全部核心功能。 这里有一个容易产生误解的细节值得厘清：邀请码的“必要性”和“价值性”是两个独立维度。当前阶段，邀请码不再是使用门槛，但它的附加价值依然存在。具体而言，通过邀请码注册的用户通常可以获得额外的免费算力额度、延长专业版体验时长，或者解锁特定的活动奖励。对于深度使用者来说，这些附加额度在实际工作中意味着更充裕的Token配额和更少的中断，因此仍然值得关注。 如何查找与获取官方邀请码 官方公众号是最稳定的获取渠道。 智谱AI官方微信公众号会定期在"
-        },
-        {
-          "match": "免费使用方式 即便没有邀请码，AutoClaw的免费额度",
-          "context": "付费邀请码大多来自已经过期或已被使用的无效码，部分甚至是完全虚构的。官方从未授权任何第三方渠道售卖邀请码，通过非官方渠道购买不仅存在经济损失风险，还可能因异常激活路径触发平台风控策略。获取邀请码的唯一安全途径始终是官方渠道。 不依赖邀请码的免费使用方式 即便没有邀请码，AutoClaw的免费额度对于个人用户体验和轻度使用来说已经足够，新用户注册即赠送一定量的免费Token。 在使用策略上，可以将日常的高频轻量任务（如文案润色、信息查询、简单格式转换）分配给免费模型处理，将复杂的多步骤任务（如完整报告撰写、代码开发、批量数据处理）集"
-        },
-        {
-          "match": "免费Token",
-          "context": "购买不仅存在经济损失风险，还可能因异常激活路径触发平台风控策略。获取邀请码的唯一安全途径始终是官方渠道。 不依赖邀请码的免费使用方式 即便没有邀请码，AutoClaw的免费额度对于个人用户体验和轻度使用来说已经足够，新用户注册即赠送一定量的免费Token。 在使用策略上，可以将日常的高频轻量任务（如文案润色、信息查询、简单格式转换）分配给免费模型处理，将复杂的多步骤任务（如完整报告撰写、代码开发、批量数据处理）集中在需要消耗额度的场景使用，这样能够最大化免费资源的利用效率。 此外，Auto"
-        },
-        {
-          "match": "免费Token额度",
-          "context": "型处理，将复杂的多步骤任务（如完整报告撰写、代码开发、批量数据处理）集中在需要消耗额度的场景使用，这样能够最大化免费资源的利用效率。 此外，AutoClaw会不定期推出积分加油站等运营活动。以近期活动为例，特定日期登录客户端即可直接领取当日免费Token额度，当天有效、随领随用。这类活动通常会在客户端首页以弹窗形式提醒，登录时稍加留意即可。 注册与使用流程简述 整体流程可以概括为三步：下载客户端、注册账号、开始使用。访问AutoClaw官网下载对应操作系统版本的安装包，macOS和Window"
-        },
-        {
-          "match": "免费Token",
-          "context": "集成配置和企业级协作场景。AutoClaw的集群模式支持多个Agent独立工作空间与记忆隔离，适合处理需要分角色、分阶段的复杂项目。 常见疑问 邀请码填了之后有什么具体的额度变化？ 通过邀请码注册的用户通常会获得比普通注册用户更高额度的初始免费Token，以及可能的专业版体验时长延长。具体数值视当期活动规则而定，以注册时系统提示为准。 公测阶段会不会重新回到邀请制？ 从当前产品迭代节奏和服务扩容趋势来看，保持公测开放注册是现阶段的主基调。即便未来出现限量内测的功能模块，也大概率是针对特定高"
-        },
-        {
-          "match": "免费额度用完之后怎么办？ 用完当日免费额度后，可以选择等待次日额度",
-          "context": "S和Windows版本的功能有差异吗？ 两个平台的核心功能保持一致，包括50+预置Skills、浏览器自动化、飞书集成等均全量支持。差异主要体现在系统级交互层面，例如文件系统路径处理方式不同，但这属于操作系统本身的差异而非产品的功能裁剪。 免费额度用完之后怎么办？ 用完当日免费额度后，可以选择等待次日额度刷新，或者通过参与运营活动获取额外积分，也可以根据实际需求升级至付费套餐以获得更高的使用上限。付费套餐的具体方案可在客户端内的订阅页面查看。 相关文章 关注AutoClaw官方小红书，分享使用体验领1,000积分 关注 AutoClaw 官"
-        },
-        {
-          "match": "新用户注册，双方均可获得积分或Token奖励",
-          "context": "逐步展开。对于所在行业有相关合作资源的用户来说，关注行业合作伙伴的官方公告是获取这类专属邀请码的有效途径。 限时运营活动是邀请码集中发放的窗口。 AutoClaw会不定期推出邀请好友活动，活动期间，现有用户通过分享自己的邀请链接和邀请码邀请新用户注册，双方均可获得积分或Token奖励。这类活动的邀请码本质上是双向受益的机制——新用户通过邀请码注册获得初始额度加成，老用户则获得推荐奖励。活动信息通常在产品客户端首页、官方公众号和社群中同步发布。 需要特别提醒的是，网络上存在第三方平台出售AutoClaw邀请码的现象。这些"
-        },
-        {
-          "match": "新用户通过邀请码注册获得初始额度加成，老用户则获得推荐奖励",
-          "context": "邀请码的有效途径。 限时运营活动是邀请码集中发放的窗口。 AutoClaw会不定期推出邀请好友活动，活动期间，现有用户通过分享自己的邀请链接和邀请码邀请新用户注册，双方均可获得积分或Token奖励。这类活动的邀请码本质上是双向受益的机制——新用户通过邀请码注册获得初始额度加成，老用户则获得推荐奖励。活动信息通常在产品客户端首页、官方公众号和社群中同步发布。 需要特别提醒的是，网络上存在第三方平台出售AutoClaw邀请码的现象。这些付费邀请码大多来自已经过期或已被使用的无效码，部分甚至是完全虚构的。官方从未授权任何第三方渠道售卖邀请"
-        },
-        {
-          "match": "新用户注册即赠送一定量的免费Token",
-          "context": "卖邀请码，通过非官方渠道购买不仅存在经济损失风险，还可能因异常激活路径触发平台风控策略。获取邀请码的唯一安全途径始终是官方渠道。 不依赖邀请码的免费使用方式 即便没有邀请码，AutoClaw的免费额度对于个人用户体验和轻度使用来说已经足够，新用户注册即赠送一定量的免费Token。 在使用策略上，可以将日常的高频轻量任务（如文案润色、信息查询、简单格式转换）分配给免费模型处理，将复杂的多步骤任务（如完整报告撰写、代码开发、批量数据处理）集中在需要消耗额度的场景使用，这样能够最大化免费资源的利用效率。 此外，Auto"
-        },
-        {
-          "match": "邀请码",
-          "context": "autoclaw邀请码怎么查？官方获取渠道与完整使用指南 - 智谱AutoClaw博客       跳到主要内容 AutoClaw 简体中文 简体中文 English 首页 博客 更新日志 社群 飞书 企业微信 团队版 文档中心 模型介绍 下载 返回博客 aut"
-        },
-        {
-          "match": "邀请码",
-          "context": "方获取渠道与完整使用指南 - 智谱AutoClaw博客       跳到主要内容 AutoClaw 简体中文 简体中文 English 首页 博客 更新日志 社群 飞书 企业微信 团队版 文档中心 模型介绍 下载 返回博客 autoclaw邀请码怎么查？官方获取渠道与完整使用指南 资讯 作者：AutoClaw Team 2026年10月21日 本文介绍autoclaw邀请码的查询与获取渠道：AutoClaw已全面公测，注册不再强制要求邀请码，但填写邀请码仍可获得更高初始免费Toke"
-        },
-        {
-          "match": "邀请码",
-          "context": "sh 首页 博客 更新日志 社群 飞书 企业微信 团队版 文档中心 模型介绍 下载 返回博客 autoclaw邀请码怎么查？官方获取渠道与完整使用指南 资讯 作者：AutoClaw Team 2026年10月21日 本文介绍autoclaw邀请码的查询与获取渠道：AutoClaw已全面公测，注册不再强制要求邀请码，但填写邀请码仍可获得更高初始免费Token与专业版体验时长；官方公众号、开发者社群、合作机构专属码与限时邀请活动是四大正规渠道，需警惕第三方付费邀请码骗局，并梳理无邀请码"
-        },
-        {
-          "match": "邀请码",
-          "context": "模型介绍 下载 返回博客 autoclaw邀请码怎么查？官方获取渠道与完整使用指南 资讯 作者：AutoClaw Team 2026年10月21日 本文介绍autoclaw邀请码的查询与获取渠道：AutoClaw已全面公测，注册不再强制要求邀请码，但填写邀请码仍可获得更高初始免费Token与专业版体验时长；官方公众号、开发者社群、合作机构专属码与限时邀请活动是四大正规渠道，需警惕第三方付费邀请码骗局，并梳理无邀请码下的免费使用策略与注册流程。 AutoClaw（澳龙）目前已经全面进"
-        },
-        {
-          "match": "邀请码",
-          "context": "返回博客 autoclaw邀请码怎么查？官方获取渠道与完整使用指南 资讯 作者：AutoClaw Team 2026年10月21日 本文介绍autoclaw邀请码的查询与获取渠道：AutoClaw已全面公测，注册不再强制要求邀请码，但填写邀请码仍可获得更高初始免费Token与专业版体验时长；官方公众号、开发者社群、合作机构专属码与限时邀请活动是四大正规渠道，需警惕第三方付费邀请码骗局，并梳理无邀请码下的免费使用策略与注册流程。 AutoClaw（澳龙）目前已经全面进入公测阶段，注"
-        },
-        {
-          "match": "邀请码",
-          "context": "介绍autoclaw邀请码的查询与获取渠道：AutoClaw已全面公测，注册不再强制要求邀请码，但填写邀请码仍可获得更高初始免费Token与专业版体验时长；官方公众号、开发者社群、合作机构专属码与限时邀请活动是四大正规渠道，需警惕第三方付费邀请码骗局，并梳理无邀请码下的免费使用策略与注册流程。 AutoClaw（澳龙）目前已经全面进入公测阶段，注册使用不再强制要求邀请码。如果希望获得额外的免费算力额度或参与特定活动奖励，仍可通过邀请码完成账号激活。邀请码的官方获取渠道包括智谱AI官"
-        },
-        {
-          "match": "邀请码",
-          "context": "邀请码的查询与获取渠道：AutoClaw已全面公测，注册不再强制要求邀请码，但填写邀请码仍可获得更高初始免费Token与专业版体验时长；官方公众号、开发者社群、合作机构专属码与限时邀请活动是四大正规渠道，需警惕第三方付费邀请码骗局，并梳理无邀请码下的免费使用策略与注册流程。 AutoClaw（澳龙）目前已经全面进入公测阶段，注册使用不再强制要求邀请码。如果希望获得额外的免费算力额度或参与特定活动奖励，仍可通过邀请码完成账号激活。邀请码的官方获取渠道包括智谱AI官方公众号、开发者社群"
-        },
-        {
-          "match": "邀请码",
-          "context": "费Token与专业版体验时长；官方公众号、开发者社群、合作机构专属码与限时邀请活动是四大正规渠道，需警惕第三方付费邀请码骗局，并梳理无邀请码下的免费使用策略与注册流程。 AutoClaw（澳龙）目前已经全面进入公测阶段，注册使用不再强制要求邀请码。如果希望获得额外的免费算力额度或参与特定活动奖励，仍可通过邀请码完成账号激活。邀请码的官方获取渠道包括智谱AI官方公众号、开发者社群、合作机构专属活动以及限时运营活动等几类途径。 AutoClaw是什么 AutoClaw是智谱推出的本地化"
-        },
-        {
-          "match": "邀请码",
-          "context": "码与限时邀请活动是四大正规渠道，需警惕第三方付费邀请码骗局，并梳理无邀请码下的免费使用策略与注册流程。 AutoClaw（澳龙）目前已经全面进入公测阶段，注册使用不再强制要求邀请码。如果希望获得额外的免费算力额度或参与特定活动奖励，仍可通过邀请码完成账号激活。邀请码的官方获取渠道包括智谱AI官方公众号、开发者社群、合作机构专属活动以及限时运营活动等几类途径。 AutoClaw是什么 AutoClaw是智谱推出的本地化桌面AI Agent应用，中文名“澳龙”，定位为国内首个真·一键安"
-        },
-        {
-          "match": "邀请码",
-          "context": "大正规渠道，需警惕第三方付费邀请码骗局，并梳理无邀请码下的免费使用策略与注册流程。 AutoClaw（澳龙）目前已经全面进入公测阶段，注册使用不再强制要求邀请码。如果希望获得额外的免费算力额度或参与特定活动奖励，仍可通过邀请码完成账号激活。邀请码的官方获取渠道包括智谱AI官方公众号、开发者社群、合作机构专属活动以及限时运营活动等几类途径。 AutoClaw是什么 AutoClaw是智谱推出的本地化桌面AI Agent应用，中文名“澳龙”，定位为国内首个真·一键安装的本地版智能工作助"
-        },
-        {
-          "match": "邀请码",
-          "context": "置了GLM系列模型，并预装了专为Agent场景深度优化的Pony-Alpha-2（内测代号）模型，在工具调用稳定性、任务推进能力和响应速度方面均有针对性提升。同时产品保持开放接入能力，支持通过Coding Plan或API接入其他大模型。 邀请码机制的前世今生 AutoClaw在上线初期采用邀请制，彼时邀请码是进入产品的必要凭证。随着产品迭代成熟和服务能力扩容，目前已经转为公测阶段——任何人都可以直接访问官网下载客户端并注册账号，无需邀请码即可使用全部核心功能。 这里有一个容易产生"
-        },
-        {
-          "match": "邀请码",
-          "context": "-Alpha-2（内测代号）模型，在工具调用稳定性、任务推进能力和响应速度方面均有针对性提升。同时产品保持开放接入能力，支持通过Coding Plan或API接入其他大模型。 邀请码机制的前世今生 AutoClaw在上线初期采用邀请制，彼时邀请码是进入产品的必要凭证。随着产品迭代成熟和服务能力扩容，目前已经转为公测阶段——任何人都可以直接访问官网下载客户端并注册账号，无需邀请码即可使用全部核心功能。 这里有一个容易产生误解的细节值得厘清：邀请码的“必要性”和“价值性”是两个独立维度"
-        },
-        {
-          "match": "邀请码",
-          "context": "ing Plan或API接入其他大模型。 邀请码机制的前世今生 AutoClaw在上线初期采用邀请制，彼时邀请码是进入产品的必要凭证。随着产品迭代成熟和服务能力扩容，目前已经转为公测阶段——任何人都可以直接访问官网下载客户端并注册账号，无需邀请码即可使用全部核心功能。 这里有一个容易产生误解的细节值得厘清：邀请码的“必要性”和“价值性”是两个独立维度。当前阶段，邀请码不再是使用门槛，但它的附加价值依然存在。具体而言，通过邀请码注册的用户通常可以获得额外的免费算力额度、延长专业版体验"
-        },
-        {
-          "match": "邀请码",
-          "context": "toClaw在上线初期采用邀请制，彼时邀请码是进入产品的必要凭证。随着产品迭代成熟和服务能力扩容，目前已经转为公测阶段——任何人都可以直接访问官网下载客户端并注册账号，无需邀请码即可使用全部核心功能。 这里有一个容易产生误解的细节值得厘清：邀请码的“必要性”和“价值性”是两个独立维度。当前阶段，邀请码不再是使用门槛，但它的附加价值依然存在。具体而言，通过邀请码注册的用户通常可以获得额外的免费算力额度、延长专业版体验时长，或者解锁特定的活动奖励。对于深度使用者来说，这些附加额度在实际"
-        },
-        {
-          "match": "邀请码",
-          "context": "必要凭证。随着产品迭代成熟和服务能力扩容，目前已经转为公测阶段——任何人都可以直接访问官网下载客户端并注册账号，无需邀请码即可使用全部核心功能。 这里有一个容易产生误解的细节值得厘清：邀请码的“必要性”和“价值性”是两个独立维度。当前阶段，邀请码不再是使用门槛，但它的附加价值依然存在。具体而言，通过邀请码注册的用户通常可以获得额外的免费算力额度、延长专业版体验时长，或者解锁特定的活动奖励。对于深度使用者来说，这些附加额度在实际工作中意味着更充裕的Token配额和更少的中断，因此仍然"
-        },
-        {
-          "match": "邀请码",
-          "context": "段——任何人都可以直接访问官网下载客户端并注册账号，无需邀请码即可使用全部核心功能。 这里有一个容易产生误解的细节值得厘清：邀请码的“必要性”和“价值性”是两个独立维度。当前阶段，邀请码不再是使用门槛，但它的附加价值依然存在。具体而言，通过邀请码注册的用户通常可以获得额外的免费算力额度、延长专业版体验时长，或者解锁特定的活动奖励。对于深度使用者来说，这些附加额度在实际工作中意味着更充裕的Token配额和更少的中断，因此仍然值得关注。 如何查找与获取官方邀请码 官方公众号是最稳定的获"
-        },
-        {
-          "match": "邀请码",
-          "context": "依然存在。具体而言，通过邀请码注册的用户通常可以获得额外的免费算力额度、延长专业版体验时长，或者解锁特定的活动奖励。对于深度使用者来说，这些附加额度在实际工作中意味着更充裕的Token配额和更少的中断，因此仍然值得关注。 如何查找与获取官方邀请码 官方公众号是最稳定的获取渠道。 智谱AI官方微信公众号会定期在推文、评论区互动和新功能发布公告中放出公开邀请码。关注公众号后，建议开启推送通知，这样在重大版本更新或活动期间能够第一时间收到邀请码发放信息。部分用户反馈，在公众号后台回复“A"
-        },
-        {
-          "match": "邀请码",
-          "context": "励。对于深度使用者来说，这些附加额度在实际工作中意味着更充裕的Token配额和更少的中断，因此仍然值得关注。 如何查找与获取官方邀请码 官方公众号是最稳定的获取渠道。 智谱AI官方微信公众号会定期在推文、评论区互动和新功能发布公告中放出公开邀请码。关注公众号后，建议开启推送通知，这样在重大版本更新或活动期间能够第一时间收到邀请码发放信息。部分用户反馈，在公众号后台回复“AutoClaw”或“开发者群”等关键词，可以获取入群二维码，进入官方开发者社群后，群内会有更频繁的邀请码发放。"
-        },
-        {
-          "match": "邀请码",
-          "context": "中断，因此仍然值得关注。 如何查找与获取官方邀请码 官方公众号是最稳定的获取渠道。 智谱AI官方微信公众号会定期在推文、评论区互动和新功能发布公告中放出公开邀请码。关注公众号后，建议开启推送通知，这样在重大版本更新或活动期间能够第一时间收到邀请码发放信息。部分用户反馈，在公众号后台回复“AutoClaw”或“开发者群”等关键词，可以获取入群二维码，进入官方开发者社群后，群内会有更频繁的邀请码发放。 开发者社群是信息密度最高的渠道。 智谱AI维护了多个官方开发者社群，这些社群不仅是技"
-        }
-      ]
+      "status": "error",
+      "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     {
       "id": "autoclaw-blog-all",
       "name": "AutoClaw 官方博客全分类",
       "url": "https://autoclaw.z.ai/blog",
-      "status": "ok",
-      "hits": 30,
-      "findings": [
-        {
-          "match": "Token",
-          "context": ", with a reusable prompt for future reporting periods. AutoClaw Team Nov 26 2026 News Follow AutoClaw on X and Earn 10M Tokens！ Follow @AutoClawAIer on X, share your AutoClaw experience, and submit the form to earn 10M Tokens (1,000 Credits). On"
-        },
-        {
-          "match": "Token",
-          "context": "aw on X and Earn 10M Tokens！ Follow @AutoClawAIer on X, share your AutoClaw experience, and submit the form to earn 10M Tokens (1,000 Credits). One reward per person, valid for 7 days after receipt. AutoClaw Team Nov 26 2026 Tutorial AI in Finan"
-        },
-        {
-          "match": "Token",
-          "context": "int-ready PNG and an editable SVG you can keep changing. AutoClaw Team Nov 22 2026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoClaw Team Nov 20 2026 News Every C"
-        },
-        {
-          "match": "Token",
-          "context": "026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoClaw Team Nov 20 2026 News Every Citation, Traceable: How AutoClaw Legal Researches Case Law AI-generated citatio"
-        },
-        {
-          "match": "Token",
-          "context": "d and didn't find, and links every case back to the official judgment. AutoClaw Team Nov 20 2026 News Weekly Perk : 40M Tokens Login to claim From October 26 to November 1 , log in to AutoClaw and get 40 million Tokens. AutoClaw Team Nov 19 2026"
-        },
-        {
-          "match": "Token",
-          "context": "2026 News Weekly Perk : 40M Tokens Login to claim From October 26 to November 1 , log in to AutoClaw and get 40 million Tokens. AutoClaw Team Nov 19 2026 Model GLM-5.3-Flash: More Intelligence with Less Compute GLM-5.3-Flash is our first nativel"
-        },
-        {
-          "match": "Token",
-          "context": "law, bringing specialized legal intelligence into your everyday work. AutoClaw Team Nov 13 2026 News Weekly Perk : 100M Tokens for You! From November 16 to November 22 , log in to AutoClaw and get 100 million Tokens. AutoClaw Team Nov 13 2026 Tu"
-        },
-        {
-          "match": "Token",
-          "context": "3 2026 News Weekly Perk : 100M Tokens for You! From November 16 to November 22 , log in to AutoClaw and get 100 million Tokens. AutoClaw Team Nov 13 2026 Tutorial How to Draft a Contract with AutoClaw: From Business Brief to Contract Package See"
-        },
-        {
-          "match": "Token",
-          "context": "ating first, rewrite only the rest, then check differences only. AutoClaw Team Nov 12 2026 News Weekly Perk: Claim 100M Tokens ! Log in to AutoClaw from November 9 to November 15 to claim 100M Tokens. AutoClaw Team Nov 6 2026 Product Multi-Agent"
-        },
-        {
-          "match": "Token",
-          "context": "Team Nov 12 2026 News Weekly Perk: Claim 100M Tokens ! Log in to AutoClaw from November 9 to November 15 to claim 100M Tokens. AutoClaw Team Nov 6 2026 Product Multi-Agent Research with AutoClaw: Plan, Divide, and Review Use AutoClaw Agent Clus"
-        },
-        {
-          "match": "claim",
-          "context": "with a print-ready PNG and an editable SVG you can keep changing. AutoClaw Team Nov 22 2026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoClaw Team Nov 20 2026 Ne"
-        },
-        {
-          "match": "claim",
-          "context": "d, and links every case back to the official judgment. AutoClaw Team Nov 20 2026 News Weekly Perk : 40M Tokens Login to claim From October 26 to November 1 , log in to AutoClaw and get 40 million Tokens. AutoClaw Team Nov 19 2026 Model GLM-5.3-F"
-        },
-        {
-          "match": "Claim",
-          "context": "value and rating first, rewrite only the rest, then check differences only. AutoClaw Team Nov 12 2026 News Weekly Perk: Claim 100M Tokens ! Log in to AutoClaw from November 9 to November 15 to claim 100M Tokens. AutoClaw Team Nov 6 2026 Product"
-        },
-        {
-          "match": "claim",
-          "context": "y. AutoClaw Team Nov 12 2026 News Weekly Perk: Claim 100M Tokens ! Log in to AutoClaw from November 9 to November 15 to claim 100M Tokens. AutoClaw Team Nov 6 2026 Product Multi-Agent Research with AutoClaw: Plan, Divide, and Review Use AutoClaw"
-        },
-        {
-          "match": "Perk",
-          "context": "ask. You end up with a print-ready PNG and an editable SVG you can keep changing. AutoClaw Team Nov 22 2026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoClaw Tea"
-        },
-        {
-          "match": "Perk",
-          "context": "what it did and didn't find, and links every case back to the official judgment. AutoClaw Team Nov 20 2026 News Weekly Perk : 40M Tokens Login to claim From October 26 to November 1 , log in to AutoClaw and get 40 million Tokens. AutoClaw Team"
-        },
-        {
-          "match": "Perk",
-          "context": "tly in AutoClaw, bringing specialized legal intelligence into your everyday work. AutoClaw Team Nov 13 2026 News Weekly Perk : 100M Tokens for You! From November 16 to November 22 , log in to AutoClaw and get 100 million Tokens. AutoClaw Team N"
-        },
-        {
-          "match": "Perk",
-          "context": "prior value and rating first, rewrite only the rest, then check differences only. AutoClaw Team Nov 12 2026 News Weekly Perk: Claim 100M Tokens ! Log in to AutoClaw from November 9 to November 15 to claim 100M Tokens. AutoClaw Team Nov 6 2026 P"
-        },
-        {
-          "match": "Product",
-          "context": "AutoClaw Blog | Product Updates, Tutorials & News       Skip to content AutoClaw Home Blog Changelog Docs Models 中文 Blog Product updates, tutor"
-        },
-        {
-          "match": "Product",
-          "context": "utoClaw Blog | Product Updates, Tutorials & News       Skip to content AutoClaw Home Blog Changelog Docs Models 中文 Blog Product updates, tutorials and industry insights to help you use AutoClaw better Model Meet GLM-5.4 in AutoClaw. GLM-5.4, the l"
-        },
-        {
-          "match": "Product",
-          "context": "integrated into AutoClaw and supports use via the GLM Coding Plan, with 1.5x quota. AutoClaw Team Nov 23 2026 All Model Product Tutorial News No matching articles News How to Use AutoClaw to Build a Project Plan and Track Progress A step-by-step g"
-        },
-        {
-          "match": "Product",
-          "context": "fter view of every change. AutoClaw Team Nov 27 2026 News How to Use AutoClaw to Consolidate Customer Feedback and Find Product Priorities A practical guide to merging survey results, support tickets and interview notes with AutoClaw: group feedba"
-        },
-        {
-          "match": "product",
-          "context": "aries. This guide shows how to run the whole process in AutoClaw: upload your sales files, check data quality, find the products driving change, and produce an Excel analysis workbook and a Word executive brief, with a reusable prompt for future r"
-        },
-        {
-          "match": "product",
-          "context": "Tutorial How to Prototype a SaaS Admin Dashboard with AI: From Spec to Clickable HTML Before a support tool gets built, product, design and engineering need something they can all click through. In this walkthrough we use Design Expert in AutoClaw"
-        },
-        {
-          "match": "product",
-          "context": "rated Content Accurate How wealth management marketing teams can use AI to write faster without factual errors: build a product fact sheet, brief around client questions, keep human review, and run a 30-day pilot. AutoClaw Team Nov 17 2026 Product"
-        },
-        {
-          "match": "Product",
-          "context": "product fact sheet, brief around client questions, keep human review, and run a 30-day pilot. AutoClaw Team Nov 17 2026 Product How to Schedule AI Tasks with AutoClaw Schedule AI tasks in AutoClaw through conversation. Set one-time reminders or re"
-        },
-        {
-          "match": "Product",
-          "context": "k: Claim 100M Tokens ! Log in to AutoClaw from November 9 to November 15 to claim 100M Tokens. AutoClaw Team Nov 6 2026 Product Multi-Agent Research with AutoClaw: Plan, Divide, and Review Use AutoClaw Agent Cluster to plan complex research, divid"
-        },
-        {
-          "match": "tutorial",
-          "context": "oduct Updates, Tutorials & News       Skip to content AutoClaw Home Blog Changelog Docs Models 中文 Blog Product updates, tutorials and industry insights to help you use AutoClaw better Model Meet GLM-5.4 in AutoClaw. GLM-5.4, the latest flagship mod"
-        },
-        {
-          "match": "Tutorial",
-          "context": "ed into AutoClaw and supports use via the GLM Coding Plan, with 1.5x quota. AutoClaw Team Nov 23 2026 All Model Product Tutorial News No matching articles News How to Use AutoClaw to Build a Project Plan and Track Progress A step-by-step guide to t"
-        },
-        {
-          "match": "Tutorial",
-          "context": "rm to earn 10M Tokens (1,000 Credits). One reward per person, valid for 7 days after receipt. AutoClaw Team Nov 26 2026 Tutorial AI in Financial Risk Management: A Practical Guide with AutoClaw How to apply AI in financial risk management: choosing"
-        }
-      ]
+      "status": "error",
+      "error": "TimeoutError: The read operation timed out"
     },
     {
       "id": "aihot-free-tokens",
@@ -10753,119 +10655,119 @@
         },
         {
           "match": "免费领的大模型额度",
-          "context": "榜 AI 日报 主题 收藏 模型 模型榜 重置监控 Token 羊毛 Agent 接入 关于 更新日志 反馈 更多 京公网安备11010502063419号 京ICP备2026012723号-5 我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥ 772 本月已领到 ¥ 0 下次刷新 北京时间 08:00 我的卡册 62 张，还没收 · 登录后换设备不丢卡 ¥0.5 ◆ M MonkeyCode AIHOT 100积分"
-        },
-        {
-          "match": "免费账号每日刷新，具体额度",
-          "context": "ew 部分模型 · 限产品内使用 · Music 注册账号 · 不可下载 · 限非商用 · 11月28日核实 4 首歌 去领 适用模型： ACE Music v1、ACE Music v1.1 Preview 从 ACE Music 注册的免费账号每日刷新，具体额度看账号的“订阅”页。从 ACE Studio 注册的免费账号在 ACE Music 每月刷新 100 积分。v1 系列作品在免费档仅供试听，不能下载或商用。ACE-Step v1.5 XL 基础生成免费，可下载 MP3 并按条款商用。 有效"
+          "context": "榜 AI 日报 主题 收藏 模型 模型榜 重置监控 Token 羊毛 Agent 接入 关于 更新日志 反馈 更多 京公网安备11010502063419号 京ICP备2026012723号-5 我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥ 772 本月已领到 ¥ 0 下次刷新 北京时间 00:00 我的卡册 63 张，还没收 · 登录后换设备不丢卡 ¥0.5 ◆ M MonkeyCode AIHOT 100积分"
         },
         {
           "match": "免费本地转写 1 次",
-          "context": "每百万输入 Token 扣 9091 Neurons、每百万输出扣 27273，两者共同消耗。免费计划用尽后报错；部分前沿模型要求付费计费方式。 有效期： 每天北京时间 8 点重置，不累积 11月29日核实于官方页面 EKHOS AI 每天免费本地转写 1 次，最长 30 分钟 EKHOS AI 免费档的本地 Whisper 语音转写 部分模型 · 限产品内使用 · 仅电脑端 · 仅 Windows · 11月27日核实 1 次 去领 适用模型： EKHOS AI 免费档的本地 Whisper"
-        },
-        {
-          "match": "免费档需验证邮箱，每天登录一次",
-          "context": "音转写 部分模型 · 限产品内使用 · 仅电脑端 · 仅 Windows · 11月27日核实 1 次 去领 适用模型： EKHOS AI 免费档的本地 Whisper 语音转写 在 Windows 10 或更新版本安装 EKHOS AI。免费档需验证邮箱，每天登录一次，即可在电脑上离线转写音频、视频或录音。每台电脑限一位用户。 11月27日核实于官方页面 ERNIE 5.5 Flash Preview 限免 ERNIE 5.5 Flash Preview（baidu/ernie-5.5-flash-pr"
-        },
-        {
-          "match": "免费，无需购买额度",
-          "context": "： ERNIE 5.5 Flash Preview（baidu/ernie-5.5-flash-preview:free） 通过 OpenRouter 调用 baidu/ernie-5.5-flash-preview:free，输入和输出均免费，无需购买额度。与其他免费模型共享每天 50 次、每分钟 20 次上限，失败请求也计入每日次数。 有效期： 未公布截止时间 11月25日核实于官方页面 MobileClaw 每日登录领 100 万 Token MobileClaw 免费体验模型，如 De"
-        },
-        {
-          "match": "免费模型共享每天 50 次、每分钟 20 次上限，失败请求也计入每日次",
-          "context": "lash Preview（baidu/ernie-5.5-flash-preview:free） 通过 OpenRouter 调用 baidu/ernie-5.5-flash-preview:free，输入和输出均免费，无需购买额度。与其他免费模型共享每天 50 次、每分钟 20 次上限，失败请求也计入每日次数。 有效期： 未公布截止时间 11月25日核实于官方页面 MobileClaw 每日登录领 100 万 Token MobileClaw 免费体验模型，如 DeepSeek V4.1 Flash、GLM-5.3-Flash；仅产品内使用"
-        },
-        {
-          "match": "免费体验模型，先到期的额度",
-          "context": "Claw 免费体验模型，如 DeepSeek V4.1 Flash、GLM-5.3-Flash；仅产品内使用 完成移动云账号实名认证后，在 MobileClaw 电脑客户端登录领取，每个账号每天限领一次，活动期间最多领取 55 天。额度用于免费体验模型，先到期的额度优先抵扣。 有效期： 每次领取后 30 天有效，过期清零 11月19日核实于官方页面 PhanthyWork 每日签到领 300 积分 用于 PhanthyWork 的模型调用，包括 GLM-5.4、Kimi K3 和 DeepSeek V"
-        },
-        {
-          "match": "免费额度",
-          "context": "年满 18 岁 · 11月29日核实 ≈¥333 去领 适用模型： 所有模型 可用于 Prism 语音对话、Mist v3 和 Coda v2 语音合成，以及 Rime STT 转文字。50 美元约可合成 1667 分钟 Mist v3。免费额度用完后，需自行升级并绑卡才能继续。免费档限评估和开发，不得上传来电录音、健康信息或他人个人数据，符合条款的输入输出可用于训练。 有效期： 每月刷新，不结转 11月29日核实于官方页面 Drex 每月 5 美元模型调用额度 所有模型：Drex"
-        },
-        {
-          "match": "免费版每个账号每月共享 50 万 Token",
-          "context": "内置 DeepSeek V4 Pro／V4 Flash／V4.1 Flash、Kimi K2.6、MiniMax M3／M2.7、混元 Hy3／Hy3 Preview、朱雀及 Jev 决策模型；自带厂商密钥的模型不使用此额度 Makers 免费版每个账号每月共享 50 万 Token，适合演示、教学和技术验证。聊天模型可通过兼容 OpenAI／Anthropic 的 API 调用；Jev 使用原生 System One 决策接口。内置模型勿用于生产环境，自带厂商密钥的调用按厂商账户另计费；额度商业化后可能调整。 11月"
+          "context": "DeepSeek V4 Flash 0731/V4.1 Flash 1017/V4 Pro 0813、Inkling 2 Small 部分模型 · 免费计划超额即停 · 11月29日核实 1 万 Neurons 去领 EKHOS AI 每天免费本地转写 1 次，最长 30 分钟 EKHOS AI 免费档的本地 Whisper 语音转写 部分模型 · 限产品内使用 · 仅电脑端 · 仅 Windows · 11月27日核实 1 次 去领 ERNIE 5.5 Flash Preview 限免 ERN"
         },
         {
           "match": "免费墨点 Token",
-          "context": "容 OpenAI／Anthropic 的 API 调用；Jev 使用原生 System One 决策接口。内置模型勿用于生产环境，自带厂商密钥的调用按厂商账户另计费；额度商业化后可能调整。 11月30日核实于官方页面 书生·端砚测试期每月送免费墨点 Token Plan 所有模型，如 DeepSeek-V4.1-Flash-1017、GLM-5.3、Qwen3.8-27B；各模型按当前价格消耗墨点 所有模型 · 测试期福利 · 额度以账户为准 · 11月27日核实 免费 去领 适用模型： Tok"
+          "context": "M3／M2.7、混元 Hy3／Hy3 Preview、朱雀及 Jev 决策模型；自带厂商密钥的模型不使用此额度 部分模型 · 仅限技术验证 · 账号共享额度 · 自接密钥另收费 · 11月30日核实 ≈¥0.3 去领 书生·端砚测试期每月送免费墨点 Token Plan 所有模型，如 DeepSeek-V4.1-Flash-1017、GLM-5.3、Qwen3.8-27B；各模型按当前价格消耗墨点 所有模型 · 测试期福利 · 额度以账户为准 · 11月27日核实 免费 去领 ElevenLab"
         },
         {
-          "match": "免费 去领 适用模型： Token",
-          "context": "试期每月送免费墨点 Token Plan 所有模型，如 DeepSeek-V4.1-Flash-1017、GLM-5.3、Qwen3.8-27B；各模型按当前价格消耗墨点 所有模型 · 测试期福利 · 额度以账户为准 · 11月27日核实 免费 去领 适用模型： Token Plan 所有模型，如 DeepSeek-V4.1-Flash-1017、GLM-5.3、Qwen3.8-27B；各模型按当前价格消耗墨点 测试期每月赠送墨点，具体数量在「科研模型」查看；创建 API Key 后可调用平台模型，多个 Ke"
-        },
-        {
-          "match": "免费档提供少量 Agent 额度",
-          "context": "Flash Medium；High 和 Max 需付费套餐，不含 Devin 云端会话及其他模型 免费账号可在 Devin Desktop 或 Devin CLI 中选择 SWE-2 Flash Medium，用于代码编写、审查和开发任务。免费档提供少量 Agent 额度，具体用量与免费截止以客户端为准。 11月29日核实于官方页面 Telnyx 新用户送 25 美元 AI 额度 Telnyx AI 产品中的所有模型，包括自营 Inference 的 DeepSeek V4.1 Flash、GLM-5.3、"
-        },
-        {
-          "match": "免费额度",
-          "context": "手额度。 首次开通百炼自动发放，需实名认证。每个参与模型（含单独发放的快照）额度独立。请用通用 API Key 调用实时推理，Batch、调优、部署、存储和套餐专属 Key 不使用这份额度。旧额度仍可用至耗尽或到期。用完后按量收费，可开启「免费额度用完即停」。 有效期： 自开通、模型发布或获批较晚日起 90 天 11月28日核实于官方页面 电信星辰 MaaS 领 10 亿 Token Xing4.1-Preview 部分模型 · 每账号限领一次 · 电脑端核销 · 到 12月15日"
-        },
-        {
-          "match": "免费账号一次",
-          "context": "· 限产品内使用 · 仅电脑端 · 11月27日核实 1500 积分 去领 适用模型： TRAE 里的所有内置模型，如 GLM-5.3、DeepSeek-V4-Pro 等；Seed-Evolving 只给会员用 新注册 TRAE 国内版，免费账号一次性得 1500 积分，31 天内有效；积分只能在 TRAE 里调内置模型。 有效期： 领取后 31 天 11月27日核实于官方页面 ZCode 新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）"
-        },
-        {
-          "match": "免费 去领 适用模型： GLM-5.4（每天 300 万 Token",
-          "context": "天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token） 部分模型 · 限产品内使用 · 仅电脑端 · 两款模型各有独立额度 · 11月29日核实 免费 去领 适用模型： GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token） 新用户登录 ZCode 后，在模型设置中打开 Start Plan 领取免费体验。两款模型每天各有一份额度，用量以 Start Plan 显示为准。 有效期： 体验期 5 天"
-        },
-        {
-          "match": "新用户每天 200 积分",
-          "context": ".3 写歌、歌曲生成与改编 部分模型 · 限产品内使用 · 登录自动发放 · 11月28日核实 100 积分 去领 适用模型： 海绵音乐内的 Music 5.3 写歌、歌曲生成与改编 App 和网页各自发放每日登录积分，余额互通。官方条款列新用户每天 200 积分。写歌默认生成两首，扣 10 积分，改编或做同款默认扣 5 积分。每次有效分享另送 50 积分，每天最多 5 次，分享积分 3 个月后过期。 有效期： 按积分条款，登录积分次日凌晨 5 点清零 11月28日核实于官方页面 华为码道 Skil"
-        },
-        {
-          "match": "赠送墨点，具体数量在「科研模型」查看；创建 API Key 后可调用平台模型，多个 Key 共用余额",
-          "context": "测试期福利 · 额度以账户为准 · 11月27日核实 免费 去领 适用模型： Token Plan 所有模型，如 DeepSeek-V4.1-Flash-1017、GLM-5.3、Qwen3.8-27B；各模型按当前价格消耗墨点 测试期每月赠送墨点，具体数量在「科研模型」查看；创建 API Key 后可调用平台模型，多个 Key 共用余额。调用按模型当前价格扣点，可在用量查询中查看消耗。 有效期： 开通次日为计费日，按账户月度周期清空 11月27日核实于官方页面 ElevenLabs 免费档每月 1 万积分 Eleven v4、v4 Turbo、v3、Multilingua"
-        },
-        {
-          "match": "新用户另赠 3000 积分",
-          "context": "1 Pro、GLM-5.3-Flash、DeepSeek V4.1 Flash；自接模型 API 费用另计 面向具备应用软件开发能力的个人、学生和组织。完成赛事报名后，在码道 IDE 或网页端“活动福利”手动领取；报名后首次开通并登录码道的新用户另赠 3000 积分。企业参赛需企业认证。积分仅抵码道内置模型调用，不能当通用 API 余额；旧 Token 套餐需先切换为积分套餐。 有效期： 积分有效至 12 月 26 日 23:59:59 11月27日核实于官方页面 fal Seedance 2.5 新"
+          "match": "免费 去用 Telnyx 新用户送 25 美元 AI 额度",
+          "context": "Medium 还剩 4 天 SWE-2 Flash Medium；High 和 Max 需付费套餐，不含 Devin 云端会话及其他模型 部分模型 · 限产品内使用 · 仅电脑端 · 用量以账户为准 · 免费期后收费 · 11月29日核实 免费 去用 Telnyx 新用户送 25 美元 AI 额度 Telnyx AI 产品中的所有模型，包括自营 Inference 的 DeepSeek V4.1 Flash、GLM-5.3、GLM-5.3 Flash、Kimi K3 等；也会与其他 AI 产品共用这份额度 所有模型 · 无需绑卡 ·"
         },
         {
           "match": "新用户送 25 美元 AI 额度 Telnyx AI 产品中的所有模型，包括自营 Inference 的 ",
-          "context": "Devin Desktop 或 Devin CLI 中选择 SWE-2 Flash Medium，用于代码编写、审查和开发任务。免费档提供少量 Agent 额度，具体用量与免费截止以客户端为准。 11月29日核实于官方页面 Telnyx 新用户送 25 美元 AI 额度 Telnyx AI 产品中的所有模型，包括自营 Inference 的 DeepSeek V4.1 Flash、GLM-5.3、GLM-5.3 Flash、Kimi K3 等；也会与其他 AI 产品共用这份额度 所有模型 · 无需绑卡 · 升级后改为 5 美元 · 11月29日核实 ≈¥166 去领 适用模型："
+          "context": "SWE-2 Flash Medium；High 和 Max 需付费套餐，不含 Devin 云端会话及其他模型 部分模型 · 限产品内使用 · 仅电脑端 · 用量以账户为准 · 免费期后收费 · 11月29日核实 免费 去用 Telnyx 新用户送 25 美元 AI 额度 Telnyx AI 产品中的所有模型，包括自营 Inference 的 DeepSeek V4.1 Flash、GLM-5.3、GLM-5.3 Flash、Kimi K3 等；也会与其他 AI 产品共用这份额度 所有模型 · 无需绑卡 · 升级后改为 5 美元 · 11月29日核实 ≈¥166 去领 VMode"
         },
         {
           "match": "新用户送 10 美元模型调用额度 所有模型，包括 VModel 的 Talking Photo Turbo",
-          "context": "。主动升级为完整账户后，原 25 美元优惠会被替换为 5 美元通用额度。 约合 DeepSeek V4.1 Flash 1017 2.7 亿 Token。 有效期： 有效期以账户显示的剩余天数为准 11月29日核实于官方页面 VModel 新用户送 10 美元模型调用额度 所有模型，包括 VModel 的 Talking Photo Turbo 视频生成模型，以及平台的图像、视频和文本模型 所有模型 · 免绑卡 · 余额不足即停 · 11月28日核实 ≈¥67 去领 适用模型： 所有模型，包括 VModel 的 Talking Photo Turbo 视频生成模型，以及平台的图像"
-        },
-        {
-          "match": "注册送 10 美元，网页和模型接口共用余额",
-          "context": "的图像、视频和文本模型 所有模型 · 免绑卡 · 余额不足即停 · 11月28日核实 ≈¥67 去领 适用模型： 所有模型，包括 VModel 的 Talking Photo Turbo 视频生成模型，以及平台的图像、视频和文本模型 新账号注册送 10 美元，网页和模型接口共用余额。按 VModel 自家的 Talking Photo Turbo 公布价，每秒 0.002 美元，约可生成 5000 秒视频。余额不足时服务暂停，续用需手动充值。 有效期： 赠金有效期以账户显示为准 11月28日核实于官方页面 Drex"
+          "context": "epSeek V4.1 Flash、GLM-5.3、GLM-5.3 Flash、Kimi K3 等；也会与其他 AI 产品共用这份额度 所有模型 · 无需绑卡 · 升级后改为 5 美元 · 11月29日核实 ≈¥166 去领 VModel 新用户送 10 美元模型调用额度 所有模型，包括 VModel 的 Talking Photo Turbo 视频生成模型，以及平台的图像、视频和文本模型 所有模型 · 免绑卡 · 余额不足即停 · 11月28日核实 ≈¥67 去领 Drex 新人 5 美元模型调用额度 所有模型：Drex 决策系列（含 Max v1.1、Max Finance、"
         },
         {
           "match": "新用户送 5 美元模型调用额度 Hanzo 自家的 Zen 模型接口，包括 Zen 6 和 Zen 6 F",
-          "context": "可用 1.67 亿 Token。不支持临时邮箱，同网普通邮箱及同企业域名每天最多 3 个账号获赠金。不开自动付费，余额不足即停；手动启用后超额会扣费。 有效期： 注册后 3 个月有效，每人一次 11月26日核实于官方页面 Hanzo AI 新用户送 5 美元模型调用额度 Hanzo 自家的 Zen 模型接口，包括 Zen 6 和 Zen 6 Flash。 部分模型 · 新用户 · 免绑卡 · 需保有 1 美元余额 · 11月28日核实 ≈¥33 去领 适用模型： Hanzo 自家的 Zen 模型接口，包括 Zen 6 和 Zen 6 Flash。 新账号自动领试用余额，可用于 H"
+          "context": "（含 Max v1.1、Max Finance、2.0）、文档理解与 Drex Search，共用账户余额 所有模型 · 新人专享 · 真人账号认证 · 可免绑卡 · 免费发放有限额 · 11月26日核实 ≈¥33 去领 Hanzo AI 新用户送 5 美元模型调用额度 Hanzo 自家的 Zen 模型接口，包括 Zen 6 和 Zen 6 Flash。 部分模型 · 新用户 · 免绑卡 · 需保有 1 美元余额 · 11月28日核实 ≈¥33 去领 Zed 14 天试用领 5 美元模型额度 GPT-6 Luna；试用期不含其他托管模型 部分模型 · 限产品内使用 · 仅电脑端"
         },
         {
-          "match": "新用户 · 免绑卡 · 需保有 1 美元余额 · 11月28日核实 ≈¥33 去领 适用模型： Hanzo",
-          "context": "启用后超额会扣费。 有效期： 注册后 3 个月有效，每人一次 11月26日核实于官方页面 Hanzo AI 新用户送 5 美元模型调用额度 Hanzo 自家的 Zen 模型接口，包括 Zen 6 和 Zen 6 Flash。 部分模型 · 新用户 · 免绑卡 · 需保有 1 美元余额 · 11月28日核实 ≈¥33 去领 适用模型： Hanzo 自家的 Zen 模型接口，包括 Zen 6 和 Zen 6 Flash。 新账号自动领试用余额，可用于 Hanzo 自家的 Zen 模型接口。调用时账户需保有至少 1 美元余额，从赠送的余额里扣，用完需手动充值。 有效期： 领取后 30"
+          "match": "新用户 · 免绑卡 · 需保有 1 美元余额 · 11月28日核实 ≈¥33 去领 Zed 14 天试用领",
+          "context": "· 真人账号认证 · 可免绑卡 · 免费发放有限额 · 11月26日核实 ≈¥33 去领 Hanzo AI 新用户送 5 美元模型调用额度 Hanzo 自家的 Zen 模型接口，包括 Zen 6 和 Zen 6 Flash。 部分模型 · 新用户 · 免绑卡 · 需保有 1 美元余额 · 11月28日核实 ≈¥33 去领 Zed 14 天试用领 5 美元模型额度 GPT-6 Luna；试用期不含其他托管模型 部分模型 · 限产品内使用 · 仅电脑端 · 与 Delta 共用额度 · 11月24日核实 ≈¥33 去领 长亭 MonkeyCode 新人送 5000 积分 Monkey"
         },
         {
-          "match": "赠送的余额里扣，用完需手动充值",
-          "context": "11月28日核实 ≈¥33 去领 适用模型： Hanzo 自家的 Zen 模型接口，包括 Zen 6 和 Zen 6 Flash。 新账号自动领试用余额，可用于 Hanzo 自家的 Zen 模型接口。调用时账户需保有至少 1 美元余额，从赠送的余额里扣，用完需手动充值。 有效期： 领取后 30 天 11月28日核实于官方页面 Zed 14 天试用领 5 美元模型额度 GPT-6 Luna；试用期不含其他托管模型 部分模型 · 限产品内使用 · 仅电脑端 · 与 Delta 共用额度 · 11月24日核实"
-        },
-        {
-          "match": "新用户 · 11月30日核实 ≈¥25 去领 适用模型： MonkeyCode 内按积分计费的模型，如 D",
-          "context": "转免费版。 有效期： 14 天 11月24日核实于官方页面 长亭 MonkeyCode 新人送 5000 积分 MonkeyCode 内按积分计费的模型，如 DeepSeek V4 Pro、GLM-5.1 部分模型 · 限产品内使用 · 限新用户 · 11月30日核实 ≈¥25 去领 适用模型： MonkeyCode 内按积分计费的模型，如 DeepSeek V4 Pro、GLM-5.1 新用户注册可获一份初始积分，用于 MonkeyCode 编程任务中的模型调用。 11月30日核实于官方页面 硅基流动实名认证送 16 元代金券 平台上的所有模型，含 Pro 模型和高速模型；AP"
-        },
-        {
-          "match": "新用户注册可获一份初始积分，用于 MonkeyCode 编程任务中的模型调用",
-          "context": "，如 DeepSeek V4 Pro、GLM-5.1 部分模型 · 限产品内使用 · 限新用户 · 11月30日核实 ≈¥25 去领 适用模型： MonkeyCode 内按积分计费的模型，如 DeepSeek V4 Pro、GLM-5.1 新用户注册可获一份初始积分，用于 MonkeyCode 编程任务中的模型调用。 11月30日核实于官方页面 硅基流动实名认证送 16 元代金券 平台上的所有模型，含 Pro 模型和高速模型；API、批量推理、微调都能用 所有模型 · 要实名 · 到 12月31日 · 11月30日核实 ¥16 去领 适用模型： 平台"
+          "match": "新用户 · 11月30日核实 ≈¥25 去领 硅基流动实名认证送 16 元代金券 平台上的所有模型，含 P",
+          "context": "Delta 共用额度 · 11月24日核实 ≈¥33 去领 长亭 MonkeyCode 新人送 5000 积分 MonkeyCode 内按积分计费的模型，如 DeepSeek V4 Pro、GLM-5.1 部分模型 · 限产品内使用 · 限新用户 · 11月30日核实 ≈¥25 去领 硅基流动实名认证送 16 元代金券 平台上的所有模型，含 Pro 模型和高速模型；API、批量推理、微调都能用 所有模型 · 要实名 · 到 12月31日 · 11月30日核实 ¥16 去领 阿里云百炼新人部分模型各送 100 万 Token 北京地域的部分模型，例如 qwen4-max、qwen3"
         },
         {
           "match": "新用户领 30 天免费体验 豆包电脑版和豆包工作电脑版里的非 Pro 模型与工作能力，如豆包 2.1 Tu",
-          "context": "Preview 每个账号限领一次。领券后在电脑端登录星辰 MaaS，到「开通管理」用券 0 元购买资源包。平台另有按量后付费，开通前在控制台确认额度用完后的计费规则。 有效期： 领券后 10 日内核销 11月28日核实于官方页面 豆包电脑版新用户领 30 天免费体验 豆包电脑版和豆包工作电脑版里的非 Pro 模型与工作能力，如豆包 2.1 Turbo；不含生视频、Pro 模型，也不是开放平台 API 余额 部分模型 · 限产品内使用 · 仅电脑端 · 不含 Pro · 不含视频生成 · 11月28日核实 免费 去领 适用模型： 豆包电脑版和豆包工作电脑版里的非 Pro 模型与工作"
-        },
-        {
-          "match": "新用户下载并登录豆包电脑版或豆包工作电脑版，在体验套餐弹窗领取",
-          "context": "· 仅电脑端 · 不含 Pro · 不含视频生成 · 11月28日核实 免费 去领 适用模型： 豆包电脑版和豆包工作电脑版里的非 Pro 模型与工作能力，如豆包 2.1 Turbo；不含生视频、Pro 模型，也不是开放平台 API 余额 新用户下载并登录豆包电脑版或豆包工作电脑版，在体验套餐弹窗领取。可用于工作任务、PPT、表格、文档和代码等；这份体验权益不等于线上标准套餐。 有效期： 领取后 30 天 11月28日核实于官方页面 华为云码道新用户送 300 积分 码道内置模型，如 Kimi K3.1 Pro、GLM-5.3-Flas"
+          "context": "月1日核实 ≈¥5.4 起 去领 电信星辰 MaaS 领 10 亿 Token Xing4.1-Preview 部分模型 · 每账号限领一次 · 电脑端核销 · 到 12月15日 · 11月28日核实 10 亿 Token 去领 豆包电脑版新用户领 30 天免费体验 豆包电脑版和豆包工作电脑版里的非 Pro 模型与工作能力，如豆包 2.1 Turbo；不含生视频、Pro 模型，也不是开放平台 API 余额 部分模型 · 限产品内使用 · 仅电脑端 · 不含 Pro · 不含视频生成 · 11月28日核实 免费 去领 华为云码道新用户送 300 积分 码道内置模型，如 Kimi K"
         },
         {
           "match": "新用户送 300 积分 码道内置模型，如 Kimi K3.1 Pro、GLM-5.3-Flash、Deep",
-          "context": "，也不是开放平台 API 余额 新用户下载并登录豆包电脑版或豆包工作电脑版，在体验套餐弹窗领取。可用于工作任务、PPT、表格、文档和代码等；这份体验权益不等于线上标准套餐。 有效期： 领取后 30 天 11月28日核实于官方页面 华为云码道新用户送 300 积分 码道内置模型，如 Kimi K3.1 Pro、GLM-5.3-Flash、DeepSeek V4.1 Flash 所有模型 · 限产品内使用 · 到 12月30日 · 11月29日核实 300 积分 去领 适用模型： 码道内置模型，如 Kimi K3.1 Pro、GLM-5.3-Flash、DeepSeek V4.1 F"
+          "context": "版里的非 Pro 模型与工作能力，如豆包 2.1 Turbo；不含生视频、Pro 模型，也不是开放平台 API 余额 部分模型 · 限产品内使用 · 仅电脑端 · 不含 Pro · 不含视频生成 · 11月28日核实 免费 去领 华为云码道新用户送 300 积分 码道内置模型，如 Kimi K3.1 Pro、GLM-5.3-Flash、DeepSeek V4.1 Flash 所有模型 · 限产品内使用 · 到 12月30日 · 11月29日核实 300 积分 去领 秒悟新用户首月 5000 积分 所有模型，如 Qwen4-Max、DeepSeek V4.1 Flash、Kimi"
+        },
+        {
+          "match": "新用户首月 5000 积分 所有模型，如 Qwen4-Max、DeepSeek V4.1 Flash、Ki",
+          "context": "云码道新用户送 300 积分 码道内置模型，如 Kimi K3.1 Pro、GLM-5.3-Flash、DeepSeek V4.1 Flash 所有模型 · 限产品内使用 · 到 12月30日 · 11月29日核实 300 积分 去领 秒悟新用户首月 5000 积分 所有模型，如 Qwen4-Max、DeepSeek V4.1 Flash、Kimi K3.1 Pro、MiniMax M3.1 Flash、GLM-5.3-Flash，以及图像、视频等模型 所有模型 · 限产品内使用 · 11月29日核实 5000 积分 去领 千问办公首次激活桌面端送 30 天基础版 千问办公个人基"
+        },
+        {
+          "match": "新用户 · 到 12月31日 · 11月30日核实 100 积分 去领 微信小程序送 10 亿 Token",
+          "context": "ress，以及 Component、Format、Motion、Retopology、Rigging、Texture、UV 和 Polygen Image／Mesh（含 3.0）。领取时以控制台的可选型号为准。 部分模型 · 要实名 · 限新用户 · 到 12月31日 · 11月30日核实 100 积分 去领 微信小程序送 10 亿 Token 与 10 万张生图 生文：hy4-flash、hy4、hy4-preview（12 月 7 日零点下线）、hy3、DeepSeek V4.1 Flash／1017；生图：hy-image-v3.5-preview（文生图、图生图） 部分模"
+        },
+        {
+          "match": "新用户领 3000 积分 体验版限时开放全部模型，包括 GLM-5.4、Kimi K3.1 Pro 和 D",
+          "context": "LM Coding Plan 支持的模型，包括 GLM-5.4、GLM-5.3、GLM-5.3-Flash 所有模型 · 限产品内使用 · 从未订阅用户 · 每人限领一次 · 11月28日核实 2000 积分 去领 PhanthyWork 新用户领 3000 积分 体验版限时开放全部模型，包括 GLM-5.4、Kimi K3.1 Pro 和 DeepSeek V4.1 Flash 1017。 所有模型 · 限产品内使用 · 仅电脑端 · 新用户 · 大陆手机号 · 设备需符合奖励资格 · 12月1日核实 3000 积分 去领 Qoder 新人 300 Credits 加两周 Pr"
+        },
+        {
+          "match": "新用户 · 大陆手机号 · 设备需符合奖励资格 · 12月1日核实 3000 积分 去领 Qoder 新人",
+          "context": "积分 去领 PhanthyWork 新用户领 3000 积分 体验版限时开放全部模型，包括 GLM-5.4、Kimi K3.1 Pro 和 DeepSeek V4.1 Flash 1017。 所有模型 · 限产品内使用 · 仅电脑端 · 新用户 · 大陆手机号 · 设备需符合奖励资格 · 12月1日核实 3000 积分 去领 Qoder 新人 300 Credits 加两周 Pro Qoder CN 试用期可用 Qwen3.8 Max、Qwen3.8 Flash 等高级模型，具体按账号权益开放。 部分模型 · 限产品内使用 · 11月28日核实 300 Credits 去领 R"
+        },
+        {
+          "match": "新用户送约 5 小时 Reverb 语音转写额度 所有模型，如 Reverb ASR、Whisper La",
+          "context": "redits 加两周 Pro Qoder CN 试用期可用 Qwen3.8 Max、Qwen3.8 Flash 等高级模型，具体按账号权益开放。 部分模型 · 限产品内使用 · 11月28日核实 300 Credits 去领 Rev AI 新用户送约 5 小时 Reverb 语音转写额度 所有模型，如 Reverb ASR、Whisper Large 所有模型 · 新用户 · 无需绑卡 · 11月28日核实 5 小时 去领 TRAE 国内版新用户注册送 1500 积分 TRAE 里的所有内置模型，如 GLM-5.3、DeepSeek-V4-Pro 等；Seed-Evolving"
+        },
+        {
+          "match": "新用户 · 无需绑卡 · 11月28日核实 5 小时 去领 TRAE 国内版新用户注册送 1500 积分 ",
+          "context": "按账号权益开放。 部分模型 · 限产品内使用 · 11月28日核实 300 Credits 去领 Rev AI 新用户送约 5 小时 Reverb 语音转写额度 所有模型，如 Reverb ASR、Whisper Large 所有模型 · 新用户 · 无需绑卡 · 11月28日核实 5 小时 去领 TRAE 国内版新用户注册送 1500 积分 TRAE 里的所有内置模型，如 GLM-5.3、DeepSeek-V4-Pro 等；Seed-Evolving 只给会员用 所有模型 · 限产品内使用 · 仅电脑端 · 11月27日核实 1500 积分 去领 ZCode 新用户 5 天体验"
+        },
+        {
+          "match": "新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM",
+          "context": "1500 积分 TRAE 里的所有内置模型，如 GLM-5.3、DeepSeek-V4-Pro 等；Seed-Evolving 只给会员用 所有模型 · 限产品内使用 · 仅电脑端 · 11月27日核实 1500 积分 去领 ZCode 新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token） 部分模型 · 限产品内使用 · 仅电脑端 · 两款模型各有独立额度 · 11月29日核实 免费 去领 阿里云在读学生领 300 元模型抵扣金 百炼后付费推理、训练、部署、知识库；可抵高校"
+        },
+        {
+          "match": "赠送 Token 按模型榜官方价（一般用量，缓存命中 : 输入 : 输出 = 7 : 2 : 1）折算，",
+          "context": "请求排队 · 不建议生产使用 · 11月30日核实 免费 去用 怎么折算、怎么核实？ 规则 折成人民币。 赠金和代金券按面值计算（1 美元约合 6.65 元）。积分按适用于这类用户的官方单独售价折算，不含限时加赠，暂无适用单价的暂不折价。赠送 Token 按模型榜官方价（一般用量，缓存命中 : 输入 : 输出 = 7 : 2 : 1）折算，多个模型各送一份的只计一个模型；仅限产品内使用的 Token、按次赠送和长期免费模型暂不折价。 只算核实过的。 「今天还能领」只统计在官方页面或客户端核实过的额度。仅见于社区消息的会标「待官方确认」，不计入总数；仅限学生或到期自动扣费的活动"
+        },
+        {
+          "match": "赠送和长期免费模型暂不折价",
+          "context": "用于这类用户的官方单独售价折算，不含限时加赠，暂无适用单价的暂不折价。赠送 Token 按模型榜官方价（一般用量，缓存命中 : 输入 : 输出 = 7 : 2 : 1）折算，多个模型各送一份的只计一个模型；仅限产品内使用的 Token、按次赠送和长期免费模型暂不折价。 只算核实过的。 「今天还能领」只统计在官方页面或客户端核实过的额度。仅见于社区消息的会标「待官方确认」，不计入总数；仅限学生或到期自动扣费的活动也不计入总数。活动到期后自动下架，关键规则不明确时会暂停展示。核实日期为最近一次核对规则的时"
+        },
+        {
+          "match": "100 万 Token",
+          "context": "E 5.5 Flash Preview（baidu/ernie-5.5-flash-preview:free） 部分模型 · 共享每日 50 次 · 每分钟 20 次 · 11月25日核实 50 次 去领 MobileClaw 每日登录领 100 万 Token MobileClaw 免费体验模型，如 DeepSeek V4.1 Flash、GLM-5.3-Flash；仅产品内使用 部分模型 · 要实名 · 限产品内使用 · 仅电脑端 · 呼和浩特资源池 · 到 12月31日 · 11月19日核实"
+        },
+        {
+          "match": "100 万 Token",
+          "context": "MobileClaw 免费体验模型，如 DeepSeek V4.1 Flash、GLM-5.3-Flash；仅产品内使用 部分模型 · 要实名 · 限产品内使用 · 仅电脑端 · 呼和浩特资源池 · 到 12月31日 · 11月19日核实 100 万 Token 去领 PhanthyWork 每日签到领 300 积分 用于 PhanthyWork 的模型调用，包括 GLM-5.4、Kimi K3 和 DeepSeek V4.1 Flash 1017。 所有模型 · 限产品内使用 · 仅电脑端 ·"
+        },
+        {
+          "match": "50 万 Token",
+          "context": "月24日核实 ≈¥17 去领 蚂蚁百灵每月 1 日送 10 元抵扣券 百灵开放平台上的所有模型，按各模型实际计费金额抵扣 所有模型 · 新计费平台 · 月中升级不补发 · 11月28日核实 ¥10 去领 EdgeOne Makers 每月 50 万 Token 内置 DeepSeek V4 Pro／V4 Flash／V4.1 Flash、Kimi K2.6、MiniMax M3／M2.7、混元 Hy3／Hy3 Preview、朱雀及 Jev 决策模型；自带厂商密钥的模型不使用此额度 部分模型 ·"
+        },
+        {
+          "match": "100 万 Token",
+          "context": "实 ≈¥25 去领 硅基流动实名认证送 16 元代金券 平台上的所有模型，含 Pro 模型和高速模型；API、批量推理、微调都能用 所有模型 · 要实名 · 到 12月31日 · 11月30日核实 ¥16 去领 阿里云百炼新人部分模型各送 100 万 Token 北京地域的部分模型，例如 qwen4-max、qwen3.8-max、qwen3.8-flash、kimi-k3.1-pro、kimi-k2.7-code、deepseek-v4.1-flash 和 deepseek-v4-pro-081"
+        },
+        {
+          "match": "800 万 Token",
+          "context": "里的所有内置模型，如 GLM-5.3、DeepSeek-V4-Pro 等；Seed-Evolving 只给会员用 所有模型 · 限产品内使用 · 仅电脑端 · 11月27日核实 1500 积分 去领 ZCode 新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token） 部分模型 · 限产品内使用 · 仅电脑端 · 两款模型各有独立额度 · 11月29日核实 免费 去领 阿里云在读学生领 300"
+        },
+        {
+          "match": "300 万 Token",
+          "context": "pSeek-V4-Pro 等；Seed-Evolving 只给会员用 所有模型 · 限产品内使用 · 仅电脑端 · 11月27日核实 1500 积分 去领 ZCode 新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token） 部分模型 · 限产品内使用 · 仅电脑端 · 两款模型各有独立额度 · 11月29日核实 免费 去领 阿里云在读学生领 300 元模型抵扣金 百炼后付费推理、训练、部署、知识"
+        },
+        {
+          "match": "500 万 Token",
+          "context": "会员用 所有模型 · 限产品内使用 · 仅电脑端 · 11月27日核实 1500 积分 去领 ZCode 新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token） 部分模型 · 限产品内使用 · 仅电脑端 · 两款模型各有独立额度 · 11月29日核实 免费 去领 阿里云在读学生领 300 元模型抵扣金 百炼后付费推理、训练、部署、知识库；可抵高校 AI 通行证和 Qoder CN 专业版首月各一"
+        },
+        {
+          "match": "¥ 772 本月已领到 ¥ 0 下次刷新 北京时间 00:00 我的卡",
+          "context": "t 接入 关于 更新日志 反馈 更多 京公网安备11010502063419号 京ICP备2026012723号-5 我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥ 772 本月已领到 ¥ 0 下次刷新 北京时间 00:00 我的卡册 63 张，还没收 · 登录后换设备不丢卡 ¥0.5 ◆ M MonkeyCode AIHOT 100积分 ◆ 海 海绵音乐 AIHOT 100积分 ◆ 华 华为云码道 AIHOT 50积分 ◆ 华 华为云码道 AIHOT 2000积分"
+        },
+        {
+          "match": "¥0.5 ◆ M MonkeyCode AIHOT 100积分 ◆ ",
+          "context": "我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥ 772 本月已领到 ¥ 0 下次刷新 北京时间 00:00 我的卡册 63 张，还没收 · 登录后换设备不丢卡 ¥0.5 ◆ M MonkeyCode AIHOT 100积分 ◆ 海 海绵音乐 AIHOT 100积分 ◆ 华 华为云码道 AIHOT 50积分 ◆ 华 华为云码道 AIHOT 2000积分 ◆ M Meoo AIHOT 200魔粒 ◆ 魔搭社区 AIHOT 4首歌 ◆ M Music AIHOT 1万N"
         }
       ]
     },
@@ -11411,15 +11313,15 @@
         },
         {
           "match": "requests per minute (RPM) and tokens per minute (TPM). Both",
-          "context": "ications vary in their request rate and token usage, LLM usage has two rate limits instead of a single concurrency cap: requests per minute (RPM) and tokens per minute (TPM). Both are enforced in a sliding 60-second window. If either is reached, new requests fail. The goal is to support the same ef"
+          "context": "lications vary in their request rate and token usage, each LLM has two rate limits instead of a single concurrency cap: requests per minute (RPM) and tokens per minute (TPM). Both are enforced in a sliding 60-second window. If either is reached, new requests fail. The goal is to support the same ef"
         },
         {
-          "match": "requests per minute LLM tokens Input and output tokens used",
-          "context": "quests Individual requests to a LiveKit Inference LLM model , including tool responses and preemptive generations . 100 requests per minute LLM tokens Input and output tokens used in requests to a LiveKit Inference LLM model , including tool responses and preemptive generations . 600,000 tokens per"
+          "match": "requests per minute per model LLM tokens Input and output t",
+          "context": "LLM requests Individual requests to a LiveKit Inference LLM , including tool responses and preemptive generations . 100 requests per minute per model LLM tokens Input and output tokens used in requests to a LiveKit Inference LLM , including tool responses and preemptive generations . 600,000 tokens"
         },
         {
           "match": "requests per minute for each model. Both models have the sa",
-          "context": "ion detection. Turn detection and interruption limits Self-hosted agents also have limits on concurrent connections and requests per minute for each model. Both models have the same limits, and each model&#x27;s usage is counted separately. Agents deployed to LiveKit Cloud aren&#x27;t subject to th"
+          "context": "ion detection. Turn detection and interruption limits Self-hosted agents also have limits on concurrent connections and requests per minute for each model. Both models have the same limits, and usage of each model is counted separately. Agents deployed to LiveKit Cloud aren&#x27;t subject to these"
         },
         {
           "match": "requests per minute. This applies to requests such as to th",
@@ -11459,15 +11361,19 @@
         },
         {
           "match": "Build",
-          "context": "S connections to LiveKit Inference each have their own concurrency limit. The following table shows the defaults on the Build plan. Type Definition Free limit LiveKit Inference STT Active STT connections to LiveKit Inference models . 5 connectio"
+          "context": "sage and limits   page in your project settings shows the limit and peak usage for each STT, TTS, and LLM model. On the Build plan, all models still draw from the same monthly inference credits . STT and TTS concurrency limits Each STT and TTS m"
         },
         {
           "match": "Build",
-          "context": "l is to support the same effective concurrency as STT and TTS. The following table shows the default rate limits on the Build plan. For rate limits on paid plans, refer to the latest pricing   . Limit type Definition Free limit LLM requests Indi"
+          "context": "S model in LiveKit Inference has its own concurrency limit. The following table shows the default for each model on the Build plan. Type Definition Free limit LiveKit Inference STT Active connections to a LiveKit Inference STT model . 5 connecti"
         },
         {
           "match": "Build",
-          "context": "nd TTS. Realtime usage also counts toward your monthly inference credits . The following table shows the default on the Build plan. For limits on paid plans, refer to the latest pricing   . Type Definition Free limit LiveKit Inference realtime A"
+          "context": "the same effective concurrency as STT and TTS. The following table shows the default rate limits for each model on the Build plan. Limit type Definition Free limit LLM requests Individual requests to a LiveKit Inference LLM , including tool res"
+        },
+        {
+          "match": "Build",
+          "context": "e usage also counts toward your monthly inference credits . The following table shows the default for each model on the Build plan. Type Definition Free limit LiveKit Inference realtime Active sessions with LiveKit Inference realtime models . 5"
         },
         {
           "match": "Build",
@@ -11507,15 +11413,11 @@
         },
         {
           "match": "Build",
-          "context": "ed during lk agent deploy has a maximum size of 1 GB. Use .dockerignore or .gitignore to exclude unnecessary files. See Builds and Dockerfiles for more information. Agent cold starts Projects on the Build plan might have their deployed agents sh"
+          "context": "ent deploy has a maximum size of 1 GB. Use .dockerignore or .gitignore to exclude unnecessary files. To learn more, see Builds and Dockerfiles . Agent cold starts Projects on the Build plan might have their deployed agents shut down after all ac"
         },
         {
           "match": "Build",
-          "context": "ignore to exclude unnecessary files. See Builds and Dockerfiles for more information. Agent cold starts Projects on the Build plan might have their deployed agents shut down after all active sessions end. The agent automatically starts again whe"
-        },
-        {
-          "match": "Build",
-          "context": "ns Agent Simulations run on LiveKit Cloud and are metered by turn, with text and audio turns tracked separately. On the Build plan, each month includes 350 text turns and 60 audio turns. When either allowance is used up, new simulation runs of t"
+          "context": ".gitignore to exclude unnecessary files. To learn more, see Builds and Dockerfiles . Agent cold starts Projects on the Build plan might have their deployed agents shut down after all active sessions end. The agent automatically starts again whe"
         }
       ]
     },
@@ -11528,11 +11430,11 @@
       "findings": [
         {
           "match": "$1 Get your first month for only",
-          "context": "% &)]:tw-overflow-x-hidden\"> Black Friday Up to 55% off Get up to 55% off Ends December 1 Get the offer First month for $1 Get your first month for only $1 Ends in 00h 00m 00s Subscribe strong]:tw-font-normal tw-text-gray-600\"> Introducing Eleven v4 Meet Eleven v4, our mo"
+          "context": "% &)]:tw-overflow-x-hidden\"> Black Friday Up to 55% off Get up to 55% off Ends December 1 Get the offer First month for $1 Get your first month for only $1 Ends December 15 Subscribe strong]:tw-font-normal tw-text-gray-600\"> Introducing Eleven v4 Meet Eleven v4, our most"
         },
         {
-          "match": "$1 Ends in 00h 00m 00s Subscribe",
-          "context": "k Friday Up to 55% off Get up to 55% off Ends December 1 Get the offer First month for $1 Get your first month for only $1 Ends in 00h 00m 00s Subscribe strong]:tw-font-normal tw-text-gray-600\"> Introducing Eleven v4 Meet Eleven v4, our most emotive model yet. Discover Sk"
+          "match": "$1 Ends December 15 Subscribe st",
+          "context": "k Friday Up to 55% off Get up to 55% off Ends December 1 Get the offer First month for $1 Get your first month for only $1 Ends December 15 Subscribe strong]:tw-font-normal tw-text-gray-600\"> Introducing Eleven v4 Meet Eleven v4, our most emotive model yet. Discover Skip"
         },
         {
           "match": "$0 /mo Build for free Text to Sp",
@@ -11908,5 +11810,5 @@
     }
   ],
   "scope": "full",
-  "extractor": "html"
+  "extractor": "html_with_optional_pagesift"
 }
