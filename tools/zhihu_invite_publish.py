@@ -213,7 +213,7 @@ def main():
     a = ap.parse_args()
     answers = json.load(open(a.answers, encoding="utf-8"))
     r = Runner(a.session, a.tab)
-    if not r.data({"action": "attach_tab", "args": {"tabId": a.tab}, "session": a.s}).get("success"):
+    if not r.data({"action": "attach_tab", "args": {"tabId": a.tab}, "session": a.session}).get("success"):
         sys.exit("attach_tab 失败：WebBridge 不可达或标签页不存在")
     results, fails = {}, 0
     for n, (qid, body) in enumerate(answers.items()):
