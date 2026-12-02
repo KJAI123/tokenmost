@@ -91,10 +91,10 @@ near(math.estimate(byId['deep-qoder-cn-free'],now).month.typical,300*(169/6000)/
 assert.equal(math.estimate(byId['clixad-free'],now).method,'model_examples');
 // Model tables produce alternate scenarios for a single pool, never three grants.
 const meoo=math.estimate(byId['miao-wu-daily-2000'],now);
-near(meoo.daily.typical,2000*1000/(2*.75+8*.25)/10000);
-near(meoo.month.typical,(5000+2000*30)*1000/3.5/10000);
-near(meoo.month.low,65000*1000/40/10000);
-near(meoo.month.high,65000*1000/.65/10000);
+near(meoo.daily.typical,500*1000/(2*.75+8*.25)/10000);
+near(meoo.month.typical,(5000+500*30)*1000/3.5/10000);
+near(meoo.month.low,20000*1000/40/10000);
+near(meoo.month.high,20000*1000/.65/10000);
 assert.equal(math.estimateMany([byId['miao-wu-daily-2000']],now).count,2);
 near(math.quota(byId['miao-wu-daily-2000'],now).total,0);
 const drex=byId['drex-monthly-5usd'];
@@ -166,6 +166,27 @@ near(math.monthlyLedger([byId['groq-free'],byId['sambanova-free'],byId['vikasit-
 const trialFixture = {...dailyDeal,id:'trial',quota_introductory:true,quota_days:30,
   token_quota:[{amount:1000000,unit:'tokens',period:'daily',pool:'trial-core'}]};
 const fixedCredit = {...verifiedFixture,id:'official-ratio',token_quota:[{amount:5000,unit:'credits',period:'once',tokens_per_unit:10000}]};
+const pointGrant = {...verifiedFixture,id:'editable-grant',
+  token_quota:[{amount:100,unit:'credits',period:'once',pool:'same-grant'}],
+  quota_estimates:[{quota_index:0,method:'scenario'}]};
+const priceProxy = {...pointGrant,id:'credit-price',
+  token_quota:[{amount:100,unit:'credits',period:'once',pool:'proxy-only'}],
+  quota_estimates:[{quota_index:0,method:'credit_value',currency:'CNY',unit_value:{low:2,typical:2,high:2}}]};
+const credits = math.monthlyLedger([fixedCredit,
+  {...pointGrant,id:'fixed-alias',token_quota:[{...pointGrant.token_quota[0],pool:'fixed-credit'}]},
+  {...fixedCredit,id:'dedup-fixed',token_quota:[{...fixedCredit.token_quota[0],pool:'fixed-credit',amount:10}]},
+  pointGrant,{...pointGrant,id:'duplicate'},priceProxy,
+  {...pointGrant,id:'stale-grant',verify_status:'stale',token_quota:[{...pointGrant.token_quota[0],pool:'stale'}]},
+  {...pointGrant,id:'conditional-grant',quota_conditional:true,token_quota:[{...pointGrant.token_quota[0],pool:'conditional'}]},
+  {...pointGrant,id:'personal-grant',quota_basis:'claimed_pack',token_quota:[{...pointGrant.token_quota[0],pool:'personal'}]},
+  {...pointGrant,id:'expired-grant',deadline:'2026-11-22',token_quota:[{...pointGrant.token_quota[0],pool:'expired'}]},
+],current);
+near(credits.fixedCredits,5010);
+assert.deepEqual(credits.creditEstimates.rows.map(e=>e.pool),['same-grant']);
+assert.equal(credits.creditValue.count,1);
+assert.equal(credits.otherUsage.count,0);
+near(credits.withCredits.typical,5020);
+near(math.monthlyLedger([byId['quwork-free-points']],current).creditEstimates.month.typical,400);
 const sharedFirst = {...verifiedFixture,id:'same-pool',token_quota:[{amount:30000000,unit:'tokens',period:'once',pool:'shared-models'}]};
 for (const candidates of [[dailyDeal,sharedFirst],[sharedFirst,dailyDeal]]) {
   const ledger = math.monthlyLedger([...candidates,trialFixture,verifiedFixture,fixedCredit,pendingFixture,

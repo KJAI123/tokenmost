@@ -147,7 +147,7 @@ def estimate_quota(deal, e, today=None, settings=None):
     cycles = days if q["period"] == "daily" else days/7 if q["period"] == "weekly" else 1
     daily = {key:period_tokens[key] if q["period"] == "daily" else 0 for key in factors}
     month = {key:period_tokens[key]*cycles if month_units is None else min(cap*days,month_units*factors[key])/10000 for key in factors}
-    return dict(daily=daily,month=month,periodTokens=period_tokens,period=q["period"],days=days,pool=e.get("pool") or f"{deal['id']}:{e['quota_index']}",priority=e.get("priority") or 0,basis=e)
+    return dict(daily=daily,month=month,periodTokens=period_tokens,period=q["period"],days=days,pool=e.get("pool") or q.get("pool") or f"{deal['id']}:{e['quota_index']}",priority=e.get("priority") or 0,basis=e)
 
 
 def estimates(deal, today=None, settings=None):

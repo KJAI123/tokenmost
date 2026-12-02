@@ -148,7 +148,7 @@ const TokenMath = (() => {
       daily[key] = q.period === 'daily' ? periodTokens[key] : 0;
       month[key] = monthUnits === null ? periodTokens[key]*cycles : Math.min(cap*days,monthUnits*factors[key])/10000;
     }
-    return {daily,month,periodTokens,period:q.period,days,method:e.method,pool:e.pool || d.id+':'+e.quota_index,priority:e.priority || 0,deal:d,quota:q,basis:e};
+    return {daily,month,periodTokens,period:q.period,days,method:e.method,pool:e.pool || q.pool || d.id+':'+e.quota_index,priority:e.priority || 0,deal:d,quota:q,basis:e};
   }
   function estimates(d, now, settings = estimateSettings) {
     const definitions = Array.isArray(d.quota_estimates) ? d.quota_estimates : d.daily_estimate ? [d.daily_estimate] : [];
@@ -171,7 +171,9 @@ const TokenMath = (() => {
         if (!pools.has(e.pool) || pools.get(e.pool).priority < e.priority) pools.set(e.pool,e);
       }
     }
-    const rows = [...pools.values()];
+    return summarizeEstimates([...pools.values()]);
+  }
+  function summarizeEstimates(rows) {
     const result = {daily:{low:0,typical:0,high:0},month:{low:0,typical:0,high:0},count:rows.length,rows};
     for (const e of rows) for (const period of ['daily','month']) for (const key of ['low','typical','high']) result[period][key] += e[period][key];
     return result;
@@ -230,6 +232,7 @@ const TokenMath = (() => {
   function monthlyLedger(deals, now = new Date(), settings = estimateSettings) {
     const eligible = deals.filter(d => free(d) && d.verify_status === 'verified'
       && d.gate !== 'student' && d.type !== 'student' && d.type !== 'paid_discount'
+      && d.quota_basis !== 'claimed_pack' && d.calendar_window?.scope !== 'personal'
       && phase(d,now) === 'active' && (!d.calendar_window?.observed_through || today(now)<=d.calendar_window.observed_through));
     const pools = new Map();
     for (const deal of eligible) {
@@ -261,7 +264,18 @@ const TokenMath = (() => {
     const recurring = eligible.filter(d=>!d.quota_introductory);
     const usage = estimateMany(recurring, now, settings, e => e.period !== 'once'
       && !nativePools.has(e.pool) && ['requests','neurons','model_rates','model_examples','scenario'].includes(e.method));
-    return {standing,limited,total:standing+limited,firstClaim,firstMonth:standing+limited+firstClaim,rows,firstClaimRows,usage};
+    const creditUnit = q => ['credits','points','PU'].includes(q.unit);
+    const creditEstimates = estimateMany(eligible, now, settings, e => creditUnit(e.quota)
+      && !nativePools.has(e.pool) && ['model_rates','model_examples','scenario'].includes(e.method));
+    const estimatedPools = new Set(creditEstimates.rows.map(e=>e.pool));
+    const creditValue = estimateMany(eligible, now, settings, e => creditUnit(e.quota)
+      && e.method === 'credit_value' && !nativePools.has(e.pool) && !estimatedPools.has(e.pool));
+    const otherUsage = summarizeEstimates(usage.rows.filter(e=>!estimatedPools.has(e.pool)));
+    const fixedCredits = sorted.reduce((n,r)=>n+(creditUnit(r.q)?r.value:0),0);
+    const firstMonth = standing+limited+firstClaim;
+    const withCredits = Object.fromEntries(['low','typical','high'].map(key=>[key,firstMonth+creditEstimates.month[key]]));
+    return {standing,limited,total:standing+limited,firstClaim,firstMonth,rows,firstClaimRows,usage,
+      creditEstimates,creditValue,otherUsage,fixedCredits,withCredits};
   }
   function estimateExplain(d, selected) {
     if (!selected) return estimates(d).map(e=>estimateExplain(d,e)).join('；');

@@ -12,22 +12,22 @@ const CatalogueUI = (() => {
   function banner(deals) {
     const monthly = TokenMath.monthlyLedger(deals);
     const calendar = TokenMath.calendarLedger(deals);
-    const catalogue = TokenMath.catalogue(deals);
     const dated = calendar.rows.length>0;
     document.querySelector('#globalBanner .gb-label').textContent = dated
       ? monthName(calendar.month)+m('有据活动 · 全月上限',' dated offers · full month')
-      : m('未来 30 天 · 含首领与试用','Next 30 days · incl. first claims');
-    document.getElementById('gbNum').textContent = nativeAmount(dated?calendar.total:monthly.firstMonth);
+      : m('未来 30 天 · 含积分折算','Next 30 days · incl. credit estimates');
+    const approximate = monthly.creditEstimates.count ? '≈ ' : '';
+    document.getElementById('gbNum').textContent = dated ? nativeAmount(calendar.total) : approximate+nativeAmount(monthly.withCredits.typical);
     const parts = dated ? [
-      [m('余期 · 有据活动','Remaining dated offers'),calendar.remaining],
-      [m('未来 30 天 · 含首领','Next 30 days incl. trials'),monthly.firstMonth]
+      [m('未来 30 天 · 含积分折算','Next 30 days incl. credits'),approximate+nativeAmount(monthly.withCredits.typical)],
+      [m('余期 · 有据活动','Remaining dated offers'),nativeAmount(calendar.remaining)]
     ] : [
-      [m('周期额度','Recurring caps'),monthly.total],
-      [m('首领及试用','First claims & trials'),monthly.firstClaim]
+      [m('已核验额度 · 含首领','Verified caps incl. first claims'),nativeAmount(monthly.firstMonth)]
     ];
-    document.getElementById('gbBreakdown').innerHTML = parts.map(([label,value])=>'<span>'+label+' <strong>'+nativeAmount(value)+'</strong></span>').join('')
-      +'<span>'+m('全站首月情景','Catalogue scenario')+' <strong>≈ '+f(catalogue.total.typical)+'</strong></span>';
-    document.getElementById('gbEstimate').textContent = m('全站情景含估算与待复核','Catalogue scenario includes estimates and pending offers');
+    if (monthly.creditEstimates.count) parts.push([m('其中积分估算','Estimated from credits'),'≈ '+nativeAmount(monthly.creditEstimates.month.typical)]);
+    if (monthly.fixedCredits) parts.push([m('其中积分固定换算','Fixed-ratio credits'),nativeAmount(monthly.fixedCredits)]);
+    document.getElementById('gbBreakdown').innerHTML = parts.map(([label,value])=>'<span>'+label+' <strong>'+value+'</strong></span>').join('');
+    document.getElementById('gbEstimate').textContent = m('滚动口径含首领；端内积分按情景折算','Rolling total includes first claims; in-app credits are estimates');
     document.getElementById('globalBanner').title = m('查看活动日期、领取条件与计算明细','View offer dates, eligibility and calculations');
   }
   function calendarSection(deals,calendar) {
@@ -73,6 +73,13 @@ const CatalogueUI = (() => {
     const item = (d,value,basis) => '<li><div><a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.provider)+' ↗</a>'
       +Workbench.freshness(d)+'<small>'+esc(basis)+'</small></div><strong>'+value+'</strong></li>';
     const monthly = TokenMath.monthlyLedger(deals);
+    const {creditEstimates,creditValue,otherUsage,withCredits} = monthly;
+    const creditItems = rows => rows.map(e=>{
+      const source = e.basis.source_url || e.deal.quota_source_url || e.deal.sources?.find(s=>s.kind==='official')?.url;
+      const days = e.period==='daily' || e.period==='weekly' ? e.days+m(' 天',' days') : m('计一次','Counted once');
+      const basis = [days,TokenMath.estimateExplain(e.deal,e),e.basis.reviewed_at].filter(Boolean).join(' · ');
+      return item({...e.deal,url:source || e.deal.url},'≈ '+f(e.month.typical),basis);
+    }).join('');
     const firstByDeal = new Map();
     for (const row of monthly.firstClaimRows) {
       const group = firstByDeal.get(row.deal.id) || [];
@@ -92,17 +99,23 @@ const CatalogueUI = (() => {
     const archives = [...new Set(deals.filter(d=>d.calendar_window).map(d=>(d.calendar_window.observed_through || d.deadline).slice(0,7)))].filter(month=>month<calendar.month).sort().reverse();
     const archive = archives.map(month=>'<details class="catalogue-detail"><summary>'+month+' · '+m('历史活动账本','Archived offers')+'</summary>'+calendarSection(deals,TokenMath.calendarLedger(deals,new Date(),month))+'</details>').join('');
     return calendarSection(deals,calendar)+archive+`<section class="catalogue-overview" aria-labelledby="monthlyTitle">
-      <div class="catalogue-title"><div><h3 id="monthlyTitle">${m('从今天起 30 天 · 含首领与试用','Next 30 days · including first claims and trials')}</h3><p>${m('假设今天开始、各平台和模型分别用满，且首领和试用尚未使用。含端内专用额度。','Assumes full use from today across separate platforms and models, with all first claims and trials unused. Includes in-app tokens.')}</p></div><b>${nativeAmount(monthly.firstMonth)}</b></div>
+      <div class="catalogue-title"><div><h3 id="monthlyTitle">${m('从今天起 30 天 · 含积分折算','Next 30 days · including credit estimates')}</h3><p>${m('各平台分别领取，含未使用的首领与试用。积分按模型费率或可调用量假设折算，端内权益按原平台使用。','Offers are claimed separately and include unused first claims and trials. Credits use model rates or editable assumptions. In-app offers stay on the original platform.')}</p></div><b id="rollingWithCredits">${creditEstimates.count ? '≈ ' : ''}${nativeAmount(withCredits.typical)}</b></div>
       <div class="catalogue-parts">
         <div><span>${m('常规 · 每 30 天','Recurring · per 30 days')}</span><b>${nativeAmount(monthly.standing)}</b></div>
         <div><span>${m('限时 · 剩余有效日','Promotions · remaining days')}</span><b>${nativeAmount(monthly.limited)}</b></div>
         <div><span>${m('首次领取及新户试用','First claims & new trials')}</span><b>${nativeAmount(monthly.firstClaim)}</b></div>
       </div>
+      ${creditEstimates.count?`<details class="catalogue-detail" open><summary>${m('已计入：积分折算明细','Included: itemized credit estimates')} · ≈ ${nativeAmount(creditEstimates.month.typical)} · ${creditEstimates.count} ${m('个额度池','pools')}</summary>
+        <p class="calc-note">${m('总量区间','Total range')} <strong>${range(withCredits)}</strong> · ${m('官方固定比例并入已核额度，模型费率或用量假设计入估算。','Fixed official ratios are included in verified allowances. Model rates or usage assumptions form the estimate.')} <button type="button" data-open-daily-estimates>${m('调整积分假设','Adjust credit assumptions')} ↗</button></p>
+        <ul>${creditItems(creditEstimates.rows)}</ul></details>`:''}
+      ${creditValue.count?`<details class="catalogue-detail"><summary>${m('积分购买力参考 · 单列','Credit purchasing power · separate')} ≈ ${f(creditValue.month.typical)}</summary>
+        <p class="calc-note">${m('按积分面值或套餐售价参照 DeepSeek Flash 单价。','Credit face values or plan prices are benchmarked against DeepSeek Flash.')}</p>
+        <ul>${creditItems(creditValue.rows)}</ul></details>`:''}
       <details class="catalogue-detail" open><summary>${m('未来 30 天周期额度','Recurring caps over the next 30 days')} · ${nativeAmount(monthly.total)}</summary><ul>${monthly.rows.map(row=>termsRow(row,[row])).join('')}</ul></details>
       <details class="catalogue-detail"><summary>${m('首领与试用明细','First claims and trial terms')} · ${nativeAmount(monthly.firstClaim)}</summary><ul>${[...firstByDeal.values()].map(group=>termsRow(group[0],group)).join('')}</ul></details>
-      <details class="catalogue-detail"><summary>${m('其他免费用量 · 单独估算','Other free usage · separate estimate')} ≈ ${f(monthly.usage.month.typical)}</summary>
-      <p class="calc-note">${m('已核验的周期性请求、积分和算力按当前用量假设折算。估计区间','Verified recurring requests, credits and compute converted under the current usage assumptions. Range')} ${range(monthly.usage.month)}。</p>
-      <ul>${monthly.usage.rows.map(e=>item(e.deal,f(e.month.typical),TokenMath.estimateExplain(e.deal,e))).join('')}</ul></details>
+      ${otherUsage.count?`<details class="catalogue-detail"><summary>${m('其他免费用量 · 单独估算','Other free usage · separate estimate')} ≈ ${f(otherUsage.month.typical)}</summary>
+      <p class="calc-note">${m('按当前用量假设估算的区间','Range under current usage assumptions')} ${range(otherUsage.month)}。</p>
+      <ul>${otherUsage.rows.map(e=>item(e.deal,f(e.month.typical),TokenMath.estimateExplain(e.deal,e))).join('')}</ul></details>`:''}
       </section><section class="catalogue-overview" aria-labelledby="catalogueTitle">
       <div class="catalogue-title"><div><h3 id="catalogueTitle">${m('全站收录 · 首月情景参考','Catalogue · first-month scenario')}</h3><p>${m('含待复核与可调估计；各平台分别领取，不是保证到账量。','Includes pending offers and editable estimates; claimed separately, not guaranteed grants.')}</p></div><b id="catalogueTotal">≈ ${f(c.total.typical)}</b></div>
       <div class="catalogue-parts">
