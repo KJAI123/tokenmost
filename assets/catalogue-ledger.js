@@ -10,24 +10,20 @@ const CatalogueUI = (() => {
   const range = value => value.low===value.high?f(value.low):f(value.low)+'–'+f(value.high);
   const monthName = month => m(Number(month.slice(5))+' 月',new Intl.DateTimeFormat('en',{month:'long',timeZone:'UTC'}).format(new Date(month+'-01T00:00:00Z')));
   function banner(deals) {
-    const monthly = TokenMath.monthlyLedger(deals);
-    const calendar = TokenMath.calendarLedger(deals);
-    const dated = calendar.rows.length>0;
-    document.querySelector('#globalBanner .gb-label').textContent = dated
-      ? monthName(calendar.month)+m('有据活动 · 全月上限',' dated offers · full month')
-      : m('未来 30 天 · 含 DS Flash 折算','Next 30 days · incl. DS Flash estimates');
-    const approximate = monthly.flashCredits.count ? '≈ ' : '';
-    document.getElementById('gbNum').textContent = dated ? nativeAmount(calendar.total) : approximate+nativeAmount(monthly.withCredits.typical);
-    const parts = dated ? [
-      [m('未来 30 天 · 含 DS Flash 折算','Next 30 days incl. DS Flash'),approximate+nativeAmount(monthly.withCredits.typical)],
-      [m('余期 · 有据活动','Remaining dated offers'),nativeAmount(calendar.remaining)]
-    ] : [
-      [m('已核验额度 · 含首领','Verified caps incl. first claims'),nativeAmount(monthly.firstMonth)]
+    const now = new Date();
+    const monthly = TokenMath.monthlyLedger(deals,now);
+    const max = TokenMath.maximumLedger(deals,now,monthly);
+    const calendar = TokenMath.calendarLedger(deals,now);
+    document.querySelector('#globalBanner .gb-label').textContent = m('未来 30 天 · 免费用量高位估算','Next 30 days · high free-usage estimate');
+    document.getElementById('gbNum').textContent = '≈ '+f(max.total);
+    const parts = [
+      [m('已核原始额度','Verified native allowances'),nativeAmount(monthly.firstMonth)],
+      [m('DS Flash 折算','DS Flash estimate'),'≈ '+f(max.flash)]
     ];
-    if (monthly.flashCredits.count) parts.push([m('其中积分折算为 Flash','Credits as Flash tokens'),'≈ '+nativeAmount(monthly.flashCredits.month.typical)]);
-    if (monthly.fixedCredits) parts.push([m('其中积分固定换算','Fixed-ratio credits'),nativeAmount(monthly.fixedCredits)]);
+    if (max.optional.length) parts.push([m('额外达标后的合计','With extra eligibility'),'≈ '+f(max.conditionalTotal)]);
+    if (calendar.rows.length) parts.push([monthName(calendar.month)+m('活动全月',' dated offers'),nativeAmount(calendar.total)]);
     document.getElementById('gbBreakdown').innerHTML = parts.map(([label,value])=>'<span>'+label+' <strong>'+value+'</strong></span>').join('');
-    document.getElementById('gbEstimate').textContent = m('含首领及积分的 Flash 等价用量','Includes first claims and Flash-equivalent credits');
+    document.getElementById('gbEstimate').textContent = m('按首领、用满上限和长上下文估算','Assumes first claims, full caps and long context');
     document.getElementById('globalBanner').title = m('查看活动日期、领取条件与计算明细','View offer dates, eligibility and calculations');
   }
   function calendarSection(deals,calendar) {
@@ -72,13 +68,15 @@ const CatalogueUI = (() => {
     const estimates = [...c.estimates.rows].sort((a,b)=>b.month.typical-a.month.typical);
     const item = (d,value,basis) => '<li><div><a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.provider)+' ↗</a>'
       +Workbench.freshness(d)+'<small>'+esc(basis)+'</small></div><strong>'+value+'</strong></li>';
-    const monthly = TokenMath.monthlyLedger(deals);
+    const now = new Date();
+    const monthly = TokenMath.monthlyLedger(deals,now);
+    const max = TokenMath.maximumLedger(deals,now,monthly);
     const {creditEstimates,creditValue,flashCredits,otherUsage,withCredits} = monthly;
-    const creditItems = rows => rows.map(e=>{
+    const creditItems = (rows,level='typical') => rows.map(e=>{
       const source = e.basis.source_url || e.deal.quota_source_url || e.deal.sources?.find(s=>s.kind==='official')?.url;
       const days = e.period==='daily' || e.period==='weekly' ? e.days+m(' 天',' days') : m('计一次','Counted once');
       const basis = [days,TokenMath.estimateExplain(e.deal,e),e.basis.reviewed_at].filter(Boolean).join(' · ');
-      return item({...e.deal,url:source || e.deal.url},'≈ '+f(e.month.typical),basis);
+      return item({...e.deal,url:source || e.deal.url},'≈ '+f(e.month[level]),basis);
     }).join('');
     const firstByDeal = new Map();
     for (const row of monthly.firstClaimRows) {
@@ -95,11 +93,35 @@ const CatalogueUI = (() => {
       const basis = [terms, q.period==='daily' ? days+m(' 天',' days') : '', rules].filter(Boolean).join(' · ');
       return item({...deal,url:deal.quota_source_url || source?.url || deal.url},nativeAmount(amount),basis);
     };
-    const calendar = TokenMath.calendarLedger(deals);
+    const calendar = TokenMath.calendarLedger(deals,now);
     const archives = [...new Set(deals.filter(d=>d.calendar_window).map(d=>(d.calendar_window.observed_through || d.deadline).slice(0,7)))].filter(month=>month<calendar.month).sort().reverse();
-    const archive = archives.map(month=>'<details class="catalogue-detail"><summary>'+month+' · '+m('历史活动账本','Archived offers')+'</summary>'+calendarSection(deals,TokenMath.calendarLedger(deals,new Date(),month))+'</details>').join('');
-    return calendarSection(deals,calendar)+archive+`<section class="catalogue-overview" aria-labelledby="monthlyTitle">
-      <div class="catalogue-title"><div><h3 id="monthlyTitle">${m('从今天起 30 天 · 含 DS Flash 折算','Next 30 days · including DS Flash estimates')}</h3><p>${m('合计包含各平台的已核验原始额度，以及积分换算的 DeepSeek Flash 用量参考。首领和试用按尚未使用计算，实际权益按各平台规则使用。','Total includes verified native allowances and credit estimates in DeepSeek Flash tokens. First claims and trials are assumed unused. Each offer follows its own platform rules.')}</p></div><b id="rollingWithCredits">${flashCredits.count ? '≈ ' : ''}${nativeAmount(withCredits.typical)}</b></div>
+    const archive = archives.map(month=>'<details class="catalogue-detail"><summary>'+month+' · '+m('历史活动账本','Archived offers')+'</summary>'+calendarSection(deals,TokenMath.calendarLedger(deals,now,month))+'</details>').join('');
+    const optionItems = max.optional.map(({deal,tier,cap,base,increment,days})=>{
+      const note = m(tier.note || deal.rule,tier.note_en || deal.rule_en || deal.rule);
+      const terms = tier.window==='one_time' ? m('一次性条件额度','One-time conditional grant')
+        : nativeAmount(cap/days)+m('/天 × ','/day × ')+days+m(' 天',' days');
+      const formula = base ? m('替代原额度 ','Replaces ')+nativeAmount(base) : m('独立额度','Separate allowance');
+      return item(deal,'+'+nativeAmount(increment),[m(tier.label,tier.label_en),terms,formula,note].join(' · '));
+    }).join('');
+    const walletItems = max.walletRows.map(({deal,q,days,value})=>item(
+      {...deal,url:deal.quota_source_url || deal.sources?.find(s=>s.kind==='official')?.url || deal.url},
+      '≈ '+f(value),TokenMath.native(q)+(q.period==='daily' ? ' × '+days+m(' 天',' days') : '')+' · '+m('按长上下文换算','Long-context estimate'))).join('');
+    return `<section class="catalogue-overview" aria-labelledby="maximumLedgerTitle">
+      <div class="catalogue-title"><div><h3 id="maximumLedgerTitle">${m('未来 30 天 · 免费用量高位估算','Next 30 days · high free-usage estimate')}</h3><p>${m('按每平台一个合资格账号、未使用首领和每天用满计算。活动按剩余有效日计，同一额度池只算一次。','Assumes one eligible account per platform, unused signup offers and full daily usage. Offers count only for active days, and each shared pool counts once.')}</p></div><b id="maximumLedgerTotal">≈ ${f(max.total)}</b></div>
+      <div class="catalogue-parts">
+        <div><span>${m('已核验原始额度','Verified native allowances')}</span><b>${nativeAmount(monthly.firstMonth)}</b></div>
+        <div><span>${m('DS Flash 高位折算','High DS Flash estimate')}</span><b>≈ ${f(max.flash)}</b></div>
+      </div>
+      ${max.flash?`<details class="catalogue-detail" open><summary>${m('高位折算逐项明细','Itemized high estimates')}</summary>
+        <p class="calc-note">${m('优先采用平台的 Flash 官方计费示例。其余按长上下文场景估算：输入与输出 9:1，90% 输入命中缓存，无缓存费率的平台按未命中计。购买力参考按 DeepSeek 空闲价约 ¥0.5062 或 $0.07593/百万。缓存命中量包含反复读取的上下文。','Publisher Flash examples take priority. Other estimates assume long context with 9:1 input/output and a 90% input cache hit rate. Where no cache rate is published, use uncached rates. Purchasing-power equivalents use DeepSeek off-peak rates, about ¥0.5062 or $0.07593 per million. Cached usage includes reused context.')}
+          <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" target="_blank" rel="noopener">${m('官方价表','Official rates')}</a></p>
+        ${max.direct.length?`<h4>${m('平台 Flash 指定费率或官方示例','Publisher Flash rates or examples')}</h4><ul>${creditItems(max.direct,'high')}</ul>`:''}
+        ${max.reference.length || walletItems?`<h4>${m('积分与赠金购买力参考','Credit and voucher purchasing power')}</h4><ul>${creditItems(max.reference,'high')}${walletItems}</ul>`:''}
+      </details>`:''}
+      ${optionItems?`<details class="catalogue-detail" open><summary>${m('额外达标后的合计','Total with extra eligibility')} · ≈ ${f(max.conditionalTotal)}</summary>
+        <p class="calc-note">${m('假设同时满足下列平台的充值、资格或数据设置条件。同一平台只取适用的最高档；档位替换只加净增量。','Assumes all listed funding, eligibility and data-setting requirements are met. Only the highest applicable tier per platform is used, and only its increment is added.')}</p><ul>${optionItems}</ul></details>`:''}
+    </section>`+calendarSection(deals,calendar)+archive+`<section class="catalogue-overview" aria-labelledby="monthlyTitle">
+      <div class="catalogue-title"><div><h3 id="monthlyTitle">${m('未来 30 天 · 标准折算参考','Next 30 days · standard estimate')}</h3><p>${m('合计包含各平台的已核验原始额度，以及积分换算的 DeepSeek Flash 用量参考。首领和试用按尚未使用计算，实际权益按各平台规则使用。','Total includes verified native allowances and credit estimates in DeepSeek Flash tokens. First claims and trials are assumed unused. Each offer follows its own platform rules.')}</p></div><b id="rollingWithCredits">${flashCredits.count ? '≈ ' : ''}${nativeAmount(withCredits.typical)}</b></div>
       <div class="catalogue-parts">
         <div><span>${m('常规 · 每 30 天','Recurring · per 30 days')}</span><b>${nativeAmount(monthly.standing)}</b></div>
         <div><span>${m('限时 · 剩余有效日','Promotions · remaining days')}</span><b>${nativeAmount(monthly.limited)}</b></div>

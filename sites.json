@@ -3,6 +3,17 @@
   "layer": "official_cn",
   "sites": [
    {
+    "name": "天翼 AI 开放平台",
+    "url": "https://www.teleai.com.cn/",
+    "desc": "中国电信星辰 MaaS 模型 API",
+    "free": "Xing4.1-Preview 限时 10 亿 Token 券",
+    "api": {
+     "base_url": "https://api-maas.teleai.com.cn/v1",
+     "model": "Xing4.1-Preview",
+     "env": "TELEAI_API_KEY"
+    }
+   },
+   {
     "name": "智谱 BigModel",
     "url": "https://open.bigmodel.cn",
     "desc": "GLM 系列开放平台",
