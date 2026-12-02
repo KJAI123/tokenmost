@@ -91,10 +91,10 @@ near(math.estimate(byId['deep-qoder-cn-free'],now).month.typical,300*(169/6000)/
 assert.equal(math.estimate(byId['clixad-free'],now).method,'model_examples');
 // Model tables produce alternate scenarios for a single pool, never three grants.
 const meoo=math.estimate(byId['miao-wu-daily-2000'],now);
-near(meoo.daily.typical,2000*1000/(2*.75+8*.25)/10000);
-near(meoo.month.typical,(5000+2000*30)*1000/3.5/10000);
-near(meoo.month.low,65000*1000/40/10000);
-near(meoo.month.high,65000*1000/.65/10000);
+near(meoo.daily.typical,500*1000/(2*.75+8*.25)/10000);
+near(meoo.month.typical,(5000+500*30)*1000/3.5/10000);
+near(meoo.month.low,20000*1000/40/10000);
+near(meoo.month.high,20000*1000/.65/10000);
 assert.equal(math.estimateMany([byId['miao-wu-daily-2000']],now).count,2);
 near(math.quota(byId['miao-wu-daily-2000'],now).total,0);
 const drex=byId['drex-monthly-5usd'];
@@ -166,6 +166,44 @@ near(math.monthlyLedger([byId['groq-free'],byId['sambanova-free'],byId['vikasit-
 const trialFixture = {...dailyDeal,id:'trial',quota_introductory:true,quota_days:30,
   token_quota:[{amount:1000000,unit:'tokens',period:'daily',pool:'trial-core'}]};
 const fixedCredit = {...verifiedFixture,id:'official-ratio',token_quota:[{amount:5000,unit:'credits',period:'once',tokens_per_unit:10000}]};
+const pointGrant = {...verifiedFixture,id:'editable-grant',
+  token_quota:[{amount:100,unit:'credits',period:'once',pool:'same-grant'}],
+  quota_estimates:[{quota_index:0,method:'scenario'}]};
+const priceProxy = {...pointGrant,id:'credit-price',
+  token_quota:[{amount:100,unit:'credits',period:'once',pool:'proxy-only'}],
+  quota_estimates:[{quota_index:0,method:'credit_value',currency:'CNY',unit_value:{low:2,typical:2,high:2}}]};
+const flashModelRates = {
+  low:{name:'DeepSeek V4 Pro',input:20,output:60},
+  typical:{name:'Other model',input:5,output:15},
+  high:{name:'DeepSeek-V4.1-Flash-1017',input:2,output:8}
+};
+const flashGrant = {...pointGrant,id:'flash-rate',
+  quota_estimates:[{quota_index:0,method:'model_rates',models:flashModelRates}]};
+const sharedPrice = {...priceProxy,id:'shared-price',token_quota:pointGrant.token_quota};
+const credits = math.monthlyLedger([fixedCredit,
+  {...flashGrant,id:'fixed-alias',token_quota:[{...pointGrant.token_quota[0],pool:'fixed-credit'}]},
+  {...fixedCredit,id:'dedup-fixed',token_quota:[{...fixedCredit.token_quota[0],pool:'fixed-credit',amount:10}]},
+  pointGrant,sharedPrice,flashGrant,{...flashGrant,id:'duplicate'},priceProxy,
+  {...flashGrant,id:'stale-grant',verify_status:'stale',token_quota:[{...pointGrant.token_quota[0],pool:'stale'}]},
+  {...flashGrant,id:'conditional-grant',quota_conditional:true,token_quota:[{...pointGrant.token_quota[0],pool:'conditional'}]},
+  {...flashGrant,id:'personal-grant',quota_basis:'claimed_pack',token_quota:[{...pointGrant.token_quota[0],pool:'personal'}]},
+  {...flashGrant,id:'expired-grant',deadline:'2026-11-22',token_quota:[{...pointGrant.token_quota[0],pool:'expired'}]},
+],current);
+near(credits.fixedCredits,5010);
+assert.deepEqual(credits.creditEstimates.rows.map(e=>e.pool),['same-grant']);
+assert.deepEqual(credits.creditValue.rows.map(e=>e.pool),['proxy-only']);
+near(credits.creditEstimates.month.typical,100*1000/3.5/10000);
+near(credits.creditValue.month.typical,200/1.75*100);
+assert.equal(credits.flashCredits.count,2);
+assert.equal(credits.otherUsage.count,0);
+near(credits.withCredits.typical,5010+100*1000/3.5/10000+200/1.75*100);
+const noFlash = {...flashGrant,quota_estimates:[{quota_index:0,method:'model_rates',
+  models:{...flashModelRates,high:{name:'DeepSeek V4 Pro',input:2,output:8}}}]};
+assert.equal(math.monthlyLedger([noFlash],current).flashCredits.count,0);
+assert.equal(math.monthlyLedger([byId['quwork-free-points']],current,{pointTokens:5000}).withCredits.typical,0);
+near(math.monthlyLedger([byId['clixad-free']],current).creditEstimates.month.typical,Math.floor(60000/585)*21500*30/10000);
+near(math.monthlyLedger([byId['miao-wu-daily-2000']],current).creditEstimates.month.typical,20000*1000/3.5/10000);
+near(math.monthlyLedger([byId['trae-free-tier']],current).withCredits.typical,5000*(49/2000)/1.75*100);
 const sharedFirst = {...verifiedFixture,id:'same-pool',token_quota:[{amount:30000000,unit:'tokens',period:'once',pool:'shared-models'}]};
 for (const candidates of [[dailyDeal,sharedFirst],[sharedFirst,dailyDeal]]) {
   const ledger = math.monthlyLedger([...candidates,trialFixture,verifiedFixture,fixedCredit,pendingFixture,
@@ -255,7 +293,7 @@ const iFlytek=byId['xfyun-spark-x26-nov17'];
 // Replay the Nov 24 observation independently of later source reviews.
 const datedGrant={...iFlytek,calendar_window:{...iFlytek.calendar_window,observed_through:'2026-11-24'}};
 const previousConatus={...conatus,deadline:'2026-11-30T23:59:00+08:00'};
-const novemberDeals=deals.map(d=>d.id===iFlytek.id?datedGrant:d.id===conatus.id?previousConatus:d);
+const novemberDeals=deals.filter(d=>d.id!=='teleai-xing41-preview-1b').map(d=>d.id===iFlytek.id?datedGrant:d.id===conatus.id?previousConatus:d);
 const november = at => math.calendarLedger(novemberDeals,new Date('2026-11-'+at+'+08:00'));
 for (const [time,remaining] of [['01T12:00:00',438000],['23T21:00:00',180000],['24T00:00:00',170000],['25T00:00:00',60000],['29T23:59:00',20000],['30T23:58:59',10000],['30T23:59:00',0]]) {
   const c=november(time);
@@ -265,10 +303,10 @@ for (const [time,remaining] of [['01T12:00:00',438000],['23T21:00:00',180000],['
   assert(c.personal.every(r=>!r.remaining));
 }
 const december=new Date('2026-11-30T16:00:00Z');
-near(math.calendarLedger(deals,december).total,310000);
-near(math.calendarLedger(deals,december).remaining,310000);
+near(math.calendarLedger(deals,december).total,510000);
+near(math.calendarLedger(deals,december).remaining,510000);
 near(math.calendarLedger(deals,new Date('2026-12-31T15:59:00Z')).remaining,0);
-near(math.calendarLedger(deals,december,'2026-11').total,438000);
+near(math.calendarLedger(deals,december,'2026-11').total,538000);
 near(math.calendarLedger(deals,december,'2026-11').remaining,0);
 near(math.monthlyLedger([datedGrant],new Date('2026-11-24T23:59:59+08:00')).firstClaim,100000);
 near(math.monthlyLedger([datedGrant],new Date('2026-11-25T00:00:00+08:00')).firstClaim,0);
@@ -279,3 +317,31 @@ assert.equal(bailian.token_quota.length,55);
 assert.equal(new Set(bailian.token_quota.map(q=>q.pool)).size,55);
 assert.ok(bailian.token_quota.some(q=>q.model==='decision-model'&&q.amount===1000000));
 assert.ok(!bailian.token_quota.some(q=>['qwen3.7-max','qwen3.7-flash'].includes(q.model)));
+
+// The high scenario prices long context separately and chooses the incremental conditional tier once.
+const highDate = new Date('2026-12-03T12:00:00+08:00');
+const wallet = {...verifiedFixture,id:'voucher',token_quota:[{unit:'CNY',period:'once',amount:50.62,pool:'same-voucher'}]};
+const alongside = {...wallet,id:'voucher-alias'};
+const baseTier = {...dailyDeal,id:'tier',deadline:'2026-12-05',conditional_tiers:[
+  {daily_groups:[100000,400000],window:'campaign'},
+  {daily_groups:[1000000],window:'campaign'}
+]};
+const budgetExample = byId['ccode-free-monthly'];
+const highDeals = [baseTier,wallet,alongside,budgetExample,flashGrant,pendingFixture,
+  {...wallet,id:'paid-hidden',quota_paid:true,token_quota:[{unit:'USD',period:'once',amount:1000}]}];
+const high = math.maximumLedger(highDeals,highDate);
+assert.equal(high.walletRows.length,1);
+near(high.walletRows[0].value,1e4); // 50.62 / .5062 = 100M tokens.
+near(high.direct.find(row=>row.deal.id===budgetExample.id).month.high,Math.floor(10/.000432)*51220/10000);
+near(high.direct.find(row=>row.deal.id===flashGrant.id).month.high,100*1000/(2*.9+8*.1)/10000);
+near(high.optional[0].increment,240);
+near(high.conditionalTotal-high.total,240);
+assert.equal(math.maximumLedger([baseTier],new Date('2026-12-06T00:00:00+08:00')).conditionalTotal,0);
+const teleCoupon = byId['teleai-xing41-preview-1b'];
+near(math.monthlyLedger([teleCoupon],new Date('2026-12-15T23:59:59+08:00')).firstClaim,100000);
+near(math.calendarLedger([teleCoupon],new Date('2026-12-15T23:59:59+08:00')).remaining,100000);
+near(math.monthlyLedger([teleCoupon],new Date('2026-12-16T00:00:00+08:00')).firstClaim,0);
+near(math.calendarLedger([teleCoupon],new Date('2026-12-16T00:00:00+08:00')).remaining,0);
+const maxCampaign = math.maximumLedger([conatus,teleCoupon,byId['openai-api-data-sharing-tokens']],highDate);
+near(maxCampaign.total,390000);
+near(maxCampaign.conditionalTotal,3033000);

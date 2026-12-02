@@ -3,6 +3,15 @@
  "note": "JSON 接口更新模型目录，watch 页面用于发现条款变化。仅显式允许的来源可自动更新核验日期。RSS 只生成草稿。",
  "sources": [
   {
+   "id": "teleai-xing41-coupon-official",
+   "type": "watch",
+   "url": "https://www.teleai.com.cn/",
+   "deals": [
+    "teleai-xing41-preview-1b"
+   ],
+   "auto_verify": false
+  },
+  {
    "id": "zhipu-coding-overview",
    "type": "watch",
    "url": "https://docs.bigmodel.cn/cn/coding-plan/overview",

@@ -1,7 +1,18 @@
 /* Quotas use native units. Money is a purchasing-power reference, never delivered tokens. */
 const TokenMath = (() => {
   const rates = Object.freeze({CNY: 1.75, USD: .2625});
+  const highFlash = Object.freeze({inputShare:.9, cacheShare:.9});
+  function flashCost(model) {
+    const cached = model.cache > 0 ? model.cache : model.input;
+    const input = highFlash.cacheShare*cached+(1-highFlash.cacheShare)*model.input;
+    return highFlash.inputShare*input+(1-highFlash.inputShare)*model.output;
+  }
+  const highFlashRates = Object.freeze({
+    CNY:flashCost({input:1,cache:.02,output:4}),
+    USD:flashCost({input:.15,cache:.003,output:.6})
+  });
   const sources = Object.freeze({CNY: 'https://api-docs.deepseek.com/zh-cn/quick_start/pricing/', USD: 'https://api-docs.deepseek.com/quick_start/pricing/'});
+  const levels = ['low','typical','high'];
   const zh = typeof document === 'undefined' || document.documentElement.lang.startsWith('zh');
   const msg = (cn, en) => zh ? cn : en;
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -17,10 +28,13 @@ const TokenMath = (() => {
   function today(now = new Date()) {
     return new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
   }
+  function deadlineTime(d) {
+    return /^\d{4}-\d{2}-\d{2}T/.test(d.deadline || '') ? Date.parse(d.deadline)
+      : /^\d{4}-\d{2}-\d{2}$/.test(d.deadline || '') ? Date.parse(d.deadline+'T00:00:00+08:00')+864e5 : NaN;
+  }
   function phase(d, now = new Date()) {
     const at = now instanceof Date ? now : new Date(now);
-    const end = /^\d{4}-\d{2}-\d{2}T/.test(d.deadline || '') ? Date.parse(d.deadline)
-      : /^\d{4}-\d{2}-\d{2}$/.test(d.deadline || '') ? Date.parse(d.deadline+'T00:00:00+08:00')+864e5 : NaN;
+    const end = deadlineTime(d);
     if (d.verify_status === 'expired' || Number.isFinite(end) && at.getTime() >= end) return 'expired';
     const start = Date.parse(d.starts_at);
     return Number.isFinite(start) && at.getTime() < start ? 'upcoming' : 'active';
@@ -109,7 +123,8 @@ const TokenMath = (() => {
       const perRequest = (positive(settings.requestTokens) || estimateDefaults.requestTokens)*(e.scale || 1);
       factors = {low:perRequest/4,typical:perRequest,high:perRequest*2};
     } else if (e.method === 'credit_value') {
-      factors = Object.fromEntries(['low','typical','high'].map(key=>[key,e.unit_value[key]/rates[e.currency]*1e6]));
+      const price = (e.highFlash ? highFlashRates : rates)[e.currency];
+      factors = Object.fromEntries(levels.map(key=>[key,e.unit_value[key]/price*1e6]));
     } else if (e.method === 'neurons') {
       factors = Object.fromEntries(['low','typical','high'].map(key=>{
         const model = e.models[key];
@@ -123,7 +138,8 @@ const TokenMath = (() => {
     } else if (e.method === 'model_rates') {
       factors = Object.fromEntries(['low','typical','high'].map(key=>{
         const model=e.models[key];
-        return [key,1000/(model.input*.75+model.output*.25)];
+        const cost = e.highFlash ? flashCost(model) : model.input*.75+model.output*.25;
+        return [key,1000/cost];
       }));
     } else if (e.method === 'model_budget') {
       factors = Object.fromEntries(['low','typical','high'].map(key=>[key,1e6/e.models[key].price]));
@@ -142,17 +158,29 @@ const TokenMath = (() => {
       : null;
     const daily = {}, periodTokens = {}, month = {};
     const cycles = q.period === 'daily' ? days : q.period === 'weekly' ? days/7 : 1;
-    for (const key of ['low','typical','high']) {
+    const turn = e.method === 'model_examples' ? e.flashModel : null;
+    for (const key of levels) {
       const cap = positive(e.token_cap_daily) || Infinity;
-      periodTokens[key] = Math.min(cap,quantities[key]*factors[key])/10000;
+      const tokens = turn ? Math.floor(quantities[key]/turn.credits)*(turn.input_tokens+turn.output_tokens) : quantities[key]*factors[key];
+      periodTokens[key] = Math.min(cap,tokens)/10000;
       daily[key] = q.period === 'daily' ? periodTokens[key] : 0;
-      month[key] = monthUnits === null ? periodTokens[key]*cycles : Math.min(cap*days,monthUnits*factors[key])/10000;
+      if (turn && e.schedule) {
+        let remaining = days;
+        month[key] = 0;
+        for (const step of e.schedule) {
+          const used = Math.max(0,Math.min(step.days,remaining));
+          month[key] += used*Math.min(cap,Math.floor(step.amount/turn.credits)*(turn.input_tokens+turn.output_tokens))/10000;
+          remaining -= used;
+        }
+      } else {
+        month[key] = monthUnits === null ? periodTokens[key]*cycles : Math.min(cap*days,monthUnits*factors[key])/10000;
+      }
     }
-    return {daily,month,periodTokens,period:q.period,days,method:e.method,pool:e.pool || d.id+':'+e.quota_index,priority:e.priority || 0,deal:d,quota:q,basis:e};
+    return {daily,month,periodTokens,period:q.period,days,method:e.method,pool:e.pool || q.pool || d.id+':'+e.quota_index,priority:e.priority || 0,deal:d,quota:q,basis:e};
   }
-  function estimates(d, now, settings = estimateSettings) {
+  function estimates(d, now, settings = estimateSettings, selectBasis = e => e) {
     const definitions = Array.isArray(d.quota_estimates) ? d.quota_estimates : d.daily_estimate ? [d.daily_estimate] : [];
-    return definitions.map(e=>estimateQuota(d,e,now,settings)).filter(Boolean);
+    return definitions.map(e=>estimateQuota(d,selectBasis(e),now,settings)).filter(Boolean);
   }
   function estimate(d, now, settings = estimateSettings) {
     const rows = estimates(d,now,settings);
@@ -162,19 +190,29 @@ const TokenMath = (() => {
     for (const e of rows) for (const period of ['daily','month']) for (const key of ['low','typical','high']) result[period][key] += e[period][key];
     return result;
   }
-  function estimateMany(deals, now, settings = estimateSettings, include = () => true) {
+  function estimateMany(deals, now, settings = estimateSettings, include = () => true, selectBasis) {
     const pools = new Map();
     for (const d of deals) {
       if (!free(d)) continue;
-      for (const e of estimates(d,now,settings)) {
+      for (const e of estimates(d,now,settings,selectBasis)) {
         if (!include(e)) continue;
         if (!pools.has(e.pool) || pools.get(e.pool).priority < e.priority) pools.set(e.pool,e);
       }
     }
-    const rows = [...pools.values()];
+    return summarizeEstimates([...pools.values()]);
+  }
+  function summarizeEstimates(rows) {
     const result = {daily:{low:0,typical:0,high:0},month:{low:0,typical:0,high:0},count:rows.length,rows};
     for (const e of rows) for (const period of ['daily','month']) for (const key of ['low','typical','high']) result[period][key] += e[period][key];
     return result;
+  }
+  function flashModelBasis(estimate) {
+    if (!['model_rates','model_examples'].includes(estimate.method)) return null;
+    const flashModel = Object.values(estimate.models || {}).find(model=>
+      /^deepseek(?:v41)?flash(?:1017)?$/.test(model.name.toLowerCase().replace(/[^a-z0-9]/g,'')));
+    return flashModel
+      ? {...estimate,flashModel,models:Object.fromEntries(levels.map(key=>[key,flashModel]))}
+      : null;
   }
   // Catalogue scale is broader than the verified ledger. Keep its three
   // components visible; estimates never promote an offer's source status.
@@ -202,7 +240,7 @@ const TokenMath = (() => {
       const term = deal.calendar_window;
       if (!term) continue;
       const from = Math.max(monthStart,Date.parse(term.start));
-      const through = term.observed_through ? Date.parse(term.observed_through+'T00:00:00+08:00')+864e5 : Date.parse(deal.deadline);
+      const through = term.observed_through ? Date.parse(term.observed_through+'T00:00:00+08:00')+864e5 : deadlineTime(deal);
       const to = Math.min(monthEnd,through);
       const days = windows(from,to);
       if (!days) continue;
@@ -227,10 +265,13 @@ const TokenMath = (() => {
     return {month,carryIn,rows:publicRows,personal:rows.filter(r=>r.personal),total,remaining};
   }
   // All internal totals use ten-thousand tokens, just like quota() and format().
+  const verifiedWindow = (d,now) => d.verify_status === 'verified' && d.published !== false
+    && phase(d,now) === 'active' && (!d.calendar_window?.observed_through || today(now)<=d.calendar_window.observed_through);
+  const allowanceCandidates = (deals,now) => deals.filter(d => free(d) && verifiedWindow(d,now)
+    && d.gate !== 'student' && d.type !== 'student' && d.type !== 'paid_discount'
+    && d.quota_basis !== 'claimed_pack' && d.calendar_window?.scope !== 'personal');
   function monthlyLedger(deals, now = new Date(), settings = estimateSettings) {
-    const eligible = deals.filter(d => free(d) && d.verify_status === 'verified'
-      && d.gate !== 'student' && d.type !== 'student' && d.type !== 'paid_discount'
-      && phase(d,now) === 'active' && (!d.calendar_window?.observed_through || today(now)<=d.calendar_window.observed_through));
+    const eligible = allowanceCandidates(deals,now);
     const pools = new Map();
     for (const deal of eligible) {
       entries(deal).forEach((q,index) => {
@@ -247,7 +288,7 @@ const TokenMath = (() => {
         // A repeatable entitlement takes precedence over another listing of the same pool.
         if (!previous || (previous.firstClaim && !firstClaim)
             || (previous.firstClaim === firstClaim && value > previous.value)) {
-          pools.set(pool,{deal,q,days,value,limited,firstClaim});
+          pools.set(pool,{deal,q,days,value,limited,firstClaim,pool});
         }
       });
     }
@@ -261,7 +302,61 @@ const TokenMath = (() => {
     const recurring = eligible.filter(d=>!d.quota_introductory);
     const usage = estimateMany(recurring, now, settings, e => e.period !== 'once'
       && !nativePools.has(e.pool) && ['requests','neurons','model_rates','model_examples','scenario'].includes(e.method));
-    return {standing,limited,total:standing+limited,firstClaim,firstMonth:standing+limited+firstClaim,rows,firstClaimRows,usage};
+    const creditUnit = q => ['credits','points','PU'].includes(q.unit);
+    const creditEstimates = estimateMany(eligible, now, settings, e => !nativePools.has(e.pool)
+      && (creditUnit(e.quota) || e.method==='model_examples' && rates[e.quota.unit] && e.quota.convert===false), flashModelBasis);
+    const estimatedPools = new Set(creditEstimates.rows.map(e=>e.pool));
+    const creditValue = estimateMany(eligible, now, settings, e => creditUnit(e.quota)
+      && e.method === 'credit_value' && !nativePools.has(e.pool) && !estimatedPools.has(e.pool));
+    const flashCredits = summarizeEstimates([...creditEstimates.rows,...creditValue.rows]);
+    const flashPools = new Set(flashCredits.rows.map(e=>e.pool));
+    const otherUsage = summarizeEstimates(usage.rows.filter(e=>!flashPools.has(e.pool)));
+    const fixedCredits = sorted.reduce((n,r)=>n+(creditUnit(r.q)?r.value:0),0);
+    const firstMonth = standing+limited+firstClaim;
+    const withCredits = Object.fromEntries(levels.map(key=>[key,firstMonth+flashCredits.month[key]]));
+    return {standing,limited,total:standing+limited,firstClaim,firstMonth,rows,firstClaimRows,usage,
+      creditEstimates,creditValue,flashCredits,otherUsage,fixedCredits,withCredits};
+  }
+  function maximumLedger(deals, now = new Date(), monthly = monthlyLedger(deals,now)) {
+    const reprice = row => estimateQuota(row.deal,{...row.basis,highFlash:true},now,estimateSettings);
+    const direct = monthly.creditEstimates.rows.map(reprice);
+    const reference = monthly.creditValue.rows.map(reprice);
+    const nativeRows = [...monthly.rows,...monthly.firstClaimRows];
+    const claimed = new Set([...nativeRows,...direct,...reference].map(row=>row.pool));
+    const wallets = new Map();
+    for (const deal of allowanceCandidates(deals,now)) {
+      entries(deal).forEach((q,index)=>{
+        const pool = q.pool || deal.id+':'+index;
+        const rate = highFlashRates[q.unit];
+        if (!rate || q.convert===false || claimed.has(pool)) return;
+        const days = rowDays(deal,q,now);
+        if (!days || !['once','daily','weekly','monthly'].includes(q.period)) return;
+        const cycles = q.period==='daily' ? days : q.period==='weekly' ? days/7 : 1;
+        const value = positive(q.amount)/rate*cycles*100;
+        if (value>(wallets.get(pool)?.value || 0)) wallets.set(pool,{deal,q,days,value});
+      });
+    }
+    const walletRows = [...wallets.values()];
+    const flash = summarizeEstimates([...direct,...reference]).month.high
+      +walletRows.reduce((total,row)=>total+row.value,0);
+    const conditional = new Map();
+    for (const deal of deals) {
+      if (!deal.conditional_tiers || !verifiedWindow(deal,now)) continue;
+      const days = activeDays(deal,now);
+      const pool = deal.conditional_pool || entries(deal).find(q=>q.pool)?.pool || deal.id;
+      const base = nativeRows.filter(row=>row.deal===deal || row.pool===pool).reduce((sum,row)=>sum+row.value,0);
+      const alternatives = deal.conditional_tiers.map(tier=>{
+        const cap = tier.window==='one_time' ? tier.token_amount_range[1]/10000
+          : tier.daily_groups.reduce((sum,amount)=>sum+amount,0)*days/10000;
+        return {deal,tier,cap,base,increment:cap-base,days};
+      });
+      const highest = alternatives.sort((a,b)=>b.cap-a.cap)[0];
+      if (highest?.increment>(conditional.get(pool)?.increment || 0)) conditional.set(pool,highest);
+    }
+    const total = monthly.firstMonth+flash;
+    const optional = [...conditional.values()];
+    return {total,flash,direct,reference,walletRows,optional,
+      conditionalTotal:total+optional.reduce((sum,row)=>sum+row.increment,0)};
   }
   function estimateExplain(d, selected) {
     if (!selected) return estimates(d).map(e=>estimateExplain(d,e)).join('；');
@@ -272,14 +367,24 @@ const TokenMath = (() => {
     let text = native(e.quota)+' · '+msg('估计 ','Estimated ')+format(e.periodTokens.low)+'–'+format(e.periodTokens.high)+suffix;
     if (e.method === 'requests') text += msg('；每次请求假设含输入和输出 ','; assumed input + output per request ')+estimateSettings.requestTokens/4*(basis.scale||1)+' / '+estimateSettings.requestTokens*(basis.scale||1)+' / '+estimateSettings.requestTokens*2*(basis.scale||1)+' tokens';
     if (e.method === 'scenario') text += msg('；每积分假设 ','; assumed tokens per point ')+estimateSettings.pointTokens*.5*(basis.scale||1)+' / '+estimateSettings.pointTokens*(basis.scale||1)+' / '+estimateSettings.pointTokens*2*(basis.scale||1)+msg(' tokens，非官方扣费比例',' tokens; not an official billing ratio');
-    if (e.method === 'credit_value') text += msg('；每积分售价参考 ','; price reference per credit ')+['low','typical','high'].map(key=>Number(basis.unit_value[key].toPrecision(6))).join(' / ')+' '+basis.currency+' ÷ '+rates[basis.currency]+' '+basis.currency+msg('/百万（DS Flash空闲价，输入:输出3:1、无缓存），估购买力，不代表实际 Token','/M (DS Flash off-peak, uncached 3:1 input/output); purchasing-power estimate, not delivered tokens');
+    if (e.method === 'credit_value' && basis.highFlash) text += msg('；按公开面值或套餐单价，采用 DS Flash 长上下文情景。','; published value or plan price at the long-context DS Flash rate.');
+    if (e.method === 'credit_value' && !basis.highFlash) text += msg('；每积分售价参考 ','; price reference per credit ')+['low','typical','high'].map(key=>Number(basis.unit_value[key].toPrecision(6))).join(' / ')+' '+basis.currency+' ÷ '+rates[basis.currency]+' '+basis.currency+msg('/百万（DS Flash空闲价，输入:输出3:1、无缓存），估购买力，不代表实际 Token','/M (DS Flash off-peak, uncached 3:1 input/output); purchasing-power estimate, not delivered tokens');
     if (e.method === 'neurons') text += msg('；按三款可用模型的 Neurons 价格、输入:输出 3:1、无缓存估算','; three eligible model neuron rates, uncached 3:1 input/output');
-    if (e.method === 'model_examples') text += msg('；按官方模型示例估算：','; based on official model examples: ')+['low','typical','high'].map(key=>{
-      const m=basis.models[key];return m.name+' '+(m.input_tokens+m.output_tokens).toLocaleString(zh?'zh-CN':'en-US')+' tokens / '+m.credits+' credits';
-    }).join(' · ');
-    if (e.method === 'model_rates') text += msg('；官方积分/千Token价格，假设输入:输出=3:1、无缓存：','; official credits/1K tokens, assumed uncached 3:1 input/output: ')+['low','typical','high'].map(key=>{const m=basis.models[key];return m.name+' '+m.input+'/'+m.output;}).join(' · ');
+    if (e.method === 'model_examples' || e.method === 'model_rates') {
+      const models = basis.flashModel ? [basis.flashModel] : levels.map(key=>basis.models[key]);
+      if (e.method === 'model_examples') {
+        text += (basis.flashModel ? msg('；按官方示例计完整请求：','; whole requests using the official example: ') : msg('；按官方模型示例估算：','; based on official model examples: '))
+          + models.map(m=>m.name+' '+(m.input_tokens+m.output_tokens).toLocaleString(zh?'zh-CN':'en-US')+' tokens / '+m.credits+' '+(rates[e.quota.unit] ? e.quota.unit : 'credits')).join(' · ');
+      } else {
+        text += basis.highFlash
+          ? msg('；Flash 费率（输入/输出/缓存，积分/千 Token）：','; Flash price (input/output/cache, credits per 1K tokens): ')
+          : msg('；官方积分/千Token价格，假设输入:输出=3:1、无缓存：','; official credits/1K tokens, assumed uncached 3:1 input/output: ');
+        text += ' '
+          + models.map(m=>m.name+' '+m.input+'/'+m.output+(basis.highFlash && positive(m.cache) ? '/'+m.cache : '')).join(' · ');
+      }
+    }
     if (e.method === 'model_budget') text += msg('；原余额除以该模型每百万输入Token的价格，不估输出、不重复计DS购买力：','; balance divided by the model price per million INPUT tokens; output is not estimated, and DS purchasing power is not counted again: ')+basis.models.typical.name+' '+basis.models.typical.price+' '+e.quota.unit+'/M';
-    text += ' · '+(zh?basis.note:basis.note_en||basis.note);
+    if (!basis.highFlash || e.method!=='model_rates') text += ' · '+(zh?basis.note:basis.note_en||basis.note);
     return text;
   }
   function estimateCell(d, e) {
@@ -362,6 +467,6 @@ const TokenMath = (() => {
     return {tokens,cny};
   }
   return {rates,sources,format,entries,nativeSummary,rawTokens,equivalent,native,phase,quota,sum,free,explain,cell,allowance,
-    estimate,estimates,estimateMany,catalogue,monthlyLedger,calendarLedger,today,estimateExplain,rank,estimateDefaults,setEstimateSettings,getEstimateSettings:()=>({...estimateSettings})};
+    estimate,estimates,estimateMany,catalogue,monthlyLedger,maximumLedger,calendarLedger,today,estimateExplain,rank,estimateDefaults,setEstimateSettings,getEstimateSettings:()=>({...estimateSettings})};
 })();
 if (typeof module !== 'undefined') module.exports = TokenMath;

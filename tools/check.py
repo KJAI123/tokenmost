@@ -99,10 +99,10 @@ for d in deals:
         if not all(estimate.get(k) for k in ("note", "note_en", "reviewed_at")):
             errors.append(f"{d['id']} 日估算缺假设说明/英文/日期")
         if isinstance(index, int) and 0 <= index < len(rows):
-            expected_units = {"requests":("requests",), "credit_value":("credits", "points", "PU"), "neurons":("neurons",), "scenario":("credits", "points", "PU"), "model_examples":("credits",), "model_rates":("credits",), "model_budget":("USD", "CNY")}
+            expected_units = {"requests":("requests",), "credit_value":("credits", "points", "PU"), "neurons":("neurons",), "scenario":("credits", "points", "PU"), "model_examples":("credits", "USD", "CNY"), "model_rates":("credits",), "model_budget":("USD", "CNY")}
             if rows[index].get("unit") not in expected_units.get(method, ()) or rows[index].get("tokens_per_unit"):
                 errors.append(f"{d['id']} 日估算方法与原始单位不匹配，或重复估算已有公式额度")
-            if method == "model_budget" and rows[index].get("convert") is not False:
+            if (method == "model_budget" or method == "model_examples" and rows[index].get("unit") in ("USD", "CNY")) and rows[index].get("convert") is not False:
                 errors.append(f"{d['id']} 模型余额情景必须禁用同笔金额的固定购买力换算")
         if method in ("model_rates", "model_budget"):
             try:
