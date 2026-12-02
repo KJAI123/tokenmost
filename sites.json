@@ -706,7 +706,11 @@
    {
     "name": "cheapllm.shop",
     "url": "https://cheapllm.shop/",
-    "api": {"base_url": "https://cheapllm.shop/v1", "model": "deepseek-v4.1-flash-1017", "env": "CHEAPLLM_API_KEY"},
+    "api": {
+     "base_url": "https://cheapllm.shop/v1",
+     "model": "deepseek-v4.1-flash-1017",
+     "env": "CHEAPLLM_API_KEY"
+    },
     "desc": "DeepSeek V4.1 Flash 1017 的第三方 API",
     "desc_en": "Third-party API for DeepSeek V4.1 Flash 1017",
     "free": "Beta 免费、免绑卡",
@@ -719,6 +723,16 @@
     "desc_en": "Model gateway with keyless free routes",
     "free": "实时目录 9 款免费，按 IP 限速",
     "free_en": "Nine free catalog models at check time, subject to per-IP limits"
+   },
+   {
+    "name": "TokenRouter",
+    "url": "https://www.tokenrouter.com",
+    "desc": "AI 聚合网关；DeepSeek V4.1 Flash 1017 免费档限时（额度未公布、可用性待实测）",
+    "api": {
+     "base_url": "https://www.tokenrouter.com/v1",
+     "model": "deepseek/deepseek-v4.1-flash-1017-free",
+     "env": "TOKENROUTER_API_KEY"
+    }
    }
   ]
  },
