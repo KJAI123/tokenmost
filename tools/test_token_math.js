@@ -172,21 +172,38 @@ const pointGrant = {...verifiedFixture,id:'editable-grant',
 const priceProxy = {...pointGrant,id:'credit-price',
   token_quota:[{amount:100,unit:'credits',period:'once',pool:'proxy-only'}],
   quota_estimates:[{quota_index:0,method:'credit_value',currency:'CNY',unit_value:{low:2,typical:2,high:2}}]};
+const flashModelRates = {
+  low:{name:'DeepSeek V4 Pro',input:20,output:60},
+  typical:{name:'Other model',input:5,output:15},
+  high:{name:'DeepSeek-V4.1-Flash-1017',input:2,output:8}
+};
+const flashGrant = {...pointGrant,id:'flash-rate',
+  quota_estimates:[{quota_index:0,method:'model_rates',models:flashModelRates}]};
+const sharedPrice = {...priceProxy,id:'shared-price',token_quota:pointGrant.token_quota};
 const credits = math.monthlyLedger([fixedCredit,
-  {...pointGrant,id:'fixed-alias',token_quota:[{...pointGrant.token_quota[0],pool:'fixed-credit'}]},
+  {...flashGrant,id:'fixed-alias',token_quota:[{...pointGrant.token_quota[0],pool:'fixed-credit'}]},
   {...fixedCredit,id:'dedup-fixed',token_quota:[{...fixedCredit.token_quota[0],pool:'fixed-credit',amount:10}]},
-  pointGrant,{...pointGrant,id:'duplicate'},priceProxy,
-  {...pointGrant,id:'stale-grant',verify_status:'stale',token_quota:[{...pointGrant.token_quota[0],pool:'stale'}]},
-  {...pointGrant,id:'conditional-grant',quota_conditional:true,token_quota:[{...pointGrant.token_quota[0],pool:'conditional'}]},
-  {...pointGrant,id:'personal-grant',quota_basis:'claimed_pack',token_quota:[{...pointGrant.token_quota[0],pool:'personal'}]},
-  {...pointGrant,id:'expired-grant',deadline:'2026-11-22',token_quota:[{...pointGrant.token_quota[0],pool:'expired'}]},
+  pointGrant,sharedPrice,flashGrant,{...flashGrant,id:'duplicate'},priceProxy,
+  {...flashGrant,id:'stale-grant',verify_status:'stale',token_quota:[{...pointGrant.token_quota[0],pool:'stale'}]},
+  {...flashGrant,id:'conditional-grant',quota_conditional:true,token_quota:[{...pointGrant.token_quota[0],pool:'conditional'}]},
+  {...flashGrant,id:'personal-grant',quota_basis:'claimed_pack',token_quota:[{...pointGrant.token_quota[0],pool:'personal'}]},
+  {...flashGrant,id:'expired-grant',deadline:'2026-11-22',token_quota:[{...pointGrant.token_quota[0],pool:'expired'}]},
 ],current);
 near(credits.fixedCredits,5010);
 assert.deepEqual(credits.creditEstimates.rows.map(e=>e.pool),['same-grant']);
-assert.equal(credits.creditValue.count,1);
+assert.deepEqual(credits.creditValue.rows.map(e=>e.pool),['proxy-only']);
+near(credits.creditEstimates.month.typical,100*1000/3.5/10000);
+near(credits.creditValue.month.typical,200/1.75*100);
+assert.equal(credits.flashCredits.count,2);
 assert.equal(credits.otherUsage.count,0);
-near(credits.withCredits.typical,5020);
-near(math.monthlyLedger([byId['quwork-free-points']],current).creditEstimates.month.typical,400);
+near(credits.withCredits.typical,5010+100*1000/3.5/10000+200/1.75*100);
+const noFlash = {...flashGrant,quota_estimates:[{quota_index:0,method:'model_rates',
+  models:{...flashModelRates,high:{name:'DeepSeek V4 Pro',input:2,output:8}}}]};
+assert.equal(math.monthlyLedger([noFlash],current).flashCredits.count,0);
+assert.equal(math.monthlyLedger([byId['quwork-free-points']],current,{pointTokens:5000}).withCredits.typical,0);
+near(math.monthlyLedger([byId['clixad-free']],current).creditEstimates.month.typical,Math.floor(60000/585)*21500*30/10000);
+near(math.monthlyLedger([byId['miao-wu-daily-2000']],current).creditEstimates.month.typical,20000*1000/3.5/10000);
+near(math.monthlyLedger([byId['trae-free-tier']],current).withCredits.typical,5000*(49/2000)/1.75*100);
 const sharedFirst = {...verifiedFixture,id:'same-pool',token_quota:[{amount:30000000,unit:'tokens',period:'once',pool:'shared-models'}]};
 for (const candidates of [[dailyDeal,sharedFirst],[sharedFirst,dailyDeal]]) {
   const ledger = math.monthlyLedger([...candidates,trialFixture,verifiedFixture,fixedCredit,pendingFixture,
