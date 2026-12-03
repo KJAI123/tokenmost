@@ -1,5 +1,5 @@
 {
-  "harvested_at": "2026-12-02T23:35:51Z",
+  "harvested_at": "2026-12-03T12:57:18Z",
   "results": [
     {
       "id": "zhipu-pricing",
@@ -551,7 +551,7 @@
       "findings": [
         {
           "match": "免费推理额度",
-          "context": "升级公告 API 兼容性升级公告 上线到生产 模型接入指南（LLM） - 标准流程 模型接入指南（LLM） - 性能评测 模型接入指南（LLM） - 常见问题 热门活动 Seedance 2.0-2.5 模型资源包使用规则 协作奖励计划 免费推理额度 实践教程 Managed Agent [基础] 构建连续对话的工单分诊助手 [基础] 工单分诊 Agent 系统提示词版本管理 [基础] Custom Tool 使用教程 [基础] 使用 Viking 知识库检索构建知识问答 Agent"
+          "context": "升级公告 API 兼容性升级公告 上线到生产 模型接入指南（LLM） - 标准流程 模型接入指南（LLM） - 性能评测 模型接入指南（LLM） - 常见问题 热门活动 Seedance 2.0-2.5 模型资源包使用规则 协作奖励计划 免费推理额度 实践教程 Managed Agent 构建连续对话的工单分诊助手 工单分诊 Agent 系统提示词版本管理 Custom Tool 使用教程 使用 Viking 知识库检索构建知识问答 Agent 在豆包工作中使用 Managed Age"
         },
         {
           "match": "免费资源包，该资源包可用于抵扣按 tokens 后付费用量，奖励额度",
@@ -591,7 +591,7 @@
         },
         {
           "match": "协作奖励",
-          "context": "舟官方 SDK 升级公告 API 兼容性升级公告 上线到生产 模型接入指南（LLM） - 标准流程 模型接入指南（LLM） - 性能评测 模型接入指南（LLM） - 常见问题 热门活动 Seedance 2.0-2.5 模型资源包使用规则 协作奖励计划 免费推理额度 实践教程 Managed Agent [基础] 构建连续对话的工单分诊助手 [基础] 工单分诊 Agent 系统提示词版本管理 [基础] Custom Tool 使用教程 [基础] 使用 Viking 知识库检索构建知识"
+          "context": "舟官方 SDK 升级公告 API 兼容性升级公告 上线到生产 模型接入指南（LLM） - 标准流程 模型接入指南（LLM） - 性能评测 模型接入指南（LLM） - 常见问题 热门活动 Seedance 2.0-2.5 模型资源包使用规则 协作奖励计划 免费推理额度 实践教程 Managed Agent 构建连续对话的工单分诊助手 工单分诊 Agent 系统提示词版本管理 Custom Tool 使用教程 使用 Viking 知识库检索构建知识问答 Agent 在豆包工作中使用 Ma"
         },
         {
           "match": "协作奖励",
@@ -676,7 +676,7 @@
       "name": "OpenRouter 限流文档",
       "url": "https://openrouter.ai/docs/api_reference/limits",
       "status": "ok",
-      "hits": 19,
+      "hits": 18,
       "findings": [
         {
           "match": "$52.00 of $50.00 used; resets 2026-1",
@@ -687,8 +687,8 @@
           "context": "A3069`,\\\"--shiki-dark\\\":`#CE9178`},children:`\\\"Org member budget limit exceeded (weekly limit). Contact your org admin. $52.00 of $50.00 used; resets 2026-10-12T00:00:00.000Z.\\\"`}),_jsx(_components.span,{style:{color:`#1F2328`,\\\"--shiki-dark\\\":`#D4D4D4`},children:`,`})]}),`\\n"
         },
         {
-          "match": "Requests per minute Requests per day Less than At least   T",
-          "context": "u’re using a free model variant (with an ID ending in : ), the following limits apply:     Credits purchased (all time) Requests per minute Requests per day Less than At least   The free_model_daily_requests field in the GET /api/v1/key response above reports the daily counter and ceiling that gate"
+          "match": "Requests per minute Requests per day Less than 10 20 50 At ",
+          "context": "using a free model variant (with an ID ending in :free ), the following limits apply:     Credits purchased (all time) Requests per minute Requests per day Less than 10 20 50 At least 10 20 1000   The free_model_daily_requests field in the GET /api/v1/key response above reports the daily counter a"
         },
         {
           "match": "requests per day by default, and it resets at 00:00 UTC.",
@@ -696,11 +696,11 @@
         },
         {
           "match": "requests per minute or per day, key-management requests per",
-          "context": "}   }     A error can come from two places:     OpenRouter , when you hit one of the platform limits above (free-model requests per minute or per day, key-management requests per day, per-IP burst limits, or DDoS protection).   The upstream provider , when the provider serving your request is rate"
+          "context": "}     A 429 error can come from two places:     OpenRouter , when you hit one of the platform limits above (free-model requests per minute or per day, key-management requests per day, per-IP burst limits, or DDoS protection).   The upstream provider , when the provider serving your request is rate"
         },
         {
           "match": "Requests per minute`}),_jsx(_components.th,{children:`Reque",
-          "context": "_components.tr,{children:[_jsx(_components.th,{children:`Credits purchased (all time)`}),_jsx(_components.th,{children:`Requests per minute`}),_jsx(_components.th,{children:`Requests per day`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsxs(_components.td,{children:[`"
+          "context": "_components.tr,{children:[_jsx(_components.th,{children:`Credits purchased (all time)`}),_jsx(_components.th,{children:`Requests per minute`}),_jsx(_components.th,{children:`Requests per day`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Le"
         },
         {
           "match": "requests per day by default, and it resets at 00:00 UTC.",
@@ -711,20 +711,16 @@
           "context": "children:[_jsx(_components.strong,{children:`OpenRouter`}),`, when you hit one of the platform limits above (free-model requests per minute or per day, key-management requests per day, per-IP burst limits, or DDoS protection).`]}),`\\n`,_jsxs(_components.li,{children:[_jsx(_components.strong,{childr"
         },
         {
-          "match": ":FREE",
-          "context": "tr,{children:[_jsxs(_components.td,{children:[`Less than `,FREE_MODEL_CREDITS_THRESHOLD]}),_jsx(_components.td,{children:FREE_MODEL_RATE_LIMIT_RPM}),_jsx(_components.td,{children:FREE_MODEL_NO_CREDITS_RPD})]}),_jsxs(_components.tr,{children:[_js"
+          "match": ":free",
+          "context": "uests, regardless of account status:     Free usage limits : If you’re using a free model variant (with an ID ending in :free ), the following limits apply:     Credits purchased (all time) Requests per minute Requests per day Less than 10 20 50"
         },
         {
-          "match": ":FREE",
-          "context": ",FREE_MODEL_CREDITS_THRESHOLD]}),_jsx(_components.td,{children:FREE_MODEL_RATE_LIMIT_RPM}),_jsx(_components.td,{children:FREE_MODEL_NO_CREDITS_RPD})]}),_jsxs(_components.tr,{children:[_jsxs(_components.td,{children:[`At least `,FREE_MODEL_CREDIT"
-        },
-        {
-          "match": ":FREE",
-          "context": ".tr,{children:[_jsxs(_components.td,{children:[`At least `,FREE_MODEL_CREDITS_THRESHOLD]}),_jsx(_components.td,{children:FREE_MODEL_RATE_LIMIT_RPM}),_jsx(_components.td,{children:FREE_MODEL_HAS_CREDITS_RPD})]})]})]}),`\\n`,_jsxs(_components.p,{ch"
+          "match": ":free",
+          "context": ",{children:`Free usage limits`}),`: If you’re using a free model variant (with an ID ending in `,_jsx(`code`,{children:`:free`}),`), the following limits apply:`]}),`\\n`]}),`\\n`,_jsxs(Table,{children:[_jsx(_components.thead,{children:_jsxs(_comp"
         },
         {
           "match": "per day",
-          "context": "nt (with an ID ending in : ), the following limits apply:     Credits purchased (all time) Requests per minute Requests per day Less than At least   The free_model_daily_requests field in the GET /api/v1/key response above reports the daily counte"
+          "context": "with an ID ending in :free ), the following limits apply:     Credits purchased (all time) Requests per minute Requests per day Less than 10 20 50 At least 10 20 1000   The free_model_daily_requests field in the GET /api/v1/key response above repo"
         },
         {
           "match": "per day",
@@ -740,7 +736,7 @@
         },
         {
           "match": "per day",
-          "context": "s purchased (all time)`}),_jsx(_components.th,{children:`Requests per minute`}),_jsx(_components.th,{children:`Requests per day`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsxs(_components.td,{children:[`Less than `"
+          "context": "s purchased (all time)`}),_jsx(_components.th,{children:`Requests per minute`}),_jsx(_components.th,{children:`Requests per day`})]})}),_jsxs(_components.tbody,{children:[_jsxs(_components.tr,{children:[_jsx(_components.td,{children:`Less than 10`"
         },
         {
           "match": "per day",
@@ -1456,15 +1452,15 @@
         },
         {
           "match": "M3",
-          "context": ")  | **模型** | **输入价格** 元/百万 tokens | **输出价格** 元/百万 tokens | **缓存读取** 元/百万 tokens | | :- | :-: | :-: | :-: | | **MiniMax-M3.1-Flash** | 1.00 | 4.00 | 0.10 |  > [tab] 标准 > > | **模型** | **输入价格** 元/百万 tokens | **输出价格** 元/百万 tokens | **缓存读取** 元/百万"
+          "context": "价格** 元/百万 tokens | **缓存读取** 元/百万 tokens | | :- | :-: | :-: | :-: | | **MiniMax-M4** | 5.00 | 20.00 | 0.30 | | **MiniMax-M3.1-Flash** | 1.00 | 4.00 | 0.10 |  > [!NOTE] > > 请注意： > > 1. 计费项是token数；tokens字符比值根据使用场景的不同略有浮动，以实际消耗为准，字符数包括标点等 > 2. To"
         },
         {
           "match": "M3",
-          "context": "**模型** | **输入价格** 元/百万 tokens | **输出价格** 元/百万 tokens | **缓存读取** 元/百万 tokens | > | :- | :-: | :-: | :-: | > | **MiniMax-M3** ≤ 512k 输入 tokens 永久五折 | ~~4.20~~ 2.10 | ~~16.80~~ 8.40 | ~~0.84~~ 0.42 | > | **MiniMax-M3** > 512k 输入 tokens\\* 永久五折 |"
+          "context": "型** | **输入价格** 元/百万 tokens | **输出价格** 元/百万 tokens | **缓存读取** 元/百万 tokens | > > | :- | :-: | :-: | :-: | > > | **MiniMax-M3** ≤ 512k 输入 tokens 永久五折 | ~~4.20~~ 2.10 | ~~16.80~~ 8.40 | ~~0.84~~ 0.42 | > > | **MiniMax-M3** > 512k 输入 tokens\\* 永久五折"
         },
         {
           "match": "M3",
-          "context": "| :-: | :-: | > | **MiniMax-M3** ≤ 512k 输入 tokens 永久五折 | ~~4.20~~ 2.10 | ~~16.80~~ 8.40 | ~~0.84~~ 0.42 | > | **MiniMax-M3** > 512k 输入 tokens\\* 永久五折 | ~~8.40~~ 4.20 | ~~33.60~~ 16.80 | ~~1.68~~ 0.84 |  > [tab] 优先\\* > > | **模型** | **输入价格** 元/百"
+          "context": ": | :-: | > > | **MiniMax-M3** ≤ 512k 输入 tokens 永久五折 | ~~4.20~~ 2.10 | ~~16.80~~ 8.40 | ~~0.84~~ 0.42 | > > | **MiniMax-M3** > 512k 输入 tokens\\* 永久五折 | ~~8.40~~ 4.20 | ~~33.60~~ 16.80 | ~~1.68~~ 0.84 | > > > [tab] 优先\\* > > > > | **模型** | **输入价"
         }
       ]
     },
@@ -1630,31 +1626,35 @@
         },
         {
           "match": "$0.40 $0.04 (cached) $1.20 MiniMax ",
-          "context": "$0.03 (cached) $1.00 Qwen3.8 Flash $0.15 $0.47 Muse Spark Open 816B A42B $1.25 $0.15 (cached) $4.25 Beam 1.0 501B A23B $0.40 $0.04 (cached) $1.20 MiniMax M3.1 Flash $0.15 $0.015 (cached) $0.60 Qwen4 Max $1.50 $0.075 (cached) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 GLM"
+          "context": "$0.03 (cached) $1.00 Qwen3.8 Flash $0.15 $0.47 Muse Spark Open 816B A42B $1.25 $0.15 (cached) $4.25 Beam 1.0 501B A23B $0.40 $0.04 (cached) $1.20 MiniMax M3.1 Flash $0.15 $0.015 (cached) $0.60 Qwen4 Max $1.50 $0.075 (cached) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 Ste"
         },
         {
           "match": "$0.15 $0.015 (cached) $0.60 Qwen4 M",
-          "context": "7 Muse Spark Open 816B A42B $1.25 $0.15 (cached) $4.25 Beam 1.0 501B A23B $0.40 $0.04 (cached) $1.20 MiniMax M3.1 Flash $0.15 $0.015 (cached) $0.60 Qwen4 Max $1.50 $0.075 (cached) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA N"
+          "context": "7 Muse Spark Open 816B A42B $1.25 $0.15 (cached) $4.25 Beam 1.0 501B A23B $0.40 $0.04 (cached) $1.20 MiniMax M3.1 Flash $0.15 $0.015 (cached) $0.60 Qwen4 Max $1.50 $0.075 (cached) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 Step 5 $1.00 $0.10 (cached) $2.70 GLM-5.3-Flash $"
         },
         {
           "match": "$1.50 $0.075 (cached) $4.50 Tencent",
-          "context": "5 (cached) $4.25 Beam 1.0 501B A23B $0.40 $0.04 (cached) $1.20 MiniMax M3.1 Flash $0.15 $0.015 (cached) $0.60 Qwen4 Max $1.50 $0.075 (cached) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA Nemotron 3.5 Super VL $0.15 $0.02 (cach"
+          "context": "5 (cached) $4.25 Beam 1.0 501B A23B $0.40 $0.04 (cached) $1.20 MiniMax M3.1 Flash $0.15 $0.015 (cached) $0.60 Qwen4 Max $1.50 $0.075 (cached) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 Step 5 $1.00 $0.10 (cached) $2.70 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA Nemot"
         },
         {
-          "match": "$0.83 $0.042 (cached) $2.50 GLM-5.3",
-          "context": "0 $0.04 (cached) $1.20 MiniMax M3.1 Flash $0.15 $0.015 (cached) $0.60 Qwen4 Max $1.50 $0.075 (cached) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA Nemotron 3.5 Super VL $0.15 $0.02 (cached) $0.50 Elorian Glimpse 1.0 $0.60 $0.0"
+          "match": "$0.83 $0.042 (cached) $2.50 Step 5 ",
+          "context": "0 $0.04 (cached) $1.20 MiniMax M3.1 Flash $0.15 $0.015 (cached) $0.60 Qwen4 Max $1.50 $0.075 (cached) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 Step 5 $1.00 $0.10 (cached) $2.70 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA Nemotron 3.5 Super VL $0.15 $0.02 (cached) $0"
+        },
+        {
+          "match": "$1.00 $0.10 (cached) $2.70 GLM-5.3-",
+          "context": "Flash $0.15 $0.015 (cached) $0.60 Qwen4 Max $1.50 $0.075 (cached) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 Step 5 $1.00 $0.10 (cached) $2.70 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA Nemotron 3.5 Super VL $0.15 $0.02 (cached) $0.50 Elorian Glimpse 1.0 $0.60 $0.06"
         },
         {
           "match": "$0.15 $0.03 (cached) $0.50 NVIDIA N",
-          "context": "$0.15 $0.015 (cached) $0.60 Qwen4 Max $1.50 $0.075 (cached) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA Nemotron 3.5 Super VL $0.15 $0.02 (cached) $0.50 Elorian Glimpse 1.0 $0.60 $0.06 (cached) $3.00 Ripple-65B Preview $0.20"
+          "context": "Max $1.50 $0.075 (cached) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 Step 5 $1.00 $0.10 (cached) $2.70 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA Nemotron 3.5 Super VL $0.15 $0.02 (cached) $0.50 Elorian Glimpse 1.0 $0.60 $0.06 (cached) $3.00 Ripple-65B Preview $0.20"
         },
         {
           "match": "$0.15 $0.02 (cached) $0.50 Elorian ",
-          "context": "ed) $4.50 Tencent Hy4 $0.83 $0.042 (cached) $2.50 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA Nemotron 3.5 Super VL $0.15 $0.02 (cached) $0.50 Elorian Glimpse 1.0 $0.60 $0.06 (cached) $3.00 Ripple-65B Preview $0.20 $0.02 (cached) $0.60 Tev1 4B Experimental $0.042 $0.00 D"
+          "context": "(cached) $2.50 Step 5 $1.00 $0.10 (cached) $2.70 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA Nemotron 3.5 Super VL $0.15 $0.02 (cached) $0.50 Elorian Glimpse 1.0 $0.60 $0.06 (cached) $3.00 Ripple-65B Preview $0.20 $0.02 (cached) $0.60 Tev1 4B Experimental $0.042 $0.00 D"
         },
         {
           "match": "$0.60 $0.06 (cached) $3.00 Ripple-6",
-          "context": "50 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA Nemotron 3.5 Super VL $0.15 $0.02 (cached) $0.50 Elorian Glimpse 1.0 $0.60 $0.06 (cached) $3.00 Ripple-65B Preview $0.20 $0.02 (cached) $0.60 Tev1 4B Experimental $0.042 $0.00 DeepSeek V4 Pro 0813 $1.32 $0.13 (cached) $3.96"
+          "context": "70 GLM-5.3-Flash $0.15 $0.03 (cached) $0.50 NVIDIA Nemotron 3.5 Super VL $0.15 $0.02 (cached) $0.50 Elorian Glimpse 1.0 $0.60 $0.06 (cached) $3.00 Ripple-65B Preview $0.20 $0.02 (cached) $0.60 Tev1 4B Experimental $0.042 $0.00 DeepSeek V4 Pro 0813 $1.32 $0.13 (cached) $3.96"
         },
         {
           "match": "$0.20 $0.02 (cached) $0.60 Tev1 4B ",
@@ -1719,10 +1719,6 @@
         {
           "match": "$1.25 $0.15  (cached) $4.25 MiniMax",
           "context": "$0.20  (cached) $10.00 Inkling 2 Small $0.30 $0.03  (cached) $1.00 Qwen3.8 Flash $0.15 $0.47 Muse Spark Open 816B A42B $1.25 $0.15  (cached) $4.25 MiniMax M3.1 Flash $0.15 $0.015  (cached) $0.60 Qwen4 Max $1.50 $0.075  (cached) $4.50 Tencent Hy4 $0.83 $0.042  (cached) $2.50"
-        },
-        {
-          "match": "$0.15 $0.015  (cached) $0.60 Qwen4 ",
-          "context": "0.03  (cached) $1.00 Qwen3.8 Flash $0.15 $0.47 Muse Spark Open 816B A42B $1.25 $0.15  (cached) $4.25 MiniMax M3.1 Flash $0.15 $0.015  (cached) $0.60 Qwen4 Max $1.50 $0.075  (cached) $4.50 Tencent Hy4 $0.83 $0.042  (cached) $2.50 GLM-5.3-Flash $0.15 $0.03  (cached) $0.50 NVID"
         }
       ]
     },
@@ -2596,7 +2592,7 @@
         },
         {
           "match": "$1.32/$3.96 text+image+video->text ",
-          "context": "ion\" : \"16.00\"   }   ]   } ⌄ 顯示全部 15 行 可用模型 ( 207 ) 以下是目前 BazaarLink 上可用的模型，從資料庫動態載入： Qwen qwen/qwen3.8-max 1000K ctx · $1.32/$3.96 text+image+video->text qwen/qwen4-max 1000K ctx · $1.41/$4.24 text+image+video->text qwen/qwen3.7-plus 1000K ctx · $0.26/$1.02 text+image->text"
+          "context": "ion\" : \"16.00\"   }   ]   } ⌄ 顯示全部 15 行 可用模型 ( 206 ) 以下是目前 BazaarLink 上可用的模型，從資料庫動態載入： Qwen qwen/qwen3.8-max 1000K ctx · $1.32/$3.96 text+image+video->text qwen/qwen4-max 1000K ctx · $1.41/$4.24 text+image+video->text qwen/qwen3.7-plus 1000K ctx · $0.26/$1.02 text+image->text"
         },
         {
           "match": "$1.41/$4.24 text+image+video->text ",
@@ -2664,23 +2660,23 @@
         },
         {
           "match": "$1.60/$4.80 text->text qwen/qwen3.8",
-          "context": "xt+image+video->text qwen/qwen3.8-27b 1024K ctx · $0.40/$2.40 text+image+video->text qwen/qwen3.8-2.4t-a95b 1000K ctx · $1.60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/q"
+          "context": "xt+image+video->text qwen/qwen3.8-27b 1024K ctx · $0.40/$2.40 text+image+video->text qwen/qwen3.8-2.4t-a95b 1000K ctx · $1.60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen"
         },
         {
           "match": "$2.40/$18.00 text->text qwen/qwen3-",
-          "context": "text+image+video->text qwen/qwen3.8-2.4t-a95b 1000K ctx · $1.60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwe"
-        },
-        {
-          "match": "$0.01/$0.00 text->embeddings qwen/q",
-          "context": "$1.60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+v"
+          "context": "text+image+video->text qwen/qwen3.8-2.4t-a95b 1000K ctx · $1.60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwe"
         },
         {
           "match": "$0.07/$0.00 text->embeddings qwen/q",
-          "context": "40/$18.00 text->text qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+video->text qwen/qwen3-coder-30b-a3b-instruct 262K ctx · $0.07/$0."
+          "context": ".60/$4.80 text->text qwen/qwen3.8-27b-abliterated 33K ctx · $2.40/$18.00 text->text qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+vid"
+        },
+        {
+          "match": "$0.01/$0.00 text->embeddings qwen/q",
+          "context": "40/$18.00 text->text qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+video->text qwen/qwen3-coder-30b-a3b-instruct 262K ctx · $0.07/$0."
         },
         {
           "match": "$0.07/$0.26 text+image+video->text ",
-          "context": "text->embeddings qwen/qwen3-embedding-0.6b 33K ctx · $0.07/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+video->text qwen/qwen3-coder-30b-a3b-instruct 262K ctx · $0.07/$0.28 text->text qwen/qwen3-coder-next 262K ctx · $0.12/$0.80 text->t"
+          "context": "00 text->embeddings qwen/qwen3-embedding-8b 33K ctx · $0.01/$0.00 text->embeddings qwen/qwen3.5-flash-02-23 1000K ctx · $0.07/$0.26 text+image+video->text qwen/qwen3-coder-30b-a3b-instruct 262K ctx · $0.07/$0.28 text->text qwen/qwen3-coder-next 262K ctx · $0.12/$0.80 text->t"
         },
         {
           "match": "$0.07/$0.28 text->text qwen/qwen3-c",
@@ -2704,7 +2700,7 @@
         },
         {
           "match": "$0.30/$1.00 text->text qwen/qwen-2.",
-          "context": "image+video->text qwen/qwen3.5-plus-20260420 1000K ctx · $0.30/$1.80 text+image+video->text qwen/qwen3-coder 262K ctx · $0.30/$1.00 text->text qwen/qwen-2.5-72b-instruct 33K ctx · $0.36/$0.40 text->text qwen/qwen-image-3 · $0.00/$0.00 text+image->image qwen/qwen-image-3-pro"
+          "context": "image+video->text qwen/qwen3.5-plus-20260420 1000K ctx · $0.30/$1.80 text+image+video->text qwen/qwen3-coder 262K ctx · $0.30/$1.00 text->text qwen/qwen-2.5-72b-instruct 33K ctx · $0.36/$0.40 text->text qwen/qwen-image-3-pro · $0.00/$0.00 text+image->image qwen/qwen-image-3"
         }
       ]
     },
@@ -2858,7 +2854,7 @@
         },
         {
           "match": "pricing",
-          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"treatment\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"treatment\"},\"feature_e"
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
         },
         {
           "match": "pricing",
@@ -2947,8 +2943,110 @@
       "id": "cursor-enpricing",
       "name": "Cursor · Pricing",
       "url": "https://cursor.com/en/pricing",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 308: Permanent Redirect"
+      "status": "ok",
+      "hits": 25,
+      "findings": [
+        {
+          "match": "$ 0 Plus $ 8 Premium $ 30 Super $",
+          "context": "rok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent"
+        },
+        {
+          "match": "$ 200 Free $ 0 /month Get started L",
+          "context": "nefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent requests X features Post, reply, and follow P"
+        },
+        {
+          "match": "$ 8 /month Get Plus Everything in",
+          "context": "ed AI usage AI features Limited Chat requests Limited Grok Build agent requests X features Post, reply, and follow Plus $ 8 /month Get Plus Everything in Free, and: Shared AI usage pool AI features Grok Chat Grok Build Grok API access X features Premium checkmark Less time"
+        },
+        {
+          "match": "$ 30 /month Get Premium Everything",
+          "context": "Build Grok API access X features Premium checkmark Less timeline ads Enhanced creator tools Advanced Analytics Premium $ 30 /month Get Premium Everything in Plus, and: 4x more usage compared to Plus AI features Grok Bot Latest Grok models Make stunning AI images & videos C"
+        },
+        {
+          "match": "$ 100 /month Get Super Everything i",
+          "context": "surfaces Preferred @handle Higher reply boost Third-party models in Grok Build are billed separately Most popular Super $ 100 /month Get Super Everything in Premium, and: 15x more usage compared to Plus AI features Higher usage limits Early access to new features Faster resp"
+        },
+        {
+          "match": "$ 200 /month Get Ultra Everything i",
+          "context": "nses at peak times X features Reduced ads on most surfaces Third-party models in Grok Build are billed separately Ultra $ 200 /month Get Ultra Everything in Super, and: 50x more usage compared to Plus AI features Highest usage limits Earliest access to new features Priority"
+        },
+        {
+          "match": "$0 /month Get started Plus $8 /m",
+          "context": "avoid additional charges. Prices subject to change. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra U"
+        },
+        {
+          "match": "$30 /month Get Premium Super $100",
+          "context": "cross plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok C"
+        },
+        {
+          "match": "$200 /month Get Ultra Usage Limite",
+          "context": "Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok Chat Limited Included Included Included Included Image generation Limited Include"
+        },
+        {
+          "match": "free",
+          "context": "g One subscription. Access to everything. Grok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Lim"
+        },
+        {
+          "match": "Free",
+          "context": "ng. Grok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat"
+        },
+        {
+          "match": "Free",
+          "context": "on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent requests X features"
+        },
+        {
+          "match": "Free",
+          "context": "at requests Limited Grok Build agent requests X features Post, reply, and follow Plus $ 8 /month Get Plus Everything in Free, and: Shared AI usage pool AI features Grok Chat Grok Build Grok API access X features Premium checkmark Less timeline"
+        },
+        {
+          "match": "free",
+          "context": "Earliest access to new features Priority access at peak times A team of experts for the hardest questions X features Ad-free scrolling on most surfaces Third-party models in Grok Build are billed separately Prices shown do not include applicabl"
+        },
+        {
+          "match": "Free",
+          "context": "l to avoid additional charges. Prices subject to change. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month"
+        },
+        {
+          "match": "Free",
+          "context": "ange. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month G"
+        },
+        {
+          "match": "Free",
+          "context": "Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok Chat Limited Included I"
+        },
+        {
+          "match": "free",
+          "context": "my plan? What models are supported? Are prices inclusive of taxes? Can I purchase from a reseller or third party? Start free, right here. Auto Try Grok for free Contact Sales Manage your subscription Help center Building with Grok? The Grok mod"
+        },
+        {
+          "match": "free",
+          "context": "Are prices inclusive of taxes? Can I purchase from a reseller or third party? Start free, right here. Auto Try Grok for free Contact Sales Manage your subscription Help center Building with Grok? The Grok models, priced by usage. API pricing Do"
+        },
+        {
+          "match": "Free",
+          "context": "ing with Grok? The Grok models, priced by usage. API pricing Docs Grok Chat, search, reason, and create — in one place. Free to try on the web, iOS and Android. Grok is on Web , iOS , Android and in X . Try Grok Get the app Products Grok Grok B"
+        },
+        {
+          "match": "Pricing",
+          "context": "Pricing | Grok Products Business Developer Resources Pricing Contact Sales Try Grok Try Grok Grok Plans and pricing Pricing One"
+        },
+        {
+          "match": "pricing",
+          "context": "an? Talk to our sales team about custom rate limits, dedicated infrastructure, SSO, compliance requirements, and volume pricing for your organization. Contact Sales Custom rate limits Tailored throughput for your workload. Dedicated support Named"
+        },
+        {
+          "match": "pricing",
+          "context": "ount team and onboarding. SSO & SCIM Bring your identity provider. Data residency Control where your data lives. Volume pricing Discounts at scale. FAQ Frequently asked questions. Help center Help center What is the right plan for me? What are my"
+        },
+        {
+          "match": "pricing",
+          "context": "k for free Contact Sales Manage your subscription Help center Building with Grok? The Grok models, priced by usage. API pricing Docs Grok Chat, search, reason, and create — in one place. Free to try on the web, iOS and Android. Grok is on Web , iO"
+        },
+        {
+          "match": "Pricing",
+          "context": "in X . Try Grok Get the app Products Grok Grok Bot Grok Build Grok Voice Grokipedia Model Marketplace Explore Download Pricing Business Overview Startups Support Sales Marketing Finance Legal Security Product Contact Sales Developers API overview"
+        }
+      ]
     },
     {
       "id": "developer-radeontokenfac",
@@ -3468,9 +3566,8 @@
       "id": "ecloud-main",
       "name": "移动云官网-智能新空间",
       "url": "https://ecloud.10086.cn/",
-      "status": "ok",
-      "hits": 0,
-      "findings": []
+      "status": "error",
+      "error": "RemoteDisconnected: Remote end closed connection without response"
     },
     {
       "id": "endpoints-main",
@@ -3734,8 +3831,118 @@
       "id": "cursor-pricing",
       "name": "Cursor 定价",
       "url": "https://cursor.com/pricing",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 308: Permanent Redirect"
+      "status": "ok",
+      "hits": 27,
+      "findings": [
+        {
+          "match": "$ 0 Plus $ 8 Premium $ 30 Super $",
+          "context": "rok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent"
+        },
+        {
+          "match": "$ 200 Free $ 0 /month Get started L",
+          "context": "nefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent requests X features Post, reply, and follow P"
+        },
+        {
+          "match": "$ 8 /month Get Plus Everything in",
+          "context": "ed AI usage AI features Limited Chat requests Limited Grok Build agent requests X features Post, reply, and follow Plus $ 8 /month Get Plus Everything in Free, and: Shared AI usage pool AI features Grok Chat Grok Build Grok API access X features Premium checkmark Less time"
+        },
+        {
+          "match": "$ 30 /month Get Premium Everything",
+          "context": "Build Grok API access X features Premium checkmark Less timeline ads Enhanced creator tools Advanced Analytics Premium $ 30 /month Get Premium Everything in Plus, and: 4x more usage compared to Plus AI features Grok Bot Latest Grok models Make stunning AI images & videos C"
+        },
+        {
+          "match": "$ 100 /month Get Super Everything i",
+          "context": "surfaces Preferred @handle Higher reply boost Third-party models in Grok Build are billed separately Most popular Super $ 100 /month Get Super Everything in Premium, and: 15x more usage compared to Plus AI features Higher usage limits Early access to new features Faster resp"
+        },
+        {
+          "match": "$ 200 /month Get Ultra Everything i",
+          "context": "nses at peak times X features Reduced ads on most surfaces Third-party models in Grok Build are billed separately Ultra $ 200 /month Get Ultra Everything in Super, and: 50x more usage compared to Plus AI features Highest usage limits Earliest access to new features Priority"
+        },
+        {
+          "match": "$0 /month Get started Plus $8 /m",
+          "context": "avoid additional charges. Prices subject to change. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra U"
+        },
+        {
+          "match": "$30 /month Get Premium Super $100",
+          "context": "cross plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok C"
+        },
+        {
+          "match": "$200 /month Get Ultra Usage Limite",
+          "context": "Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok Chat Limited Included Included Included Included Image generation Limited Include"
+        },
+        {
+          "match": "free",
+          "context": "g One subscription. Access to everything. Grok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Lim"
+        },
+        {
+          "match": "Free",
+          "context": "ng. Grok Chat, Grok Build, Grok Bot and your X benefits on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat"
+        },
+        {
+          "match": "Free",
+          "context": "on one plan. Try Grok for free Contact Sales Personal Teams API Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200 Free $ 0 /month Get started Limited AI usage AI features Limited Chat requests Limited Grok Build agent requests X features"
+        },
+        {
+          "match": "Free",
+          "context": "at requests Limited Grok Build agent requests X features Post, reply, and follow Plus $ 8 /month Get Plus Everything in Free, and: Shared AI usage pool AI features Grok Chat Grok Build Grok API access X features Premium checkmark Less timeline"
+        },
+        {
+          "match": "free",
+          "context": "Earliest access to new features Priority access at peak times A team of experts for the hardest questions X features Ad-free scrolling on most surfaces Third-party models in Grok Build are billed separately Prices shown do not include applicabl"
+        },
+        {
+          "match": "Free",
+          "context": "l to avoid additional charges. Prices subject to change. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month"
+        },
+        {
+          "match": "Free",
+          "context": "ange. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month G"
+        },
+        {
+          "match": "Free",
+          "context": "Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok Chat Limited Included I"
+        },
+        {
+          "match": "free",
+          "context": "my plan? What models are supported? Are prices inclusive of taxes? Can I purchase from a reseller or third party? Start free, right here. Auto Try Grok for free Contact Sales Manage your subscription Help center Building with Grok? The Grok mod"
+        },
+        {
+          "match": "free",
+          "context": "Are prices inclusive of taxes? Can I purchase from a reseller or third party? Start free, right here. Auto Try Grok for free Contact Sales Manage your subscription Help center Building with Grok? The Grok models, priced by usage. API pricing Do"
+        },
+        {
+          "match": "Free",
+          "context": "ing with Grok? The Grok models, priced by usage. API pricing Docs Grok Chat, search, reason, and create — in one place. Free to try on the web, iOS and Android. Grok is on Web , iOS , Android and in X . Try Grok Get the app Products Grok Grok B"
+        },
+        {
+          "match": "Pricing",
+          "context": "Pricing | Grok Products Business Developer Resources Pricing Contact Sales Try Grok Try Grok Grok Plans and pricing Pricing One"
+        },
+        {
+          "match": "pricing",
+          "context": "an? Talk to our sales team about custom rate limits, dedicated infrastructure, SSO, compliance requirements, and volume pricing for your organization. Contact Sales Custom rate limits Tailored throughput for your workload. Dedicated support Named"
+        },
+        {
+          "match": "pricing",
+          "context": "ount team and onboarding. SSO & SCIM Bring your identity provider. Data residency Control where your data lives. Volume pricing Discounts at scale. FAQ Frequently asked questions. Help center Help center What is the right plan for me? What are my"
+        },
+        {
+          "match": "pricing",
+          "context": "k for free Contact Sales Manage your subscription Help center Building with Grok? The Grok models, priced by usage. API pricing Docs Grok Chat, search, reason, and create — in one place. Free to try on the web, iOS and Android. Grok is on Web , iO"
+        },
+        {
+          "match": "Pricing",
+          "context": "in X . Try Grok Get the app Products Grok Grok Bot Grok Build Grok Voice Grokipedia Model Marketplace Explore Download Pricing Business Overview Startups Support Sales Marketing Finance Legal Security Product Contact Sales Developers API overview"
+        },
+        {
+          "match": "$8",
+          "context": "rices subject to change. Compare Compare features across plans. Personal Teams Features Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultr"
+        },
+        {
+          "match": "$100",
+          "context": "eatures Free $0 /month Get started Plus $8 /month Get Plus Free Plus Premium Super Premium $30 /month Get Premium Super $100 /month Get Super Free Plus Super Ultra Ultra $200 /month Get Ultra Usage Limited Basic 4x Plus 15x Plus 50x Plus Grok C"
+        }
+      ]
     },
     {
       "id": "windsurf-pricing",
@@ -3786,7 +3993,7 @@
         },
         {
           "match": "Free",
-          "context": "hU53Rj7Tv6c4dkLPVh63r)Access to Devin Bots - Share and collaborate with multiplayer sessions - 2 concurrent sessions in Free mode per user - SAML/OIDC SSO - Cost controls with 3 usage tiers - Centralized billing - Slack channel support - Use yo"
+          "context": "16Y4b6k1NKjjXJfvkYqZ2)Access to Devin Bots - Share and collaborate with multiplayer sessions - 2 concurrent sessions in Free mode per user - SAML/OIDC SSO - Cost controls with 3 usage tiers - Centralized billing - Slack channel support - Use yo"
         },
         {
           "match": "Free",
@@ -3806,7 +4013,7 @@
         },
         {
           "match": "Free",
-          "context": "=75\\&dpl=dpl_HFnYRdHhU53Rj7Tv6c4dkLPVh63r)Access to Devin Bots - Significantly higher quotas - 4 concurrent sessions in Free mode - Use your ChatGPT plan  ![](https://devin.ai/images/acp-logos/logo-01.svg)![](https://devin.ai/images/acp-logos/l"
+          "context": "=75\\&dpl=dpl_8ZXJaHp16Y4b6k1NKjjXJfvkYqZ2)Access to Devin Bots - Significantly higher quotas - 4 concurrent sessions in Free mode - Use your ChatGPT plan  ![](https://devin.ai/images/acp-logos/logo-01.svg)![](https://devin.ai/images/acp-logos/l"
         },
         {
           "match": "Free",
@@ -3830,7 +4037,7 @@
         },
         {
           "match": "pricing",
-          "context": "up to 100 members  [Start with Teams](https://app.devin.ai/signup)  - ![](https://devin.ai/_next/image?url=%2Fimages%2Fpricing%2Fplan-card-bot.png\\&w=48\\&q=75\\&dpl=dpl_HFnYRdHhU53Rj7Tv6c4dkLPVh63r)Access to Devin Bots - Share and collaborate with"
+          "context": "up to 100 members  [Start with Teams](https://app.devin.ai/signup)  - ![](https://devin.ai/_next/image?url=%2Fimages%2Fpricing%2Fplan-card-bot.png\\&w=48\\&q=75\\&dpl=dpl_8ZXJaHp16Y4b6k1NKjjXJfvkYqZ2)Access to Devin Bots - Share and collaborate with"
         },
         {
           "match": "pricing",
@@ -3838,7 +4045,7 @@
         },
         {
           "match": "pricing",
-          "context": "s  [Get Max](https://app.devin.ai/signup)  Everything in Pro, plus:  - ![](https://devin.ai/_next/image?url=%2Fimages%2Fpricing%2Fplan-card-bot.png\\&w=48\\&q=75\\&dpl=dpl_HFnYRdHhU53Rj7Tv6c4dkLPVh63r)Access to Devin Bots - Significantly higher quota"
+          "context": "s  [Get Max](https://app.devin.ai/signup)  Everything in Pro, plus:  - ![](https://devin.ai/_next/image?url=%2Fimages%2Fpricing%2Fplan-card-bot.png\\&w=48\\&q=75\\&dpl=dpl_8ZXJaHp16Y4b6k1NKjjXJfvkYqZ2)Access to Devin Bots - Significantly higher quota"
         },
         {
           "match": "pricing",
@@ -4333,7 +4540,7 @@
         },
         {
           "match": "free",
-          "context": "on settings Fork 14.4k  ( 14.4k ) Star 91.9k  ( 91.9k ) You must be signed in to star a repository About OmniRoute is a free, open-source (MIT) AI gateway: one OpenAI-compatible endpoint for 375 providers and 1,400+ models, with smart routing,"
+          "context": "cation settings Fork 14.4k  ( 14.4k ) Star 92k  ( 92k ) You must be signed in to star a repository About OmniRoute is a free, open-source (MIT) AI gateway: one OpenAI-compatible endpoint for 375 providers and 1,400+ models, with smart routing,"
         },
         {
           "match": "free",
@@ -4495,11 +4702,11 @@
         },
         {
           "match": "免费额度（多模型叠加） 4 阿里云百炼 · Token 额度 1000000 Tokens",
-          "context": "Tokens 5 硅基流动 · Token 额度 20000000 Tokens 7 智谱 GLM Flash 系列永久免费（含图像与视频生成） 4 智谱 AI · 模型体验 Tokens 8 阿里云百炼：每模型 100 万 Tokens 免费额度（多模型叠加） 4 阿里云百炼 · Token 额度 1000000 Tokens/模型 9 ERNIE-Speed 永久免费调用 4 百度智能云千帆 · 模型体验 不限量 最新模型动态 近两个月发布 · 新的在最上面 全部 11-24 百度 · 百度官方公众号（11-24 宣布开放权重）；ModelScope 官方模型"
+          "context": "Tokens 5 硅基流动 · Token 额度 20000000 Tokens 7 智谱 GLM Flash 系列永久免费（含图像与视频生成） 4 智谱 AI · 模型体验 Tokens 8 阿里云百炼：每模型 100 万 Tokens 免费额度（多模型叠加） 4 阿里云百炼 · Token 额度 1000000 Tokens/模型 9 ERNIE-Speed 永久免费调用 4 百度智能云千帆 · 模型体验 不限量 最新模型动态 近两个月发布 · 新的在最上面 全部 12-02 Google · Google 官方博客 The Keyword（12-02 发布公"
         },
         {
-          "match": "免费，额度",
-          "context": ".08 分取得 11 项记忆评测的最高平均分。记忆张量 10 月底首次发布 MemT 1.0，登陆 Hugging Face、GitHub 后日均下载量超 1 万次。 开源权重 记忆原生 英伟达联合 长上下文 Agent 助手实测 同样号称免费，额度能差几十倍——谁真能白嫖，谁用几下就得充钱 全部 10 款 WorkBuddy 宽裕 说需求，它把活干完——文档、表格、PPT、批量文件 能长期白嫖 签到 100 积分 Codex 紧张 把开发任务交给它跑完，但额度是按小时掐的 跑几个任务"
+          "match": "免费 API Agent 助手实测 同样号称免费，额度",
+          "context": "规模实际需要多卡服务器（BF16 权重约 560GB，FP8 约减半）；千帆 API 是付费服务；OpenRouter 另有免费版本但有限流。本条仅作模型发布动态收录，非白嫖额度。 开源权重 Apache 2.0 MoE 1M 上下文 非免费 API Agent 助手实测 同样号称免费，额度能差几十倍——谁真能白嫖，谁用几下就得充钱 全部 10 款 WorkBuddy 宽裕 说需求，它把活干完——文档、表格、PPT、批量文件 能长期白嫖 签到 100 积分 Codex 紧张 把开发任务交给它跑完，但额度是按小时掐的 跑几个任务"
         },
         {
           "match": "免费（输入输出均 ¥0/M token",
@@ -4519,11 +4726,11 @@
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "即可，不绑卡、不充值。额度按「积分」计，每 5 小时滚动刷新，通用池与 Flash-Lite 专属池各自独立；兼容 OpenAI 协议，Base URL 换成 https://api.sensenova.cn/v1 即可接。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-10-27 36 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZUAI IFM（阿布扎比人工智能大学） 进行中 MBZUAI IFM K2-Horizon-375B：官方免费 API，每 key"
+          "context": "即可，不绑卡、不充值。额度按「积分」计，每 5 小时滚动刷新，通用池与 Flash-Lite 专属池各自独立；兼容 OpenAI 协议，Base URL 换成 https://api.sensenova.cn/v1 即可接。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-10-27 37 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZUAI IFM（阿布扎比人工智能大学） 进行中 MBZUAI IFM K2-Horizon-375B：官方免费 API，每 key"
         },
         {
           "match": "免费 API，每 key 每天 1000 万 token",
-          "context": "结束 官方未公布 额度 见官方说明 核实 2026-10-27 36 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZUAI IFM（阿布扎比人工智能大学） 进行中 MBZUAI IFM K2-Horizon-375B：官方免费 API，每 key 每天 1000 万 token（不用绑卡，无截止日） 阿布扎比 MBZUAI 大学 IFM 官方推理接口 api.ifm.ai，OpenAI 兼容，每 API key 每天 1000 万 token、00:00 UTC 重置、超限 429，邮箱注册即开、不用绑卡；目前无"
+          "context": "结束 官方未公布 额度 见官方说明 核实 2026-10-27 37 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZUAI IFM（阿布扎比人工智能大学） 进行中 MBZUAI IFM K2-Horizon-375B：官方免费 API，每 key 每天 1000 万 token（不用绑卡，无截止日） 阿布扎比 MBZUAI 大学 IFM 官方推理接口 api.ifm.ai，OpenAI 兼容，每 API key 每天 1000 万 token、00:00 UTC 重置、超限 429，邮箱注册即开、不用绑卡；目前无"
         },
         {
           "match": "免费额度 厂商页 开始 2026-09-03 结束 官方未公布 额度",
@@ -4539,19 +4746,19 @@
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "wen3.8-27B 等对话模型 30 RPM / 1000 RPD / 8000 TPM / 20 万 TPD；Whisper 语音转写 20 RPM / 2000 RPD。OpenAI 兼容，推理速度是它的招牌。 Token 额度 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 1000 请求/天（免费档速率限额） 核实 2026-10-27 36 天前 点赞 收藏 需注册 查看详情 直接去官方领取 MiniMax 日期未公布 MiniMax Code：每日签到送 400 积分，连续第 4 / 7 天各 1000"
+          "context": "wen3.8-27B 等对话模型 30 RPM / 1000 RPD / 8000 TPM / 20 万 TPD；Whisper 语音转写 20 RPM / 2000 RPD。OpenAI 兼容，推理速度是它的招牌。 Token 额度 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 1000 请求/天（免费档速率限额） 核实 2026-10-27 37 天前 点赞 收藏 需注册 查看详情 直接去官方领取 MiniMax 日期未公布 MiniMax Code：每日签到送 400 积分，连续第 4 / 7 天各 1000"
         },
         {
           "match": "免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "1000 MiniMax Code 官方文档「Daily Check-In」：每天签到 400 积分，第 4 天和第 7 天各 1000 积分，完整签到一周合计 4000 积分；积分可累积，自到账日起 30 天有效。 Token 额度 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-07 25 天前 点赞 收藏 需注册 查看详情 直接去官方领取 腾 腾讯云 进行中 微信小程序云开发「小程序成长计划」：10 亿 Token + 10 万张生图（至 12/31） 报名微信小程序成长计划，"
+          "context": "1000 MiniMax Code 官方文档「Daily Check-In」：每天签到 400 积分，第 4 天和第 7 天各 1000 积分，完整签到一周合计 4000 积分；积分可累积，自到账日起 30 天有效。 Token 额度 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-07 26 天前 点赞 收藏 需注册 查看详情 直接去官方领取 腾 腾讯云 进行中 微信小程序云开发「小程序成长计划」：10 亿 Token + 10 万张生图（至 12/31） 报名微信小程序成长计划，"
         },
         {
           "match": "免费获得 6 个月个人版云开发环境 + AI 资源包（二期 10 亿 Token",
-          "context": "见官方说明 核实 2026-11-07 25 天前 点赞 收藏 需注册 查看详情 直接去官方领取 腾 腾讯云 进行中 微信小程序云开发「小程序成长计划」：10 亿 Token + 10 万张生图（至 12/31） 报名微信小程序成长计划，免费获得 6 个月个人版云开发环境 + AI 资源包（二期 10 亿 Token、10 万张生图），仅限微信小程序和云开发服务端使用，覆盖 hy4/hy3/deepseek-v4.1-flash 等。二期活动 2026/7/1–12/31。 Token 额度 限时免费 厂商页 开始 2026-07-01 结束 2026"
+          "context": "见官方说明 核实 2026-11-07 26 天前 点赞 收藏 需注册 查看详情 直接去官方领取 腾 腾讯云 进行中 微信小程序云开发「小程序成长计划」：10 亿 Token + 10 万张生图（至 12/31） 报名微信小程序成长计划，免费获得 6 个月个人版云开发环境 + AI 资源包（二期 10 亿 Token、10 万张生图），仅限微信小程序和云开发服务端使用，覆盖 hy4/hy3/deepseek-v4.1-flash 等。二期活动 2026/7/1–12/31。 Token 额度 限时免费 厂商页 开始 2026-07-01 结束 2026"
         },
         {
           "match": "免费 厂商页 开始 2026-07-01 结束 2026-12-31 剩 29 天 额度",
-          "context": "云开发环境 + AI 资源包（二期 10 亿 Token、10 万张生图），仅限微信小程序和云开发服务端使用，覆盖 hy4/hy3/deepseek-v4.1-flash 等。二期活动 2026/7/1–12/31。 Token 额度 限时免费 厂商页 开始 2026-07-01 结束 2026-12-31 剩 29 天 额度 1000000000 Token 核实 2026-11-12 20 天前 点赞 收藏 需注册 查看详情 直接去官方领取 未来两个月发布预告 2026-10-20 — 2026-12-20 · 更新至 2026-10-24 · 共 10 条"
+          "context": "云开发环境 + AI 资源包（二期 10 亿 Token、10 万张生图），仅限微信小程序和云开发服务端使用，覆盖 hy4/hy3/deepseek-v4.1-flash 等。二期活动 2026/7/1–12/31。 Token 额度 限时免费 厂商页 开始 2026-07-01 结束 2026-12-31 剩 29 天 额度 1000000000 Token 核实 2026-11-12 21 天前 点赞 收藏 需注册 查看详情 直接去官方领取 未来两个月发布预告 2026-10-20 — 2026-12-20 · 更新至 2026-10-24 · 共 10 条"
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
@@ -4559,7 +4766,7 @@
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "Loomy（科大讯飞）桌面 AI 工作搭子：下载送积分 + 内置免费模型 科大讯飞出品的桌面级 AI 工作搭子，下载登录送 5000 积分、每日再送 2000 积分；内置免费模型，日常任务不花积分。邀请码 3KUMN4。 开发者福利 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 5000 积分（下载即送） 核实 2026-10-31 32 天前 点赞 收藏 需注册 含推广链接 查看详情 直接去官方领取 华为云码道（CodeArts） 进行中 华为云码道体验版：每日签到领 50 积分（0 元/月，月合计 1500，"
+          "context": "Loomy（科大讯飞）桌面 AI 工作搭子：下载送积分 + 内置免费模型 科大讯飞出品的桌面级 AI 工作搭子，下载登录送 5000 积分、每日再送 2000 积分；内置免费模型，日常任务不花积分。邀请码 3KUMN4。 开发者福利 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 5000 积分（下载即送） 核实 2026-10-31 33 天前 点赞 收藏 需注册 含推广链接 查看详情 直接去官方领取 华为云码道（CodeArts） 进行中 华为云码道体验版：每日签到领 50 积分（0 元/月，月合计 1500，"
         },
         {
           "match": "免费额度 厂商页 开始 官方未公布 结束 2026-12-31 剩 29 天 额度",
@@ -4776,27 +4983,31 @@
         },
         {
           "match": "$1.32   $0.044   $3.96         deep",
-          "context": "sh   $0.30   $0.006   $1.20         deepseek-v4.1-flash (Off-Peak)   $0.15   $0.003   $0.60           deepseek-v4-pro   $1.32   $0.044   $3.96         deepseek-v4-pro (Off-Peak)   $0.66   $0.022   $1.98           gemma4   $0.14   $0.05   $0.40           glm-5.3   $1.40   $0."
+          "context": "sh   $0.30   $0.006   $1.20         deepseek-v4.1-flash (Off-Peak)   $0.15   $0.003   $0.60           deepseek-v4-pro   $1.32   $0.044   $3.96         deepseek-v4-pro (Off-Peak)   $0.66   $0.022   $1.98           gemma4   $0.14   $0.05   $0.40           glm-5.4   $1.40   $0."
         },
         {
           "match": "$0.66   $0.022   $1.98           ge",
-          "context": "-Peak)   $0.15   $0.003   $0.60           deepseek-v4-pro   $1.32   $0.044   $3.96         deepseek-v4-pro (Off-Peak)   $0.66   $0.022   $1.98           gemma4   $0.14   $0.05   $0.40           glm-5.3   $1.40   $0.26   $4.40           glm-5.3-flash   $0.15   $0.03   $0.50"
+          "context": "-Peak)   $0.15   $0.003   $0.60           deepseek-v4-pro   $1.32   $0.044   $3.96         deepseek-v4-pro (Off-Peak)   $0.66   $0.022   $1.98           gemma4   $0.14   $0.05   $0.40           glm-5.4   $1.40   $0.26   $4.40           glm-5.3   $1.40   $0.26   $4.40"
         },
         {
           "match": "$0.14   $0.05   $0.40           glm",
-          "context": "deepseek-v4-pro   $1.32   $0.044   $3.96         deepseek-v4-pro (Off-Peak)   $0.66   $0.022   $1.98           gemma4   $0.14   $0.05   $0.40           glm-5.3   $1.40   $0.26   $4.40           glm-5.3-flash   $0.15   $0.03   $0.50           glm-5.2   $1.40   $0.26   $4.40"
+          "context": "deepseek-v4-pro   $1.32   $0.044   $3.96         deepseek-v4-pro (Off-Peak)   $0.66   $0.022   $1.98           gemma4   $0.14   $0.05   $0.40           glm-5.4   $1.40   $0.26   $4.40           glm-5.3   $1.40   $0.26   $4.40           glm-5.3-flash   $0.15   $0.03   $0.50"
         },
         {
           "match": "$1.40   $0.26   $4.40           glm",
-          "context": "deepseek-v4-pro (Off-Peak)   $0.66   $0.022   $1.98           gemma4   $0.14   $0.05   $0.40           glm-5.3   $1.40   $0.26   $4.40           glm-5.3-flash   $0.15   $0.03   $0.50           glm-5.2   $1.40   $0.26   $4.40           gpt-oss:120b   $0.15   $0.014   $"
+          "context": "deepseek-v4-pro (Off-Peak)   $0.66   $0.022   $1.98           gemma4   $0.14   $0.05   $0.40           glm-5.4   $1.40   $0.26   $4.40           glm-5.3   $1.40   $0.26   $4.40           glm-5.3-flash   $0.15   $0.03   $0.50           glm-5.2   $1.40   $0.26   $4.40"
+        },
+        {
+          "match": "$1.40   $0.26   $4.40           glm",
+          "context": "$0.022   $1.98           gemma4   $0.14   $0.05   $0.40           glm-5.4   $1.40   $0.26   $4.40           glm-5.3   $1.40   $0.26   $4.40           glm-5.3-flash   $0.15   $0.03   $0.50           glm-5.2   $1.40   $0.26   $4.40           gpt-oss:120b   $0.15   $0.014   $"
         },
         {
           "match": "$0.15   $0.03   $0.50           glm",
-          "context": "22   $1.98           gemma4   $0.14   $0.05   $0.40           glm-5.3   $1.40   $0.26   $4.40           glm-5.3-flash   $0.15   $0.03   $0.50           glm-5.2   $1.40   $0.26   $4.40           gpt-oss:120b   $0.15   $0.014   $0.60           gpt-oss:20b   $0.07   $0.035   $0"
+          "context": "5   $0.40           glm-5.4   $1.40   $0.26   $4.40           glm-5.3   $1.40   $0.26   $4.40           glm-5.3-flash   $0.15   $0.03   $0.50           glm-5.2   $1.40   $0.26   $4.40           gpt-oss:120b   $0.15   $0.014   $0.60           gpt-oss:20b   $0.07   $0.035   $0"
         },
         {
           "match": "$1.40   $0.26   $4.40           gpt",
-          "context": "5   $0.40           glm-5.3   $1.40   $0.26   $4.40           glm-5.3-flash   $0.15   $0.03   $0.50           glm-5.2   $1.40   $0.26   $4.40           gpt-oss:120b   $0.15   $0.014   $0.60           gpt-oss:20b   $0.07   $0.035   $0.30           hy4   $0.834   $0.042   $2.5"
+          "context": "6   $4.40           glm-5.3   $1.40   $0.26   $4.40           glm-5.3-flash   $0.15   $0.03   $0.50           glm-5.2   $1.40   $0.26   $4.40           gpt-oss:120b   $0.15   $0.014   $0.60           gpt-oss:20b   $0.07   $0.035   $0.30           hy4   $0.834   $0.042   $2.5"
         },
         {
           "match": "$0.15   $0.014   $0.60           gp",
@@ -4841,10 +5052,6 @@
         {
           "match": "$0.15   $0.015   $0.60           mi",
           "context": "-v2.6-flash   $0.14   $0.0028   $0.28           mimo-v2.6-pro   $0.435   $0.0036   $0.87           minimax-m3.1-flash   $0.15   $0.015   $0.60           minimax-m3   $0.60   $0.12   $2.40           mistral-large-4   $0.70   $0.07   $2.10           muse-spark-open   $1.25   $"
-        },
-        {
-          "match": "$0.60   $0.12   $2.40           mis",
-          "context": "mimo-v2.6-pro   $0.435   $0.0036   $0.87           minimax-m3.1-flash   $0.15   $0.015   $0.60           minimax-m3   $0.60   $0.12   $2.40           mistral-large-4   $0.70   $0.07   $2.10           muse-spark-open   $1.25   $0.15   $4.25           nemotron-3-super   $0.0"
         }
       ]
     },
@@ -5097,31 +5304,27 @@
         },
         {
           "match": "$0.90 / $0.20 cached $0.5625 / $0.1",
-          "context": "e GLM GLM model family by Z.ai Model Context $ per 1M input tokens $ per 1M output tokens Actions GLM-5.3 38% off 1024k $0.90 / $0.20 cached $0.5625 / $0.125 cached $4.00 $2.50 View more GLM-5.3-Flash 40% off 1024k $0.15 / $0.03 cached $0.09 / $0.018 cached $0.50 $0.30 View"
+          "context": "e GLM GLM model family by Z.ai Model Context $ per 1M input tokens $ per 1M output tokens Actions GLM-5.3 38% off 1024k $0.90 / $0.20 cached $0.5625 / $0.125 cached $4.00 $2.50 View more GLM-5.3-Flash 1024k $0.15 / $0.03 cached $0.50 View more GLM-5.2 25% off 1024k $0.75 / $"
         },
         {
           "match": "$4.00 $2.50 View more GLM-5.3-Flash",
-          "context": "$ per 1M input tokens $ per 1M output tokens Actions GLM-5.3 38% off 1024k $0.90 / $0.20 cached $0.5625 / $0.125 cached $4.00 $2.50 View more GLM-5.3-Flash 40% off 1024k $0.15 / $0.03 cached $0.09 / $0.018 cached $0.50 $0.30 View more GLM-5.2 25% off 1024k $0.75 / $0.14 cach"
+          "context": "$ per 1M input tokens $ per 1M output tokens Actions GLM-5.3 38% off 1024k $0.90 / $0.20 cached $0.5625 / $0.125 cached $4.00 $2.50 View more GLM-5.3-Flash 1024k $0.15 / $0.03 cached $0.50 View more GLM-5.2 25% off 1024k $0.75 / $0.14 cached $0.5625 / $0.105 cached $2.40 $1."
         },
         {
-          "match": "$0.15 / $0.03 cached $0.09 / $0.018",
-          "context": "ns GLM-5.3 38% off 1024k $0.90 / $0.20 cached $0.5625 / $0.125 cached $4.00 $2.50 View more GLM-5.3-Flash 40% off 1024k $0.15 / $0.03 cached $0.09 / $0.018 cached $0.50 $0.30 View more GLM-5.2 25% off 1024k $0.75 / $0.14 cached $0.5625 / $0.105 cached $2.40 $1.80 View more G"
-        },
-        {
-          "match": "$0.50 $0.30 View more GLM-5.2 25% o",
-          "context": "ed $0.5625 / $0.125 cached $4.00 $2.50 View more GLM-5.3-Flash 40% off 1024k $0.15 / $0.03 cached $0.09 / $0.018 cached $0.50 $0.30 View more GLM-5.2 25% off 1024k $0.75 / $0.14 cached $0.5625 / $0.105 cached $2.40 $1.80 View more GLM-4.7 198k $0.40 / $0.08 cached $1.75 View"
+          "match": "$0.15 / $0.03 cached $0.50 View mor",
+          "context": "ns Actions GLM-5.3 38% off 1024k $0.90 / $0.20 cached $0.5625 / $0.125 cached $4.00 $2.50 View more GLM-5.3-Flash 1024k $0.15 / $0.03 cached $0.50 View more GLM-5.2 25% off 1024k $0.75 / $0.14 cached $0.5625 / $0.105 cached $2.40 $1.80 View more GLM-4.7 198k $0.40 / $0.08 ca"
         },
         {
           "match": "$0.75 / $0.14 cached $0.5625 / $0.1",
-          "context": "more GLM-5.3-Flash 40% off 1024k $0.15 / $0.03 cached $0.09 / $0.018 cached $0.50 $0.30 View more GLM-5.2 25% off 1024k $0.75 / $0.14 cached $0.5625 / $0.105 cached $2.40 $1.80 View more GLM-4.7 198k $0.40 / $0.08 cached $1.75 View more GLM-4.6 198k $0.50 / $0.10 cached $2.0"
+          "context": "25 / $0.125 cached $4.00 $2.50 View more GLM-5.3-Flash 1024k $0.15 / $0.03 cached $0.50 View more GLM-5.2 25% off 1024k $0.75 / $0.14 cached $0.5625 / $0.105 cached $2.40 $1.80 View more GLM-4.7 198k $0.40 / $0.08 cached $1.75 View more GLM-4.6 198k $0.50 / $0.10 cached $2.0"
         },
         {
           "match": "$2.40 $1.80 View more GLM-4.7 198k ",
-          "context": "3 cached $0.09 / $0.018 cached $0.50 $0.30 View more GLM-5.2 25% off 1024k $0.75 / $0.14 cached $0.5625 / $0.105 cached $2.40 $1.80 View more GLM-4.7 198k $0.40 / $0.08 cached $1.75 View more GLM-4.6 198k $0.50 / $0.10 cached $2.00 View more Model Context $ per 1M input toke"
+          "context": "5.3-Flash 1024k $0.15 / $0.03 cached $0.50 View more GLM-5.2 25% off 1024k $0.75 / $0.14 cached $0.5625 / $0.105 cached $2.40 $1.80 View more GLM-4.7 198k $0.40 / $0.08 cached $1.75 View more GLM-4.6 198k $0.50 / $0.10 cached $2.00 View more Model Context $ per 1M input toke"
         },
         {
           "match": "$0.40 / $0.08 cached $1.75 View mor",
-          "context": "0 $0.30 View more GLM-5.2 25% off 1024k $0.75 / $0.14 cached $0.5625 / $0.105 cached $2.40 $1.80 View more GLM-4.7 198k $0.40 / $0.08 cached $1.75 View more GLM-4.6 198k $0.50 / $0.10 cached $2.00 View more Model Context $ per 1M input tokens $ per 1M output tokens Actions G"
+          "context": "d $0.50 View more GLM-5.2 25% off 1024k $0.75 / $0.14 cached $0.5625 / $0.105 cached $2.40 $1.80 View more GLM-4.7 198k $0.40 / $0.08 cached $1.75 View more GLM-4.6 198k $0.50 / $0.10 cached $2.00 View more Model Context $ per 1M input tokens $ per 1M output tokens Actions G"
         },
         {
           "match": "$0.50 / $0.10 cached $2.00 View mor",
@@ -5129,7 +5332,11 @@
         },
         {
           "match": "$0.90 / $0.20 cached $0.5625 / $0.1",
-          "context": "/ $0.10 cached $2.00 View more Model Context $ per 1M input tokens $ per 1M output tokens Actions GLM-5.3 38% off 1024k $0.90 / $0.20 cached $0.5625 / $0.125 cached $4.00 $2.50 View more GLM-5.3-Flash 40% off 1024k $0.15 / $0.03 cached $0.09 / $0.018 cached $0.50 $0.30 View"
+          "context": "/ $0.10 cached $2.00 View more Model Context $ per 1M input tokens $ per 1M output tokens Actions GLM-5.3 38% off 1024k $0.90 / $0.20 cached $0.5625 / $0.125 cached $4.00 $2.50 View more GLM-5.3-Flash 1024k $0.15 / $0.03 cached $0.50 View more GLM-5.2 25% off 1024k $0.75 / $"
+        },
+        {
+          "match": "$1.413 / $0.071 cached $4.24 View mo",
+          "context": "dense and mixture-of-experts models. Model Context $ per 1M input tokens $ per 1M output tokens Actions Qwen4-Max 976k $1.413 / $0.071 cached $4.24 View more Qwen3.8-Flash 976k $0.113 / $0.0141 cached $0.382 View more Qwen3.8-27B 25% off 256k $0.20 / $0.05 cached $0.15 / $0."
         }
       ]
     },
@@ -5379,15 +5586,15 @@
         },
         {
           "match": "$4.40 per 1M tokens. Try model Muse",
-          "context": "Cached prompt: $0.26 Completion: $4.40 per 1M tokens. Try model GLM 5.4 Prompt: $1.40 Cached prompt: $0.26 Completion: $4.40 per 1M tokens. Try model Muse Spark Open Prompt: $1.25 Cached prompt: $0.15 Completion: $4.25 per 1M tokens. Try model DeepSeek V4.1 Flash 1017 EU Pr"
+          "context": "Cached prompt: $0.26 Completion: $4.40 per 1M tokens. Try model GLM 5.4 Prompt: $1.40 Cached prompt: $0.26 Completion: $4.40 per 1M tokens. Try model Muse Spark Open Prompt: $1.25 Cached prompt: $0.15 Completion: $4.25 per 1M tokens. Try model DeepSeek V4.1 Flash 1017 Fast"
         },
         {
           "match": "$1.25 Cached prompt: $0.15 Completi",
-          "context": "Try model GLM 5.4 Prompt: $1.40 Cached prompt: $0.26 Completion: $4.40 per 1M tokens. Try model Muse Spark Open Prompt: $1.25 Cached prompt: $0.15 Completion: $4.25 per 1M tokens. Try model DeepSeek V4.1 Flash 1017 EU Prompt: $0.375 Cached prompt: $0.0075 Completion: $1.50 p"
+          "context": "Try model GLM 5.4 Prompt: $1.40 Cached prompt: $0.26 Completion: $4.40 per 1M tokens. Try model Muse Spark Open Prompt: $1.25 Cached prompt: $0.15 Completion: $4.25 per 1M tokens. Try model DeepSeek V4.1 Flash 1017 Fast Prompt: $0.50 Cached prompt: $0.01 Completion: $2.00 pe"
         },
         {
           "match": "$4.25 per 1M tokens. Try model Deep",
-          "context": "prompt: $0.26 Completion: $4.40 per 1M tokens. Try model Muse Spark Open Prompt: $1.25 Cached prompt: $0.15 Completion: $4.25 per 1M tokens. Try model DeepSeek V4.1 Flash 1017 EU Prompt: $0.375 Cached prompt: $0.0075 Completion: $1.50 per 1M tokens. Try model GLM 5.3 Flash P"
+          "context": "prompt: $0.26 Completion: $4.40 per 1M tokens. Try model Muse Spark Open Prompt: $1.25 Cached prompt: $0.15 Completion: $4.25 per 1M tokens. Try model DeepSeek V4.1 Flash 1017 Fast Prompt: $0.50 Cached prompt: $0.01 Completion: $2.00 per 1M tokens. Try model DeepSeek V4.1 Fl"
         }
       ]
     },
@@ -5524,8 +5731,14 @@
       "id": "xai-pricing",
       "name": "xAI 定价",
       "url": "https://console.x.ai",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 403: Forbidden"
+      "status": "ok",
+      "hits": 1,
+      "findings": [
+        {
+          "match": "credit",
+          "context": "Manage your team Invite members and set roles. Access latest models Grok, voice, and image. Centralized billing Usage, credits, and invoices."
+        }
+      ]
     },
     {
       "id": "ov-kilo-pricing",
@@ -5620,11 +5833,11 @@
         },
         {
           "match": "Free",
-          "context": "d team collaboration or enterprise governance when you need it. Free & Open Source For every developer building with AI Free Usage is billed separately Open source VS Code, JetBrains & CLI extensions Agentic coding assistant Code completion & g"
+          "context": "d team collaboration or enterprise governance when you need it. Free & Open Source For every developer building with AI Free Usage is billed separately Open source VS Code, JetBrains & CLI extensions Agentic coding assistant Code generation Com"
         },
         {
           "match": "Free",
-          "context": "pletion & generation Commercial use of 40K+ Anaconda Core packages Works with any AI model Selected Teams Everything in Free, plus team management $15 /user/month 14-day Enterprise trial Usage analytics & reporting AI adoption score Shared cust"
+          "context": "tant Code generation Commercial use of 40K+ Anaconda Core packages Works with any AI model Selected Teams Everything in Free, plus team management $15 /user/month 14-day Enterprise trial Usage analytics & reporting AI adoption score Shared cust"
         },
         {
           "match": "Free",
@@ -5766,7 +5979,7 @@
       "findings": [
         {
           "match": "$0 / month Try Token Harbor with",
-          "context": "Holiday promotion — invite a friend, when they buy a Pass you both get 1 month free. Until Dec 25. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Fl"
+          "context": "friend: when they buy a Pass and pay by card, you both get 1 month free. Until Dec 25. Terms apply. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Fl"
         },
         {
           "match": "$0.99 $1.99 / month First month onl",
@@ -5838,23 +6051,23 @@
         },
         {
           "match": "free",
-          "context": "build. Start free, save more with a pass, and move up as your monthly AI usage grows. Just want to chat? Try Rudder for free → Holiday promotion — invite a friend, when they buy a Pass you both get 1 month free. Until Dec 25. Monthly Yearly Fre"
+          "context": "build. Start free, save more with a pass, and move up as your monthly AI usage grows. Just want to chat? Try Rudder for free → Holiday promotion — invite a friend: when they buy a Pass and pay by card, you both get 1 month free. Until Dec 25. T"
         },
         {
           "match": "free",
-          "context": "Just want to chat? Try Rudder for free → Holiday promotion — invite a friend, when they buy a Pass you both get 1 month free. Until Dec 25. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free"
+          "context": "? Try Rudder for free → Holiday promotion — invite a friend: when they buy a Pass and pay by card, you both get 1 month free. Until Dec 25. Terms apply. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model"
         },
         {
           "match": "Free",
-          "context": "ree → Holiday promotion — invite a friend, when they buy a Pass you both get 1 month free. Until Dec 25. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day"
+          "context": "te a friend: when they buy a Pass and pay by card, you both get 1 month free. Until Dec 25. Terms apply. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day"
         },
         {
           "match": "free",
-          "context": "d, when they buy a Pass you both get 1 month free. Until Dec 25. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Flash MiM"
+          "context": "y by card, you both get 1 month free. Until Dec 25. Terms apply. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Flash MiM"
         },
         {
           "match": "Free",
-          "context": "free. Until Dec 25. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Flash MiMo V2.6 Flash Free allowance on a rolling 7-d"
+          "context": "Dec 25. Terms apply. Monthly Yearly Free $0 / month Try Token Harbor with a free allowance and a rotating model lineup. Free allowance Resets on a rolling 7-day period Includes DeepSeek V4.1 Flash MiMo V2.6 Flash Free allowance on a rolling 7-d"
         },
         {
           "match": "Free",
@@ -6185,84 +6398,84 @@
       "hits": 30,
       "findings": [
         {
-          "match": "$0.17 deepseek-v4-flash $0.20 muse-",
-          "context": "No session-bearing model rows matched this product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.17 deepseek-v4-flash $0.20 muse-spark-1.3-contributor Input $0.10 Output $0.20 Cached $0.0020 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tok"
+          "match": "$0.20 muse-spark-1.3-contributor $1",
+          "context": "No session-bearing model rows matched this product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $1.32 deepseek-v4-flash Input $0.44 Output $1.32 Cached $0.44 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input token"
         },
         {
-          "match": "$0.10 Output $0.20 Cached $0.0020 L",
-          "context": "SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.17 deepseek-v4-flash $0.20 muse-spark-1.3-contributor Input $0.10 Output $0.20 Cached $0.0020 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 44% muse-spark-"
+          "match": "$0.44 Output $1.32 Cached $0.44 LEA",
+          "context": "SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $1.32 deepseek-v4-flash Input $0.44 Output $1.32 Cached $0.44 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 45% muse-spark-1."
         },
         {
-          "match": "$76/1M 02 Claude Opus 5 79.2 % $3",
-          "context": "Humanity's Last Exam GPQA Diamond BrowseComp Share Rank Model Score (0–100%) Score Output $/1M 01 Claude Fable 5 80.3 % $76/1M 02 Claude Opus 5 79.2 % $38/1M 03 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $38/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 6"
+          "match": "$50/1M 02 Claude Opus 5 79.2 % $2",
+          "context": "Humanity's Last Exam GPQA Diamond BrowseComp Share Rank Model Score (0–100%) Score Output $/1M 01 Claude Fable 5 80.3 % $50/1M 02 Claude Opus 5 79.2 % $25/1M 03 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $25/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 6"
         },
         {
           "match": "$1.00/1M 04 Claude Opus 4.8 69.2 % ",
-          "context": "(0–100%) Score Output $/1M 01 Claude Fable 5 80.3 % $76/1M 02 Claude Opus 5 79.2 % $38/1M 03 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $38/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $20/1M 08 Claude Opus 4.7 64.3 %"
+          "context": "(0–100%) Score Output $/1M 01 Claude Fable 5 80.3 % $50/1M 02 Claude Opus 5 79.2 % $25/1M 03 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $25/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $30/1M 08 Claude Opus 4.7 64.3 %"
         },
         {
-          "match": "$38/1M 05 Qwen3.8 Max 67.7 % $6.0",
-          "context": "de Fable 5 80.3 % $76/1M 02 Claude Opus 5 79.2 % $38/1M 03 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $38/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $20/1M 08 Claude Opus 4.7 64.3 % $38/1M 09 GPT-5.6 Terra 63.4 % $"
+          "match": "$25/1M 05 Qwen3.8 Max 67.7 % $6.0",
+          "context": "de Fable 5 80.3 % $50/1M 02 Claude Opus 5 79.2 % $25/1M 03 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $25/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $30/1M 08 Claude Opus 4.7 64.3 % $25/1M 09 GPT-5.6 Terra 63.4 % $"
         },
         {
-          "match": "$6.00/1M 07 GPT-5.6 Sol 64.6 % $20/",
-          "context": "3 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $38/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $20/1M 08 Claude Opus 4.7 64.3 % $38/1M 09 GPT-5.6 Terra 63.4 % $12/1M 10 Claude Sonnet 5 63.2 % $15/1M All Open Closed Show"
+          "match": "$6.00/1M 07 GPT-5.6 Sol 64.6 % $30/",
+          "context": "3 Beam 1.0 501B A23B 76.5 % $1.00/1M 04 Claude Opus 4.8 69.2 % $25/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $30/1M 08 Claude Opus 4.7 64.3 % $25/1M 09 GPT-5.6 Terra 63.4 % $12/1M 10 Claude Sonnet 5 63.2 % $10/1M All Open Closed Show"
         },
         {
-          "match": "$38/1M 09 GPT-5.6 Terra 63.4 % $1",
-          "context": "38/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $20/1M 08 Claude Opus 4.7 64.3 % $38/1M 09 GPT-5.6 Terra 63.4 % $12/1M 10 Claude Sonnet 5 63.2 % $15/1M All Open Closed Show all 54 # Model Speed . Output speed and latency by model. TOK"
+          "match": "$25/1M 09 GPT-5.6 Terra 63.4 % $1",
+          "context": "25/1M 05 Qwen3.8 Max 67.7 % $6.00/1M 06 Grok 4.5 64.7 % $6.00/1M 07 GPT-5.6 Sol 64.6 % $30/1M 08 Claude Opus 4.7 64.3 % $25/1M 09 GPT-5.6 Terra 63.4 % $12/1M 10 Claude Sonnet 5 63.2 % $10/1M All Open Closed Show all 54 # Model Speed . Output speed and latency by model. TOK"
         },
         {
-          "match": "$15/1M All Open Closed Show all 5",
-          "context": "07 GPT-5.6 Sol 64.6 % $20/1M 08 Claude Opus 4.7 64.3 % $38/1M 09 GPT-5.6 Terra 63.4 % $12/1M 10 Claude Sonnet 5 63.2 % $15/1M All Open Closed Show all 54 # Model Speed . Output speed and latency by model. TOK/S TTFT Share Rank Model Output speed (higher is faster) Tok/s T"
-        },
-        {
-          "match": "DeepSeek",
-          "context": "See which models are winning real usage, how the mix is shifting, and what that means for cost. As of December 2, 2026, DeepSeek V4 Flash led OpenCode usage over the past 7 days with 0 tokens, followed by Muse Spark 1.3 Contributor (0) and jev-1.13"
-        },
-        {
-          "match": "deepseek",
-          "context": "27 0B NOV 28 NOV 28 0B NOV 29 NOV 29 0B NOV 30 NOV 30 0B DEC 1 DEC 1 0B DEC 2 DEC 2 Stacked top model usage chart Date deepseek-v4-flash muse-spark-1.3-contributor jev-1.13 Other total OCT 8 0B 0B 0B 0B 0B OCT 9 1B 0B 0B 0B 1B OCT 10 1B 0B 0B 0B 1"
-        },
-        {
-          "match": "deepseek",
-          "context": "B 0B 0B NOV 29 0B 0B 0B 0B 0B NOV 30 0B 0B 0B 0B 0B DEC 1 0B 0B 0B 0B 0B DEC 2 0B 0B 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 0B tokens DeepSeek +3% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -99% vs previous week 03"
+          "match": "$10/1M All Open Closed Show all 5",
+          "context": "07 GPT-5.6 Sol 64.6 % $30/1M 08 Claude Opus 4.7 64.3 % $25/1M 09 GPT-5.6 Terra 63.4 % $12/1M 10 Claude Sonnet 5 63.2 % $10/1M All Open Closed Show all 54 # Model Speed . Output speed and latency by model. TOK/S TTFT Share Rank Model Output speed (higher is faster) Tok/s T"
         },
         {
           "match": "DeepSeek",
-          "context": "B NOV 30 0B 0B 0B 0B 0B DEC 1 0B 0B 0B 0B 0B DEC 2 0B 0B 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 0B tokens DeepSeek +3% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -99% vs previous week 03 jev-1.13 0B tokens -36% vs p"
+          "context": "See which models are winning real usage, how the mix is shifting, and what that means for cost. As of December 3, 2026, DeepSeek V4 Flash led OpenCode usage over the past 7 days with 0 tokens, followed by Muse Spark 1.3 Contributor (0) and jev-1.13"
         },
         {
           "match": "deepseek",
-          "context": "week 02 muse-spark-1.3-contributor 0B tokens Meta -99% vs previous week 03 jev-1.13 0B tokens -36% vs previous week 01 deepseek-v4-flash 0B tokens DeepSeek +3% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -99% vs previous week 03"
-        },
-        {
-          "match": "DeepSeek",
-          "context": "ributor 0B tokens Meta -99% vs previous week 03 jev-1.13 0B tokens -36% vs previous week 01 deepseek-v4-flash 0B tokens DeepSeek +3% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -99% vs previous week 03 jev-1.13 0B tokens -36% vs p"
+          "context": "OV 28 0B NOV 29 NOV 29 0B NOV 30 NOV 30 0B DEC 1 DEC 1 0B DEC 2 DEC 2 0B DEC 3 DEC 3 Stacked top model usage chart Date deepseek-v4-flash muse-spark-1.3-contributor jev-1.13 Other total OCT 9 1B 0B 0B 0B 1B OCT 10 1B 0B 0B 0B 1B OCT 11 1B 0B 0B 0B"
         },
         {
           "match": "deepseek",
-          "context": "27 0 NOV 28 NOV 28 0 NOV 29 NOV 29 0 NOV 30 NOV 30 0 DEC 1 DEC 1 0 DEC 2 DEC 2 Stacked unique user chart by model Date deepseek-v4-flash muse-spark-1.3-contributor jev-1.13 Other total OCT 8 0 0 0 0 0 OCT 9 0 0 0 0 0 OCT 10 0 0 0 0 0 OCT 11 0 0 0"
+          "context": "0B 0B 0B NOV 30 0B 0B 0B 0B 0B DEC 1 0B 0B 0B 0B 0B DEC 2 0B 0B 0B 0B 0B DEC 3 0B 0B 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 0B tokens DeepSeek +14% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -99% vs previous week 03"
+        },
+        {
+          "match": "DeepSeek",
+          "context": "0B DEC 1 0B 0B 0B 0B 0B DEC 2 0B 0B 0B 0B 0B DEC 3 0B 0B 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 0B tokens DeepSeek +14% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -99% vs previous week 03 jev-1.13 0B tokens +611% vs"
         },
         {
           "match": "deepseek",
-          "context": "sion-bearing model rows matched this product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.17 deepseek-v4-flash $0.20 muse-spark-1.3-contributor Input $0.10 Output $0.20 Cached $0.0020 LEARN MORE TOKEN COST ▸ # Cache Ratio"
+          "context": "week 02 muse-spark-1.3-contributor 0B tokens Meta -99% vs previous week 03 jev-1.13 0B tokens +611% vs previous week 01 deepseek-v4-flash 0B tokens DeepSeek +14% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -99% vs previous week 03"
+        },
+        {
+          "match": "DeepSeek",
+          "context": "ibutor 0B tokens Meta -99% vs previous week 03 jev-1.13 0B tokens +611% vs previous week 01 deepseek-v4-flash 0B tokens DeepSeek +14% vs previous week 02 muse-spark-1.3-contributor 0B tokens Meta -99% vs previous week 03 jev-1.13 0B tokens +611% vs"
         },
         {
           "match": "deepseek",
-          "context": "▸ # Cache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 44% muse-spark-1.3-contributor 36% deepseek-v4-flash 0% jev-1.13 Cache Ratio 0% Cached 0B Uncached 0B LEARN MORE CACHE RATIO ▸ # Market Share . Compare token share"
+          "context": "OV 28 0 NOV 29 NOV 29 0 NOV 30 NOV 30 0 DEC 1 DEC 1 0 DEC 2 DEC 2 0 DEC 3 DEC 3 Stacked unique user chart by model Date deepseek-v4-flash muse-spark-1.3-contributor jev-1.13 Other total OCT 9 0 0 0 0 0 OCT 10 0 0 0 0 0 OCT 11 0 0 0 0 0 OCT 12 0 0 0"
+        },
+        {
+          "match": "deepseek",
+          "context": "his product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $1.32 deepseek-v4-flash Input $0.44 Output $1.32 Cached $0.44 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tokens served fro"
+        },
+        {
+          "match": "deepseek",
+          "context": "▸ # Cache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 45% muse-spark-1.3-contributor 37% deepseek-v4-flash 0% jev-1.13 Cache Ratio 0% Cached 0B Uncached 0B LEARN MORE CACHE RATIO ▸ # Market Share . Compare token share"
         },
         {
           "match": "DeepSeek",
-          "context": "V 27 3M NOV 28 NOV 28 4M NOV 29 NOV 29 4M NOV 30 NOV 30 4M DEC 1 DEC 1 1M DEC 2 DEC 2 Market share by model author Date DeepSeek Meta Other OCT 8 97.4% 0.0% 2.6% OCT 9 97.7% 2.3% 0.0% OCT 10 100.0% 0.0% 0.0% OCT 11 100.0% 0.0% 0.0% OCT 12 92.8% 7.2"
+          "context": "NOV 28 4M NOV 29 NOV 29 4M NOV 30 NOV 30 4M DEC 1 DEC 1 1M DEC 2 DEC 2 0 DEC 3 DEC 3 Market share by model author Date DeepSeek Meta Other OCT 9 97.7% 2.3% 0.0% OCT 10 100.0% 0.0% 0.0% OCT 11 100.0% 0.0% 0.0% OCT 12 92.8% 7.2% 0.0% OCT 13 99.2% 0."
         },
         {
           "match": "DeepSeek",
-          "context": "% NOV 28 94.3% 5.6% 0.0% NOV 29 99.9% 0.1% 0.0% NOV 30 99.9% 0.1% 0.0% DEC 1 100.0% 0.0% 0.0% DEC 2 100.0% 0.0% 0.0% 01 DeepSeek 1M tokens 100.0 % [*] Dec 2, 2026 LEARN MORE MARKET SHARE ▸ # Geographic Breakdown Share 01 Japan 3.6B tokens 42% 02 Un"
+          "context": "% NOV 29 99.9% 0.1% 0.0% NOV 30 99.9% 0.1% 0.0% DEC 1 100.0% 0.0% 0.0% DEC 2 100.0% 0.0% 0.0% DEC 3 100.0% 0.0% 0.0% 01 DeepSeek 0 tokens 100.0 % [*] Dec 3, 2026 LEARN MORE MARKET SHARE ▸ # Geographic Breakdown Share 01 Japan 3.5B tokens 42% 02 Uni"
         },
         {
           "match": "DeepSeek",
-          "context": "l. TOK/S TTFT Share Rank Model Output speed (higher is faster) Tok/s TTFT 01 Muse Spark 1.3 Contributor 4216/s 4.01s 02 DeepSeek V4 Flash 173/s 730ms All Open Closed LEARN MORE MODEL SPEED ▸ # Methodology . How this data is collected. Updates Aggre"
+          "context": "l. TOK/S TTFT Share Rank Model Output speed (higher is faster) Tok/s TTFT 01 Muse Spark 1.3 Contributor 4216/s 4.13s 02 DeepSeek V4 Flash 175/s 725ms All Open Closed LEARN MORE MODEL SPEED ▸ # Methodology . How this data is collected. Updates Aggre"
         },
         {
           "match": "deepseek",
@@ -6282,7 +6495,7 @@
         },
         {
           "match": "Price",
-          "context": "Share No session cost data No session-bearing model rows matched this product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.17 deepseek-v4-flash $0.20 muse-spark-1.3-contributor Input $0.10 Output $0.20 Cached $0.0020 L"
+          "context": "Share No session cost data No session-bearing model rows matched this product. LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.20 muse-spark-1.3-contributor $1.32 deepseek-v4-flash Input $0.44 Output $1.32 Cached $0.44 LEA"
         },
         {
           "match": "price",
@@ -6298,11 +6511,11 @@
         },
         {
           "match": "Token",
-          "context": "en Cost Cache Ratio Market Share Geo Breakdown Benchmarks Try OpenCode Try OpenCode Top Models Leaderboard Session Cost Token Cost Cache Ratio Market Share Geo Breakdown Benchmarks Updated Dec 2, 07:06 PM UTC Updated Dec 2 Dec 2 , 07:06 PM UTC 0"
+          "context": "en Cost Cache Ratio Market Share Geo Breakdown Benchmarks Try OpenCode Try OpenCode Top Models Leaderboard Session Cost Token Cost Cache Ratio Market Share Geo Breakdown Benchmarks Updated Dec 3, 07:06 AM UTC Updated Dec 3 Dec 3 , 07:06 AM UTC 0"
         },
         {
           "match": "token",
-          "context": "and what that means for cost. As of December 2, 2026, DeepSeek V4 Flash led OpenCode usage over the past 7 days with 0 tokens, followed by Muse Spark 1.3 Contributor (0) and jev-1.13 (0). # Top Models . Usage of models across OpenCode. Daily We"
+          "context": "and what that means for cost. As of December 3, 2026, DeepSeek V4 Flash led OpenCode usage over the past 7 days with 0 tokens, followed by Muse Spark 1.3 Contributor (0) and jev-1.13 (0). # Top Models . Usage of models across OpenCode. Daily We"
         }
       ]
     },
@@ -6489,11 +6702,15 @@
         },
         {
           "match": ":free",
+          "context": "{\"data\":[{\"id\":\"~recursive/flint-latest:free\",\"canonical_slug\":\"~recursive/flint-latest\",\"alias_target\":{\"slug\":\"recursive/flint-v1.1\",\"name\":\"Recursive: Flint 1.1\""
+        },
+        {
+          "match": ":free",
           "context": "/api/v1/completions\",\"/api/v1/messages\",\"/api/v1/responses\"],\"reasoning\":{\"mandatory\":true}},{\"id\":\"recursive/flint-v1.1:free\",\"canonical_slug\":\"recursive/flint-v1.1-20261202\",\"hugging_face_id\":\"RecursiveSI/flint-v1.1\",\"name\":\"Recursive: Flint 1"
         },
         {
           "match": ":free",
-          "context": "\"/api/v1/messages\",\"/api/v1/responses\"],\"reasoning\":{\"mandatory\":true,\"default_enabled\":true}},{\"id\":\"scaledown/toolcall:free\",\"canonical_slug\":\"scaledown/toolcall-20261201\",\"hugging_face_id\":null,\"name\":\"ScaleDown: Toolcall (free)\",\"created\":17"
+          "context": "ual_index\":null,\"decision_index\":null}},\"reasoning\":{\"mandatory\":true,\"default_enabled\":true}},{\"id\":\"scaledown/toolcall:free\",\"canonical_slug\":\"scaledown/toolcall-20261201\",\"hugging_face_id\":null,\"name\":\"ScaleDown: Toolcall (free)\",\"created\":17"
         },
         {
           "match": ":free",
@@ -6502,6 +6719,10 @@
         {
           "match": ":free",
           "context": "ess_index\":39,\"multilingual_index\":null,\"decision_index\":null}},\"reasoning\":{\"mandatory\":true}},{\"id\":\"liquid/lfm-3-1.7b:free\",\"canonical_slug\":\"liquid/lfm-3-1.7b-20261106\",\"hugging_face_id\":\"LiquidAI/LFM3-1.7B\",\"name\":\"LiquidAI: LFM3-1.7B (free"
+        },
+        {
+          "match": ":free",
+          "context": "_efforts\":[\"max\",\"xhigh\",\"high\",\"medium\",\"low\",\"minimal\",\"none\"],\"default_effort\":\"high\"}},{\"id\":\"particle-ai/particle-1:free\",\"canonical_slug\":\"particle-ai/particle-1-20261027\",\"hugging_face_id\":null,\"name\":\"Particle AI: Particle-1 (free)\",\"cre"
         },
         {
           "match": ":free",
@@ -6529,7 +6750,7 @@
         },
         {
           "match": "pricing",
-          "context": "lity\":\"text->text\",\"input_modalities\":[\"text\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Router\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"-1\",\"completion\":\"-1\"},\"top_provider\":{\"context_length\":null,\"max_completion_tokens\":null,\"is_moderated\":fa"
+          "context": "lity\":\"text->text\",\"input_modalities\":[\"text\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Router\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0\",\"completion\":\"0\"},\"top_provider\":{\"context_length\":262144,\"max_completion_tokens\":235929,\"is_moderated\":"
         },
         {
           "match": "pricing",
@@ -6586,14 +6807,6 @@
         {
           "match": "pricing",
           "context": "e->text\",\"input_modalities\":[\"text\",\"image\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"DeepSeek\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.00000002\",\"completion\":\"0.0000002\",\"input_cache_read\":\"0.000000001\"},\"top_provider\":{\"context_length\":104"
-        },
-        {
-          "match": "pricing",
-          "context": "age->text\",\"input_modalities\":[\"text\",\"image\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Router\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"-1\",\"completion\":\"-1\"},\"top_provider\":{\"context_length\":null,\"max_completion_tokens\":null,\"is_moderated\":fa"
-        },
-        {
-          "match": "pricing",
-          "context": "ext\",\"input_modalities\":[\"text\",\"image\",\"file\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Other\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.00000004\",\"completion\":\"0\"},\"top_provider\":{\"context_length\":1000000,\"max_completion_tokens\":4000,\"is_mod"
         }
       ]
     },
@@ -6878,11 +7091,19 @@
       "name": "AssemblyAI Documentation",
       "url": "https://www.assemblyai.com/docs",
       "status": "ok",
-      "hits": 4,
+      "hits": 6,
       "findings": [
         {
           "match": "Pricing",
           "context": "es Speech model versions and deprecations Administration Account Management Temporary tokens Single Sign-On Billing and Pricing Trust & security Trust & compliance Trust center Security overview Data Controls Data retention and model training On t"
+        },
+        {
+          "match": "pricing",
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
+        },
+        {
+          "match": "pricing",
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"treatment\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"treatment\"},\"feature_e"
         },
         {
           "match": "Pricing",
@@ -7174,7 +7395,7 @@
         },
         {
           "match": "pricing",
-          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"treatment\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"treatment\"},\"feature_e"
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
         },
         {
           "match": "pricing",
@@ -7582,7 +7803,7 @@
         },
         {
           "match": "pricing",
-          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"treatment\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"treatment\"},\"feature_e"
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
         },
         {
           "match": "pricing",
@@ -7940,8 +8161,26 @@
       "id": "docs-mainendevelopm",
       "name": "PX4 Development | PX4 Gu",
       "url": "https://docs.px4.io/main/en/development/development.html",
-      "status": "error",
-      "error": "URLError: <urlopen error _ssl.c:1112: The handshake operation timed out>"
+      "status": "ok",
+      "hits": 4,
+      "findings": [
+        {
+          "match": "Rpm RtcmData RtlStatus RtlTimeEstimate Sate",
+          "context": "itStatus PwmInput Px4ioStatus QshellReq QshellRetval RadioStatus RangingBeacon RateCtrlStatus RcChannels RcParameterMap Rpm RtcmData RtlStatus RtlTimeEstimate SatelliteInfo SensorAccel SensorAccelFifo SensorAirflow SensorBaro SensorCombined SensorCorrection SensorGnss SensorGnssRela"
+        },
+        {
+          "match": "Rpm Sensor Radio Control Transponder adc Es",
+          "context": "ommands Communication Controllers Drivers Airspeed Sensor Baro Camera Distance Sensor IMU INS Magnetometer Optical Flow Rpm Sensor Radio Control Transponder adc Estimators Simulations System Template Debugging/Logging FAQ Consoles/Shells MAVLink Shell DroneCAN Shell System Console D"
+        },
+        {
+          "match": "Free",
+          "context": "RTK GNSS CUAV C-RTK 9Ps CubePilot Here4 (CAN) DATAGNSS NANO HRTK GNSS DATAGNSS GEM1305 RTK GNSS Femtones MINI2 Receiver Freefly RTK GPS GlobalSat BD-100K RTK GNSS Holybro H-RTK ZED-F9P (DroneCAN) Holybro H-RTK-F9P ✘ Holybro H-RTK-M8P Holybro H-"
+        },
+        {
+          "match": "free",
+          "context": "tform technical details (including pull requests, major issues, general Q&A). Licences : What you can do with the code (free to use and modify under terms of the permissive BSD 3-clause license !) Contributing : How to work with our source code"
+        }
+      ]
     },
     {
       "id": "docs-roboflow-com-1180a25f58",
@@ -8068,7 +8307,7 @@
       "name": "Rate limits - Together A",
       "url": "https://docs.together.ai/docs/serverless/rate-limits",
       "status": "ok",
-      "hits": 14,
+      "hits": 16,
       "findings": [
         {
           "match": "Pricing",
@@ -8097,6 +8336,14 @@
         {
           "match": "pricing",
           "context": "f\":\"https://www.together.ai/demos\"}]},{\"header\":\"Resources\",\"items\":[{\"label\":\"Pricing\",\"href\":\"https://www.together.ai/pricing\"},{\"label\":\"Support\",\"href\":\"https://support.together.ai/\"}]},{\"header\":\"Legal\",\"items\":[{\"label\":\"Cookie policy\",\"href"
+        },
+        {
+          "match": "pricing",
+          "context": "e,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"fixed-ai-action-pricing\",\"enabled\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"a"
+        },
+        {
+          "match": "pricing",
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
         },
         {
           "match": "Pricing",
@@ -8153,7 +8400,7 @@
         },
         {
           "match": "pricing",
-          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"treatment\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"treatment\"},\"feature_e"
         }
       ]
     },
@@ -8186,7 +8433,7 @@
         },
         {
           "match": "pricing",
-          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"control\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"control\"},\"feature_enabl"
+          "context": "led\":true,\"variant\":{\"name\":\"disabled\",\"enabled\":false,\"feature_enabled\":true},\"impressionData\":false},{\"name\":\"starter-pricing\",\"enabled\":true,\"variant\":{\"name\":\"treatment\",\"enabled\":true,\"payload\":{\"type\":\"string\",\"value\":\"treatment\"},\"feature_e"
         },
         {
           "match": "pricing",
@@ -8510,8 +8757,38 @@
       "id": "hermes-agent-docspluginscli",
       "name": "cliproxyapi-provider · P",
       "url": "https://hermes-agent.nousresearch.com/docs/plugins/cliproxyapi-provider",
-      "status": "error",
-      "error": "HTTPError: HTTP Error 308: Permanent Redirect"
+      "status": "ok",
+      "hits": 7,
+      "findings": [
+        {
+          "match": "$3.00/$50.00 ) and a prepaid balanc",
+          "context": "hare of the weekly credits each product used ( grokbuild 30%, api 6% ), pay as you go ( payg off , or spend/cap as payg $3.00/$50.00 ) and a prepaid balance ( prepaid $25.00 ) Antigravity POST https://daily-cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary with"
+        },
+        {
+          "match": "$25.00 ) Antigravity POST https://da",
+          "context": "grokbuild 30%, api 6% ), pay as you go ( payg off , or spend/cap as payg $3.00/$50.00 ) and a prepaid balance ( prepaid $25.00 ) Antigravity POST https://daily-cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary with the account&#x27;s project_id ; the daily-cloud"
+        },
+        {
+          "match": "free",
+          "context": "locked out of CPA .     /cpa quota: live usage   pre quota · live 21:40  codex · 4 accounts: 3 have room · 1 out (next free 22:10)  codex-bd…@… pro wk 31%  codex-cu…@… pro wk 40%  codex-ab…@… plus 5h 23% · wk 85% → Oct 29 OUT codex-xy…@… plus"
+        },
+        {
+          "match": "free",
+          "context": "ps , cowork ); extra usage when on, with spend/limit; credit pools ( $ left ); plan ( team , max20 , max5 , max , pro , free ) Codex GET https://chatgpt.com/backend-api/wham/usage windows by their own length ( 5h , wk , mo ), plan, credits when"
+        },
+        {
+          "match": "free",
+          "context": "ST https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist for the plan per model group, 5h and wk ; plan ( free , pro , ultra , ultra-lite ) Devin POST https://server.codeium.com/exa.seat_management_pb.SeatManagementService/GetUser"
+        },
+        {
+          "match": "free",
+          "context": "accounts that can take work come first: the ones with   room, the least used on top, then the OUT accounts, the next to free first,   then the accounts that failed or were not checked. \"Least used\" goes by the   fullest window of the account; a"
+        },
+        {
+          "match": "pricing",
+          "context": "gin cannot see or prevent that.   The plugin uses only the gateway&#x27;s client endpoints, never its admin,   channel, pricing or billing APIs.   Known limit: Hermes strips from agent subprocesses only the key names a   registered provider declar"
+        }
+      ]
     },
     {
       "id": "ibm-productswatson",
@@ -9086,11 +9363,11 @@
         },
         {
           "match": "API credits",
-          "context": "ions Learn eligibility, activation, monthly grants, API usage, billing, and subscription changes for the ChatGPT-linked API credits benefit. Updated: 1 hour ago Learn how to claim and use API credits included with eligible ChatGPT Pro and Business sub"
+          "context": "ions Learn eligibility, activation, monthly grants, API usage, billing, and subscription changes for the ChatGPT-linked API credits benefit. Updated: 6 hours ago Learn how to claim and use API credits included with eligible ChatGPT Pro and Business su"
         },
         {
           "match": "API credits",
-          "context": "ng, and subscription changes for the ChatGPT-linked API credits benefit. Updated: 1 hour ago Learn how to claim and use API credits included with eligible ChatGPT Pro and Business subscriptions. Overview Eligible paid ChatGPT Pro and ChatGPT Business"
+          "context": "g, and subscription changes for the ChatGPT-linked API credits benefit. Updated: 6 hours ago Learn how to claim and use API credits included with eligible ChatGPT Pro and Business subscriptions. Overview Eligible paid ChatGPT Pro and ChatGPT Business"
         },
         {
           "match": "API credits",
@@ -9250,6 +9527,10 @@
           "context": "m Oct 19 2026 News AutoClaw Weekly Perks: 132M Tokens, Plus Member Rewards From October 12 to 16, log in to AutoClaw to claim up to 132 Million GLM-5.3-Flash Tokens. Paid members can also unlock an additional daily reward based on their active m"
         },
         {
+          "match": "weekly",
+          "context": "hoosing a Model GLM-5.4 is available in AutoClaw through the GLM Coding Plan, with 1.5x the GLM-5.3 quota on plans with weekly quotas. Sign in with your Coding Plan account and choose GLM-5.4 from the model menu in the AutoClaw input box. Use GLM"
+        },
+        {
           "match": "Weekly",
           "context": "stant. The real response matrix is included, along with the one comment it took too far. AutoClaw Team Nov 24 2026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoCla"
         },
@@ -9268,10 +9549,6 @@
         {
           "match": "Weekly",
           "context": "2026 News Get 85M Tokens: Daily Login Event Get 85M Tokens, just by logging in! AutoClaw Team Oct 19 2026 News AutoClaw Weekly Perks: 132M Tokens, Plus Member Rewards From October 12 to 16, log in to AutoClaw to claim up to 132 Million GLM-5.3-Fl"
-        },
-        {
-          "match": "Perk",
-          "context": "The real response matrix is included, along with the one comment it took too far. AutoClaw Team Nov 24 2026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoClaw Tea"
         }
       ]
     },
@@ -9786,23 +10063,127 @@
       "name": "AWS Bedrock 定价",
       "url": "https://aws.amazon.com/bedrock/pricing/",
       "status": "ok",
-      "hits": 4,
+      "hits": 30,
       "findings": [
         {
-          "match": "$4.00   $20.00   $0.20   $5.00     ",
-          "context": "ro - Highspeed                Inference option   Input   Output   Cache read   Cache write (30 min)       Global CRIS   $4.00   $20.00   $0.20   $5.00       US CRIS   $4.40   $22.00   $0.22   $5.50       IN CRIS   $4.40   $22.00   $0.22   $5.50             All prices are per"
+          "match": "$2.00       ** You are charged for ",
+          "context": "n-US\" data-token-component-type=\"native-react\">            Cohere models   Price per 1,000 queries**       Rerank 3.5   $2.00       ** You are charged for number of queries where a query can contain up to 100 document chunks. If the query contains more than 100 document chun"
         },
         {
-          "match": "$4.40   $22.00   $0.22   $5.50     ",
-          "context": "Input   Output   Cache read   Cache write (30 min)       Global CRIS   $4.00   $20.00   $0.20   $5.00       US CRIS   $4.40   $22.00   $0.22   $5.50       IN CRIS   $4.40   $22.00   $0.22   $5.50             All prices are per 1 million tokens. Pricing shown is for the Sta"
+          "match": "$49.50     $39.60     $23.77       C",
+          "context": "per model unit for 1-month commitment     Price per hour per model unit for 6-month commitment         Cohere Command   $49.50     $39.60     $23.77       Cohere Command - Light   $8.56     $6.85   $4.11       Embed 3 English   $7.12     $6.76   $6.41       Embed 3 Multilingu"
         },
         {
-          "match": "$4.40   $22.00   $0.22   $5.50     ",
-          "context": "min)       Global CRIS   $4.00   $20.00   $0.20   $5.00       US CRIS   $4.40   $22.00   $0.22   $5.50       IN CRIS   $4.40   $22.00   $0.22   $5.50             All prices are per 1 million tokens. Pricing shown is for the Standard tier.           Kimi 3                推理选"
+          "match": "$8.56     $6.85   $4.11       Embed",
+          "context": "model unit for 6-month commitment         Cohere Command   $49.50     $39.60     $23.77       Cohere Command - Light   $8.56     $6.85   $4.11       Embed 3 English   $7.12     $6.76   $6.41       Embed 3 Multilingual   $7.12     $6.76   $6.41             Please reach out t"
         },
         {
-          "match": "Free",
-          "context": "AWS 定价   一站式了解定价和计划                                   AWS 定价计算器   估计您架构解决方案的成本                                   AWS Free Tier   免费获取使用 AWS 产品和服务的实践经验                                   AWS 优惠   探索不同的优惠计划以获得实践经验"
+          "match": "$7.12     $6.76   $6.41       Embed",
+          "context": "e Command   $49.50     $39.60     $23.77       Cohere Command - Light   $8.56     $6.85   $4.11       Embed 3 English   $7.12     $6.76   $6.41       Embed 3 Multilingual   $7.12     $6.76   $6.41             Please reach out to your AWS account or sales team for more detail"
+        },
+        {
+          "match": "$7.12     $6.76   $6.41            ",
+          "context": "Command - Light   $8.56     $6.85   $4.11       Embed 3 English   $7.12     $6.76   $6.41       Embed 3 Multilingual   $7.12     $6.76   $6.41             Please reach out to your AWS account or sales team for more details on model units.                 DeepSeek"
+        },
+        {
+          "match": "$ 0.62   $ 1.85             Regions:",
+          "context": "est (Oregon)             DeepSeek models   Price per 1M input tokens   Price per 1M output tokens       DeepSeek v3.2   $ 0.62   $ 1.85             Regions: Asia Pacific (Mumbai), South America (São Paulo), Asia Pacific (Jakarta), Asia Pacific (Tokyo) and Europe (Stockholm)"
+        },
+        {
+          "match": "$ 0.74   $ 2.22             Region: ",
+          "context": "(Stockholm)             DeepSeek models   Price per 1M input tokens   Price per 1M output tokens       DeepSeek v3.2   $ 0.74   $ 2.22             Region: Asia Pacific (Sydney)             DeepSeek models   Price per 1M input tokens   Price per 1M output tokens       DeepSee"
+        },
+        {
+          "match": "$ 0.5974   $ 1.7304       DeepSeek v3.",
+          "context": "fic (Sydney)             DeepSeek models   Price per 1M input tokens   Price per 1M output tokens       DeepSeek v3.1   $ 0.5974   $ 1.7304       DeepSeek v3.2   $ 0.6386   $ 1.9055                 Priority        {regionSelector}   Priority tier pricing       DeepSeek models P"
+        },
+        {
+          "match": "$ 0.6386   $ 1.9055                 Pr",
+          "context": "Price per 1M input tokens   Price per 1M output tokens       DeepSeek v3.1   $ 0.5974   $ 1.7304       DeepSeek v3.2   $ 0.6386   $ 1.9055                 Priority        {regionSelector}   Priority tier pricing       DeepSeek models Price per 1M input tokens Price per 1M outp"
+        },
+        {
+          "match": "$0.14   $0.40       Gemma 4 26B A4B",
+          "context": "US West (Oregon)             Google models   Price per 1M input tokens   Price per 1M output tokens       Gemma 4 31B   $0.14   $0.40       Gemma 4 26B A4B   $0.13   $0.40       Gemma 4 E2B   $0.04   $ 0.08       Gemma 3 4B   $ 0.04   $ 0.08       Gemma 3 12B   $ 0.09   $ 0."
+        },
+        {
+          "match": "$0.13   $0.40       Gemma 4 E2B   $",
+          "context": "dels   Price per 1M input tokens   Price per 1M output tokens       Gemma 4 31B   $0.14   $0.40       Gemma 4 26B A4B   $0.13   $0.40       Gemma 4 E2B   $0.04   $ 0.08       Gemma 3 4B   $ 0.04   $ 0.08       Gemma 3 12B   $ 0.09   $ 0.29       Gemma 3 27B   $ 0.23   $ 0.38"
+        },
+        {
+          "match": "$ 0.08       Gemma 3 4B   $ 0.04   $",
+          "context": "er 1M output tokens       Gemma 4 31B   $0.14   $0.40       Gemma 4 26B A4B   $0.13   $0.40       Gemma 4 E2B   $0.04   $ 0.08       Gemma 3 4B   $ 0.04   $ 0.08       Gemma 3 12B   $ 0.09   $ 0.29       Gemma 3 27B   $ 0.23   $ 0.38             Regions: Europe (Frankfurt)"
+        },
+        {
+          "match": "$ 0.09   $ 0.29       Gemma 3 27B   ",
+          "context": "mma 4 26B A4B   $0.13   $0.40       Gemma 4 E2B   $0.04   $ 0.08       Gemma 3 4B   $ 0.04   $ 0.08       Gemma 3 12B   $ 0.09   $ 0.29       Gemma 3 27B   $ 0.23   $ 0.38             Regions: Europe (Frankfurt)             Google models   Price per 1M input tokens   Price pe"
+        },
+        {
+          "match": "$ 0.23   $ 0.38             Regions:",
+          "context": "Gemma 4 E2B   $0.04   $ 0.08       Gemma 3 4B   $ 0.04   $ 0.08       Gemma 3 12B   $ 0.09   $ 0.29       Gemma 3 27B   $ 0.23   $ 0.38             Regions: Europe (Frankfurt)             Google models   Price per 1M input tokens   Price per 1M output tokens       Gemma 4 31B"
+        },
+        {
+          "match": "$ 0.17   $ 0.48       Gemma 4 26B A4",
+          "context": "rope (Frankfurt)             Google models   Price per 1M input tokens   Price per 1M output tokens       Gemma 4 31B   $ 0.17   $ 0.48       Gemma 4 26B A4B   $ 0.16   $ 0.48       Gemma 4 E2B   $ 0.05   $ 0.10             Regions: Asia Pacific (Mumbai), Europe (Ireland) and"
+        },
+        {
+          "match": "$ 0.16   $ 0.48       Gemma 4 E2B   ",
+          "context": "ls   Price per 1M input tokens   Price per 1M output tokens       Gemma 4 31B   $ 0.17   $ 0.48       Gemma 4 26B A4B   $ 0.16   $ 0.48       Gemma 4 E2B   $ 0.05   $ 0.10             Regions: Asia Pacific (Mumbai), Europe (Ireland) and Europe (Milan)             Google model"
+        },
+        {
+          "match": "$ 0.05   $ 0.10             Regions:",
+          "context": "ce per 1M output tokens       Gemma 4 31B   $ 0.17   $ 0.48       Gemma 4 26B A4B   $ 0.16   $ 0.48       Gemma 4 E2B   $ 0.05   $ 0.10             Regions: Asia Pacific (Mumbai), Europe (Ireland) and Europe (Milan)             Google models   Price per 1M input tokens   Pric"
+        },
+        {
+          "match": "$ 0.05   $ 0.09       Gemma 3 12B   ",
+          "context": "nd Europe (Milan)             Google models   Price per 1M input tokens   Price per 1M output tokens       Gemma 3 4B   $ 0.05   $ 0.09       Gemma 3 12B   $ 0.11   $ 0.34       Gemma 3 27B   $ 0.27   $ 0.45             Regions: South America (Sao Paulo) and Asia Pacific (Tok"
+        },
+        {
+          "match": "$ 0.11   $ 0.34       Gemma 3 27B   ",
+          "context": "models   Price per 1M input tokens   Price per 1M output tokens       Gemma 3 4B   $ 0.05   $ 0.09       Gemma 3 12B   $ 0.11   $ 0.34       Gemma 3 27B   $ 0.27   $ 0.45             Regions: South America (Sao Paulo) and Asia Pacific (Tokyo)             Google models   Pric"
+        },
+        {
+          "match": "$ 0.27   $ 0.45             Regions:",
+          "context": "Price per 1M output tokens       Gemma 3 4B   $ 0.05   $ 0.09       Gemma 3 12B   $ 0.11   $ 0.34       Gemma 3 27B   $ 0.27   $ 0.45             Regions: South America (Sao Paulo) and Asia Pacific (Tokyo)             Google models   Price per 1M input tokens   Price per 1M"
+        },
+        {
+          "match": "$ 0.05   $ 0.10       Gemma 3 12B   ",
+          "context": "a Pacific (Tokyo)             Google models   Price per 1M input tokens   Price per 1M output tokens       Gemma 3 4B   $ 0.05   $ 0.10       Gemma 3 12B   $ 0.11   $ 0.35       Gemma 3 27B   $ 0.28   $ 0.46             Region: Europe (London)             Google models   Pric"
+        },
+        {
+          "match": "$ 0.28   $ 0.46             Region: ",
+          "context": "Price per 1M output tokens       Gemma 3 4B   $ 0.05   $ 0.10       Gemma 3 12B   $ 0.11   $ 0.35       Gemma 3 27B   $ 0.28   $ 0.46             Region: Europe (London)             Google models   Price per 1M input tokens   Price per 1M output tokens       Gemma 3 4B   $"
+        },
+        {
+          "match": "$ 0.06   $ 0.12       Gemma 3 12B   ",
+          "context": ": Europe (London)             Google models   Price per 1M input tokens   Price per 1M output tokens       Gemma 3 4B   $ 0.06   $ 0.12       Gemma 3 12B   $ 0.14   $ 0.45       Gemma 3 27B   $ 0.36   $ 0.59             Region: Asia Pacific (Sydney)             Google models"
+        },
+        {
+          "match": "$ 0.36   $ 0.59             Region: ",
+          "context": "Price per 1M output tokens       Gemma 3 4B   $ 0.06   $ 0.12       Gemma 3 12B   $ 0.14   $ 0.45       Gemma 3 27B   $ 0.36   $ 0.59             Region: Asia Pacific (Sydney)             Google models   Price per 1M input tokens   Price per 1M output tokens       Gemma 3 4"
+        },
+        {
+          "match": "$ 0.0412   $ 0.0824       Gemma 3 12B ",
+          "context": "Pacific (Sydney)             Google models   Price per 1M input tokens   Price per 1M output tokens       Gemma 3 4B   $ 0.0412   $ 0.0824       Gemma 3 12B   $ 0.0927   $ 0.2987       Gemma 3 27B   $ 0.2369   $ 0.3914             Region: AWS GovCloud (US-West)             Goo"
+        },
+        {
+          "match": "$ 0.0927   $ 0.2987       Gemma 3 27B ",
+          "context": "els   Price per 1M input tokens   Price per 1M output tokens       Gemma 3 4B   $ 0.0412   $ 0.0824       Gemma 3 12B   $ 0.0927   $ 0.2987       Gemma 3 27B   $ 0.2369   $ 0.3914             Region: AWS GovCloud (US-West)             Google models   Price per 1M input tokens"
+        },
+        {
+          "match": "$ 0.2369   $ 0.3914             Region",
+          "context": "per 1M output tokens       Gemma 3 4B   $ 0.0412   $ 0.0824       Gemma 3 12B   $ 0.0927   $ 0.2987       Gemma 3 27B   $ 0.2369   $ 0.3914             Region: AWS GovCloud (US-West)             Google models   Price per 1M input tokens   Price per 1M output tokens       Gemma"
+        },
+        {
+          "match": "$ 0.156   $ 0.84       Gemma 4 31B   ",
+          "context": "ud (US-West)             Google models   Price per 1M input tokens   Price per 1M output tokens       Gemma 4 26B A4B   $ 0.156   $ 0.84       Gemma 4 31B   $ 0.168   $ 0.48       Gemma 4 E2B   $ 0.048   $ 0.096             * Priority tier pricing is at 75% premium to Standard"
+        },
+        {
+          "match": "$ 0.168   $ 0.48       Gemma 4 E2B   ",
+          "context": "s   Price per 1M input tokens   Price per 1M output tokens       Gemma 4 26B A4B   $ 0.156   $ 0.84       Gemma 4 31B   $ 0.168   $ 0.48       Gemma 4 E2B   $ 0.048   $ 0.096             * Priority tier pricing is at 75% premium to Standard tier pricing   * Flex tier pricing i"
+        },
+        {
+          "match": "$ 0.048   $ 0.096             * Prior",
+          "context": "per 1M output tokens       Gemma 4 26B A4B   $ 0.156   $ 0.84       Gemma 4 31B   $ 0.168   $ 0.48       Gemma 4 E2B   $ 0.048   $ 0.096             * Priority tier pricing is at 75% premium to Standard tier pricing   * Flex tier pricing is at 50% discount to Standard tier pr"
         }
       ]
     },
@@ -10750,7 +11131,7 @@
       "name": "AutoClaw 官方博客全分类",
       "url": "https://autoclaw.z.ai/blog",
       "status": "ok",
-      "hits": 30,
+      "hits": 28,
       "findings": [
         {
           "match": "Token",
@@ -10777,14 +11158,6 @@
           "context": "2026 News Weekly Perk : 40M Tokens Login to claim From October 26 to November 1 , log in to AutoClaw and get 40 million Tokens. AutoClaw Team Nov 19 2026 Model GLM-5.3-Flash: More Intelligence with Less Compute GLM-5.3-Flash is our first nativel"
         },
         {
-          "match": "Token",
-          "context": "law, bringing specialized legal intelligence into your everyday work. AutoClaw Team Nov 13 2026 News Weekly Perk : 100M Tokens for You! From November 16 to November 22 , log in to AutoClaw and get 100 million Tokens. AutoClaw Team Nov 13 2026 Tu"
-        },
-        {
-          "match": "Token",
-          "context": "3 2026 News Weekly Perk : 100M Tokens for You! From November 16 to November 22 , log in to AutoClaw and get 100 million Tokens. AutoClaw Team Nov 13 2026 Tutorial How to Draft a Contract with AutoClaw: From Business Brief to Contract Package See"
-        },
-        {
           "match": "claim",
           "context": "with a print-ready PNG and an editable SVG you can keep changing. AutoClaw Team Nov 22 2026 News Weekly Perk: Login to claim 50M Tokens From November 23 to November 29 , log in to AutoClaw and get 50 million Tokens. AutoClaw Team Nov 20 2026 Ne"
         },
@@ -10801,20 +11174,16 @@
           "context": "what it did and didn't find, and links every case back to the official judgment. AutoClaw Team Nov 20 2026 News Weekly Perk : 40M Tokens Login to claim From October 26 to November 1 , log in to AutoClaw and get 40 million Tokens. AutoClaw Team"
         },
         {
-          "match": "Perk",
-          "context": "tly in AutoClaw, bringing specialized legal intelligence into your everyday work. AutoClaw Team Nov 13 2026 News Weekly Perk : 100M Tokens for You! From November 16 to November 22 , log in to AutoClaw and get 100 million Tokens. AutoClaw Team N"
-        },
-        {
           "match": "Product",
           "context": "AutoClaw Blog | Product Updates, Tutorials & News       Skip to content AutoClaw Home Blog Changelog Docs Models 中文 Blog Product updates, tutor"
         },
         {
           "match": "Product",
-          "context": "utoClaw Blog | Product Updates, Tutorials & News       Skip to content AutoClaw Home Blog Changelog Docs Models 中文 Blog Product updates, tutorials and industry insights to help you use AutoClaw better Model Meet GLM-5.4 in AutoClaw. GLM-5.4, the l"
+          "context": "utoClaw Blog | Product Updates, Tutorials & News       Skip to content AutoClaw Home Blog Changelog Docs Models 中文 Blog Product updates, tutorials and industry insights to help you use AutoClaw better Model GLM-5.4 Is Live in AutoClaw: Z.ai's Flag"
         },
         {
           "match": "Product",
-          "context": "integrated into AutoClaw and supports use via the GLM Coding Plan, with 1.5x quota. AutoClaw Team Nov 23 2026 All Model Product Tutorial News No matching articles Tutorial Turn a Webinar Transcript into a Content Pack with AutoClaw Turn a webinar"
+          "context": "lagship that reads images, takes in a whole project at once and checks its own work. AutoClaw Team Dec 3 2026 All Model Product Tutorial News No matching articles News How to Turn On GLM-5.4 in AutoClaw: Setup, 1.5x Quota and Choosing a Model GLM-"
         },
         {
           "match": "Product",
@@ -10838,15 +11207,15 @@
         },
         {
           "match": "tutorial",
-          "context": "oduct Updates, Tutorials & News       Skip to content AutoClaw Home Blog Changelog Docs Models 中文 Blog Product updates, tutorials and industry insights to help you use AutoClaw better Model Meet GLM-5.4 in AutoClaw. GLM-5.4, the latest flagship mod"
+          "context": "oduct Updates, Tutorials & News       Skip to content AutoClaw Home Blog Changelog Docs Models 中文 Blog Product updates, tutorials and industry insights to help you use AutoClaw better Model GLM-5.4 Is Live in AutoClaw: Z.ai's Flagship That Sees, Re"
         },
         {
           "match": "Tutorial",
-          "context": "ed into AutoClaw and supports use via the GLM Coding Plan, with 1.5x quota. AutoClaw Team Nov 23 2026 All Model Product Tutorial News No matching articles Tutorial Turn a Webinar Transcript into a Content Pack with AutoClaw Turn a webinar transcrip"
+          "context": "that reads images, takes in a whole project at once and checks its own work. AutoClaw Team Dec 3 2026 All Model Product Tutorial News No matching articles News How to Turn On GLM-5.4 in AutoClaw: Setup, 1.5x Quota and Choosing a Model GLM-5.4 is av"
         },
         {
           "match": "Tutorial",
-          "context": "ia the GLM Coding Plan, with 1.5x quota. AutoClaw Team Nov 23 2026 All Model Product Tutorial News No matching articles Tutorial Turn a Webinar Transcript into a Content Pack with AutoClaw Turn a webinar transcript into LinkedIn posts, a follow-up"
+          "context": "mages, heavy reading and long multi-step tasks; use GLM-5.3-Flash for quick, lightweight work. AutoClaw Team Dec 3 2026 Tutorial Turn a Webinar Transcript into a Content Pack with AutoClaw Turn a webinar transcript into LinkedIn posts, a follow-up"
         },
         {
           "match": "Tutorial",
@@ -10854,7 +11223,7 @@
         },
         {
           "match": "Tutorial",
-          "context": "assistant. The real response matrix is included, along with the one comment it took too far. AutoClaw Team Nov 24 2026 Tutorial Turn a Spreadsheet into an Interactive Data Story with AI A spreadsheet tells you the numbers; a data story tells you w"
+          "context": "l, is now integrated into AutoClaw and supports use via the GLM Coding Plan, with 1.5x quota. AutoClaw Team Nov 23 2026 Tutorial Turn a Spreadsheet into an Interactive Data Story with AI A spreadsheet tells you the numbers; a data story tells you w"
         },
         {
           "match": "Tutorial",
@@ -10871,6 +11240,10 @@
         {
           "match": "Tutorial",
           "context": ", as one HTML prototype with five screens, then fix the screen that feels awkward in a store. AutoClaw Team Nov 22 2026 Tutorial How to Prototype a SaaS Admin Dashboard with AI: From Spec to Clickable HTML Before a support tool gets built, product,"
+        },
+        {
+          "match": "Tutorial",
+          "context": "th every key state side by side, and a README, then revise the ticket panel in the same task. AutoClaw Team Nov 22 2026 Tutorial How to Design a Printable Café Menu with AI A good café menu has to do two jobs at once: look like your place, and stay"
         }
       ]
     },
@@ -10887,7 +11260,7 @@
         },
         {
           "match": "免费领的大模型额度",
-          "context": "榜 AI 日报 主题 收藏 模型 模型榜 重置监控 Token 羊毛 Agent 接入 关于 更新日志 反馈 更多 京公网安备11010502063419号 京ICP备2026012723号-5 我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥ 773 本月已领到 ¥ 0 下次刷新 北京时间 08:00 我的卡册 62 张，还没收 · 登录后换设备不丢卡 ¥0.5 ◆ M MonkeyCode AIHOT 100积分"
+          "context": "榜 AI 日报 主题 收藏 模型 模型榜 重置监控 Token 羊毛 Agent 接入 关于 更新日志 反馈 更多 京公网安备11010502063419号 京ICP备2026012723号-5 我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥ 773 本月已领到 ¥ 0 下次刷新 北京时间 00:00 我的卡册 65 张，还没收 · 登录后换设备不丢卡 ¥0.5 ◆ M MonkeyCode AIHOT 100积分"
         },
         {
           "match": "免费本地转写 1 次",
@@ -10899,11 +11272,15 @@
         },
         {
           "match": "免费 去用 Telnyx 新用户送 25 美元 AI 额度",
-          "context": "Medium 还剩 2 天 SWE-2 Flash Medium；High 和 Max 需付费套餐，不含 Devin 云端会话及其他模型 部分模型 · 限产品内使用 · 仅电脑端 · 用量以账户为准 · 免费期后收费 · 12月2日核实 免费 去用 Telnyx 新用户送 25 美元 AI 额度 Telnyx AI 产品中的所有模型，包括自营 Inference 的 DeepSeek V4.1 Flash、GLM-5.3、GLM-5.3 Flash、Kimi K3 等；也会与其他 AI 产品共用这份额度 所有模型 · 无需绑卡 ·"
+          "context": "用量以账户为准 · 免费期后收费 · 12月2日核实 免费 去用 Opper 限时免费调用 Kolibri 1.1 还剩 3 天 Aleph Alpha Kolibri 1.1 部分模型 · 无需绑卡 · 到期恢复计价 · 12月3日核实 免费 去用 Telnyx 新用户送 25 美元 AI 额度 Telnyx AI 产品中的所有模型，包括自营 Inference 的 DeepSeek V4.1 Flash、GLM-5.3、GLM-5.3 Flash、Kimi K3 等；也会与其他 AI 产品共用这份额度 所有模型 · 无需绑卡 ·"
+        },
+        {
+          "match": "免费 WorkBuddy 内的 Hy4 flash；其他模型及腾讯云 Token",
+          "context": "T TRAE 国内版个人版内的 Kuka-T 部分模型 · 限产品内使用 · 仅电脑端 · 个人版用户 · 每日限额 · 中午 12 点截止 · 到 12月17日 · 12月3日核实 免费 去用 WorkBuddy Hy4 flash 限时免费 WorkBuddy 内的 Hy4 flash；其他模型及腾讯云 TokenHub 接口不包含在本次限免中 部分模型 · 限产品内使用 · 仅电脑端 · 每日限额 · 用完后扣积分 · 图片和视频扣积分 · 到 12月31日 · 12月3日核实 免费 去用 哔哩哔哩 Index-Translate 免费图文翻译接口"
         },
         {
           "match": "新用户送 25 美元 AI 额度 Telnyx AI 产品中的所有模型，包括自营 Inference 的 ",
-          "context": "天 SWE-2 Flash Medium；High 和 Max 需付费套餐，不含 Devin 云端会话及其他模型 部分模型 · 限产品内使用 · 仅电脑端 · 用量以账户为准 · 免费期后收费 · 12月2日核实 免费 去用 Telnyx 新用户送 25 美元 AI 额度 Telnyx AI 产品中的所有模型，包括自营 Inference 的 DeepSeek V4.1 Flash、GLM-5.3、GLM-5.3 Flash、Kimi K3 等；也会与其他 AI 产品共用这份额度 所有模型 · 无需绑卡 · 升级后改为 5 美元 · 11月29日核实 ≈¥167 去领 VMode"
+          "context": "后收费 · 12月2日核实 免费 去用 Opper 限时免费调用 Kolibri 1.1 还剩 3 天 Aleph Alpha Kolibri 1.1 部分模型 · 无需绑卡 · 到期恢复计价 · 12月3日核实 免费 去用 Telnyx 新用户送 25 美元 AI 额度 Telnyx AI 产品中的所有模型，包括自营 Inference 的 DeepSeek V4.1 Flash、GLM-5.3、GLM-5.3 Flash、Kimi K3 等；也会与其他 AI 产品共用这份额度 所有模型 · 无需绑卡 · 升级后改为 5 美元 · 11月29日核实 ≈¥167 去领 VMode"
         },
         {
           "match": "新用户送 10 美元模型调用额度 所有模型，包括 VModel 的 Talking Photo Turbo",
@@ -10994,12 +11371,8 @@
           "context": "会员用 所有模型 · 限产品内使用 · 仅电脑端 · 11月27日核实 1500 积分 去领 ZCode 新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token） 部分模型 · 限产品内使用 · 仅电脑端 · 两款模型各有独立额度 · 11月29日核实 免费 去领 阿里云在读学生领 300 元模型抵扣金 百炼后付费推理、训练、部署、知识库；可抵高校 AI 通行证和 Qoder CN 专业版首月各一"
         },
         {
-          "match": "¥ 773 本月已领到 ¥ 0 下次刷新 北京时间 08:00 我的卡",
-          "context": "t 接入 关于 更新日志 反馈 更多 京公网安备11010502063419号 京ICP备2026012723号-5 我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥ 773 本月已领到 ¥ 0 下次刷新 北京时间 08:00 我的卡册 62 张，还没收 · 登录后换设备不丢卡 ¥0.5 ◆ M MonkeyCode AIHOT 100积分 ◆ 海 海绵音乐 AIHOT 100积分 ◆ 华 华为云码道 AIHOT 50积分 ◆ 华 华为云码道 AIHOT 500积分 ◆"
-        },
-        {
-          "match": "¥0.5 ◆ M MonkeyCode AIHOT 100积分 ◆ ",
-          "context": "我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥ 773 本月已领到 ¥ 0 下次刷新 北京时间 08:00 我的卡册 62 张，还没收 · 登录后换设备不丢卡 ¥0.5 ◆ M MonkeyCode AIHOT 100积分 ◆ 海 海绵音乐 AIHOT 100积分 ◆ 华 华为云码道 AIHOT 50积分 ◆ 华 华为云码道 AIHOT 500积分 ◆ M Meoo AIHOT 200魔粒 ◆ 魔搭社区 AIHOT 4首歌 ◆ M Music AIHOT 1万Ne"
+          "match": "¥ 773 本月已领到 ¥ 0 下次刷新 北京时间 00:00 我的卡",
+          "context": "t 接入 关于 更新日志 反馈 更多 京公网安备11010502063419号 京ICP备2026012723号-5 我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥ 773 本月已领到 ¥ 0 下次刷新 北京时间 00:00 我的卡册 65 张，还没收 · 登录后换设备不丢卡 ¥0.5 ◆ M MonkeyCode AIHOT 100积分 ◆ 海 海绵音乐 AIHOT 100积分 ◆ 华 华为云码道 AIHOT 50积分 ◆ 华 华为云码道 AIHOT 500积分 ◆"
         }
       ]
     },
@@ -12042,5 +12415,5 @@
     }
   ],
   "scope": "full",
-  "extractor": "html"
+  "extractor": "html_with_optional_pagesift"
 }
