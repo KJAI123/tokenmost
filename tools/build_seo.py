@@ -37,6 +37,7 @@ RELATED_GUIDES = {
 }
 
 RELATED_OFFICIAL_RULES = {
+    "huawei-codearts-daily": ("https://devcloud.cn-north-4.huaweicloud.com/chat/home?utm_source=mkt-02&utm_medium=mkt&utm_campaign=codearts&utm_adplace=AdPlace103545", "打开华为云码道工作台"),
     "suno-free-daily": ("https://help.suno.com/en/articles/9601601", "查看 Suno 免费档作品使用权"),
     "kiro-free-monthly": ("https://kiro.dev/docs/billing/related-questions/", "查看 Kiro 免费档与计费问答"),
     "kiro-pro-first-upgrade": ("https://kiro.dev/docs/billing/related-questions/", "查看 Kiro 首次升级及扣费规则"),
