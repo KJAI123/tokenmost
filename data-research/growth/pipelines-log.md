@@ -6,3 +6,4 @@
 
 （由管线自动追加，格式：`<日期时间> <管线ID> <一行结果>`）
 2026-12-04 06:52 TM14 build_guides/build_discovery/build_seo 三脚本跑通；verified.xml/sitemap.xml/llms.txt 已刷新(06:51)，rss.xml 归 sync/check 本管线不写(本地仍12-03 21:52)；线上3文件均200可达，verified/sitemap线上为06:00版，本轮重建待auto-sync部署
+2026-12-04 06:53 TM14 三脚本跑通；verified.xml/sitemap.xml/llms.txt 已刷新(06:53)，rss.xml 归 sync/check 本管线不写(本地12-03 21:52)；线上3文件200可达，verified/sitemap线上仍06:00版(06:51/06:53两轮重建待auto-sync部署)
