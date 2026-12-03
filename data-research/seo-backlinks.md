@@ -1211,3 +1211,13 @@
 - **daily-queue 同步**：发布器 `--tab` 改为借道语义、并发纪律改为已内置、CSDN 声明验证标准与发布包页脚的坑、收尾步骤改为先跑巡检器、铁律加「标签页归属」
 - **仓库状态观察（未处置）**：索引里 `data-research/harvest/` 的 4 个文件停在 `UU`（12-03 07:40 那次 autostash 弹回冲突留下的），stash 里还有 2 个没清的 `autostash`；工作区 `latest.json / prev.json` 有效且比 HEAD 新（22:21 快照）。各会话一直按路径提交所以没阻塞，本轮同样按路径提交、不动它
 - **补：看板数据文件的缩进拉锯**——`dashboard-data.json` 不止一个会话在写，12-03 我按 1 空格写、15:45 另一会话按 2 空格写、01:11 我的工具又写回 1 空格，提交 diff 里 1014 行全是重排噪音（真实改动 151 行）。巡检器改为沿用文件现有缩进与结尾换行写出（`dump_json_same_style`），已把文件恢复成 2 空格；别的会话写这个文件时也请沿用它
+
+## 🚀 12-04 晨：AutoClaw 22 条流量管线下发（老板令「≥20 条管线、流量放大 100 倍、不达标不停」06:0x-07:1x）
+
+- **流量基线实测**（服务器 nginx，tools/traffic_report.py 过滤口径，近 7 完整天 11-27~12-03）：**2,391 会话**（564/384/255/371/247/274/296），日均 ≈342；12-03=296 对 500/天缺口 204；100 倍目标 ≈ 日均 3.4 万。**来源拆解定杠杆**：direct 1569 / internal 692 / aiziyou.ai 28 / smartbiztools.io 26 / github 28 / 谷歌系 ≈19 / **知乎引荐仅 1**（32 篇邀答≠直接引流，价值在账号权重长尾）；落地 /=1358 · en.html=187 · platform/=101 · guides/=94
+- **派单通道**：AutoClaw2 无公开 API → 直接写 runtime.sqlite 的 scheduled_tasks（agent_prompt 型）。全链路验证：备份 → 测试任务（每分钟 cron）→ 首次 pending 卡 scheduled_dedicated_session_required → 建 work_sessions 专属会话（scope_kind='session'）→ **卡住的 occurrence 会以 overlap=skip 挡住后续所有 tick**（清法=按 CHECK 落成 canceled 终态）→ 测试任务 succeeded（agent 真执行了 shell）→ 端到端验证完成
+- **22 条管线**（tools/ac_schedule.py 派单，label 前缀 TM管线 幂等 UPSERT；定义 data-research/growth/autoclaw-pipelines.json）：TM01 邀答答满 09:30 · TM02 提问 11:00 · TM03 评论想法收藏 11:20 · TM04 想法 11:40 · TM05 专栏周五 12:00 · TM06 掘金日更 14:00 · TM07 百家日更 14:30 · TM08 头条 15:00 · TM09 简书检查 16:00 · TM10 CSDN 周一 13:00 · TM11 GitHub 轮查 08:30 · TM12 目录提交 15:30 · TM13 收录核查周一 16:00 · TM14 订阅源刷新 06:00 · TM15 长尾页产稿 17:30 · TM16 英文线 18:00 · TM17 GEO 19:00 · TM18 巡检+看板+流量日报 20:00 · TM19 周报周日 21:00 · TM20 材料银行 21:30 · TM21 转化巡检 22:00 · TM22 情报弹药 12:30。浏览器类管线各自独立 WebBridge 会话（autoclaw-tmNN），错峰不撞车；硬协议写入每条提示词（只读清单/AI 声明/严格闸门/不开新账号/不自改定时任务）
+- **TM14 端到端验收通过**：临时改每分钟触发 → agent 真跑 build 三脚本（guides/discovery/seo），verified.xml/sitemap.xml/llms.txt 刷新且核线上 200，pipelines-log.md 留两行规范结论 → 已恢复正常 cron（06:00）。派单通道至此全链路可信
+- **⚠️ auto-sync bot 回退事故（新形态）**：bot 21:49Z 快照把 tools/zhihu_invite_publish.py 盖回旧闸门版（别的 worktree 持有旧副本）。对策：①发布器规范副本 data-research/growth/zhihu_invite_publish.canonical.py；②TM01-04/18 提示词加步骤 0 防回退自检（cmp 不一致即从规范副本恢复）；③站点产物冲突直接重跑 build 三脚本再生（比手工合并可靠）。多会话/多 worktree 对同一文件的写入需要规范副本模式兜底
+- **git**：解决两轮 autostash 冲突（harvest 快照取最新有效；站点产物重跑再生）；发布器闸门升级（a115dc5）+ 管线派单（0a9dc39）+ TM14 产出（512c09a）均推送。TM14 运行了两次每分钟档属验证期正常行为
+- **成本说明**：22 条每日 agent 任务消耗 AutoClaw 账号额度（老板令明确要求），TM01/TM10 等发布类管线失败即停不重试烧钱；额度异常时 disable 对应管线（tools/ac_schedule.py disable <label>）
