@@ -1190,3 +1190,11 @@
 - **数据采集（只读实证）**：知乎创作分 **2,425**（Lv 3，较 12-01 +367）· 在架 回答 66/想法 10/提问 6/文章 4 · CSDN 已发布 7 篇阅读 **1,973**（较 12-01 +5，逐篇核于 12-03）· 解禁后新回答 32
 - **看板**：dashboard-data.json 刷到 12-03 12:25 → dashboard_check 契约过 → dashboard_refresh 再验证过；今日 7 答全录入（reads 0 起步）；timeline/next/pending_boss/backlinks（15 发 1 merged，PR #19 待审）更新
 - **待办新发现**：知乎草稿箱有 **10 条残留**（12-03 creator 页角标），排 12-04 核查清理；CSDN 草稿箱 0 干净
+
+## ✅ 12-03 午后：《SaaS 已死》CSDN 版发布（171810756）——发布包零提及修复 + 声明补挂实录
+
+- **发布**：[blog.csdn.net/bosscrab366/article/details/171810756](https://blog.csdn.net/bosscrab366/article/details/171810756)《2026，SaaS 已死？AI 时代自建 vs 采购的重新定价》，正文 784 字（原文 753 字 + 段落换行），标签 #人工智能 #语言模型 #云计算（公网 tag-link 实证），零提及 intact（公网全文无 tokenmost 字样）
+- **⚠️ 发布包踩坑（复用前必改）**：saas-dead-publish-20261129/04-CSDN-技术评论.html 的「关注我」页脚带 **TokenMost.com + blog.csdn.net/2402_84764726 链接**——零提及新规下必拒；且该 slug 已过期（真实 slug=bosscrab366）。剥页脚只取正文后 CLEAN
+- **发布器移植**：tools/csdn_publish.py 是 9223 退役端口版；本回合把其 JS 战术（React setter 标题/模板弹窗关闭/标签三连/Escape 重开）移植到 WebBridge 通道跑通。**声明弹窗新坑**：①弹窗初开 4s 内控件未渲染，探查过早会把编辑器工具栏误当弹窗内容（首轮 decl found:false 即此坑）——等 6s 再探；②创作声明=Element UI el-select（readonly input placeholder=无声明），mouse_click 真点 .el-input__inner 开下拉 → .el-select-dropdown__item 选「部分内容由AI辅助生成」→ 回读 input.value 实证；③**CSDN 公开文章页不渲染声明徽章**（对照旧文 171634504 同样无）——声明验证标准=弹窗回读+落库回执，与 c15/c16 同标准
+- **标签坑复刻**：标签面板是开关型（点「添加文章标签」toggle），选完一个继续点会把面板关掉→下一个 tag 全 miss；正解=确认面板开（search input 可见）→ insertText → 等 5s → ul 候选项坐标真点
+- **本周 CSDN 额度用满**：c16（11-30）+ 本篇（12-03）；下周第 1 篇=c17《自动化跑到实名认证那一步》
