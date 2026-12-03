@@ -25,6 +25,7 @@
 import argparse, json, re, sys, time, urllib.request
 
 BRIDGE = "http://127.0.0.1:10086/command"
+OPS_SESSION = "tokenmost-ops-1128"    # 共享会话名：没给 --tab 时只借它开新标签页
 RISK = ("安全验证", "异常流量", "请完成验证", "拖动滑块")        # 页面出现即整批停止
 STOP = ("禁言状态", "账号异常提醒", "帐号异常提醒")
 
@@ -37,6 +38,10 @@ FOCUS_ED = """(() => {
 ED_LEN = """(() => {
   const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
   return eds.length ? eds[0].innerText.length : -1;
+})()"""
+ED_TEXT = """(() => {
+  const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
+  return eds.length ? eds[0].innerText : '';
 })()"""
 PROBE_BTN = """(() => {
   const norm = s => (s||'').replace(/\\u200b/g,'').trim();
@@ -56,6 +61,11 @@ MINE = """(() => {
 
 def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def norm(text):
+    """归一化比较用：去掉空白与零宽字符；编辑器会把 tokenmost.com 自动转成带 http:// 的链接"""
+    return re.sub(r"[\s\u200b]+", "", text or "").replace("http://", "")
 
 
 class Runner:
@@ -87,10 +97,13 @@ class Runner:
             self.cdp("Input.dispatchKeyEvent", type=t, windowsVirtualKeyCode=vk, code=k, key=k)
 
     def open_own_tab(self):
-        """开一个独立新标签页并把会话换绑过去；--tab 那页只是借道，不导航它"""
-        tabs = lambda: self.data({"action": "list_browser_tabs", "args": {}, "session": self.s}).get("tabs", [])
+        """开一个独立新标签页并把会话换绑过去；--tab 那页只是借道，不导航它。
+           没给 --tab 时，只借共享会话发一条开标签页的 CDP 指令（不改它的绑定）"""
+        via = self.s if self.tab else OPS_SESSION
+        tabs = lambda: self.data({"action": "list_browser_tabs", "args": {}, "session": via}).get("tabs", [])
         before = {t["tabId"] for t in tabs()}
-        self.cdp("Target.createTarget", url="https://www.zhihu.com/")     # window.open 会被弹窗拦截，只能走 CDP
+        self.wb({"action": "cdp", "args": {"method": "Target.createTarget",
+                                           "params": {"url": "https://www.zhihu.com/"}}, "session": via})
         new = set()
         for _ in range(10):                          # 按「建前 / 建后差集」认领，不按 URL 猜
             time.sleep(1)
@@ -215,7 +228,6 @@ class Runner:
 
     def publish_one(self, qid, body):
         lines = body.strip().split("\n")
-        marker = lines[0].strip()[:10]
         for attempt in (1, 2):
             if not self.nav("https://www.zhihu.com/question/" + qid, expect=qid):
                 continue
@@ -235,13 +247,12 @@ class Runner:
             time.sleep(1)
             if not self.on_page(qid):
                 log(qid, "页面被导航走，重试"); continue   # 别的执行者或残留脚本改了地址
-            g = json.loads(self.ev("""(() => {
-              const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
-              const t = eds.length ? eds[0].innerText : '';
-              return JSON.stringify({len: t.length, ok: t.includes(%s)});
-            })()""" % json.dumps(marker)))
-            if not (g["len"] > 320 and g["ok"]):
-                log(qid, "闸门未过:", g); continue      # 闸门不过严禁点发布
+            g = self.ev(ED_TEXT)
+            want = norm("".join(lines))
+            got = norm(g)
+            if not (len(want) > 320 and got == want):  # 闸门不过严禁点发布
+                log(qid, "闸门未过: 原稿 %d 字 / 编辑器 %d 字%s" % (
+                    len(want), len(got), "" if got == want else "，内容与原稿不一致")); continue
             decl = self.declare()
             if not decl:
                 log(qid, "声明未勾上，本题不发（避免无声明发布）"); continue
@@ -275,22 +286,24 @@ class Runner:
 def main():
     ap = argparse.ArgumentParser(description="知乎邀答批量发布器")
     ap.add_argument("--answers", required=True, help="{question_id: 正文} 的 JSON")
-    ap.add_argument("--tab", type=int, required=True, help="老板 Chrome 里已登录知乎的标签页 tabId（默认只借它开新标签页）")
+    ap.add_argument("--tab", type=int, default=None, help="已登录知乎的标签页 tabId；不给也行（默认只借共享会话开新标签页）")
     ap.add_argument("--same-tab", action="store_true", help="直接在 --tab 那页上操作（没有别的执行者并发时才用）")
-    ap.add_argument("--session", default="tokenmost-ops-1128")
+    ap.add_argument("--session", default="tokenmost-ops-1128", help="本工具的会话名；无人值守跑批请用独占的名字，如 autoclaw-zhihu")
     ap.add_argument("--gap", type=int, default=480, help="两题之间的间隔秒数（默认 8 分钟）")
     ap.add_argument("--out", default="", help="结果 JSON 输出路径")
     a = ap.parse_args()
     answers = json.load(open(a.answers, encoding="utf-8"))
     r = Runner(a.session, a.tab)
-    if not r.data({"action": "attach_tab", "args": {"tabId": a.tab}, "session": a.session}).get("success"):
+    if a.tab and not r.data({"action": "attach_tab", "args": {"tabId": a.tab}, "session": a.session}).get("success"):
         sys.exit("attach_tab 失败：WebBridge 不可达或标签页不存在")
+    if a.same_tab and not a.tab:
+        sys.exit("--same-tab 需要同时给 --tab")
     own = None
     if not a.same_tab:
         try:
             own = r.open_own_tab()
         except RuntimeError as e:
-            sys.exit("开独立标签页失败：%s（确认没有别的执行者在跑，再加 --same-tab）" % e)
+            sys.exit("开独立标签页失败：%s（确认没有别的执行者在跑，再用 --tab <tabId> --same-tab）" % e)
         log("已换绑到独立新标签页", own)
     results, fails = {}, 0
     for n, (qid, body) in enumerate(answers.items()):
