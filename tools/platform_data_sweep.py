@@ -283,6 +283,18 @@ def merge_zhihu(d, z):
     return None
 
 
+def dump_json_same_style(path, obj):
+    """沿用文件原有缩进写出。这个文件不止一个会话在写，各写各的缩进会把整份文件重排成噪音 diff"""
+    indent, tail = 2, ""
+    if os.path.exists(path):
+        raw = open(path, encoding="utf-8").read()
+        m = re.search(r"\n([ \t]+)\"", raw)
+        if m:
+            indent = m.group(1)
+        tail = "\n" if raw.endswith("\n") else ""
+    open(path, "w", encoding="utf-8").write(json.dumps(obj, ensure_ascii=False, indent=indent) + tail)
+
+
 def merge(results):
     d = json.load(open(DASHBOARD, encoding="utf-8"))
     for r in results:
@@ -299,7 +311,7 @@ def merge(results):
         log("  ✓ %s 已合入（核于 %s）" % (r["platform"], r["checked_at"][5:]))
     d["updated"] = time.strftime("%Y-%m-%dT%H:%M+08:00")
     d["updated_label"] = time.strftime("%m-%d %H:%M")
-    json.dump(d, open(DASHBOARD, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    dump_json_same_style(DASHBOARD, d)
     log("看板数据已写回 → 接着跑 tools/dashboard_check.py 和 tools/dashboard_refresh.py")
 
 
