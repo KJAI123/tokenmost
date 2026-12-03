@@ -6,6 +6,7 @@
   python3 tools/zhihu_invite_publish.py --answers answers.json --tab <tabId> [--gap 480] [--out results.json]
   answers.json: {"<question_id>": "<正文>", ...}，按文件顺序逐题发布。
   依赖 Kimi WebBridge（127.0.0.1:10086）与老板 Chrome 里已登录的知乎标签页。
+  --tab 只是借道：默认拿它开一个独立新标签页再换绑，全程不导航它；加 --same-tab 才直接在它上面操作。
 
 每题流程:
   前置查重 → 点「写回答 / 编辑回答」→ 清掉残留草稿 → 逐行重聚焦打字 → 闸门 → 创作声明 → 发布 → 回读验证
@@ -15,6 +16,10 @@
   - 查重看按钮三态：「写回答」=未答 ·「查看我的回答」=已答 ·「编辑回答」=只有草稿、尚未发布。
   - 页面假死时 evaluate 返回 None：退避后重试，连续导航太快会触发连接层拦截。
   - 声明下拉是受控组件，必须真点选项；只改显示层提交后会丢。
+  - 独立新标签页（12-03）：attach_tab 是会话级单标签绑定，和别的执行者共用标签页时，
+    对方会在「闸门 → 声明」之间把页面导航走，声明点击落到别页控件上，表现为下拉 no-opt。
+  - 声明点击前先认控件文本：页面有 4 个 button.InputLike（无声明 / 允许规范转载 / 任何人都可以评论 / 默认排序），盲点首个会点错。
+  - 清残留草稿必须真键删除（12-03）：execCommand 只清 DOM 不清 Draft.js store，store 会把旧内容渲染回来和新打的叠在一起。
 停机: 出现验证码 / 安全验证 / 异常流程提示即整批停止（退出码 3），写台账后交人处理，不硬闯。
 """
 import argparse, json, re, sys, time, urllib.request
@@ -81,14 +86,36 @@ class Runner:
         for t in ("keyDown", "keyUp"):
             self.cdp("Input.dispatchKeyEvent", type=t, windowsVirtualKeyCode=vk, code=k, key=k)
 
-    def nav(self, url):
+    def open_own_tab(self):
+        """开一个独立新标签页并把会话换绑过去；--tab 那页只是借道，不导航它"""
+        tabs = lambda: self.data({"action": "list_browser_tabs", "args": {}, "session": self.s}).get("tabs", [])
+        before = {t["tabId"] for t in tabs()}
+        self.cdp("Target.createTarget", url="https://www.zhihu.com/")     # window.open 会被弹窗拦截，只能走 CDP
+        new = set()
+        for _ in range(10):                          # 按「建前 / 建后差集」认领，不按 URL 猜
+            time.sleep(1)
+            new = {t["tabId"] for t in tabs()} - before
+            if len(new) == 1:
+                break
+        if len(new) != 1:
+            raise RuntimeError("没能唯一认领新标签页")
+        tid = new.pop()
+        if not self.data({"action": "attach_tab", "args": {"tabId": tid}, "session": self.s}).get("success"):
+            raise RuntimeError("新标签页 attach_tab 失败")
+        self.tab = tid
+        return tid
+
+    def on_page(self, qid):
+        return qid in str(self.ev("location.href") or "")
+
+    def nav(self, url, expect=None):
         for t in range(4):
             self.data({"action": "navigate", "args": {"url": url}, "session": self.s})
             time.sleep(8)
             if self.risk():
                 log("⚠️ 风控/验证信号，整批停止"); sys.exit(3)
             u = self.ev("location.href")
-            if u and "chrome-error" not in str(u):
+            if u and "chrome-error" not in str(u) and (not expect or expect in str(u)):
                 return True
             log("页面未就绪，重试", t + 1); time.sleep(60)
         return False
@@ -98,18 +125,32 @@ class Runner:
         return any(w in t for w in RISK) or any(w in t for w in STOP)
 
     def published(self, qid):
-        if not self.nav("https://www.zhihu.com/question/" + qid):
+        if not self.nav("https://www.zhihu.com/question/" + qid, expect=qid):
             return None
         time.sleep(2)
         v = self.ev(MINE)
         return v if v and v not in ("none", "draft", None) else None
+
+    DECLARED = """(() => { const b = document.querySelector('button.InputLike'); return !!b && (b.textContent||'').includes('包含 AI 辅助创作'); })()"""
 
     def declare(self):
         """创作声明：知乎选「包含 AI 辅助创作」。"""
         for dtry in range(3):
             self.cdp("Page.bringToFront")
             time.sleep(1)
-            self.data({"action": "mouse_click", "args": {"selector": "button.InputLike"}, "session": self.s})
+            # 先认控件：首个 InputLike 必须是声明下拉，否则说明页面已被导航走
+            v = self.ev("""(() => {
+              const norm = s => (s||'').replace(/\\u200b/g, '').trim();
+              const b = document.querySelector('button.InputLike');
+              const t = b ? norm(b.textContent) : '';
+              if (!b || !(b.offsetWidth > 0)) return 'no-decl-btn';
+              if (!(t.includes('无声明') || t.includes('AI') || t.includes('声明'))) return 'wrong-page:' + t.slice(0, 8);
+              b.setAttribute('data-tmp', 'decl');
+              return 'ok';
+            })()""")
+            if v != "ok":
+                log("  声明控件认不出，重试", dtry + 1, v); time.sleep(1.5); continue
+            self.data({"action": "mouse_click", "args": {"selector": "[data-tmp=decl]"}, "session": self.s})
             time.sleep(1.8)
             v = self.ev("""(() => {
               const norm = s => (s||'').replace(/\\u200b/g,'').replace(/\\s+/g,'').trim();
@@ -122,10 +163,36 @@ class Runner:
                 log("  声明下拉未开，重试", dtry + 1, v); time.sleep(1.5); continue
             self.data({"action": "mouse_click", "args": {"selector": "[data-tmp=dopt]"}, "session": self.s})
             time.sleep(1.5)
-            ok = self.ev("""(() => { const b = document.querySelector('button.InputLike'); return b ? (b.textContent||'').includes('包含 AI 辅助创作') : false; })()""")
-            if ok:
+            if self.ev(self.DECLARED) is True:
                 return True
         return False
+
+    def clear_editor(self):
+        """清空残留草稿。真实落点才有光标：JS focus() 后按键一次只删一个字，⌘A / Ctrl+A 也不触发全选"""
+        for _ in range(60):
+            n = self.ev(ED_LEN)
+            if not isinstance(n, int):
+                return False
+            if n <= 1:                                # 1 = Draft.js 的空块换行
+                return True
+            box = self.ev("""(() => {
+              const ed = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400)[0];
+              if (!ed) return null;
+              ed.scrollIntoView({block: 'center'});
+              const r = ed.getBoundingClientRect();
+              return JSON.stringify({x: Math.round(r.left + r.width / 2), y: Math.round(r.top + Math.min(r.height * 0.6, r.height - 8))});
+            })()""")
+            if not box:
+                return False
+            p = json.loads(box)
+            self.cdp("Input.dispatchMouseEvent", type="mouseMoved", x=p["x"], y=p["y"])
+            for t in ("mousePressed", "mouseReleased"):
+                self.cdp("Input.dispatchMouseEvent", type=t, x=p["x"], y=p["y"], button="left", clickCount=1)
+            time.sleep(0.4)
+            for _ in range(min(60, n)):               # 每轮最多删 60 字，光标出界会停，所以每轮重新落点
+                self.key("Backspace", 8)
+            time.sleep(0.5)
+        return self.ev(ED_LEN) in (0, 1)
 
     def type_lines(self, lines):
         for i, ln in enumerate(lines):
@@ -150,7 +217,7 @@ class Runner:
         lines = body.strip().split("\n")
         marker = lines[0].strip()[:10]
         for attempt in (1, 2):
-            if not self.nav("https://www.zhihu.com/question/" + qid):
+            if not self.nav("https://www.zhihu.com/question/" + qid, expect=qid):
                 continue
             v = self.ev(PROBE_BTN)
             if v == "already":
@@ -161,13 +228,13 @@ class Runner:
             time.sleep(6)
             if self.ev(FOCUS_ED) != "focused":
                 log(qid, "编辑器未开"); continue
-            if isinstance(self.ev(ED_LEN), int) and self.ev(ED_LEN) > 5:
-                self.ev("""(() => { const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
-                  eds[0].focus(); document.execCommand('selectAll'); document.execCommand('delete'); })()""")
-                time.sleep(1)
+            if isinstance(self.ev(ED_LEN), int) and self.ev(ED_LEN) > 5 and not self.clear_editor():
+                log(qid, "残留草稿清不空"); continue
             if not self.type_lines(lines):
                 log(qid, "打字断流，重试"); continue
             time.sleep(1)
+            if not self.on_page(qid):
+                log(qid, "页面被导航走，重试"); continue   # 别的执行者或残留脚本改了地址
             g = json.loads(self.ev("""(() => {
               const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
               const t = eds.length ? eds[0].innerText : '';
@@ -178,6 +245,8 @@ class Runner:
             decl = self.declare()
             if not decl:
                 log(qid, "声明未勾上，本题不发（避免无声明发布）"); continue
+            if not self.on_page(qid) or self.ev(self.DECLARED) is not True:
+                log(qid, "发布前声明已不在，本题不发"); continue
             v = self.ev("""(() => {
               const norm = s => (s||'').replace(/\\u200b/g,'').trim();
               const b = [...document.querySelectorAll('button')].find(x => x.offsetWidth > 0 && norm(x.textContent) === '发布回答');
@@ -206,7 +275,8 @@ class Runner:
 def main():
     ap = argparse.ArgumentParser(description="知乎邀答批量发布器")
     ap.add_argument("--answers", required=True, help="{question_id: 正文} 的 JSON")
-    ap.add_argument("--tab", type=int, required=True, help="老板 Chrome 里已登录知乎的标签页 tabId")
+    ap.add_argument("--tab", type=int, required=True, help="老板 Chrome 里已登录知乎的标签页 tabId（默认只借它开新标签页）")
+    ap.add_argument("--same-tab", action="store_true", help="直接在 --tab 那页上操作（没有别的执行者并发时才用）")
     ap.add_argument("--session", default="tokenmost-ops-1128")
     ap.add_argument("--gap", type=int, default=480, help="两题之间的间隔秒数（默认 8 分钟）")
     ap.add_argument("--out", default="", help="结果 JSON 输出路径")
@@ -215,6 +285,13 @@ def main():
     r = Runner(a.session, a.tab)
     if not r.data({"action": "attach_tab", "args": {"tabId": a.tab}, "session": a.session}).get("success"):
         sys.exit("attach_tab 失败：WebBridge 不可达或标签页不存在")
+    own = None
+    if not a.same_tab:
+        try:
+            own = r.open_own_tab()
+        except RuntimeError as e:
+            sys.exit("开独立标签页失败：%s（确认没有别的执行者在跑，再加 --same-tab）" % e)
+        log("已换绑到独立新标签页", own)
     results, fails = {}, 0
     for n, (qid, body) in enumerate(answers.items()):
         if n:
@@ -227,6 +304,8 @@ def main():
         fails += state == "fail"
         if fails >= 2:
             log("连续失败 2 题，整批停止"); break
+    if own:
+        r.data({"action": "close_tab", "args": {"tabId": own}, "session": a.session})
     if a.out:
         json.dump(results, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("=== SUMMARY ===")
