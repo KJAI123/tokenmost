@@ -167,7 +167,7 @@ def write_digest(root, deals, slugify, rows, detail):
     md.append('### 口径说明\n\n只收录已核验、当前有效、无需申请审核的免费权益；额度为各平台官方原值，不做跨平台折算。'
               f'数据来源 [TokenMost]({HOST}/{DIGEST_FILE})，每日随站点构建刷新（最近构建 {t.isoformat()}），采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。')
     (root / 'free-llm-api-summary.md').write_text(
-        f'## 当前可领的免费大模型 API 额度（{label}，每日更新）\n\n{lead.replace("本站", "TokenMost")}\n\n'
+        f'## 当前可领的免费大模型 API 额度（{label}，每日更新）\n\n{lead.replace("本站", "TokenMost ").replace("  ", " ")}\n\n'
         f'- 已核验、当前可直接领取：{n} 项（按天 {stats["daily"]} · 新用户一次性 {stats["once"]} · 按月 {stats["monthly"]} · 需实名或绑卡 {gated_n}）\n'
         f'- 最近核验日期：{latest or "—"}\n\n' + '\n\n'.join(md) + '\n', encoding='utf-8')
     body = (DIGEST_STYLE + '<div class="digest">' + f'<p class="lead">{esc(lead)}</p>' + stats_html + ''.join(sections)
