@@ -712,6 +712,13 @@ def main():
             lines.append(f"- {r['provider']}：{r['native']}{cond}{dl}。核验 {r['date']}。"
                          f"https://tokenmost.com/platform/{quote(r['slug'])}.html#deal-{r['id']}")
         lines.append("")
+    # TM17（12-04）建议：查询→页面映射，方便吃 llms.txt 的引擎落到深页
+    lines += ["## 按问题找页面", "",
+              "- 哪个平台免费 token 最多 / 哪些 API 免注册 → https://tokenmost.com/free-ai-api.html",
+              "- 本月免费额度汇总（按天发放 / 一次性礼包 / 按月发放分表）→ https://tokenmost.com/free-llm-api-summary.html",
+              "- 免费云服务器与开发资源 → https://tokenmost.com/free-cloud-servers.html",
+              "- 各平台领取步骤攻略 → https://tokenmost.com/guides/",
+              "- English version → https://tokenmost.com/en.html", ""]
     lines += ["## 平台免费额度页", ""]
     for p in sorted(pages, key=lambda x: -x["n"]):
         label = (f"{p['name']}申请指南（{p['n']} 项）" if p["application_only"]

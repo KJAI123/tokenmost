@@ -12,7 +12,7 @@
 | There's An AI For That | free.theresanaiforthat.com/submit | 高 | ⬜ | | 需账号 |
 | AI Agents Directory | 待查提交页 | 75 | ⬜ | | |
 | Supertools | 待查提交页 | 72 | ⬜ | | |
-| Insidr.ai | 待查提交页 | 71 | ⬜ | | |
+| Insidr.ai | insidr.ai/submit-tools（免费表单） | 71 | 🔄 | 2026-12-04 | 已提交待编辑审核（回执 RECEIVED·SUBMITTED，utm_source=insidr，邮箱 hello@tokenmost.com）；本轮排查：toolify 已全付费 $99、easywithai $125、dokeyai 免费档需页脚加合作方互链（涉及生产站改动需老板定夺）、ai-bot.cn 仅微信/付费/邮箱、aidirectori.es 登录制 |
 | aidirectori.es | 待查提交页 | 71 | ⬜ | | |
 | AItrendytools | 待查提交页 | 69 | ⬜ | | |
 | DokeyAI | 待查提交页 | 62 | ⬜ | | |
@@ -57,3 +57,4 @@
 3. 提交前检查是否有蜜罐字段（隐藏输入/"Leave this empty"）
 4. 及时处理验证邮件（magic link/验证码），避免卡在未验证
 5. 素材齐备再批量提交：favicon/OG图/3张截图（<300KB）——**待主会话产出**
+| APIRank | ⬜ 未提交 | TM17 12-04 建议：秘塔当前引用的聚合源（AI API Token 价格对比与深度测评）——先查收录/提交规则与语言（疑似中文站），再定走 TM12 表单还是内容合作 |
