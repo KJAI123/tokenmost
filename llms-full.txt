@@ -139,9 +139,9 @@
 
 ## OpenRouter｜长期免费
 - 内容：OpenRouter 当前有 12 个 :free 模型，共用免费调用池
-- 规则：:free 模型按账号共用调用池。基础档 50 次/天，高档 1,000 次/天，两档均为 20 次/分钟。累计购买 10 credits 是官方表格的名义门槛；考虑舍入和充值手续费，高档从低一个 credit 起算。BYOK 和豁免账号另有规则，实际限额以控制台为准。
+- 规则：共享池每分钟 20 次。基础日额 50，高档 1,000。官方表列累计购入 10 credits，当前自 9 credits 起生效。豁免及 BYOK 另计。
 - 链接：https://openrouter.ai/models?max_price=0
-- 状态：待复核（核验时间 2026-11-23T11:31:08Z）
+- 状态：已验证（核验时间 2026-12-03T20:55:00+08:00）
 
 ## NVIDIA NIM｜长期免费
 - 内容：NVIDIA API Catalog 免费原型推理：按账号速率限流；Nemotron Lightning 普通与流式已实测
@@ -284,10 +284,10 @@
 - 状态：待复核（核验时间 2026-11-27T04:52:52Z）
 
 ## OpenRouter｜price_low
-- 内容：OpenRouter :free 共池：50 次/天或 1,000 次/天，均为 20 次/分钟。高档比名义门槛 10 credits 低一个 credit 起算。
-- 规则：只适用于模型 ID 以 :free 结尾的模型，仍有分钟限流
-- 链接：https://openrouter.ai/docs/api-reference/limits
-- 状态：待复核（核验时间 2026-11-16T17:58:50Z）
+- 内容：OpenRouter :free 共池：基础档 50 次/天，高档 1,000 次/天，均 20 次/分钟。高档名义门槛 10 credits，当前从 9 起生效。
+- 规则：档位仅陈述官方规则、不引导充值；共享限额不按模型相加；free_model_daily_requests（GET /api/v1/key）为官方日额计数器
+- 链接：https://openrouter.ai/docs/api_reference/limits
+- 状态：已验证（核验时间 2026-12-03T20:55:00+08:00）
 
 ## 商汤日日新｜长期免费
 - 内容：商汤日日新 Token Plan：Free 公测开放，含 Flash Lite 与 U1 Fast

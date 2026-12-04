@@ -4,6 +4,8 @@
 
 FreeLLMAPI 在本机转发请求，免费额度由各上游提供。11 月 21 日实测的 OVH 和 Kilo 通道可免 Key，NVIDIA 通道需自备 Key。可用模型、额度和限速以各上游规则为准。
 
+💡 **从这里开始**：[GitHub Releases 下载桌面版](https://github.com/tashfeenahmed/freellmapi/releases/latest) · [安装文档](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/01-install.md) · [官网目录与 Premium 说明](https://freellmapi.co/)。本地路由可免费使用，实时目录属于付费 Premium。11 月 21 日的免 Key 结果仅代表当时的实测，可用性以各上游当前规则为准。
+
 ## 实测结果
 
 使用项目源码服务，独立数据库，仅监听本机；前三次使用免 Key 通道，后两次只启用 NVIDIA Key；没有绑定支付方式。

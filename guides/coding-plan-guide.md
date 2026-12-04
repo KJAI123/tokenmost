@@ -26,7 +26,7 @@
 
 ## <span id="plan-eligibility">决策树</span>：你该买包月还是按量
 
-1. **每天写代码 <2 小时 / 只是偶尔问问题** → 别买包月。用免费层：智谱 BigModel 的 8 款免费模型、ZCode 绑定 BigModel 后的 5 天试用、CodeBuddy 体验版 500 Credits/月和 TRAE 国内个人版免费档。Qoder 活动资格见下方。
+1. **每天写代码 <2 小时 / 只是偶尔问问题** → 别买包月。用免费层：智谱 BigModel 的 8 款免费模型、ZCode 新用户体验套餐（以登录后 Start Plan 页面显示可领为准。[官方文档](https://zcode.z.ai/cn/docs/configuration)列出 5 天体验期，每日 GLM-5.4 300 万 token、GLM-5.3-Flash 500 万 token，期满失效）、CodeBuddy 体验版 500 Credits/月和 TRAE 国内个人版免费档。Qoder 活动资格见下方。
 2. **重度但能接受限定模型** → 首选**智谱包月**：官方公式透明、闲时 5 折、Flash 限免兜底；¥49 V2 老价若还能续（老用户权益）是全场最划算档。
 3. **要多模型聚合（GLM+DeepSeek+Kimi 一份钱）** → **讯飞 Token Plan ¥30 档**或 **SCNet ¥30 档**，两家都有官方折算且 Flash 类倍率极低；注意都禁 API 自动化调用（仅编程工具交互式使用）。
 4. **海外模型刚需（Claude/GPT 原生）** → Claude Max/Team 订阅满 7 天可领 API credits（限 Max/Team，非 Pro）；GitHub Copilot 按新 AI Credits 体系选档。
