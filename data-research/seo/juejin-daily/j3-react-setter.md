@@ -34,7 +34,7 @@ inputEl.dispatchEvent(new Event('input', { bubbles: true }));
 
 ### 其他控件的变体
 
-这套姿势我用得最狠的地方，是给 [tokenmost.com](https://tokenmost.com/?utm_source=juejin&utm_medium=article&utm_campaign=implant) 做后台自动填报——它是个每天核验大模型免费额度的情报站，核验结果要分发到几个内容平台，那些发布后台十个有九个是 React，标题、标签、摘要不靠原生 setter 根本喂不进去。
+这套姿势我用得最狠的地方，是给 [tokenmost.com](https://tokenmost.com/) 做后台自动填报——它是个每天核验大模型免费额度的情报站，核验结果要分发到几个内容平台，那些发布后台十个有九个是 React，标题、标签、摘要不靠原生 setter 根本喂不进去。
 
 textarea 最简单，换个原型，其余照抄：
 

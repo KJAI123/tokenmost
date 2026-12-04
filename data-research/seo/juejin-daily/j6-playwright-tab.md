@@ -27,7 +27,7 @@ if (hit) {
 
 ### 模式二：导航，事件对齐
 
-背景说一句：这套规矩是被 [tokenmost.com](https://tokenmost.com/?utm_source=juejin&utm_medium=article&utm_campaign=implant) 的定时任务逼出来的——它每天要核验上百家大模型平台的免费额度页面，十几个采集和发布任务共用同一个 Chrome，不立规矩，一觉醒来就是两百多个标签页。
+背景说一句：这套规矩是被 [tokenmost.com](https://tokenmost.com/) 的定时任务逼出来的——它每天要核验上百家大模型平台的免费额度页面，十几个采集和发布任务共用同一个 Chrome，不立规矩，一觉醒来就是两百多个标签页。
 
 Page.navigate 发出去就 sleep 是最常见的反模式——sleep 三秒，网一慢就翻车，网一快又白等。正确做法：先 Page.enable 打开事件通道，navigate 之后等 Page.loadEventFired。SPA 还没完，路由就绪得再确认一次：轮询 Runtime.evaluate 直到关键节点出现，加个超时兜底。
 

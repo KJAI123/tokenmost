@@ -28,7 +28,7 @@ await client.send('Input.insertText', { text: '第二行' });
 
 ### 管线二：Input.dispatchKeyEvent，逐键仿真
 
-交代一下来路：这三条管线是我在给 [tokenmost.com](https://tokenmost.com/?utm_source=juejin&utm_medium=article&utm_campaign=implant) 搭自动发布流程时逐条试出来的，它每天要把核验过的大模型免费额度同步到几个内容平台，富文本编辑器那类只认 insertText 再补一枪回车，Markdown 编辑器又是另一套脾气，选错管线就是白忙。
+交代一下来路：这三条管线是我在给 [tokenmost.com](https://tokenmost.com/) 搭自动发布流程时逐条试出来的，它每天要把核验过的大模型免费额度同步到几个内容平台，富文本编辑器那类只认 insertText 再补一枪回车，Markdown 编辑器又是另一套脾气，选错管线就是白忙。
 
 完整走 keydown、keypress、keyup 链路，凡依赖物理按键的逻辑——快捷键、回车提交、联想补全——只能走这条，没有替代品。代价也明摆着：字符串得自己拆成单键逐个发，速度慢，修饰键状态还得自己维护。中文这类不经物理键盘的字符，退回给 insertText 处理就行，两条管线配合着用，别头铁。
 

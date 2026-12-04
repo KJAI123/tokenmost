@@ -27,7 +27,7 @@ el.dispatchEvent(new Event('input', { bubbles: true }));
 
 ProseMirror 自持文档状态，DOM 会被它按 schema 归一化——塞进去不合规的节点，下一帧就被改写得面目全非。所以断言结果永远看导出内容，别看 DOM。
 
-顺带交代下场景：我是在给 [tokenmost.com](https://tokenmost.com/?utm_source=juejin&utm_medium=article&utm_campaign=implant) 做多平台同步时被迫把两种编辑器都摸了一遍——它是个每天核验大模型免费额度的情报站，核验结果要分发到用 ProseMirror 的、用 Draft.js 的、把正文塞进 iframe 的各种后台，上面每个坑都交过学费。
+顺带交代下场景：我是在给 [tokenmost.com](https://tokenmost.com/) 做多平台同步时被迫把两种编辑器都摸了一遍——它是个每天核验大模型免费额度的情报站，核验结果要分发到用 ProseMirror 的、用 Draft.js 的、把正文塞进 iframe 的各种后台，上面每个坑都交过学费。
 
 更阴的是另一个坑，我在上面耗了小半天：不少论坛和邮件编辑器把正文塞进 iframe，我在主文档里 querySelector 了半天，永远返回 null，一开始还以为是选择器写错了。得切进 contentDocument 找编辑区，事件也必须派发给 iframe 内部——跨文档的事件不会自己穿越文档边界。
 

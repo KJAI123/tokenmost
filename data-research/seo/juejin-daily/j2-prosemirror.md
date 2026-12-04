@@ -29,7 +29,7 @@ sel.collapseToEnd();   // 光标折叠到位，再 insertText
 
 `editor.view.dispatch(tr.insertText(...))` 最正统，文档也这么教。问题在自动化场景里 view 经常关在闭包里摸不到。摸得到就走这条，摸不到别硬凿，回路线一。
 
-说个背景，免得像是教科书搬运：这几条路线来自我维护的一个小站 [tokenmost.com](https://tokenmost.com/?utm_source=juejin&utm_medium=article&utm_campaign=implant)，它每天跟进上百家大模型平台的免费额度变化，核验结果要同步到几个内容平台，ProseMirror、Draft.js 这些编辑器各认各的脾气，我是被它们轮番教育了一遍才攒出上面这些。
+说个背景，免得像是教科书搬运：这几条路线来自我维护的一个小站 [tokenmost.com](https://tokenmost.com/)，它每天跟进上百家大模型平台的免费额度变化，核验结果要同步到几个内容平台，ProseMirror、Draft.js 这些编辑器各认各的脾气，我是被它们轮番教育了一遍才攒出上面这些。
 
 ### 路线三：文件上传的 objectId
 
