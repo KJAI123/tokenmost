@@ -143,6 +143,51 @@ def fmt_wan(w):
     return f"{w/10000:.2f} 亿".replace(".00 亿", " 亿") if w >= 10000 else f"{round(w)} 万"
 
 
+def native_value(d):
+    """只取官方原值（不含首月参考、情景估计与购买力折算），供标题、H1 与 GEO 事实块引用。
+    周期额度带 /天 /周 /月；全部为一次性额度时在末尾标「（一次性）」。无数值时返回空串。"""
+    parts, periods = [], []
+    for q in quota_entries(d):
+        if not q.get("amount"):
+            continue
+        amount = f"{q['amount']:,.2f}".rstrip("0").rstrip(".")
+        unit = q.get("unit")
+        text = (f"{fmt_wan(q['amount']/10000)} tokens" if unit == "tokens"
+                else ("¥" if unit == "CNY" else "$") + amount if unit in ("CNY", "USD")
+                else amount + {"credits": " 积分", "points": " 算力", "hours": " 小时", "requests": " 次"}.get(unit, f" {unit}"))
+        period = q.get("period")
+        periods.append(period)
+        text += {"daily": "/天", "monthly": "/月", "weekly": "/周"}.get(period, "")
+        parts.append(text)
+    if parts and all(p == "once" for p in periods):
+        parts[-1] += "（一次性）"
+    return " + ".join(parts)
+
+
+def sentences(text, limit=170):
+    """取规则开头若干句（整句为单位，到字数上限为止），供问答答案引用；不改写原句。"""
+    out = []
+    for part in re.split(r"(?<=[。；;])", text or ""):
+        if not part.strip():
+            continue
+        if out and len("".join(out)) + len(part) > limit:
+            break
+        out.append(part.strip())
+    return "".join(out)
+
+
+def fmt_deadline(raw):
+    """2026-12-31 → 2026-12-31；2026-12-31T23:59:00+08:00 → 2026-12-31 23:59（UTC+08:00）。"""
+    m = re.match(r"(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2})(?::\d{2})?(Z|[+-]\d{2}:\d{2})?)?", str(raw or ""))
+    if not m:
+        return str(raw)
+    extra = f" {m.group(2)}" + (f"（UTC{m.group(3)}）" if m.group(3) else "") if m.group(2) else ""
+    return m.group(1) + extra
+
+
+GATE_TEXT = {"verify": "实名认证", "card": "绑定银行卡", "student": "学生身份认证", "subscription": "订阅用户"}
+
+
 def deal_value(d):
     if d["id"] == "qoder-cn-new-user-task-rewards":
         return "礼品卡及抵扣券"
@@ -459,12 +504,21 @@ def main():
         total = sum(q["total"] for q in amounts)
         total_s = fmt_wan(total) if total else "暂无可折算总额"
         brief = "、".join(d["provider"] for d in ds[:3])
-        title = f"{name}额度领取攻略：{total_s} 已核验首月参考（{vshort}）"
-        desc = f"{name}免费 token 额度大全：{len(ds)} 条信源（{verified} 条已验证），{deal_value(ds[0])}。附已记录的条件、核验日期与来源入口。"
-        h1 = f"{name}额度大全：已核验首月参考 {total_s}"
-        intro = (f"本页收录 {len(ds)} 条 {esc_quote(name)} 记录，{evidence_summary}。"
-                 f"已核验首月参考约 <b>{total_s}</b>，含一次性额度、活动有效期内日额度及月额度。"
-                 "金额提供 DS Flash 购买力参考，实际资格与到账以服务商及账户信息为准。")
+        # GEO（2026-12-04）：标题/H1 以「已核验权益里首月参考最高一条的官方原值」为主体，折算首月参考
+        # 降为正文次句并标明口径——避免 AI 引用时把站内折算值（如 28 亿）当成服务商官方额度。
+        top = max((d for d in available if free_quota(d) and d.get("verify_status") == "verified"),
+                  key=lambda d: token_quota(d)["total"], default=None)
+        native_lead = native_value(top) if top else ""
+        native_lead = native_lead or f"{verified} 条已核验权益"
+        # 原值自带括号（如「3 亿 tokens（一次性）」）时用「 · 」衔接，避免「）（」双括号
+        tail = f" · {vshort}" if native_lead.endswith("）") else f"（{vshort}）"
+        title = f"{name}免费额度：{native_lead}{tail}"
+        desc = f"{name}免费 token 额度：{native_lead}。共 {len(ds)} 条信源（{verified} 条已验证），附领取条件、官方来源与核验日期。"
+        h1 = f"{name}免费额度是多少：{native_lead}"
+        intro = (f"{esc_quote(native_lead)}——这是 {esc_quote(name)} 当前已核验权益的官方原值（{vshort}）。"
+                 f"本页收录 {len(ds)} 条记录，{evidence_summary}。"
+                 f"按官方折算口径，已核验权益的首月参考约 <b>{total_s}</b>（含一次性额度、活动有效期内日额度及月额度，"
+                 "为 TokenMost 计算的参考值，非服务商公布的总额）。实际资格与到账以服务商及账户信息为准。")
         if application_only:
             title = f"{name}申请指南（{vshort}）"
             h1 = f"{name}申请指南"
@@ -493,6 +547,23 @@ def main():
             intro = (f"本页收录 {len(ds)} 条 {esc_quote(name)} 记录，{evidence_summary}。"
                      "下方列出原始单位、适用条件和核验状态。申请资格及到账情况以服务商和账户为准。")
         rovo_free = len(ds) == 1 and ds[0]["id"] == "atlassian-rovo-dev-free"
+        # GEO：平台专属问答（问句式小标题 + 先给结论），全部取自已核验首条权益的数据，缺数据的问不出
+        faq_vars = {"rule": "", "models": "", "deadline_txt": "", "native": native_value(top) if top else ""}
+        specific_faq = []
+        if top and not rovo_free and not input_budget:
+            gate = GATE_TEXT.get(top.get("gate"))
+            faq_vars["rule"] = sentences(top.get("rule"))
+            faq_vars["models"] = "、".join(dict.fromkeys(q["model"] for q in quota_entries(top) if q.get("model")))
+            faq_vars["deadline_txt"] = fmt_deadline(top["deadline"]) if top.get("deadline") else ""
+            if faq_vars["rule"]:
+                specific_faq.append(("{name}免费额度怎么领、需要什么条件？",
+                                     "官方规则：{rule}" + (f" 前置条件：{gate}。" if gate else "") + "领取入口与完整条款见本页对应条目。"))
+            if faq_vars["models"]:
+                specific_faq.append(("{name}免费额度适用哪些模型？",
+                                     "适用模型：{models}。额度为 {native}；倍率、限速与额度是否共用以官方页面为准。"))
+            if faq_vars["deadline_txt"]:
+                specific_faq.append(("{name}免费额度什么时候截止？",
+                                     "官方标注的截止时间是 {deadline_txt}。截止后权益是否延续或转为付费，以官方页面为准。"))
         if rovo_free:
             offer = ds[0]
             h1 = esc_quote(offer["value"])
@@ -577,16 +648,21 @@ def main():
                 + guide_link + extra_terms + '</div>')
         faq_blocks = []
         faq_items = []
-        faq_items_for_page = ROVO_DEV_FREE_FAQ if rovo_free else APPLICATION_FAQ if application_only else INPUT_BUDGET_FAQ if input_budget else FAQ_GEN
+        faq_items_for_page = ROVO_DEV_FREE_FAQ if rovo_free else APPLICATION_FAQ if application_only else INPUT_BUDGET_FAQ if input_budget else specific_faq + FAQ_GEN
         for q_t, a_t, *links in faq_items_for_page:
-            q = q_t.format(name=name, updated=vlabel, n=len(ds), brief=brief)
+            q = q_t.format(name=name, updated=vlabel, n=len(ds), brief=brief, **faq_vars)
             a = a_t.format(name=name, updated=vlabel, n=len(ds), brief=brief, total=total_s,
-                           evidence_summary=evidence_summary)
+                           evidence_summary=evidence_summary, **faq_vars)
             references = "".join(f'<p><a href="{esc_quote(url)}">{esc_quote(label)}</a></p>' for label, url in links)
             faq_blocks.append(f"<details><summary>{esc_quote(q)}</summary><p>{esc_quote(a)}</p>{references}</details>")
             faq_items.append({"q": q, "a": a})
+        # dateModified 取信源证据而非生成时钟（与 lastmod 口径一致）：仅当本页全部记录的核验日期
+        # 都有效时，用其中最新的一条；存在缺失或无效日期时不声明。
+        ev = [evidence_date(d, gen_day) for d in ds]
+        modified = max((x for x, _ in ev if x), default=None).isoformat() if all(x for x, _ in ev) else None
         ld_web = json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": title,
                              "url": f"https://tokenmost.com/platform/{slug}.html", "inLanguage": "zh-CN",
+                             **({"dateModified": modified} if modified else {}),
                              "isPartOf": {"@type": "WebSite", "name": "tokenmost.com", "url": "https://tokenmost.com/"}},
                             ensure_ascii=False)
         ld_faq = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
@@ -624,11 +700,22 @@ def main():
              "- Free API comparison: https://tokenmost.com/free-ai-api.html",
              "- Platform directory: https://tokenmost.com/platform/",
              "- Contact: no signup required, site is fully public", ""]
+    # GEO：已核验额度事实摘要（与首页事实块同一数据源），AI 爬虫不进首页也能拿到带核验日期的官方原值
+    import geo_facts
+    geo_rows = geo_facts.collect()
+    if geo_rows:
+        lines += [f"## 当前已核验免费额度摘要（{gen_day.isoformat()}；官方原值，按首月参考总量降序）", ""]
+        for r in geo_rows:
+            cond = f"（需{GATE_TEXT[r['gate']]}）" if r["gate"] in ("verify", "card") else ""
+            dl = f"，活动至 {r['deadline']}" if r["deadline"] else ""
+            lines.append(f"- {r['provider']}：{r['native']}{cond}{dl}。核验 {r['date']}。"
+                         f"https://tokenmost.com/platform/{quote(r['slug'])}.html#deal-{r['id']}")
+        lines.append("")
     lines += ["## 平台免费额度页", ""]
     for p in sorted(pages, key=lambda x: -x["n"]):
         label = (f"{p['name']}申请指南（{p['n']} 项）" if p["application_only"]
                  else f"{p['name']}免费余额与输入预算（{p['n']} 条信源）" if p["input_budget"]
-                 else f"{p['name']}首月额度参考（{p['total']}）" if p["has_total"] else p["name"]+"额度规则与来源")
+                 else p["name"]+"免费额度（官方原值与核验日期）" if p["has_total"] else p["name"]+"额度规则与来源")
         lines.append(f"- [{label}]({p['url']}): {p['desc'][:80].rstrip()}")
     lines += ["", "## 领取攻略", ""]
     for g in guides:

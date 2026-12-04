@@ -243,6 +243,12 @@ try:
     build_seo.main()
 except Exception as e:
     errors.append(f"build_seo: {e}")
+# GEO 事实块：首页/英文页静态已核验额度摘要（AI 爬虫不执行 JS，需静态可读）
+try:
+    import geo_facts
+    geo_facts.main()
+except Exception as e:
+    errors.append(f"geo_facts: {e}")
 for e in errors: print("ERROR:", e)
 for w in warns: print("WARN:", w)
 sys.exit(1 if errors else 0)
