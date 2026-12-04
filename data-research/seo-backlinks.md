@@ -1239,3 +1239,11 @@
 - **顺带修的隐患**：规范副本 `zhihu_invite_publish.canonical.py` 比发布器旧（缺 12-04 的 content_lint 闸门），TM01 的步骤 0 自检会用旧副本盖掉新发布器——已同步为逐字节一致
 - **纪律文档**：`data-research/seo/daily-queue.md` 知乎节改为处罚后口径
 - **不建议申诉**：被删想法确有站名露出，1 天禁言明天 11:51 自动到期，申诉只会引入人工复审
+
+## ✅ 12-04 午后：GG1 已验收三单候选发版（TM-R02-FINAL / TM-R03 / TM-R04，原运营接手，c9d3141）
+
+- **OpenRouter**：两条记录 stale → verified（官方限额文档 + 12-03 官方模型目录快照）；`:free` 共享池 20 次/分、基础 50 次/天、高档 1,000 次/天（名义门槛 10 credits、当前自 9 起生效）；`free_models` 按官方默认文本 API 重建为 12 项。平台页不再 noindex、进 sitemap（82 URL）；对比页「按调用次数」栏与月度汇总页出现 OpenRouter 卡片
+- **FreeLLMAPI 攻略**：简介后加「从这里开始」（GitHub Releases / 安装文档 / 官网目录三个官方入口；11-21 免 Key 结果注明日期）
+- **Coding Plan 攻略**：ZCode「5 天试用」改为官方口径的新用户体验套餐（以登录后 Start Plan 页面显示可领为准，附官方文档链接）
+- **流程**：逐项复核 bundle 与三个补丁的 sha256 → `git apply --check` 干净（deals.json 两处 hunk 偏移 1 行）→ 只套源文件（deals.json + 两篇 md）→ 字段级 diff 复核 → check.py / test_token_math.js / source_audit.py 通过 → 提交推送 → 服务器 ff-only → 线上 5 个文件与提交逐字节一致 → IndexNow 200/200。回执：`tokenmost-zcode-growth-20261203/rounds-02-04-adoption.json`
+- **下午管线首跑**：掘金已发布 [post/7715134039879761958](https://juejin.cn/post/7715134039879761958)（公开可读，正文中间一处链接保留）；百家号、头条号各 1 篇审核中（纯文本无链接）。⚠️ agent 写台账漏了时分，已把 06/07/08 的提示词统一为带日期时间（rev4）
