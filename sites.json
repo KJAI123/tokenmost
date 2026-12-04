@@ -574,6 +574,17 @@
   "layer": "reseller",
   "sites": [
    {
+    "name": "100milionseek",
+    "url": "https://100milionseek.top/",
+    "desc": "第三方 DeepSeek V4.1 Flash API，邮箱注册名额按小时开放",
+    "free": "每账号 1 亿 Token / 日",
+    "api": {
+     "base_url": "https://100milionseek.top/v1",
+     "model": "deepseek-v4.1-flash-free",
+     "env": "HMS_API_KEY"
+    }
+   },
+   {
     "name": "302.AI",
     "url": "https://302.ai",
     "desc": "按量计费聚合平台",
