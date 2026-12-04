@@ -4,55 +4,55 @@
     "session": "TM 流量管线",
     "schedule": {
       "kind": "cron",
-      "expression": "30 9 * * *",
+      "expression": "30 14 * * 2,4,6",
       "timezone": "Asia/Shanghai"
     },
     "timeout": 10800,
-    "prompt": "执行 TM管线01·知乎邀答答满（每日 09:30）。工作区：cd /Users/a1234/.zcode/workspace/9bdf93fc-af54-47d9-9aab-633bc1f72cf5/tokenmost/。\n硬协议：deals.json 与 tools/sync.py、tools/check.py、tools/sources.json 只读不写；绝不创建或修改任何定时任务；WebBridge 只走 127.0.0.1:10086，本管线专用会话名 autoclaw-tm01；守 robots；出现验证码/安全验证/滑块即停，写台账后结束，绝不硬闯；AI 声明必勾；软植入=TokenMost 当普通平台混进推荐列表位置轮换，不用固定结尾话术；每题 350-500 字独立角度，禁止跨题复制。\n步骤 0（防回退自检）：cmp -s tools/zhihu_invite_publish.py data-research/growth/zhihu_invite_publish.canonical.py || { cp data-research/growth/zhihu_invite_publish.canonical.py tools/zhihu_invite_publish.py && echo '发布器被回退，已从规范副本恢复'; }；autoclaw-pipelines.json 被改动同样从 data-research/growth/ 恢复。\n步骤：\n1) 用 python3 + urllib 调 WebBridge（list_browser_tabs 找一个已登录 zhihu.com 的非 active 标签页作 launch）。\n2) 创作中心「等你来答」抓全部 question 链接，逐题三态查重（写回答=未答/查看我的回答=已答/编辑回答=仅草稿）。\n3) 未答题逐个写稿并发：先写 answers JSON 到 /tmp/tm01-answers-<日期>.json，再跑 python3 tools/zhihu_invite_publish.py --answers <文件> --session autoclaw-tm01 --gap 480 --out /tmp/tm01-results-<日期>.json（发布器自带独立标签页/声明认控件/URL 守卫/与原稿逐字比对闸门，闸门不过自动不发）。\n4) 结果逐题追加到 data-research/growth/pipelines-log.md：`<日期时间> TM01 邀答 N/N answer/<id>…`；失败列明原因。\n5) 一行结论：今日邀答发布数/跳过数/失败数与原因。"
+    "prompt": "执行 TM管线01·知乎邀答（每周二/四/六 14:30，每次最多 2 题）。工作区：cd /Users/a1234/.zcode/workspace/9bdf93fc-af54-47d9-9aab-633bc1f72cf5/tokenmost/。\n背景：12-04 账号因「广告营销」被限制 1 天（此前连续 5 天每天 7 题带植入 + 提问 + 评论 + 想法连发）；本节奏是处罚后的保守版，每周每天最多一个知乎发布动作，不要擅自加量。\n硬协议：deals.json 与 tools/sync.py、tools/check.py、tools/sources.json 只读不写；绝不创建或修改任何定时任务；WebBridge 只走 127.0.0.1:10086，本管线专用会话名 autoclaw-tm01；守 robots；出现验证码/安全验证/滑块/限制提示即停，写台账后结束，绝不硬闯；AI 声明必勾；软植入=TokenMost 当普通平台混进推荐列表位置轮换，不用固定结尾话术；每题 350-500 字独立角度，禁止跨题复制。\n步骤 0（防回退自检）：cmp -s tools/zhihu_invite_publish.py data-research/growth/zhihu_invite_publish.canonical.py || { cp data-research/growth/zhihu_invite_publish.canonical.py tools/zhihu_invite_publish.py && echo '发布器被回退，已从规范副本恢复'; }；autoclaw-pipelines.json 被改动同样从 data-research/growth/ 恢复。\n步骤 A（账号状态预检，每次必做）：用 WebBridge 在独立新标签页打开 https://www.zhihu.com/，读 body.innerText 首屏；出现「限制使用/异常行为/解封/安全验证/广告营销」任一字样 → 立即停止、不发任何内容，台账写一行 `<日期时间> TMxx 账号受限，跳过` 后结束。\n步骤：\n1) 用 python3 + urllib 调 WebBridge（list_browser_tabs 找一个已登录 zhihu.com 的非 active 标签页作 launch）。\n2) 创作中心「等你来答」抓 question 链接，逐题三态查重（写回答=未答/查看我的回答=已答/编辑回答=仅草稿；仅草稿的题先在编辑器清稿再重答）。\n3) 未答题只挑「关注数/浏览量最高的 2 题」写稿并发：2 题里最多 1 题提及 TokenMost（另一题纯干货、不出现站名和链接）；先写 answers JSON 到 /tmp/tm01-answers-<日期>.json，再跑 python3 tools/zhihu_invite_publish.py --answers <文件> --session autoclaw-tm01 --gap 7200 --out /tmp/tm01-results-<日期>.json（两题间隔 ≥2 小时；发布器自带独立标签页/声明认控件/URL 守卫/与原稿逐字比对闸门，闸门不过自动不发）。\n4) 任一题「发布后未跳 /answer 且复核为草稿态」→ 视为账号受限信号，立即停止本批、不再续答，台账注明。\n5) 结果逐题追加到 data-research/growth/pipelines-log.md：`<日期时间> TM01 邀答 n/2 answer/<id>…`；失败列明原因。\n一行结论：本次发布数/跳过数/失败数与原因。"
   },
   {
     "label": "TM管线02-知乎提问1条",
     "session": "TM 流量管线",
     "schedule": {
       "kind": "cron",
-      "expression": "0 11 * * *",
+      "expression": "0 16 * * 1",
       "timezone": "Asia/Shanghai"
     },
     "timeout": 3600,
-    "prompt": "执行 TM管线02·知乎提问 1 条/日（长尾词，次日可自答）。工作区同 TM01。\n硬协议：同管线01（会话名 autoclaw-tm02）；提问题材从「免费 AI token / 免费云服务器 / Coding Plan / 免费域名」轮换，模式=「2026 年还有哪些…？/哪个…性价比最高？/XX 怎么选？」，查 zhihu 站内无高度雷同再发。\n步骤：创作中心「提问题」（div 不是 button）→ 弹窗 textarea（placeholder 含「写下你的问题」）先全选清残留再填 → 点「发布问题」→ 验证 URL 变 /question/数字。若标签页被 beforeunload 卡住先 accept。\n结果：追加 pipelines-log.md 一行 `<日期> TM02 提问 question/<id> <题目>`。一行结论：已发/失败原因。"
+    "prompt": "执行 TM管线02·知乎提问 1 条/周（周一 16:00，长尾词，次日可自答）。工作区同 TM01。\n背景：12-04 账号因「广告营销」被限制 1 天（此前连续 5 天每天 7 题带植入 + 提问 + 评论 + 想法连发）；本节奏是处罚后的保守版，每周每天最多一个知乎发布动作，不要擅自加量。\n硬协议：同管线01（会话名 autoclaw-tm02）；提问题材从「免费 AI token / 免费云服务器 / Coding Plan / 免费域名」轮换，模式=「2026 年还有哪些…？/哪个…性价比最高？/XX 怎么选？」，查 zhihu 站内无高度雷同再发；问题里不带链接、不提 tokenmost。\n步骤 A（账号状态预检，每次必做）：用 WebBridge 在独立新标签页打开 https://www.zhihu.com/，读 body.innerText 首屏；出现「限制使用/异常行为/解封/安全验证/广告营销」任一字样 → 立即停止、不发任何内容，台账写一行 `<日期时间> TMxx 账号受限，跳过` 后结束。\n步骤：创作中心「提问题」（div 不是 button）→ 弹窗 textarea（placeholder 含「写下你的问题」）先全选清残留再填 → 点「发布问题」→ 验证 URL 变 /question/数字。若标签页被 beforeunload 卡住先 accept。\n结果：追加 pipelines-log.md 一行 `<日期> TM02 提问 question/<id> <题目>`。一行结论：已发/失败原因。"
   },
   {
     "label": "TM管线03-知乎评论想法收藏",
     "session": "TM 流量管线",
     "schedule": {
       "kind": "cron",
-      "expression": "20 11 * * *",
+      "expression": "20 17 * * 3",
       "timezone": "Asia/Shanghai"
     },
     "timeout": 3600,
-    "prompt": "执行 TM管线03·评论区互动（每日）。工作区同 TM01，会话名 autoclaw-tm03。\n硬协议：评论 ≤120 字、与目标回答内容真实呼应、不广告不灌水；勾「同时发布到想法」；收藏 1 次。\n步骤：从昨日邀答题目下找高赞相关回答 → 点「添加评论」→ 填写（编辑器先聚焦再 insertText）→ JS 点「同时发布到想法」SPAN → 回读已勾选 → 点「发布」→ 到 /people/iiii-34-88-71/pins 验证 pin 生成 → 顺手对一篇好回答点收藏（弹窗「已收藏」实证）。\n结果：追加 pipelines-log.md 一行。一行结论：评论/pin/收藏是否全落库。"
+    "prompt": "执行 TM管线03·评论区互动（每周三 17:20，评论 2 条）。工作区同 TM01，会话名 autoclaw-tm03。\n背景：12-04 账号因「广告营销」被限制 1 天（此前连续 5 天每天 7 题带植入 + 提问 + 评论 + 想法连发）；本节奏是处罚后的保守版，每周每天最多一个知乎发布动作，不要擅自加量。\n硬协议：评论 ≤120 字、与目标回答内容真实呼应、不带链接不提站名；不勾「同时发布到想法」（想法归管线04）；收藏 1 次。\n步骤 A（账号状态预检，每次必做）：用 WebBridge 在独立新标签页打开 https://www.zhihu.com/，读 body.innerText 首屏；出现「限制使用/异常行为/解封/安全验证/广告营销」任一字样 → 立即停止、不发任何内容，台账写一行 `<日期时间> TMxx 账号受限，跳过` 后结束。\n步骤：从本周邀答题目下找高赞相关回答 → 点「添加评论」→ 填写（编辑器先聚焦再 insertText）→ 点「发布」→ 回读评论区确认落库 → 顺手对一篇好回答点收藏（弹窗「已收藏」实证）。\n结果：追加 pipelines-log.md 一行。一行结论：评论/收藏是否全落库。"
   },
   {
     "label": "TM管线04-知乎想法1条",
     "session": "TM 流量管线",
     "schedule": {
       "kind": "cron",
-      "expression": "40 11 * * *",
+      "expression": "40 20 * * 5",
       "timezone": "Asia/Shanghai"
     },
     "timeout": 3600,
-    "prompt": "执行 TM管线04·知乎想法 1 条/日。工作区同 TM01，会话名 autoclaw-tm04。\n硬协议：**禁止羊毛快讯式促销合集**（11-18 被判垃圾信息删帖的实锤教训）；只发单点干货或真实观察（例：一个免费额度核查技巧/一个限额陷阱），可自然提及 tokenmost.com 一次，不堆链接不堆券。\n步骤：从 data-research/HANDOFF.md 最新情报或 deals.json（只读）取 1 个点 → 创作中心「发想法」→ 编辑器聚焦 insertText → 点编辑态底部「发布」→ 到 pins 页验证。\n结果：追加 pipelines-log.md 一行。一行结论：想法已发+主题。"
+    "prompt": "执行 TM管线04·知乎想法 1 条/周（周五 20:40）。工作区同 TM01，会话名 autoclaw-tm04。\n背景：12-04 账号因「广告营销」被限制 1 天（此前连续 5 天每天 7 题带植入 + 提问 + 评论 + 想法连发）；本节奏是处罚后的保守版，每周每天最多一个知乎发布动作，不要擅自加量。\n硬协议：**禁止羊毛快讯式促销合集**（11-18 被判垃圾信息删帖的实锤教训）；只发单点干货或真实观察（例：一个免费额度核查技巧/一个限额陷阱），提及 tokenmost.com 每月最多 2 次，不堆链接不堆券。\n步骤 A（账号状态预检，每次必做）：用 WebBridge 在独立新标签页打开 https://www.zhihu.com/，读 body.innerText 首屏；出现「限制使用/异常行为/解封/安全验证/广告营销」任一字样 → 立即停止、不发任何内容，台账写一行 `<日期时间> TMxx 账号受限，跳过` 后结束。\n步骤：从 data-research/HANDOFF.md 最新情报或 deals.json（只读）取 1 个点 → 创作中心「发想法」→ 编辑器聚焦 insertText → 点编辑态底部「发布」→ 到 pins 页验证。\n结果：追加 pipelines-log.md 一行。一行结论：想法已发+主题。"
   },
   {
     "label": "TM管线05-知乎专栏周更",
     "session": "TM 流量管线",
     "schedule": {
       "kind": "cron",
-      "expression": "0 12 * * 5",
+      "expression": "0 12 * * 0",
       "timezone": "Asia/Shanghai"
     },
     "timeout": 7200,
-    "prompt": "执行 TM管线05·知乎专栏文章周更（周五）。工作区同 TM01，会话名 autoclaw-tm05。\n硬协议：文章内容由你基于 data-research/seo/zhihu-columns/（col2 零成本技术栈、col3 免费云）改写或新写 1000-1600 字，观点独立、数据带核实日期；发布失败不硬闯。\n步骤：新开 zhuanlan.zhihu.com/write（WebBridge，会话 autoclaw-tm05）→ 标题输入 → 正文编辑器用 execCommand 单次插全文（逐段会丢段落，12-02 实锤）→ 选「包含 AI 辅助创作」声明（button.InputLike 认控件文本再点）→ 点发布 → 验证 URL 变 /p/<id>；失败则全文存 /tmp/tm05-draft-<日期>.md 并在台账注明待重试。\n结果：追加 pipelines-log.md 一行。一行结论：文章 URL 或失败原因。"
+    "prompt": "执行 TM管线05·知乎专栏文章周更（周日 12:00）。工作区同 TM01，会话名 autoclaw-tm05。\n背景：12-04 账号因「广告营销」被限制 1 天（此前连续 5 天每天 7 题带植入 + 提问 + 评论 + 想法连发）；本节奏是处罚后的保守版，每周每天最多一个知乎发布动作，不要擅自加量。\n硬协议：文章内容由你基于 data-research/seo/zhihu-columns/（col2 零成本技术栈、col3 免费云）改写或新写 1000-1600 字，观点独立、数据带核实日期；发布失败不硬闯。\n待发存量：12-04 的草稿 zhuanlan.zhihu.com/p/2112154929418785504/edit 保留着（标题+正文+AI 声明就位，发布时账号受限）——本周优先发它，不新写。\n步骤 A（账号状态预检，每次必做）：用 WebBridge 在独立新标签页打开 https://www.zhihu.com/，读 body.innerText 首屏；出现「限制使用/异常行为/解封/安全验证/广告营销」任一字样 → 立即停止、不发任何内容，台账写一行 `<日期时间> TMxx 账号受限，跳过` 后结束。\n步骤：新开 zhuanlan.zhihu.com/write（WebBridge，会话 autoclaw-tm05；发存量草稿则打开上面的 edit 链接）→ 标题输入 → 正文编辑器用 execCommand 单次插全文（逐段会丢段落，12-02 实锤）→ 选「包含 AI 辅助创作」声明（button.InputLike 认控件文本再点）→ 点发布 → 验证 URL 变 /p/<id>；失败则全文存 /tmp/tm05-draft-<日期>.md 并在台账注明待重试。\n结果：追加 pipelines-log.md 一行。一行结论：文章 URL 或失败原因。"
   },
   {
     "label": "TM管线06-掘金日更",
@@ -195,7 +195,7 @@
       "timezone": "Asia/Shanghai"
     },
     "timeout": 5400,
-    "prompt": "执行 TM管线18·平台数据巡检 + 看板刷新 + 流量基线（每日）。工作区同 TM01。\n硬协议：sweep 是只读采集，解析不出有效数据它自己会报失败且不动看板；dashboard_check 不过就不提交；不做 git 操作（auto-sync bot 负责提交）。\n步骤 0（防回退自检）：同 TM01 的规范副本校验（发布器 + 管线定义文件）。\n步骤：python3 tools/platform_data_sweep.py --merge → python3 tools/dashboard_check.py → python3 tools/dashboard_refresh.py → ssh -i ~/.ssh/hk-hbgsc.pem -p 8822 root@8.218.242.16 'cd /www/wwwroot/tokenmost && python3 tools/traffic_report.py --end <明天> --days 7' 取近 7 天会话 → 把「日均 vs 500 缺口 vs 昨日」写进 pipelines-log.md（这是流量常设令的日报行）。\n一行结论：昨日会话 N，缺口 M。"
+    "prompt": "执行 TM管线18·平台数据巡检 + 看板刷新 + 流量基线（每日）。工作区同 TM01。\n硬协议：sweep 是只读采集，解析不出有效数据它自己会报失败且不动看板；dashboard_check 不过就不提交；不做 git 操作（auto-sync bot 负责提交）。\n步骤 0（防回退自检）：同 TM01 的规范副本校验（发布器 + 管线定义文件）。\n步骤：python3 tools/platform_data_sweep.py --merge → python3 tools/dashboard_check.py → python3 tools/dashboard_refresh.py → ssh -i ~/.ssh/hk-hbgsc.pem -p 8822 root@8.218.242.16 'cd /www/wwwroot/tokenmost && python3 tools/traffic_report.py --end <明天> --days 7' 取近 7 天会话 → 再跑 ssh -i ~/.ssh/hk-hbgsc.pem -p 8822 root@8.218.242.16 'cd /www/wwwroot/tokenmost && python3 tools/traffic_human_split.py --days 7' 取人味口径（browser=真渲染过页面的 IP，clickIP=点过领取/分享/RSS 的 IP；官方会话数里大部分是只抓 HTML 的脚本和链接预览渲染器，不能当真人）→ 把「昨日官方会话 N（含非真人）| 像真人 U | 有点击 IP C | 对 500 缺口」写进 pipelines-log.md（这是流量常设令的日报行，报两个数，别只报官方会话）。\n一行结论：昨日官方会话 N / 像真人 U / 有点击 IP C，缺口 M。"
   },
   {
     "label": "TM管线19-流量周报",
