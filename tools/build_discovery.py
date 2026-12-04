@@ -85,7 +85,7 @@ def write_digest(root, deals, slugify, rows, detail):
         ('other', '按调用次数或算力发放', lambda r: r['unit'] in ('requests', 'neurons'),
          '按次数或算力计量的权益不折算 Token，单独列出。'),
     ]
-    sections, stats = [], {}
+    sections, stats, md = [], {}, []
     for key, title, pred, note in groups:
         items = sorted((r for r in rows if pred(r)), key=lambda r: (-r['volume'], r['d']['provider'], r['d']['id']))
         stats[key] = len({r['d']['id'] for r in items})
@@ -104,6 +104,10 @@ def write_digest(root, deals, slugify, rows, detail):
             f'<td>{esc(r["q"].get("model") or "—")}</td><td>{esc(DIGEST_GATE.get(r["d"].get("gate")) or "规则未列")}</td>'
             f'<td>{esc(fmt_deadline(r["d"]["deadline"]) if r["d"].get("deadline") else "—")}</td>'
             f'<td><time datetime="{vdate(r["d"])}">{vdate(r["d"]) or "未知"}</time></td></tr>' for r in items)
+        md.append(f'### {title}\n\n{s}\n\n| 平台 | 官方额度 | 适用模型 | 前置条件 | 截止 | 核验日期 |\n|---|---|---|---|---|---|\n' + ''.join(
+            f'| [{r["d"]["provider"]}]({HOST}/{detail(r["d"])}) | {qty(r)} | {r["q"].get("model") or "—"} | '
+            f'{DIGEST_GATE.get(r["d"].get("gate")) or "规则未列"} | {fmt_deadline(r["d"]["deadline"]) if r["d"].get("deadline") else "—"} | {vdate(r["d"]) or "未知"} |\n'
+            for r in items))
         sections.append(f'<section id="g-{key}"><h2>{title}</h2><p>{esc(s)}</p><div class="tw"><table>'
                         '<thead><tr><th scope="col">平台</th><th scope="col">官方额度</th><th scope="col">适用模型</th>'
                         '<th scope="col">前置条件</th><th scope="col">截止</th><th scope="col">核验日期</th></tr></thead>'
@@ -158,6 +162,14 @@ def write_digest(root, deals, slugify, rows, detail):
     ]
     faq_html = ''.join(f'<details{" open" if i == 0 else ""}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
                        for i, (q, a) in enumerate(faq))
+    # Markdown 版：镜像到 GitHub 数据仓 KJAI123/free-ai-tokens 的 README（GitHub 域在搜索与 AI 引擎里的权重远高于新域名）
+    md.append('### 常见问题\n\n' + '\n\n'.join(f'**{q}**\n\n{a}' for q, a in faq))
+    md.append('### 口径说明\n\n只收录已核验、当前有效、无需申请审核的免费权益；额度为各平台官方原值，不做跨平台折算。'
+              f'数据来源 [TokenMost]({HOST}/{DIGEST_FILE})，每日随站点构建刷新（最近构建 {t.isoformat()}），采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。')
+    (root / 'free-llm-api-summary.md').write_text(
+        f'## 当前可领的免费大模型 API 额度（{label}，每日更新）\n\n{lead.replace("本站", "TokenMost")}\n\n'
+        f'- 已核验、当前可直接领取：{n} 项（按天 {stats["daily"]} · 新用户一次性 {stats["once"]} · 按月 {stats["monthly"]} · 需实名或绑卡 {gated_n}）\n'
+        f'- 最近核验日期：{latest or "—"}\n\n' + '\n\n'.join(md) + '\n', encoding='utf-8')
     body = (DIGEST_STYLE + '<div class="digest">' + f'<p class="lead">{esc(lead)}</p>' + stats_html + ''.join(sections)
             + '<section><h2>口径说明</h2><p>只收录已核验、当前有效、无需申请审核的免费权益；额度为各平台官方原值，不做跨平台折算。'
               '带实名、绑卡等前置条件的权益在「前置条件」列标出，截止时间与核验日期逐行列出。实际资格与到账以服务商及账户信息为准。</p></section>'
