@@ -52,7 +52,7 @@
       "timezone": "Asia/Shanghai"
     },
     "timeout": 7200,
-    "prompt": "执行 TM管线06·掘金日更（每日 1 篇，库存发完则产新稿）。工作区同 TM01，会话名 autoclaw-tm06。\n硬协议：掘金=完整 Markdown（#/##/**/- 保留）；一稿一号不跨站复制；发布前文章页读回验证。\n步骤：从 data-research/seo/juejin-daily/ 取未发稿（对照 pipelines-log.md 里 TM06 历史标记）→ juejin.cn 编辑器（WebBridge，会话 autoclaw-tm06）：新建文章 → 标题填入 → Markdown 粘贴进编辑器 → 发布 → 验证 URL 变 /post/<id>；库存尽则按 c 系列模式新写 1 篇 AI 案例复盘再发。\n结果：追加 pipelines-log.md 一行 `<日期> TM06 掘金 post/<id> <标题>`。一行结论。"
+    "prompt": "执行 TM管线06·掘金日更（每日 1 篇，库存发完则产新稿）。工作区同 TM01，会话名 autoclaw-tm06。\n硬协议：掘金=完整 Markdown（#/##/**/- 保留）；一稿一号不跨站复制；发布前文章页读回验证。\n步骤：从 data-research/seo/juejin-daily/ 取未发稿（对照 pipelines-log.md 里 TM06 历史标记）→ juejin.cn 编辑器（WebBridge，会话 autoclaw-tm06）：新建文章 → 标题填入 → Markdown 粘贴进编辑器 → 发布 → 验证 URL 变 /post/<id>；库存尽则按 c 系列模式新写 1 篇 AI 案例复盘再发。\n结果：追加 pipelines-log.md 一行 `<日期时间> TM06 掘金 post/<id> <标题>`。一行结论。"
   },
   {
     "label": "TM管线07-百家号日更",
@@ -63,7 +63,7 @@
       "timezone": "Asia/Shanghai"
     },
     "timeout": 7200,
-    "prompt": "执行 TM管线07·百家号日更（隔天日更节奏，库存尽则产稿）。工作区同 TM01，会话名 autoclaw-tm07。\n硬协议：百家号纯文本+小标题版式（参考 saas-dead-publish-20261129/05）；不发敏感承诺；发布后次日核「已推荐」状态。\n步骤：baijiahao.baidu.com 后台（WebBridge，会话 autoclaw-tm07）→ 发布文章 → 标题+正文填入 → 提交 → 后台列表验证在架/审核中；库存尽（bjh-daily 3 篇已发完）则先产 1 篇新稿（题材：AI 免费额度/云服务器/效率工具，800-1200 字）存 data-research/seo/bjh-daily/ 再发。\n结果：追加 pipelines-log.md 一行。一行结论：发布+审核状态。"
+    "prompt": "执行 TM管线07·百家号日更（隔天日更节奏，库存尽则产稿）。工作区同 TM01，会话名 autoclaw-tm07。\n硬协议：百家号纯文本+小标题版式（参考 saas-dead-publish-20261129/05）；不发敏感承诺；发布后次日核「已推荐」状态。\n步骤：baijiahao.baidu.com 后台（WebBridge，会话 autoclaw-tm07）→ 发布文章 → 标题+正文填入 → 提交 → 后台列表验证在架/审核中；库存尽（bjh-daily 3 篇已发完）则先产 1 篇新稿（题材：AI 免费额度/云服务器/效率工具，800-1200 字）存 data-research/seo/bjh-daily/ 再发。\n结果：追加 pipelines-log.md 一行（以 `<日期时间> TMxx` 开头，日期时间都要写，如 2026-12-04 14:21）。一行结论：发布+审核状态。"
   },
   {
     "label": "TM管线08-头条号备稿发布",
@@ -74,7 +74,7 @@
       "timezone": "Asia/Shanghai"
     },
     "timeout": 7200,
-    "prompt": "执行 TM管线08·头条号（每日：先读数备稿，能发则发）。工作区同 TM01，会话名 autoclaw-tm08。\n硬协议：头条首发声明合规（11-28 首篇已取消声明的口径沿用）；发文后回读 URL。\n步骤：mp.toutiao.com 后台读昨日数据（展现/阅读）→ 草稿箱有稿则完善发布（头条号后台编辑器，正文纯文本+配图可选）→ 无稿则按 omqq/c 系列模式产 1 篇 700-1000 字（AI 免费额度主题）→ 发布 → 验证 toutiao.com/article/<id> 公开可读。后台若卡登录/验证即停写台账。\n结果：追加 pipelines-log.md 一行。一行结论。"
+    "prompt": "执行 TM管线08·头条号（每日：先读数备稿，能发则发）。工作区同 TM01，会话名 autoclaw-tm08。\n硬协议：头条首发声明合规（11-28 首篇已取消声明的口径沿用）；发文后回读 URL。\n步骤：mp.toutiao.com 后台读昨日数据（展现/阅读）→ 草稿箱有稿则完善发布（头条号后台编辑器，正文纯文本+配图可选）→ 无稿则按 omqq/c 系列模式产 1 篇 700-1000 字（AI 免费额度主题）→ 发布 → 验证 toutiao.com/article/<id> 公开可读。后台若卡登录/验证即停写台账。\n结果：追加 pipelines-log.md 一行（以 `<日期时间> TMxx` 开头，日期时间都要写，如 2026-12-04 14:21）。一行结论。"
   },
   {
     "label": "TM管线09-简书发布检查",
