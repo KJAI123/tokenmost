@@ -49,7 +49,7 @@ th{{background:var(--card)}}
 </style><script defer src="../assets/engagement.js"></script></head><body data-surface="guide">
 <a class="back" href="../">← 回 tokenmost 情报流</a>
 {body}
-<footer class="src"><a href="../guides/">全部领取攻略</a> · <a href="../free-ai-api.html">免费 API 对比</a> · <a href="../verified.xml">订阅已核验权益</a> · <button type="button" data-share-page hidden>分享本页</button> <span role="status" data-share-status></span></footer>
+<footer class="src"><a href="../guides/">全部领取攻略</a> · <a href="../free-ai-api.html">免费 API 对比</a> · <a href="../free-llm-api-summary.html">月度汇总</a> · <a href="../platform/">平台目录</a> · <a href="../verified.xml">订阅已核验权益</a> · <button type="button" data-share-page hidden>分享本页</button> <span role="status" data-share-status></span></footer>
 </body></html>"""
 
 
