@@ -183,8 +183,8 @@ def render(rows, zh=True):
                  f'<p>{head}下面按首月可领参考总量从高到低列出全部 {len(rows)} 项，数值均为平台官方原值：</p>{ol}'
                  f'<p {NOTE}>口径：以上为官方原值，每条附核验日期，带截止日的活动权益已注明。TokenMost 另按统一口径计算「首月参考」'
                  '（一次性 + 有效期内日额度×天数 + 月额度，金额折 DS Flash 购买力），该值仅用于排序，不是平台公布的额度。'
-                 '领取条件与适用模型见 <a href="./free-ai-api.html">免费 API 额度对比</a>、<a href="./platform/">平台目录</a> '
-                 '与 <a href="./guides/">领取攻略</a>。</p></div></section>')
+                 '领取条件与适用模型见 <a href="./free-llm-api-summary.html">月度额度汇总</a>、<a href="./free-ai-api.html">免费 API 额度对比</a>、'
+                 '<a href="./platform/">平台目录</a> 与 <a href="./guides/">领取攻略</a>。</p></div></section>')
         faq = head + f"逐项数值、领取条件与核验日期见上方清单（{t} 更新）。"
     else:
         block = (f'<section id="geo-facts" aria-label="Verified free quota summary" {BOX}><div {CARD}>'
@@ -194,7 +194,7 @@ def render(rows, zh=True):
                  f'<p {NOTE}>Amounts above are native provider values, each with its verification date. TokenMost separately '
                  'computes a first-month reference (one-time + daily x active days + monthly) used only for ordering; '
                  'it is not a provider-published quota. See the <a href="./free-ai-api.html">free API comparison</a> '
-                 'and <a href="./platform/">platform directory</a>.</p></div></section>')
+                 'and <a href="./platform/">platform directory</a>, or the <a href="./free-llm-api-summary.html">monthly summary</a>.</p></div></section>')
         faq = head + f" Full list with conditions and verification dates above (updated {t})."
     # ItemList 只复述可见清单（名称+链接），不新增可见内容之外的事实
     jd = json.dumps({"@context": "https://schema.org", "@type": "ItemList",

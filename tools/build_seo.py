@@ -93,7 +93,7 @@ details p{{color:var(--muted);font-size:.9rem;margin-top:8px}}
 {deals}
 <h2>{faq_heading}</h2>
 {faq}
-<div class="rel">继续看：<a href="../platform/">平台目录</a><a href="../free-ai-api.html">免费 API 对比</a><a href="../guides/">领取攻略</a><a href="../verified.xml">已核验权益 RSS</a><button type="button" data-share-page hidden>分享本页</button> <span role="status" data-share-status></span></div>
+<div class="rel">继续看：<a href="../platform/">平台目录</a><a href="../free-ai-api.html">免费 API 对比</a><a href="../free-llm-api-summary.html">月度汇总</a><a href="../guides/">领取攻略</a><a href="../verified.xml">已核验权益 RSS</a><button type="button" data-share-page hidden>分享本页</button> <span role="status" data-share-status></span></div>
 </body></html>"""
 
 FAQ_GEN = [
@@ -698,6 +698,7 @@ def main():
              "- Metric: native tokens, requests, credits, and purchasing-power scenarios reported separately",
              "- Open data: deals.json / llms-full.txt / rss.xml / verified.xml",
              "- Free API comparison: https://tokenmost.com/free-ai-api.html",
+             "- Monthly free-quota summary: https://tokenmost.com/free-llm-api-summary.html",
              "- Platform directory: https://tokenmost.com/platform/",
              "- Contact: no signup required, site is fully public", ""]
     # GEO：已核验额度事实摘要（与首页事实块同一数据源），AI 爬虫不进首页也能拿到带核验日期的官方原值
@@ -761,7 +762,7 @@ def main():
     urls = [("https://tokenmost.com/", None, "daily", "1.0"),
             ("https://tokenmost.com/en.html", None, "daily", "0.9"),
             ("https://tokenmost.com/free-cloud-servers.html", coll_lm, "daily", "0.9")]
-    urls += [("https://tokenmost.com/"+path,None,"daily","0.9") for path in ("free-ai-api.html","platform/","guides/")]
+    urls += [("https://tokenmost.com/"+path,None,"daily","0.9") for path in ("free-ai-api.html","free-llm-api-summary.html","platform/","guides/")]
     sm_pages = [p for p in pages if not (p["verified"] == 0 and p["n"] < 3)]
     urls += [(p["url"], p["lastmod"], "daily", "0.9") for p in sorted(sm_pages, key=lambda x: -x["n"])]
     urls += [(f"https://tokenmost.com/guides/{g['id']}.html", None, "weekly", "0.8") for g in guides]
