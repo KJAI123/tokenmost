@@ -11,7 +11,7 @@
 |---|---|---|---|---|---|
 | There's An AI For That | free.theresanaiforthat.com/submit | 高 | ⬜ | | 需账号 |
 | AI Agents Directory | 待查提交页 | 75 | ⬜ | | |
-| Supertools | 待查提交页 | 72 | ⬜ | | |
+| Supertools | 邮件 support@therundown.ai subject「Tool Submission」（supertools.therundown.ai/submit 重定向 www.therundown.ai/submit，官方规则=name/URL/category/一句话描述 邮件投稿） | 72 | ⬜ | | 材料就绪 2026-12-04：submission-queue/supertools-therundown-2026-12-04/（email-draft 可直发；Newsletter Feature=付费推广不投） |
 | Insidr.ai | insidr.ai/submit-tools（免费表单） | 71 | 🔄 | 2026-12-04 | 已提交待编辑审核（回执 RECEIVED·SUBMITTED，utm_source=insidr，邮箱 hello@tokenmost.com）；本轮排查：toolify 已全付费 $99、easywithai $125、dokeyai 免费档需页脚加合作方互链（涉及生产站改动需老板定夺）、ai-bot.cn 仅微信/付费/邮箱、aidirectori.es 登录制 |
 | aidirectori.es | 待查提交页 | 71 | ⬜ | | |
 | AItrendytools | 待查提交页 | 69 | ⬜ | | |

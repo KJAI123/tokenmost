@@ -139,3 +139,44 @@
 - 轮查口径扩为 14 发（在途 11 + 本轮 3）；**轮查动作必须含 `/pulls/N/reviews`**（防 #171 式漏网）。
 - 重点：#171（dalisoft 对英文版答复的下一步——接受/改链/close）、FreeToken #8（维护者严谨，可能要求补材料）、freeStuffDev #2333（模板合规性，可能被要求换 thumbnail 尺寸）、awesome-ai-tools #2827（仓已 11 个月未动，预期周期长）。
 - 英文版资产：投英文仓时可附 `https://tokenmost.com/en.html`（#171 答复已公开此链接）。
+
+## 12-04 第四轮轮查（2026-12-04 08:30，TM11 只读轮查，匿名 API + raw README）
+
+### 一、在途轮查（15 发全量普查：10 open / 2 merged / 1 closed=收录 / 2 closed 不收录）
+
+| 仓 | 编号 | 形式 | 状态 | 新动态 |
+|---|---|---|---|---|
+| dalisoft/awesome-ai-coding | #171 | PR | 🎉 **merged**（2026-11-21 04:57 UTC，dalisoft 先 APPROVED 后合并） | **第二发正式收录**。列表行采用英文版 `https://tokenmost.com/en.html`（采纳我方 11-21 回复提议）；raw README L144 已核存在 |
+| jiuyuan233/wool-gathering | #1 | Issue | ✅ closed=收录（2026-11-25 16:25 UTC） | maintainer 留言「已收录 ✅」：tokenmost + free-ai-tokens 两行进 README「🔗 社区整理的免费资源 → AI/LLM」表，随每日自动更新上线；raw README L19-20 已核存在 |
+| AIPMAndy/FreeToken | #8 | PR | ❌ closed 未合并（2026-11-19 23:05 UTC） | 维护者中文留言婉拒：CATALOG 首节口径=开源仓库或 API 服务本身，TokenMost 属优惠情报聚合站不合口径；**给出改开 issue 提议「第三方情报站/工具」专区的路径**。按纪律不重投；是否改开 issue 属新投稿动作，留主会话/老板决断 |
+| wynx1123/ai-welfare-hub | #12 | Issue | ❌ closed 未收录（2026-11-20 静默） | 0 留言；raw README 核实无 tokenmost 链接 → 静默不收录，不重投 |
+| chid/awesome-free-ai | #19 | PR | 🔄 open | 无（0 评论，待编辑审核，与 12-02 投稿记录一致） |
+| mahonzhan/awesome-coding-plan | #44 | PR | 🔄 open | 无（0 评论） |
+| mehmetkahya0/AI-Catalog | #205 | PR | 🔄 open | 无新动态（comments=2 = 11-15 review + 我方 12-01 回复；维护者未再响应） |
+| 12britz/awesome-free-models | #98 | PR | 🔄 open | 无（0 评论） |
+| best-of-ai/ai-directories | #527 | PR | 🔄 open | 无（0 评论） |
+| mahseema/awesome-ai-tools | #2827 | PR | 🔄 open | 无（0 评论，仓停滞预期周期长） |
+| hilmanski/freeStuffDev | #2333 | PR | 🔄 open | 无（0 评论） |
+| ShaikhWarsi/free-ai-tools | #136 | PR | 🔄 open | 无（0 评论） |
+| mdruhulkuddus/awesome-free-ai-tools | #83 | PR | 🔄 open | 无（0 评论） |
+| panxunying/ai-coding-welfare | #63 | Issue | 🔄 open | 无（0 评论） |
+| guihuashaoxiang/FreeLLM-API-KeyHub | #13 | PR | ❌ closed | 12-02 已录，无变化 |
+
+### 二、链接存活抽查（3 处收录位 raw README + 落点文件）
+
+| 收录位 | 结果 |
+|---|---|
+| ai-megalist #81 | ✅ README L895 `[TokenMost](tools/tokenmost.md)` 行在；tools/tokenmost.md HTTP 200 |
+| awesome-ai-coding #171 | ✅ README L144 `TokenMost → https://tokenmost.com/en.html` 行在；en.html HTTP 200 |
+| wool-gathering #1 | ✅ README L19-20 两项目行在（KJAI123/tokenmost + KJAI123/free-ai-tokens） |
+
+tokenmost.com 主站 HTTP 200（12-04 08:32 核）。
+
+### 三、累计战绩与本轮结论
+
+- **merged：2 发**（ai-megalist #81 11-18 → awesome-ai-coding #171 11-21）
+- **closed=收录：1 发**（wool-gathering #1，README 实际上线）
+- 在途待审：**10 发**（#19/#44/#205/#98/#527/#2827/#2333/#136/#83/#63）
+- closed 不收录：5 发（#7 not_planned、#49、#13、#8、#12）——全部按纪律不重投
+- 本轮 4 条状态变化（#171 merged / #1 closed=收录 / #8 closed婉拒 / #12 closed未收录），轮查中 0 评论 0 新 review 的待审项维持「不催审」纪律
+- 下轮可议：FreeToken 维护者建议的「第三方情报站/工具」专区 issue 改开路径（新投稿决策，非本管线权限）
