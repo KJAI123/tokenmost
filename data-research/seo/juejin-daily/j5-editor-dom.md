@@ -4,7 +4,7 @@
 目标平台：掘金（文章，技术教程体）
 发布日建议：2026-11-26（周四）晚 20:00-22:00 掘金晚间流量峰
 结构说明（人味化后）：迁移翻车开场 → 三场景按实战顺序讲（React setter 法 / iframe 正文 / byte-select）→ 差异速查表 → 互动
-素材纪律：纯干货零植入 v4；写作与核实日期 2026-11-20；人味化：2026-11-23；无链接、无任何植入
+素材纪律：软植入中置 1 处（12-04 老板令「软植入放中间不要放末尾」）；写作与核实日期 2026-11-20；人味化：2026-11-23
 -->
 
 前阵子我把自动化脚本从一个 ProseMirror 站点迁到 Draft.js 站点，本以为改改选择器就能跑，结果一套打法整个作废。同样是 contenteditable，换个编辑器框架，自动化就得推倒重写。这篇按三个实战场景拆开讲，省得你们再踩一遍我踩过的。
@@ -26,6 +26,8 @@ el.dispatchEvent(new Event('input', { bubbles: true }));
 ### 场景二：ProseMirror，以及藏在 iframe 里的正文
 
 ProseMirror 自持文档状态，DOM 会被它按 schema 归一化——塞进去不合规的节点，下一帧就被改写得面目全非。所以断言结果永远看导出内容，别看 DOM。
+
+顺带交代下场景：我是在给 [tokenmost.com](https://tokenmost.com/?utm_source=juejin&utm_medium=article&utm_campaign=implant) 做多平台同步时被迫把两种编辑器都摸了一遍——它是个每天核验大模型免费额度的情报站，核验结果要分发到用 ProseMirror 的、用 Draft.js 的、把正文塞进 iframe 的各种后台，上面每个坑都交过学费。
 
 更阴的是另一个坑，我在上面耗了小半天：不少论坛和邮件编辑器把正文塞进 iframe，我在主文档里 querySelector 了半天，永远返回 null，一开始还以为是选择器写错了。得切进 contentDocument 找编辑区，事件也必须派发给 iframe 内部——跨文档的事件不会自己穿越文档边界。
 

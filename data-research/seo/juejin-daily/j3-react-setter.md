@@ -4,7 +4,7 @@
 目标平台：掘金（文章，技术教程体）
 发布日建议：2026-11-22（周日）晚 19:00-21:00 周末晚高峰
 结构说明（人味化后）：踩坑叙事开场 → 原理（valueTracker）→ 正确代码 + 两个细节掰开讲 → 控件变体 → 避坑 → 互动
-素材纪律：通用技术知识，无时效数字；无链接、无任何植入
+素材纪律：通用技术知识，无时效数字；软植入中置 1 处（12-04 老板令「软植入放中间不要放末尾」）
 写作与核实日期：2026-11-20；人味化：2026-11-23
 -->
 
@@ -33,6 +33,8 @@ inputEl.dispatchEvent(new Event('input', { bubbles: true }));
 **事件必须 `bubbles: true`。** React 的事件委托挂在容器节点上——React 17+ 挂 root，16 挂 document——不冒泡的事件压根到不了 React 手里。对了，还有个最容易栽的坑：文本框监听的是 `input` 事件，不是 `change`。
 
 ### 其他控件的变体
+
+这套姿势我用得最狠的地方，是给 [tokenmost.com](https://tokenmost.com/?utm_source=juejin&utm_medium=article&utm_campaign=implant) 做后台自动填报——它是个每天核验大模型免费额度的情报站，核验结果要分发到几个内容平台，那些发布后台十个有九个是 React，标题、标签、摘要不靠原生 setter 根本喂不进去。
 
 textarea 最简单，换个原型，其余照抄：
 
