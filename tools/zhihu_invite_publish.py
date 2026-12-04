@@ -27,7 +27,8 @@ import argparse, json, re, sys, time, urllib.request
 BRIDGE = "http://127.0.0.1:10086/command"
 OPS_SESSION = "tokenmost-ops-1128"    # 共享会话名：没给 --tab 时只借它开新标签页
 RISK = ("安全验证", "异常流量", "请完成验证", "拖动滑块")        # 页面出现即整批停止
-STOP = ("禁言状态", "账号异常提醒", "帐号异常提醒")
+STOP = ("禁言状态", "账号异常提醒", "帐号异常提醒", "被限制使用", "解封账号")   # 12-04：禁言期首屏横幅「暂时被限制使用」
+RESTRICTED = ("被限制使用", "解封账号")        # 发布前账号预检用（首页首屏）
 
 FOCUS_ED = """(() => {
   const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
@@ -289,7 +290,8 @@ def main():
     ap.add_argument("--tab", type=int, default=None, help="已登录知乎的标签页 tabId；不给也行（默认只借共享会话开新标签页）")
     ap.add_argument("--same-tab", action="store_true", help="直接在 --tab 那页上操作（没有别的执行者并发时才用）")
     ap.add_argument("--session", default="tokenmost-ops-1128", help="本工具的会话名；无人值守跑批请用独占的名字，如 autoclaw-zhihu")
-    ap.add_argument("--gap", type=int, default=480, help="两题之间的间隔秒数（默认 8 分钟）")
+    ap.add_argument("--gap", type=int, default=7200, help="两题之间的间隔秒数（默认 2 小时）")
+    ap.add_argument("--max", type=int, default=2, help="单次最多发布题数（默认 2；12-04 账号因每天 7 题被判「广告营销」禁言后定的硬上限）")
     ap.add_argument("--out", default="", help="结果 JSON 输出路径")
     a = ap.parse_args()
     answers = json.load(open(a.answers, encoding="utf-8"))
@@ -312,6 +314,12 @@ def main():
             sys.exit("全部稿件未过 content_lint，中止发布")
     except ImportError:
         log("content_lint 不可用，跳过闸门（请确认 tools/content_lint.py 在位）")
+    # 单次硬上限：超出 --max 的题直接不发并记日志（防提示词把量拉回去）
+    if len(answers) > a.max:
+        extra = list(answers)[a.max:]
+        for qid in extra:
+            answers.pop(qid)
+        log(f"超过单次上限 {a.max} 题，以下 {len(extra)} 题本次不发：" + " ".join(extra))
     r = Runner(a.session, a.tab)
     if a.tab and not r.data({"action": "attach_tab", "args": {"tabId": a.tab}, "session": a.session}).get("success"):
         sys.exit("attach_tab 失败：WebBridge 不可达或标签页不存在")
@@ -324,6 +332,15 @@ def main():
         except RuntimeError as e:
             sys.exit("开独立标签页失败：%s（确认没有别的执行者在跑，再用 --tab <tabId> --same-tab）" % e)
         log("已换绑到独立新标签页", own)
+    # 发布前账号预检（12-04 实锤：禁言期首屏有「暂时被限制使用」横幅，硬发只会加重处罚）
+    time.sleep(5)
+    home = str(r.ev("(document.body.innerText||'').slice(0, 3000)") or "")
+    hit = [w for w in RESTRICTED if w in home]
+    if hit or r.risk():
+        log("⚠️ 账号页出现限制/风控提示（" + "、".join(hit) + "），本次不发布")
+        if own:
+            r.data({"action": "close_tab", "args": {"tabId": own}, "session": a.session})
+        sys.exit(3)
     results, fails = {}, 0
     for n, (qid, body) in enumerate(answers.items()):
         if n:
@@ -334,8 +351,9 @@ def main():
         results[qid] = aid if aid else state
         log(qid, "→", state, aid or "")
         fails += state == "fail"
-        if fails >= 2:
-            log("连续失败 2 题，整批停止"); break
+        if fails >= 1:
+            # 12-04 实锤：发布后仍是草稿态 = 账号已被禁言的信号，不是频控；首发失败即停，不再试下一题
+            log("发布失败 1 题（多为账号受限/风控信号），整批停止"); break
     if own:
         r.data({"action": "close_tab", "args": {"tabId": own}, "session": a.session})
     if a.out:
