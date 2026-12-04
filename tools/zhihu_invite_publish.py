@@ -293,6 +293,25 @@ def main():
     ap.add_argument("--out", default="", help="结果 JSON 输出路径")
     a = ap.parse_args()
     answers = json.load(open(a.answers, encoding="utf-8"))
+    # 爆款内容闸门（viral-content-spec-v1）：逐题跑 content_lint，FAIL 题剔除并记日志；全部 FAIL 则中止
+    try:
+        sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+        from content_lint import lint as content_lint
+        dropped = {}
+        for qid in list(answers):
+            fails, warns = content_lint(answers[qid], "zhihu")
+            for w in warns:
+                log("lint WARN %s: %s" % (qid, w))
+            if fails:
+                dropped[qid] = fails
+                log("lint FAIL 剔除 %s: %s" % (qid, "; ".join(fails)))
+                answers.pop(qid)
+        if dropped:
+            log("闸门剔除 %d 题（未发布）；修稿后重跑" % len(dropped))
+        if not answers:
+            sys.exit("全部稿件未过 content_lint，中止发布")
+    except ImportError:
+        log("content_lint 不可用，跳过闸门（请确认 tools/content_lint.py 在位）")
     r = Runner(a.session, a.tab)
     if a.tab and not r.data({"action": "attach_tab", "args": {"tabId": a.tab}, "session": a.session}).get("success"):
         sys.exit("attach_tab 失败：WebBridge 不可达或标签页不存在")
