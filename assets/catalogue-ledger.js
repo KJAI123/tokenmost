@@ -14,16 +14,17 @@ const CatalogueUI = (() => {
     const monthly = TokenMath.monthlyLedger(deals,now);
     const max = TokenMath.maximumLedger(deals,now,monthly);
     const calendar = TokenMath.calendarLedger(deals,now);
-    document.querySelector('#globalBanner .gb-label').textContent = m('未来 30 天 · 免费用量高位估算','Next 30 days · high free-usage estimate');
+    document.querySelector('#globalBanner .gb-label').textContent = m('未来 30 天 · 免费 Flash 等效用量','Next 30 days · free Flash-equivalent usage');
     document.getElementById('gbNum').textContent = '≈ '+f(max.total);
     const parts = [
       [m('已核原始额度','Verified native allowances'),nativeAmount(monthly.firstMonth)],
-      [m('DS Flash 折算','DS Flash estimate'),'≈ '+f(max.flash)]
+      [m('积分与赠金折算','Credit & voucher estimates'),'≈ '+f(max.flash)]
     ];
+    if (max.flagshipExtra) parts.push([m('旗舰 3× 净增','Flagship 3× adjustment'),'+'+f(max.flagshipExtra)]);
     if (max.optional.length) parts.push([m('额外达标后的合计','With extra eligibility'),'≈ '+f(max.conditionalTotal)]);
     if (calendar.rows.length) parts.push([monthName(calendar.month)+m('活动全月',' dated offers'),nativeAmount(calendar.total)]);
     document.getElementById('gbBreakdown').innerHTML = parts.map(([label,value])=>'<span>'+label+' <strong>'+value+'</strong></span>').join('');
-    document.getElementById('gbEstimate').textContent = m('按首领、用满上限和长上下文估算','Assumes first claims, full caps and long context');
+    document.getElementById('gbEstimate').textContent = m('按 DS V4.1 Flash 高位情景估算','High estimate at DS V4.1 Flash equivalence');
     document.getElementById('globalBanner').title = m('查看活动日期、领取条件与计算明细','View offer dates, eligibility and calculations');
   }
   function calendarSection(deals,calendar) {
@@ -106,12 +107,19 @@ const CatalogueUI = (() => {
     const walletItems = max.walletRows.map(({deal,q,days,value})=>item(
       {...deal,url:deal.quota_source_url || deal.sources?.find(s=>s.kind==='official')?.url || deal.url},
       '≈ '+f(value),TokenMath.native(q)+(q.period==='daily' ? ' × '+days+m(' 天',' days') : '')+' · '+m('按长上下文换算','Long-context estimate'))).join('');
+    const flagshipItems = max.flagshipRows.map(({deal,q,value})=>item(
+      {...deal,url:q.flash_equivalent_source || deal.url},
+      nativeAmount(value*3),q.model+' · '+nativeAmount(value)+' × 3 = '+nativeAmount(value*3)+m(' Flash 等效 Token',' Flash-equivalent tokens'))).join('');
     return `<section class="catalogue-overview" aria-labelledby="maximumLedgerTitle">
-      <div class="catalogue-title"><div><h3 id="maximumLedgerTitle">${m('未来 30 天 · 免费用量高位估算','Next 30 days · high free-usage estimate')}</h3><p>${m('按每平台一个合资格账号、未使用首领和每天用满计算。活动按剩余有效日计，同一额度池只算一次。','Assumes one eligible account per platform, unused signup offers and full daily usage. Offers count only for active days, and each shared pool counts once.')}</p></div><b id="maximumLedgerTotal">≈ ${f(max.total)}</b></div>
+      <div class="catalogue-title"><div><h3 id="maximumLedgerTitle">${m('未来 30 天 · 免费 Flash 等效用量','Next 30 days · free Flash-equivalent usage')}</h3><p>${m('高位估算按每平台一个合资格账号、未使用首领和每天用满计算。活动按剩余有效日计，同一额度池只算一次。','High estimate with one eligible account per platform, unused signup offers and full daily usage. Offers count only for active days, and each shared pool counts once.')}</p></div><b id="maximumLedgerTotal">≈ ${f(max.total)}</b></div>
       <div class="catalogue-parts">
         <div><span>${m('已核验原始额度','Verified native allowances')}</span><b>${nativeAmount(monthly.firstMonth)}</b></div>
-        <div><span>${m('DS Flash 高位折算','High DS Flash estimate')}</span><b>≈ ${f(max.flash)}</b></div>
+        <div><span>${m('积分与赠金折算','Credit & voucher estimates')}</span><b>≈ ${f(max.flash)}</b></div>
+        ${max.flagshipExtra?'<div><span>'+m('旗舰 3× 净增','Flagship 3× adjustment')+'</span><b>＋ '+f(max.flagshipExtra)+'</b></div>':''}
       </div>
+      ${flagshipItems?`<details class="catalogue-detail" open><summary>${m('旗舰模型 3× 等效明细','Itemized 3× flagship equivalence')}</summary>
+        <p class="calc-note">${m('以 DeepSeek V4.1 Flash 为 1×。已确认的非 Flash 旗舰按 3× 作站内用量估算，其他已核原始额度按原值。原始额度已包含一份，合计只加额外两份。积分和赠金继续按各自扣费表或面值折算。','DeepSeek V4.1 Flash is 1×. Confirmed non-Flash flagships use a 3× comparison assumption. Other native allowances keep their face amounts. The total adds two extra shares to the one already in native allowances. Credits and vouchers use their own rates or face values.')}</p>
+        <ul>${flagshipItems}</ul></details>`:''}
       ${max.flash?`<details class="catalogue-detail" open><summary>${m('高位折算逐项明细','Itemized high estimates')}</summary>
         <p class="calc-note">${m('优先采用平台的 Flash 官方计费示例。其余按长上下文场景估算：输入与输出 9:1，90% 输入命中缓存，无缓存费率的平台按未命中计。购买力参考按 DeepSeek 空闲价约 ¥0.5062 或 $0.07593/百万。缓存命中量包含反复读取的上下文。','Publisher Flash examples take priority. Other estimates assume long context with 9:1 input/output and a 90% input cache hit rate. Where no cache rate is published, use uncached rates. Purchasing-power equivalents use DeepSeek off-peak rates, about ¥0.5062 or $0.07593 per million. Cached usage includes reused context.')}
           <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/" target="_blank" rel="noopener">${m('官方价表','Official rates')}</a></p>

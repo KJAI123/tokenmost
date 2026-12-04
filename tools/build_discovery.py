@@ -7,7 +7,8 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
-from token_math import entries, free, _active_days
+from token_math import entries, free, _active_days, _quota_clock
+from build_quota_digest import write_quota_digest
 
 HOST = 'https://tokenmost.com'
 esc = html.escape
@@ -36,161 +37,6 @@ def page(title, desc, url, body, surface, *, verified_feed='/verified.xml', nav_
 '''
 
 
-DIGEST_FILE = 'free-llm-api-summary.html'
-DIGEST_STYLE = """<style>
-.digest{margin-top:8px}.digest .lead{font-size:1.05rem}.digest .stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0 6px;padding:12px 16px;border:1px solid #c9d9eb;border-radius:10px;background:#fff}
-.digest .stats b{font-size:1.3rem;color:#095a9c;font-variant-numeric:tabular-nums}.digest .stats span{display:block;font-size:.85rem;color:#4d627d}
-.digest .tw{overflow-x:auto}.digest table{width:100%;border-collapse:collapse;margin:8px 0 4px;background:#fff;border:1px solid #cddbed;border-radius:12px;overflow:hidden;font-size:.94rem}
-.digest th,.digest td{padding:9px 12px;border-bottom:1px solid #dbe5f2;text-align:left;vertical-align:top}.digest th{background:#eef4fb;font-weight:650;white-space:nowrap}.digest tr:last-child td{border-bottom:0}
-.digest .num{font-weight:700;color:#095a9c;font-variant-numeric:tabular-nums;white-space:nowrap}.digest td time{white-space:nowrap}.digest details{border:1px solid #c9d9eb;border-radius:10px;background:#fff;padding:10px 14px;margin-bottom:8px}.digest summary{font-weight:700;cursor:pointer}.digest details p{margin:8px 0 0;color:#4d627d}
-@media (max-width:640px){.digest table{font-size:.85rem}.digest th,.digest td{padding:7px 8px}}
-</style>"""
-DIGEST_GATE = {'verify': '实名认证', 'card': '绑定银行卡', 'subscription': '订阅用户'}
-
-
-def write_digest(root, deals, slugify, rows, detail):
-    """月度汇总页：搜索排名页都是「2026 大模型 API 免费额度汇总」这类标题，也是 AI 引擎最爱整段引用的形态。
-    与对比页同一份卡片数据（rows），按发放周期分节：表格 + 每节一句结论 + 问答；表里一律官方原值，每行带核验日期。"""
-    import json
-    import geo_facts
-    from build_seo import fmt_deadline
-    from token_math import quota as token_quota
-    t = geo_facts.today()
-    y, mo = t.year, t.month
-    label = f'{y} 年 {mo} 月'
-
-    def qty(r, prose=False):
-        """表格里写「10 亿 Token（一次性）」；句子里写「一次性 10 亿 Token」，避免嵌套括号。"""
-        a, u, p = r['q']['amount'], r['unit'], r['period']
-        n = geo_facts.fmt_wan(a / 1e4) if u == 'tokens' else f'{a:,}'
-        unit = {'tokens': 'Token', 'requests': '次请求', 'neurons': 'Neurons'}[u]
-        per = {'daily': '/天', 'weekly': '/周', 'monthly': '/月', 'once': ''}[p]
-        if p == 'once':
-            return f'一次性 {n} {unit}' if prose else f'{n} {unit}（一次性）'
-        return f'{n} {unit}{per}'
-
-    def vdate(d):
-        return geo_facts.evidence(d)
-
-    def gated(r):
-        return r['d'].get('gate') in ('verify', 'card')
-
-    groups = [
-        ('daily', '按天发放（每日刷新）', lambda r: r['period'] in ('daily', 'weekly') and r['unit'] == 'tokens',
-         '日额度当天有效，未用完一般不结转；按 30 天累计，日额度通常是总量最高的一类。'),
-        ('once', '新用户一次性礼包', lambda r: r['period'] == 'once',
-         '只在注册或活动期内发一次，部分有有效期；领之前先看截止时间。'),
-        ('monthly', '按月发放', lambda r: r['period'] == 'monthly' and r['unit'] == 'tokens',
-         '每月重置，适合做小流量的持续测试。'),
-        ('other', '按调用次数或算力发放', lambda r: r['unit'] in ('requests', 'neurons'),
-         '按次数或算力计量的权益不折算 Token，单独列出。'),
-    ]
-    sections, stats, md = [], {}, []
-    for key, title, pred, note in groups:
-        items = sorted((r for r in rows if pred(r)), key=lambda r: (-r['volume'], r['d']['provider'], r['d']['id']))
-        stats[key] = len({r['d']['id'] for r in items})
-        if not items:
-            continue
-        s = geo_facts.cjk_spacing(f'{title}的已核验权益共 {len(items)} 项，额度最高的是{items[0]["d"]["provider"]}（{qty(items[0], True)}）')
-        if len(items) > 1:
-            s += geo_facts.cjk_spacing(f'，其次是{items[1]["d"]["provider"]}（{qty(items[1], True)}）')
-        names = list(dict.fromkeys(r['d']['provider'] for r in items if gated(r)))
-        if names:
-            kinds = list(dict.fromkeys(DIGEST_GATE[r['d']['gate']] for r in items if gated(r)))
-            s += geo_facts.cjk_spacing('；' + '、'.join(names) + '需先完成' + '/'.join(kinds))
-        s += '。' + note
-        trs = ''.join(
-            f'<tr><td><a href="{esc(detail(r["d"]))}">{esc(r["d"]["provider"])}</a></td><td class="num">{esc(qty(r))}</td>'
-            f'<td>{esc(r["q"].get("model") or "—")}</td><td>{esc(DIGEST_GATE.get(r["d"].get("gate")) or "规则未列")}</td>'
-            f'<td>{esc(fmt_deadline(r["d"]["deadline"]) if r["d"].get("deadline") else "—")}</td>'
-            f'<td><time datetime="{vdate(r["d"])}">{vdate(r["d"]) or "未知"}</time></td></tr>' for r in items)
-        md.append(f'### {title}\n\n{s}\n\n| 平台 | 官方额度 | 适用模型 | 前置条件 | 截止 | 核验日期 |\n|---|---|---|---|---|---|\n' + ''.join(
-            f'| [{r["d"]["provider"]}]({HOST}/{detail(r["d"])}) | {qty(r)} | {r["q"].get("model") or "—"} | '
-            f'{DIGEST_GATE.get(r["d"].get("gate")) or "规则未列"} | {fmt_deadline(r["d"]["deadline"]) if r["d"].get("deadline") else "—"} | {vdate(r["d"]) or "未知"} |\n'
-            for r in items))
-        sections.append(f'<section id="g-{key}"><h2>{title}</h2><p>{esc(s)}</p><div class="tw"><table>'
-                        '<thead><tr><th scope="col">平台</th><th scope="col">官方额度</th><th scope="col">适用模型</th>'
-                        '<th scope="col">前置条件</th><th scope="col">截止</th><th scope="col">核验日期</th></tr></thead>'
-                        f'<tbody>{trs}</tbody></table></div></section>')
-    apply = sorted((d for d in deals if d.get('verify_status') == 'verified' and d.get('published', True)
-                    and _active_days(d) and d.get('gate') in ('startup', 'audit', 'oss')
-                    and d.get('category') not in ('freecloud', 'intel_source')
-                    and d.get('type') not in ('warning', 'status', 'info')),
-                   key=lambda d: -token_quota(d)['total'])
-    if apply:
-        lis = ''.join(f'<li><a href="{esc(detail(d))}">{esc(d["provider"])}</a>：{esc(d["value"][:110])}'
-                      f'（核验 {esc(vdate(d) or "未知")}' + (f'，截止 {esc(fmt_deadline(d["deadline"]))}' if d.get('deadline') else '') + '）</li>'
-                      for d in apply)
-        sections.append('<section id="g-apply"><h2>申请制计划</h2>'
-                        f'<p>另有 {len(apply)} 项申请制计划（初创扶持、开源项目、认证或审计类），需要提交材料审核，不计入上面的直接可领额度。</p>'
-                        f'<ul>{lis}</ul></section>')
-    lead_rows = [r for r in (geo_facts.row_of(d) for d in {r['d']['id']: r['d'] for r in rows}.values()) if r]
-    lead = geo_facts.lead(lead_rows, t.isoformat(), True) if lead_rows else ''
-    ids = {r['d']['id'] for r in rows}
-    n = len(ids)
-    gated_n = len({r['d']['id'] for r in rows if gated(r)})
-    dates = sorted(x for x in (vdate(r['d']) for r in rows) if x)
-    latest = dates[-1] if dates else ''
-    stat = lambda v, k: f'<div><b>{v}</b><span>{k}</span></div>'
-    stats_html = ('<div class="stats">' + stat(n, '项已核验、当前可直接领取') + stat(stats['daily'], '项按天发放')
-                  + stat(stats['once'], '项新用户一次性礼包') + stat(stats['monthly'], '项按月发放')
-                  + stat(gated_n, '项需实名或绑卡') + stat(latest or '—', '最近核验日期') + '</div>')
-    gated_names = '、'.join(dict.fromkeys(r['d']['provider'] for r in rows if gated(r)))
-    def top_of(pred):
-        items = sorted((r for r in rows if pred(r)), key=lambda r: (-r['q']['amount'], r['d']['provider']))
-        names = list(dict.fromkeys(r['d']['provider'] for r in items if r['q']['amount'] == items[0]['q']['amount']))
-        return '与'.join(names), qty(items[0], True) if items else ''
-    daily_top, once_top = top_of(lambda r: r['period'] in ('daily', 'weekly') and r['unit'] == 'tokens'), top_of(lambda r: r['period'] == 'once')
-    top_answer = geo_facts.cjk_spacing('分口径看：' + '；'.join(x for x in (
-        f'只看每日可领，{daily_top[0]}最高（{daily_top[1]}）' if daily_top[0] else '',
-        f'只看一次性礼包，{once_top[0]}最高（{once_top[1]}）' if once_top[0] else '') if x) + '。')
-    faq = [
-        (f'{label}哪个平台的免费大模型 API 额度最大？',
-         top_answer + f'把 30 天加总来看，日额度类平台的总量通常最高。完整清单见上方各表，共 {n} 项，均标注核验日期。'),
-        ('免费 API 额度需要实名认证或绑卡吗？',
-         (f'本页 {n} 项里，{gated_names} 的官方规则要求先完成实名认证或绑卡；' if gated_names else f'本页 {n} 项的已核验规则里均未列实名或绑卡前置条件；')
-         + f'其余 {n - gated_n} 项的已核验规则里未列这类条件。实际注册要求以各平台页面为准。'),
-        ('一次性礼包和每日额度有什么区别？',
-         f'一次性礼包（本页 {stats["once"]} 项）在注册或活动期内只发一次，用完即止，部分有有效期；每日额度（本页 {stats["daily"]} 项）按天重置，未用完一般不结转。'
-         '按 30 天累计，每日额度的总量通常高于一次性礼包。'),
-        ('这些额度是哪天核验的？会过期吗？',
-         f'每条权益单独标注核验日期，本页最早 {dates[0] if dates else "—"}、最新 {latest or "—"}。带截止日的活动在「截止」列注明；'
-         f'已失效或下架的权益会从本页移除。本页随站点构建刷新，最近构建于 {t.isoformat()}。'),
-        ('页面上的「首月参考」是什么？',
-         'TokenMost 另按统一口径计算首月参考（一次性额度 + 有效期内日额度 × 天数 + 月额度，金额折 DS Flash 购买力），只用于排序，'
-         '不是平台公布的额度；本页表格里一律是官方原值。'),
-    ]
-    faq_html = ''.join(f'<details{" open" if i == 0 else ""}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
-                       for i, (q, a) in enumerate(faq))
-    # Markdown 版：镜像到 GitHub 数据仓 KJAI123/free-ai-tokens 的 README（GitHub 域在搜索与 AI 引擎里的权重远高于新域名）
-    md.append('### 常见问题\n\n' + '\n\n'.join(f'**{q}**\n\n{a}' for q, a in faq))
-    md.append('### 口径说明\n\n只收录已核验、当前有效、无需申请审核的免费权益；额度为各平台官方原值，不做跨平台折算。'
-              f'数据来源 [TokenMost]({HOST}/{DIGEST_FILE})，每日随站点构建刷新（最近构建 {t.isoformat()}），采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。')
-    (root / 'free-llm-api-summary.md').write_text(
-        f'## 当前可领的免费大模型 API 额度（{label}，每日更新）\n\n{lead.replace("本站", "TokenMost ").replace("  ", " ")}\n\n'
-        f'- 已核验、当前可直接领取：{n} 项（按天 {stats["daily"]} · 新用户一次性 {stats["once"]} · 按月 {stats["monthly"]} · 需实名或绑卡 {gated_n}）\n'
-        f'- 最近核验日期：{latest or "—"}\n\n' + '\n\n'.join(md) + '\n', encoding='utf-8')
-    body = (DIGEST_STYLE + '<div class="digest">' + f'<p class="lead">{esc(lead)}</p>' + stats_html + ''.join(sections)
-            + '<section><h2>口径说明</h2><p>只收录已核验、当前有效、无需申请审核的免费权益；额度为各平台官方原值，不做跨平台折算。'
-              '带实名、绑卡等前置条件的权益在「前置条件」列标出，截止时间与核验日期逐行列出。实际资格与到账以服务商及账户信息为准。</p></section>'
-            + f'<section><h2>常见问题</h2>{faq_html}</section></div>')
-    ld = {
-        '@context': 'https://schema.org', '@type': 'FAQPage',
-        'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq],
-    }
-    ld_web = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': f'{label}免费大模型 API 额度汇总',
-              'url': f'{HOST}/{DIGEST_FILE}', 'inLanguage': 'zh-CN',
-              **({'dateModified': latest} if latest else {})}
-    body += ('\n<script type="application/ld+json">' + json.dumps(ld_web, ensure_ascii=False).replace('<', r'\u003c') + '</script>'
-             '\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('<', r'\u003c') + '</script>')
-    title = f'{label}免费大模型 API 额度汇总：每日发放、新用户礼包与领取条件'
-    desc = f'按发放周期整理 {n} 项已核验、当前有效的大模型 API 免费额度，每项附官方原值、适用模型、前置条件、截止时间与核验日期。'
-    (root / DIGEST_FILE).write_text(page(
-        title, desc, f'/{DIGEST_FILE}', body, 'digest', verified_feed=f'{HOST}/verified.xml', nav_prefix='./',
-        engagement_src='./assets/engagement.js', stylesheet_href='./assets/discovery.css'), encoding='utf-8')
-    return len(ids)
-
-
 def write_discovery(root, pages, guides, deals, slugify, layers):
     by_layer = defaultdict(list)
     for p in sorted(pages, key=lambda v:v['name'].casefold()):
@@ -209,7 +55,6 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
         return 'platform/'+quote(slugify(d.get('group') or d['provider']))+'.html#deal-'+quote(d['id'])
     native, others, one_time, conditional = [], [], [], []
     included = {}
-    digest = []
     # 各栏按「30 天可用量」从高到低排（daily×30、weekly×30/7、monthly/once×1），同量按平台名。
     # 有条件领取：官方规则含实名、绑卡等前置条件（gate=verify/card）的权益单独成栏，不混进常规免费层。
     GATE_LABEL = {'verify': '实名认证', 'card': '绑定银行卡'}
@@ -240,11 +85,9 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
             else:
                 continue
             quantity = f'{q["amount"]:,}' + {'tokens':' Token','requests':' 次','neurons':' Neurons'}[unit]
-            pcode = period
             period = {'once':'一次性','daily':'天','weekly':'周','monthly':'月'}[period]
             note = d.get('rule') or d.get('value','')
             included[d['id']] = d
-            digest.append({'d': d, 'q': q, 'unit': unit, 'period': pcode, 'volume': volume})
             dest.append((order,f'<article><h3><a href="{esc(detail(d))}">{esc(d["provider"])}</a></h3>'
                          f'<p class="quota">{quantity} / {period}</p><p>{esc(q.get("model",""))}</p>'
                          f'<p>{esc(note)}</p><small>核验 {esc(d["verified_at"][:10])}'
@@ -304,7 +147,7 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
         '/free-ai-api.html', body, 'comparison', verified_feed=f'{HOST}/verified.xml', nav_prefix='./',
         engagement_src='./assets/engagement.js', stylesheet_href='./assets/discovery.css',
     ))
-    write_digest(root, deals, slugify, digest, detail)
+    write_quota_digest(root, deals, detail, _quota_clock())
 
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss,'channel')

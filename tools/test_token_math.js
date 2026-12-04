@@ -18,7 +18,7 @@ near(math.quota(byId['vercel-ai-gateway-free-credits'],now).monthly,5/.2625*100)
 near(math.quota(byId['vercel-ai-gateway-free-credits'],now).daily,0);
 near(math.quota(byId['edgeone-makers-50w'],now).monthly,50);
 near(math.quota(byId['edgeone-makers-50w'],now).once,0);
-near(math.quota(byId['deep-zhipu-trialplan-r7'],now).total,0); // Official trial pages conflict; no fixed amount selected.
+near(math.quota(byId['deep-zhipu-trialplan-r7'],now).total,4000); // Five days of the two currently documented model grants.
 near(math.quota(byId['autoclaw-m11w3-login'],now).total,10000);
 near(math.rawTokens(math.entries(byId['deep-zhipu-trial-card'])[0]),2000*10000/11.175);
 near(math.quota(byId['llm7-free-token'],now).total,0); // Legacy quota has no current policy evidence.
@@ -98,15 +98,12 @@ near(meoo.month.high,20000*1000/.65/10000);
 assert.equal(math.estimateMany([byId['miao-wu-daily-2000']],now).count,2);
 near(math.quota(byId['miao-wu-daily-2000'],now).total,0);
 const drex=byId['drex-monthly-5usd'];
-near(math.estimate(drex,now).month.typical,5/.03*100);
-near(math.quota(drex,now).total,0); // Same $5 is not also a DS buying-power reference.
-assert.equal(math.estimateMany([drex],now).count,1);
-assert.match(math.cell(drex),/输入预算/);
+assert.equal(math.estimate(drex,now),null); // Publisher pages conflict on the signup offer.
+near(math.quota(drex,now).total,0); // Confirmed monthly balance starts after the first month.
+assert.equal(math.estimateMany([drex],now).count,0);
 const drexStaticPage=fs.readFileSync(path.join(root,'platform/drex.html'),'utf8');
-assert.match(drexStaticPage,/首月仅输入预算/);
 assert.match(drexStaticPage,/延后发放，首月按规则排除/);
 assert.doesNotMatch(drexStaticPage,/金额只作 DS Flash 购买力参考/);
-assert.equal(math.estimate({...drex,quota_estimates:[{...drex.quota_estimates[0],quota_index:1}]},now),null);
 const delayedFixture={id:'delayed',token_quota:[{amount:5,unit:'USD',period:'once'},{amount:5,unit:'USD',period:'monthly',starts_after_days:30},{amount:1,unit:'USD',period:'daily',starts_after_days:20}]};
 near(math.quota(delayedFixture,now).monthly,0);
 near(math.quota(delayedFixture,now).dailyMonth,10/.2625*100);
@@ -336,6 +333,12 @@ near(high.direct.find(row=>row.deal.id===budgetExample.id).month.high,Math.floor
 near(high.direct.find(row=>row.deal.id===flashGrant.id).month.high,100*1000/(2*.9+8*.1)/10000);
 near(high.optional[0].increment,240);
 near(high.conditionalTotal-high.total,240);
+const zcodeTrial = byId['deep-zhipu-trialplan-r7'];
+const zcodeLedger = math.maximumLedger([zcodeTrial,{...zcodeTrial,id:'same-zcode-pools'}],highDate);
+near(zcodeLedger.total,7000); // 5 × (3M × 3 + 5M).
+near(zcodeLedger.flagshipExtra,3000);
+near(math.monthlyLedger([zcodeTrial],highDate).firstMonth,4000);
+near(math.maximumLedger([{...zcodeTrial,verify_status:'stale'}],highDate).total,0);
 assert.equal(math.maximumLedger([baseTier],new Date('2026-12-06T00:00:00+08:00')).conditionalTotal,0);
 const teleCoupon = byId['teleai-xing41-preview-1b'];
 near(math.monthlyLedger([teleCoupon],new Date('2026-12-15T23:59:59+08:00')).firstClaim,100000);

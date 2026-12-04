@@ -769,7 +769,7 @@ def main():
     urls = [("https://tokenmost.com/", None, "daily", "1.0"),
             ("https://tokenmost.com/en.html", None, "daily", "0.9"),
             ("https://tokenmost.com/free-cloud-servers.html", coll_lm, "daily", "0.9")]
-    urls += [("https://tokenmost.com/"+path,None,"daily","0.9") for path in ("free-ai-api.html","free-llm-api-summary.html","platform/","guides/")]
+    urls += [("https://tokenmost.com/"+path,None,"daily","0.9") for path in ("free-ai-api.html","free-llm-api-summary.html","free-llm-api-summary-en.html","platform/","guides/")]
     sm_pages = [p for p in pages if not (p["verified"] == 0 and p["n"] < 3)]
     urls += [(p["url"], p["lastmod"], "daily", "0.9") for p in sorted(sm_pages, key=lambda x: -x["n"])]
     urls += [(f"https://tokenmost.com/guides/{g['id']}.html", None, "weekly", "0.8") for g in guides]

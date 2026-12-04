@@ -80,6 +80,11 @@ for d in deals:
             for field in ("tokens_per_unit", "equivalent_factor"):
                 if field in quota and (not isinstance(quota[field], (int, float)) or quota[field] <= 0):
                     errors.append(f"{d['id']} {field} 必须为正数")
+            if "flash_equivalent" in quota and (quota["flash_equivalent"] != 3 or quota.get("unit") != "tokens"
+                    or quota.get("convert") is False or not quota.get("model")
+                    or "flash" in str(quota["model"]).casefold()
+                    or not str(quota.get("flash_equivalent_source", "")).startswith("https://")):
+                errors.append(f"{d['id']} 旗舰 3× 等效缺少具名非 Flash Token 额度或来源")
             if quota.get("tokens_per_unit") and not d.get("sources"):
                 errors.append(f"{d['id']} 积分折算缺少证据来源")
         if not d.get("quota_reviewed_at"):

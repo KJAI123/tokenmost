@@ -61,6 +61,9 @@ const TokenMath = (() => {
   function rawTokens(q) {
     return q.unit === 'tokens' ? positive(q.amount) : positive(q.amount)*positive(q.tokens_per_unit);
   }
+  function flagshipFlashWeight(q) {
+    return q.unit === 'tokens' && q.convert !== false && q.model && q.flash_equivalent === 3 ? 3 : 1;
+  }
   function equivalent(q) {
     if (q.convert === false) return 0;
     if (rates[q.unit]) return positive(q.amount)/rates[q.unit]*100;
@@ -322,6 +325,8 @@ const TokenMath = (() => {
     const direct = monthly.creditEstimates.rows.map(reprice);
     const reference = monthly.creditValue.rows.map(reprice);
     const nativeRows = [...monthly.rows,...monthly.firstClaimRows];
+    const flagshipRows = nativeRows.filter(row=>flagshipFlashWeight(row.q) === 3);
+    const flagshipExtra = flagshipRows.reduce((total,row)=>total+row.value*(flagshipFlashWeight(row.q)-1),0);
     const claimed = new Set([...nativeRows,...direct,...reference].map(row=>row.pool));
     const wallets = new Map();
     for (const deal of allowanceCandidates(deals,now)) {
@@ -353,9 +358,9 @@ const TokenMath = (() => {
       const highest = alternatives.sort((a,b)=>b.cap-a.cap)[0];
       if (highest?.increment>(conditional.get(pool)?.increment || 0)) conditional.set(pool,highest);
     }
-    const total = monthly.firstMonth+flash;
+    const total = monthly.firstMonth+flash+flagshipExtra;
     const optional = [...conditional.values()];
-    return {total,flash,direct,reference,walletRows,optional,
+    return {total,flash,flagshipExtra,flagshipRows,direct,reference,walletRows,optional,
       conditionalTotal:total+optional.reduce((sum,row)=>sum+row.increment,0)};
   }
   function estimateExplain(d, selected) {
