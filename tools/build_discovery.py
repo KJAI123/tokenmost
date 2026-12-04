@@ -49,24 +49,33 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
                 and d.get('gate')!='student' and d.get('type') not in ('student','paid_discount')]
     def detail(d):
         return 'platform/'+quote(slugify(d.get('group') or d['provider']))+'.html#deal-'+quote(d['id'])
-    native, others, one_time = [], [], []
+    native, others, one_time, conditional = [], [], [], []
+    included = {}
+    # 各栏按「30 天可用量」从高到低排（daily×30、weekly×30/7、monthly/once×1），同量按平台名。
+    # 有条件领取：官方规则含实名、绑卡等前置条件（gate=verify/card）的权益单独成栏，不混进常规免费层。
+    GATE_LABEL = {'verify': '实名认证', 'card': '绑定银行卡'}
     for d in eligible:
+        gate = d.get('gate')
+        gated = gate in GATE_LABEL
         for q in entries(d):
             if q.get('starts_after_days'):
                 continue
             unit = q['unit']
             period = q.get('period')
+            volume = q['amount'] * {'once': 1, 'daily': 30, 'weekly': 30/7, 'monthly': 1}.get(period, 0)
+            order = (-volume, d['provider'])
             if period == 'once':
                 if (unit != 'tokens' or q.get('convert') is False or q['amount'] < 1000000
                         or d.get('api_via') not in ('api', 'gateway')):
                     continue
-                dest, order = one_time, -q['amount']
+                dest = conditional if gated else one_time
             elif period in ('daily', 'weekly', 'monthly'):
-                order = d['provider']
                 if unit == 'tokens':
-                    dest = native
+                    dest = conditional if gated else native
                 elif unit in ('requests', 'neurons') and d.get('api_via') in ('api', 'gateway') and d.get('sources'):
-                    dest = others
+                    dest = conditional if gated else others
+                    # 次数与算力不是同一计量，栏内先按单位分组再按量排
+                    order = ({'requests': 0, 'neurons': 1}[unit],) + order
                 else:
                     continue
             else:
@@ -74,19 +83,39 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
             quantity = f'{q["amount"]:,}' + {'tokens':' Token','requests':' 次','neurons':' Neurons'}[unit]
             period = {'once':'一次性','daily':'天','weekly':'周','monthly':'月'}[period]
             note = d.get('rule') or d.get('value','')
+            included[d['id']] = d
             dest.append((order,f'<article><h3><a href="{esc(detail(d))}">{esc(d["provider"])}</a></h3>'
                          f'<p class="quota">{quantity} / {period}</p><p>{esc(q.get("model",""))}</p>'
-                         f'<p>{esc(note)}</p><small>核验 {esc(d["verified_at"][:10])}'+(f' · 截止 {esc(d["deadline"][:10])}' if d.get('deadline') else '')+'</small>'
+                         f'<p>{esc(note)}</p><small>核验 {esc(d["verified_at"][:10])}'
+                         + (f' · 前置条件：{GATE_LABEL[gate]}' if gated else '')
+                         + (f' · 截止 {esc(d["deadline"][:10])}' if d.get('deadline') else '') + '</small>'
                          f'<p><a class="claim" data-claim href="{esc(d["url"])}" rel="noopener nofollow">查看领取入口 ↗</a></p></article>'))
     def cards(rows):
         return '<div class="cards">'+''.join(card for _,card in sorted(rows))+'</div>'
-    body = f'<section><h2>按 Token 发放</h2>{cards(native)}</section><section><h2>按调用次数或算力发放</h2>{cards(others)}</section>'
+    # 没有卡片的栏不输出空标题
+    body = ''
+    if native:
+        body += f'<section><h2>按 Token 发放</h2>{cards(native)}</section>'
+    if others:
+        body += f'<section><h2>按调用次数或算力发放</h2>{cards(others)}</section>'
+    if conditional:
+        body += ('<section><h2>有条件领取</h2>'
+                 '<p class="intro">以下权益的官方规则含前置条件（如实名认证、绑卡），满足条件后才可领取或提到更高额度；卡片额度为官方原值，条件写在规则里。</p>'
+                 f'{cards(conditional)}</section>')
     if one_time:
         body = ('<p><a href="#one-time-api-offers">查看一次性 API 资源包</a></p>' + body
                 + f'<section id="one-time-api-offers"><h2>一次性 API 资源包</h2>{cards(one_time)}</section>')
+    # GEO：先给结论——由本页卡片数据算出「日额度 / 一次性额度最大的是谁」，卡片页才有可被整段引用的答案块
+    import geo_facts
+    rows = [r for r in (geo_facts.row_of(d) for d in included.values()) if r]
+    if rows:
+        body = ('<section><h2>免费 token 哪家给得最多？</h2>'
+                f'<p class="intro">{esc(geo_facts.lead(rows, geo_facts.today().isoformat(), True))}</p>'
+                '<p class="intro">下面各栏按 30 天可用量从高到低排列：日额度 × 30、周额度 × 30/7，月额度与一次性额度按单次计。'
+                '卡片额度均为官方原值，附核验日期；含实名、绑卡等前置条件的权益单列在「有条件领取」。</p></section>' + body)
     (root/'free-ai-api.html').write_text(page(
         '免费 AI API 额度对比',
-        '比较各平台的免费 AI API 周期额度和一次性资源包，核对适用模型、账号条件与领取入口。EdgeOne 单列内置模型权益。',
+        '比较各平台的免费 AI API 周期额度（按 30 天可用量从高到低）、有条件领取的权益和一次性资源包，核对适用模型、账号条件与领取入口。EdgeOne 单列内置模型权益。',
         '/free-ai-api.html', body, 'comparison', verified_feed=f'{HOST}/verified.xml', nav_prefix='./',
         engagement_src='./assets/engagement.js', stylesheet_href='./assets/discovery.css',
     ))
