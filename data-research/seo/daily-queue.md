@@ -66,6 +66,7 @@
 - WebBridge：`mouse_click` 传 selector 不传坐标；下拉菜单须 `Page.bringToFront` 后真点；是否落库看硬刷新后的页面
 - 后台标签页不触发无限滚动，列表类取证先把标签页切到前台；多标签操作前先确认当前 attach 的 tabId
 - **标签页归属**：只读采集走私有会话（`tokenmost-metrics`），发布走自开的独立标签页；都不要绑定老板或别的执行者正在用的页。自己开的标签页按「建前 / 建后差集」认领后再关，不按 URL 猜
+- **只关自己开的页**（12-05 误关看板页与搜狐号页各一个，已重开）：会话的 `list_tabs` 里混着「借道」绑上去的现成页，禁止按会话清单批量 `close_tab`；关页只传差集认领到的那个 tabId，临时脚本也别写「兜底清空」
 - **WebBridge 返回 502 ≠ Chrome 关了**（12-05 误判一次）：会话没绑定活标签页时 evaluate / cdp / navigate 一律 502，先 `attach_tab` 绑一个现成标签页再发指令；`list_tabs` 只列本会话已绑定的页（新会话永远是 0），判断浏览器开没开用 `list_browser_tabs` 或 `curl 127.0.0.1:10086/status` 的 `extension_connected`。共享会话 `tokenmost-ops-1128` 的绑定会随它那页被关而失效，各管线用自己的会话名
 
 ## 弹药库（12-01 盘点）

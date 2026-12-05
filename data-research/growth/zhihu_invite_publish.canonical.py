@@ -43,6 +43,23 @@ ED_TEXT = """(() => {
   const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
   return eds.length ? eds[0].innerText : '';
 })()"""
+ED_EMPTY = """(() => {
+  const eds = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400);
+  return eds.length ? !eds[0].innerText.replace(/[\\u200b\\s]/g, '') : null;   // 空块自带一枚换行，不能拿长度 ≤1 当空
+})()"""
+FEEDBACK = """(() => {
+  const norm = s => (s||'').replace(/\\u200b/g,'').replace(/\\s+/g,' ').trim();
+  const out = [], seen = new Set();
+  for (const s of ['.Modal-content', '[role=dialog]', '.Toast-content', '.Toast', '.Message-content', '.Notification-content']) {
+    for (const e of document.querySelectorAll(s)) {
+      if (!(e.offsetWidth > 0 && e.offsetHeight > 0)) continue;
+      const t = norm(e.innerText).slice(0, 160);
+      if (t && !seen.has(t)) { seen.add(t); out.push(t); }
+    }
+  }
+  const pub = [...document.querySelectorAll('button')].find(x => x.offsetWidth > 0 && norm(x.textContent) === '发布回答');
+  return JSON.stringify({dialogs: out.slice(0, 4), pubBtn: pub ? (pub.disabled ? 'disabled' : 'present') : 'gone', url: location.href});
+})()"""
 PROBE_BTN = """(() => {
   const norm = s => (s||'').replace(/\\u200b/g,'').trim();
   const btns = [...document.querySelectorAll('a.Button, button')].filter(e => e.offsetWidth > 0).map(e => norm(e.textContent));
@@ -196,11 +213,11 @@ class Runner:
     def clear_editor(self):
         """清空残留草稿。真实落点才有光标：JS focus() 后按键一次只删一个字，⌘A / Ctrl+A 也不触发全选"""
         for _ in range(60):
+            if self.ev(ED_EMPTY) is True:
+                return True
             n = self.ev(ED_LEN)
             if not isinstance(n, int):
                 return False
-            if n <= 1:                                # 1 = Draft.js 的空块换行
-                return True
             box = self.ev("""(() => {
               const ed = [...document.querySelectorAll('.public-DraftEditor-content')].filter(e => e.getBoundingClientRect().width > 400)[0];
               if (!ed) return null;
@@ -218,7 +235,7 @@ class Runner:
             for _ in range(min(60, n)):               # 每轮最多删 60 字，光标出界会停，所以每轮重新落点
                 self.key("Backspace", 8)
             time.sleep(0.5)
-        return self.ev(ED_LEN) in (0, 1)
+        return self.ev(ED_EMPTY) is True
 
     def type_lines(self, lines):
         for i, ln in enumerate(lines):
@@ -253,7 +270,7 @@ class Runner:
             time.sleep(6)
             if self.ev(FOCUS_ED) != "focused":
                 log(qid, "编辑器未开"); continue
-            if isinstance(self.ev(ED_LEN), int) and self.ev(ED_LEN) > 5 and not self.clear_editor():
+            if self.ev(ED_EMPTY) is False and not self.clear_editor():   # 剩 1–5 个字也要清，否则重打后比原稿多字
                 log(qid, "残留草稿清不空"); continue
             if not self.type_lines(lines):
                 log(qid, "打字断流，重试"); continue
@@ -292,6 +309,10 @@ class Runner:
             if done:
                 return "ok", done
             log(qid, "发布后未能验证")
+            # 点了发布没生效：把页面上的弹窗/提示记下来，台账才能分清「点击没生效」和「账号被拦」
+            log(qid, "发布后页面反馈:", str(self.ev(FEEDBACK))[:300])
+            if self.risk():
+                log("⚠️ 发布后出现限制/风控提示，整批停止"); sys.exit(3)
             time.sleep(20)
         return "fail", None
 
@@ -367,7 +388,10 @@ def main():
             # 12-04 实锤：发布后仍是草稿态 = 账号已被禁言的信号，不是频控；首发失败即停，不再试下一题
             log("发布失败 1 题（多为账号受限/风控信号），整批停止"); break
     if own:
-        r.data({"action": "close_tab", "args": {"tabId": own}, "session": a.session})
+        try:
+            r.data({"action": "close_tab", "args": {"tabId": own}, "session": a.session})
+        except Exception as e:                      # 收尾超时不能吞掉结果（12-05：close_tab 40s 超时崩在落盘前）
+            log("关闭自开标签页失败", own, str(e)[:60])
     if a.out:
         json.dump(results, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("=== SUMMARY ===")

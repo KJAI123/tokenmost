@@ -28,6 +28,7 @@ DASHBOARD = os.path.join(ROOT, "dashboard-data.json")
 
 BRIDGE = "http://127.0.0.1:10086/command"
 OWN_SESSION = "tokenmost-metrics"     # 本工具私有会话
+OWN_TABS = set()                      # open_own_tab 差集认领到的 tabId，close_own_tab 只认这里面的
 ZHIHU_PROFILE = "iiii-34-88-71"
 
 
@@ -81,6 +82,7 @@ def open_own_tab(url):
     if len(diff) != 1:
         raise RuntimeError("没能唯一认领新标签页，差集=%s" % sorted(diff))
     tid = diff.pop()
+    OWN_TABS.add(tid)          # 只有差集认领到的页才允许关：会话清单里还混着借道绑定的现成页
     try:
         if not wb({"action": "attach_tab", "args": {"tabId": tid}, "session": OWN_SESSION}).get("data", {}).get("success"):
             raise RuntimeError("attach_tab 失败")
@@ -93,6 +95,9 @@ def open_own_tab(url):
 
 
 def close_own_tab(tid):
+    if tid not in OWN_TABS:
+        log("  拒绝关闭", tid, "：不是本工具差集认领开的标签页")
+        return
     try:
         wb({"action": "close_tab", "args": {"tabId": tid}, "session": OWN_SESSION})
     except Exception as e:
