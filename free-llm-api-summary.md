@@ -69,6 +69,7 @@
 | [华为果办 OfficeAce](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E6%9E%9C%E5%8A%9E.html#deal-officeace-daily-100) | 300 积分 | 2026-12-05 |
 | [Telnyx](https://tokenmost.com/platform/telnyx.html#deal-telnyx-25usd) | $25 | 2026-12-05 |
 | [Scaleway](https://tokenmost.com/platform/scaleway.html#deal-scaleway-generative-welcome) | 100 万 Token | 2026-11-23 |
+| [讯飞星辰 MaaS](https://tokenmost.com/platform/%E8%AE%AF%E9%A3%9E.html#deal-xfyun-spark-x26-nov17) | 10 亿 Token | 2026-12-05 |
 
 ## 零价 API 与限免模型
 
