@@ -372,13 +372,15 @@ a{{color:#065e47}}
 .up,.limits,td time{{color:#47594f;font-size:.85rem}}
 .status{{display:block;font-weight:600}}
 .status-verified{{color:#065e47}}
-.status-stale,.status-unverified{{color:#795408}}
+.status-stale,.status-unverified,.status-expired{{color:#795408}}
 .faq h3{{font-size:1rem;margin:18px 0 6px}}
+.lead{{font-size:1.02rem}}
 @media (max-width:520px){{td,th{{padding:6px}}th:first-child,th:last-child{{width:24%}}td time{{font-size:.8rem}}}}
 </style>
 </head><body>
 <p class="up"><a href="./">← TokenMost 首页</a> · 信源核验日期：{updated} · 页面生成：{gen}</p>
 <h1>{heading}</h1>
+<p class="lead">{lead}</p>
 <p>{intro}</p>
 <p>当前申请资格、库存、审批和实领额度以服务商及账户信息为准。</p>
 <h2>平台规则与信源核验</h2>
@@ -390,7 +392,7 @@ a{{color:#065e47}}
 </table>
 <h2>常见问题</h2>
 <div class="faq">{faq}</div>
-<p>更多攻略：<a href="./guides/cloud-mail-email.html">免费邮箱搭建</a> · <a href="./guides/free-tier-survival.html">海外免费层指南</a></p>
+<p>更多攻略：<a href="./guides/cloud-mail-email.html">免费邮箱搭建</a> · <a href="./guides/free-tier-survival.html">海外免费层指南</a> · <a href="./guides/free-gpu-compute-claim-guide.html">免费 GPU 算力怎么领</a></p>
 </body></html>"""
 
 
@@ -399,7 +401,7 @@ def render_freecloud(records, gen_day):
     canonical = f"https://tokenmost.com/{slug}.html"
     heading = "免费云服务器与免费域名"
     title = f"{heading}：额度、条件与核验状态"
-    statuses = {"verified": "规则已核验", "stale": "待复核", "unverified": "未核验"}
+    statuses = {"verified": "规则已核验", "stale": "待复核", "unverified": "未核验", "expired": "已失效"}
     ordered = sorted(records, key=lambda d: -(d.get("eq_wan") or d.get("tokens_wan") or 0))
     state_counts = dict.fromkeys(statuses, 0)
     rows, items = [], []
@@ -429,9 +431,37 @@ def render_freecloud(records, gen_day):
                       "url": f"{canonical}#{quote(row_id)}",
                       "description": f"{status} · {date_text}。{value}"})
     breakdown = "，".join([f'{state_counts["verified"]} 条规则已核验', f'{state_counts["stale"]} 条待复核']
-                       + ([f'{state_counts["unverified"]} 条未核验'] if state_counts["unverified"] else []))
+                       + ([f'{state_counts["unverified"]} 条未核验'] if state_counts["unverified"] else [])
+                       + ([f'{state_counts["expired"]} 条已失效'] if state_counts["expired"] else []))
     intro = f"这里收录 {len(ordered)} 条免费云服务器、托管和域名权益，{breakdown}。每条附服务商入口、使用条件及核验日期。"
+    # TM17（12-05）建议采纳：页顶给结论先行的直答段，由本页条目算出，数字与下方表格一致
+    try:
+        stale_days = int(json.load(open(ROOT / "tools" / "sources.json", encoding="utf-8")).get("stale_days") or 14)
+    except Exception:
+        stale_days = 14
+    long_term = [d for d in ordered if d.get("type") == "free_tier"]
+    trial = [d for d in ordered if d.get("type") != "free_tier"]
+    picked, seen = [], set()
+    for d in long_term:                             # 优先点名规则已核验的，不够再补其它的
+        if d["provider"] not in seen and (d.get("verify_status") == "verified" or len(picked) >= 1):
+            seen.add(d["provider"])
+            picked.append(d["provider"])
+        if len(picked) == 3:
+            break
+    lead = (f"先说结论：云服务器的「免费」只有两类——长期免费档（{len(long_term)} 条，如 {'、'.join(picked)}）"
+            f"和新用户试用或限期活动（{len(trial)} 条）；前者附带区域、闲置回收等条件，后者有时限和额度上限。"
+            f"本页共 {len(ordered)} 条，每条附信源核验日期：{state_counts['verified']} 条在复核期内，"
+            f"{state_counts['stale']} 条超过 {stale_days} 天未复核、标为「待复核」，领取前先看日期。")
     faq = [
+        ("免费云服务器分哪几类？",
+         f"两类：长期免费档（本页 {len(long_term)} 条）和新用户试用或限期活动（{len(trial)} 条）。"
+         "长期免费档附带区域、闲置回收等条件，试用和活动类有时限与额度上限，具体条件见各条「权益与条件」。"),
+        ("「待复核」是什么意思？",
+         f"该条目的信源核验日期距今超过 {stale_days} 天，期间没有重新核对官方页面，规则可能已经调整；领取前先看服务商官网。"
+         f"本页当前 {state_counts['stale']} 条待复核。"),
+        ("免费云服务器和免费 GPU 算力有什么区别？",
+         "云服务器给的是 CPU、内存和磁盘资源，整机或容器由你支配；GPU 算力是按卡时计的加速资源，跑大模型要有 GPU 或直接调用模型 API。"
+         "免费 GPU 卡时的领取入口见本站攻略《免费 GPU 算力怎么领》。"),
         ("规则已核验代表什么？", "本站核查了所列权益规则。申请结果和实际领取额度取决于服务商审核、库存和账户条件。"),
         ("免费套餐可能产生哪些费用？", "请核对套餐适用区域、用量限制和账单规则。超额使用或启用收费功能可能产生费用。"),
         ("Oracle A1 额度怎么确认？", "Free Tier 文档与价格表分别列 A1 免费和付费租户的额度。Arm 参考页还把试用列入较大档。实际适用范围以租户额度和账单为准，闲置实例可能被回收。"),
@@ -450,7 +480,7 @@ def render_freecloud(records, gen_day):
         return json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
 
     return COLL_TPL.format(title=esc_quote(title), desc=esc_quote(intro), slug_enc=slug,
-                           heading=esc_quote(heading), intro=esc_quote(intro), rows="\n".join(rows), faq=faq_html,
+                           heading=esc_quote(heading), lead=esc_quote(lead), intro=esc_quote(intro), rows="\n".join(rows), faq=faq_html,
                            ld_web=json_ld(ld_web), ld_item=json_ld(ld_list), ld_faq=json_ld(ld_faq),
                            updated=verify_label(ordered, gen_day), gen=gen_day.isoformat())
 
