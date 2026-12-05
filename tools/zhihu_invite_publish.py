@@ -25,7 +25,6 @@
 import argparse, json, re, sys, time, urllib.request
 
 BRIDGE = "http://127.0.0.1:10086/command"
-OPS_SESSION = "tokenmost-ops-1128"    # 共享会话名：没给 --tab 时只借它开新标签页
 RISK = ("安全验证", "异常流量", "请完成验证", "拖动滑块")        # 页面出现即整批停止
 STOP = ("禁言状态", "账号异常提醒", "帐号异常提醒", "被限制使用", "解封账号")   # 12-04：禁言期首屏横幅「暂时被限制使用」
 RESTRICTED = ("被限制使用", "解封账号")        # 发布前账号预检用（首页首屏）
@@ -97,14 +96,27 @@ class Runner:
         for t in ("keyDown", "keyUp"):
             self.cdp("Input.dispatchKeyEvent", type=t, windowsVirtualKeyCode=vk, code=k, key=k)
 
+    def bind_launch_tab(self):
+        """把本会话绑到一个现成的活标签页借道。桥接的 cdp / evaluate 只对「已绑定活标签页」的会话生效，
+        绑定的页被关掉后会对一切指令回 502——所以不借共享会话（12-05 实锤），自己绑"""
+        tabs = self.data({"action": "list_browser_tabs", "args": {}, "session": self.s}).get("tabs", [])
+        if not tabs:
+            raise RuntimeError("浏览器没有任何标签页（Chrome 未开或 Kimi 扩展掉线）")
+        idle = [t for t in tabs if not t.get("active")]
+        pick = (next((t for t in idle if t["url"].startswith(("file://", "about:", "chrome://"))), None)
+                or (idle[0] if idle else tabs[0]))
+        if not self.data({"action": "attach_tab", "args": {"tabId": pick["tabId"]}, "session": self.s}).get("success"):
+            raise RuntimeError("借道标签页 attach_tab 失败")
+        self.tab = pick["tabId"]
+
     def open_own_tab(self):
-        """开一个独立新标签页并把会话换绑过去；--tab 那页只是借道，不导航它。
-           没给 --tab 时，只借共享会话发一条开标签页的 CDP 指令（不改它的绑定）"""
-        via = self.s if self.tab else OPS_SESSION
-        tabs = lambda: self.data({"action": "list_browser_tabs", "args": {}, "session": via}).get("tabs", [])
+        """开一个独立新标签页并把会话换绑过去；借道的那页只是用来发 CDP，不导航它"""
+        if not self.tab:
+            self.bind_launch_tab()
+        tabs = lambda: self.data({"action": "list_browser_tabs", "args": {}, "session": self.s}).get("tabs", [])
         before = {t["tabId"] for t in tabs()}
         self.wb({"action": "cdp", "args": {"method": "Target.createTarget",
-                                           "params": {"url": "https://www.zhihu.com/"}}, "session": via})
+                                           "params": {"url": "https://www.zhihu.com/"}}, "session": self.s})
         new = set()
         for _ in range(10):                          # 按「建前 / 建后差集」认领，不按 URL 猜
             time.sleep(1)

@@ -27,7 +27,6 @@ METRICS = os.path.join(ROOT, "data-research", "seo", "platform-metrics.json")
 DASHBOARD = os.path.join(ROOT, "dashboard-data.json")
 
 BRIDGE = "http://127.0.0.1:10086/command"
-OPS_SESSION = "tokenmost-ops-1128"    # 只借它发一条 Target.createTarget（不改绑定）
 OWN_SESSION = "tokenmost-metrics"     # 本工具私有会话
 ZHIHU_PROFILE = "iiii-34-88-71"
 
@@ -52,14 +51,25 @@ def ev(sess, code, tries=3):
 
 
 def browser_tabs():
-    return wb({"action": "list_browser_tabs", "args": {}, "session": OPS_SESSION}).get("data", {}).get("tabs", [])
+    """全浏览器标签页清单，不依赖会话绑定"""
+    return wb({"action": "list_browser_tabs", "args": {}, "session": OWN_SESSION}).get("data", {}).get("tabs", [])
 
 
 def open_own_tab(url):
-    """后台开一个新标签页并绑定到私有会话，返回 tabId"""
+    """后台开一个新标签页并绑定到私有会话，返回 tabId。
+       桥接的 cdp 只对「已绑定活标签页」的会话生效，所以先把私有会话绑到一个现成的闲置标签页借道
+       （12-05 实锤：共享会话绑定的页被关掉后，借它发 CDP 一律 502）"""
+    tabs = browser_tabs()
+    if not tabs:
+        raise RuntimeError("浏览器没有任何标签页：Chrome 未开或 Kimi 扩展掉线")
+    idle = [t for t in tabs if not t.get("active")]
+    launch = (next((t for t in idle if t["url"].startswith(("file://", "about:", "chrome://"))), None)
+              or (idle[0] if idle else tabs[0]))["tabId"]
+    if not wb({"action": "attach_tab", "args": {"tabId": launch}, "session": OWN_SESSION}).get("data", {}).get("success"):
+        raise RuntimeError("借道标签页 attach_tab 失败")
     before = {t["tabId"] for t in browser_tabs()}
     r = wb({"action": "cdp", "args": {"method": "Target.createTarget",
-                                      "params": {"url": url, "background": True}}, "session": OPS_SESSION})
+                                      "params": {"url": url, "background": True}}, "session": OWN_SESSION})
     if not r.get("ok"):
         raise RuntimeError("createTarget 失败: %s" % str(r.get("error"))[:80])
     diff = set()
