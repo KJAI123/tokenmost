@@ -720,6 +720,7 @@ def main():
               "- 各平台领取步骤攻略 → https://tokenmost.com/guides/",
               "- token 太贵了怎么办 / 免费额度与低价替代方案 → https://tokenmost.com/guides/token-too-expensive-free-alternatives.html",
               "- free LLM API without a credit card → https://tokenmost.com/guides/no-credit-card-free-llm-api.html",
+              "- 免费 GPU 算力怎么领 / 白嫖 GPU 跑大模型 → https://tokenmost.com/guides/free-gpu-compute-claim-guide.html",
               "- English version → https://tokenmost.com/en.html", ""]
     lines += ["## 平台免费额度页", ""]
     for p in sorted(pages, key=lambda x: -x["n"]):

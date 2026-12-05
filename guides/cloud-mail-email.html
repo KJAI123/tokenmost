@@ -74,12 +74,8 @@ th{background:var(--card)}
 
 <h2>发信要钱（收信免费）</h2>
 
-<table>| 方案 | 费用 | 条件 |
-| --- | --- | --- |
-| Resend + 自有域名 | 域名 ~$10/年 | ⚠️ 拒绝免费公共域名池（实测报 "We don't allow free public domains"） |
-| Cloudflare Email Sending | Workers Paid $5/月 | Free 计划直接锁（报 <code>email.sending_disabled</code>） |
-| 其他 SMTP/API 服务 | 各家免费额度 | 看域名策略 |
-</table>
+<table><thead><tr><th>方案</th><th>费用</th><th>条件</th></tr></thead><tbody><tr><td>Resend + 自有域名</td><td>域名 ~$10/年</td><td>⚠️ 拒绝免费公共域名池（实测报 "We don't allow free public domains"）</td></tr><tr><td>Cloudflare Email Sending</td><td>Workers Paid $5/月</td><td>Free 计划直接锁（报 <code>email.sending_disabled</code>）</td></tr><tr><td>其他 SMTP/API 服务</td><td>各家免费额度</td><td>看域名策略</td></tr></tbody></table>
+
 <p><strong>纯白嫖结论：收信无限免费；发信要么花域名钱（推荐，$10/年 顺带解决公共域名问题），要么 $5/月订阅。</strong></p>
 
 <h2>附：参数速查</h2>

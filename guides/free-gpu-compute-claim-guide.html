@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>免费 GPU 算力怎么领？三类入口与避坑清单（每条带核实日期） — tokenmost 攻略</title>
+<meta name="description" content="免费 GPU 算力怎么领：魔搭 × AMD 登记制 100 小时 MI300、魔搭新用户 36 小时、AutoDL 学生会员价、恒源云邀请券、Lightning AI 与 InstaBox 轻量云电脑——分清卡时、折扣资格和积分三种「免费」，每条带核实日期。">
+<meta property="og:title" content="免费 GPU 算力怎么领？三类入口与避坑清单（每条带核实日期） — tokenmost 攻略">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tokenmost.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tokenmost.com/og-image.png">
+<link rel="canonical" href="https://tokenmost.com/guides/free-gpu-compute-claim-guide.html">
+<meta property="og:description" content="免费 GPU 算力怎么领：魔搭 × AMD 登记制 100 小时 MI300、魔搭新用户 36 小时、AutoDL 学生会员价、恒源云邀请券、Lightning AI 与 InstaBox 轻量云电脑——分清卡时、折扣资格和积分三种「免费」，每条带核实日期。">
+<meta property="og:url" content="https://tokenmost.com/guides/free-gpu-compute-claim-guide.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"免费 GPU 算力怎么领？三类入口与避坑清单（每条带核实日期）","description":"免费 GPU 算力怎么领：魔搭 × AMD 登记制 100 小时 MI300、魔搭新用户 36 小时、AutoDL 学生会员价、恒源云邀请券、Lightning AI 与 InstaBox 轻量云电脑——分清卡时、折扣资格和积分三种「免费」，每条带核实日期。","url":"https://tokenmost.com/guides/free-gpu-compute-claim-guide.html","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"tokenmost.com","url":"https://tokenmost.com/"}}
+</script>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#00e5a0;--amber:#d29922;--red:#f85149}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:28px 18px 80px}
+a{color:#58a6ff}
+h1{font-size:1.5rem;color:var(--accent);margin-bottom:6px}
+.meta{color:var(--muted);font-size:.8rem;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+h2{font-size:1.1rem;margin:22px 0 8px;color:var(--accent)}
+h3{font-size:.98rem;margin:16px 0 6px}
+ol,ul{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+code{background:#0a0e14;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.85em;font-family:monospace;color:#c9d1d9;word-break:break-all}
+pre{background:#0a0e14;border:1px solid var(--border);border-radius:9px;padding:12px;overflow-x:auto;margin:10px 0}
+pre code{border:none;padding:0}
+.warn{background:rgba(248,81,73,.08);border:1px solid var(--red);border-radius:9px;padding:10px 14px;margin:12px 0;font-size:.9rem}
+.tip{background:rgba(0,229,160,.06);border:1px solid var(--accent);border-radius:9px;padding:10px 14px;margin:12px 0;font-size:.9rem}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.86rem}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left}
+th{background:var(--card)}
+.back{display:inline-block;margin-bottom:16px;color:var(--muted);font-size:.85rem}
+.src{color:var(--muted);font-size:.78rem;margin-top:26px;padding-top:12px;border-top:1px solid var(--border)}
+</style><script defer src="../assets/engagement.js"></script></head><body data-surface="guide">
+<a class="back" href="../">← 回 tokenmost 情报流</a>
+<h1>免费 GPU 算力怎么领？三类入口与避坑清单（每条带核实日期）</h1>
+
+<p>想跑大模型、微调模型，手里没有卡，是个人开发者最常见的处境。云厂商按小时计费的 GPU 价格劝退了大多数人，而「免费 GPU 算力」这个搜索词背后，其实混着三种完全不同的东西：登记制长期领取的卡时、注册一次性赠送的额度、以及会员价/积分这类间接优惠。把它们混在一起比价，是大多数人领完觉得「被骗」的原因。这篇按领取方式分三类盘一遍，每条都标了核实日期，最后说清两个最大的坑。</p>
+
+<h2>先看对照表</h2>
+
+<table><thead><tr><th>入口</th><th>拿到的是什么</th><th>关键条件</th><th>核实日期</th></tr></thead><tbody><tr><td>魔搭 × AMD 开发者激励计划</td><td>100 小时 AMD Instinct MI300（192GB 显存）</td><td>登记审核；首次启动须绑实名阿里云账号</td><td>11-11，之后未复核</td></tr><tr><td>魔搭免费 GPU（新用户）</td><td>36 小时 GPU + 100 小时 CPU</td><td>新用户；高校邮箱另有学生通道</td><td>11-05，之后未复核</td></tr><tr><td>魔搭魔粒</td><td>每日登录 200 魔粒（调用模型 API 用）</td><td>当日有效；绑定阿里云另送 50/日</td><td>11-24</td></tr><tr><td>AutoDL</td><td>注册 30 天会员；学生认证 1 年会员价</td><td>教育邮箱认证；会员价不是卡时</td><td>11-23；学生规则 12-06 复核</td></tr><tr><td>恒源云</td><td>被邀新用户 10 元券（指定 GPU 机器）</td><td>注册 + 绑微信 + 启动实例，须是真实训练用户</td><td>11-23</td></tr><tr><td>Lightning AI</td><td>1 个免费 CPU Studio（16 GB 内存）</td><td>每 4 小时重启；可能要求手机号</td><td>12-06 复核</td></tr><tr><td>InstaBox</td><td>1 台 4C8G 云电脑 + 20GiB 盘 + 100GiB/月出网</td><td>单机最长连跑 480 分钟，空闲 30 分钟暂停</td><td>规格 12-06 复核；时限为 11-06 口径</td></tr><tr><td>Google Cloud 免费层</td><td>e2-micro 月度工时 + 30 GB 持久盘 + 1 GB/月出网</td><td>限 us-west1 / us-central1 / us-east1</td><td>11-27</td></tr></tbody></table>
+
+<p>标「之后未复核」的条目距离上次核验已超过两周，领取前先确认官方活动页的横幅还在不在。</p>
+
+<h2>一、登记制长期入口：单笔最大的一块</h2>
+
+<p>魔搭 × AMD 联合开发者激励计划是目前有记录的单笔最大免费 GPU 入口（11-11 核验，之后未复核）：登记制、长期有效、0 元，免费领 100 小时 AMD Instinct MI300 GPU——192GB 显存，能跑 70B/120B 参数的大模型，机器配置 23 核 CPU + 200GB 内存，预装 Ubuntu 22.04 + ROCm 7.2.3 + PyTorch 2.12。领取路径：魔搭「我的 Notebook」顶部横幅进 AMD 官网，用魔搭账号一键授权，完善资料（工作单位可填「个人开发者」），审核通过后自动充入魔搭账户——注意 AMD 页面没有领取按钮，别在那里干等。</p>
+
+<p>三个坑写在规则页里：①首次启动必须绑定实名阿里云账号；②单次开机约 8 小时上限，长任务要加 checkpoint；③只有 /mnt/workspace 目录持久化，其余路径重启即清空。另外高峰期启动失败不扣时长，跑不了别慌，换个时段再试。</p>
+
+<h2>二、注册即送与间接优惠：小但快</h2>
+
+<p>魔搭免费 GPU 是另一个底座：新用户 36 小时免费 GPU + 100 小时 CPU，高校 edu 邮箱另有学生专属算力（11-05 核验，之后未复核）。每天登录自动到账的 200 魔粒用于调用模型 API，当日有效，每次调用按轻量 0.5 / 主流 1 / 旗舰 2 魔粒三档扣减，绑定阿里云账号另送 50 魔粒/日（11-24 核验）。</p>
+
+<p>想把卡时往上叠，走的是魔搭站内的内容任务，不是 AMD 站内积分：研习社原创文章 +25 小时/篇（上限 50 小时）、灵感流 Notebook +50 小时/篇（上限 150 小时）、创空间开源应用 +700 小时起，按 11-11 的记录最高可叠到 1000+ 小时。AMD 页面上的「100 分」是站内积分，不进魔搭账户，别当成算力。</p>
+
+<p>AutoDL 走的是会员价路线：注册送 30 天会员，学生认证享 1 年会员价资格（11-23 核验）。注意规则页原话「会员价不等于赠送 GPU 使用时长」——它是折扣资格，不是卡时，预算按折后价算。认证用教育邮箱，单次周期 1 年，过期重新认证（学生规则 12-06 复核官方文档）。</p>
+
+<p>恒源云的 10 元券是邀请链路的：被邀新用户注册、绑微信、启动实例，经平台确认是真实训练用户后到账（11-23 核验）。「真实训练用户」这个确认条件意味着纯注册不动实例拿不到，领之前想清楚要不要真跑。</p>
+
+<h2>三、CPU 与轻量云端：不炼丹但天天用得上</h2>
+
+<p>不是所有任务都需要 GPU。Lightning AI 免费账户可同时运行 1 个基础 CPU Studio，定价页标 Free、内存 16 GB，每 4 小时需重启一次，可能要求手机号防滥用；注册另送 5 credits，绑卡再送 25（12-06 复核官方定价页）。Google Cloud 免费层给 e2-micro 月度工时 + 30 GB·月标准持久盘 + 1 GB/月合格出网，限 us-west1/us-central1/us-east1 三区，出网目的地排除中国和澳大利亚（11-27 核验）。InstaBox 的免费云电脑规格是 1 台 4C8G microVM + 20GiB 持久盘 + 5 个快照 + 100GiB/月出网，自带桌面和 Docker（12-06 复核官方定价页）；运行时限为 11-06 的核验口径：单机最长连跑 480 分钟、空闲 30 分钟自动暂停，暂停期间只算存储。这类入口适合跑爬虫、Bot、轻 API，跑模型推理则要另接免费 API 额度。</p>
+
+<h2>四、已结束的别再当真</h2>
+
+<p>搜「免费 GPU 算力」会刷到大量过期攻略。国家超算互联网的核心节点邀测计划——实名领 100 卡时 + 1000 万 tokens——官方活动页已标明试用名额已满（11-16 核验）；同站 12 月换成了年终新人礼：活动期新注册账号一次性 1 亿 Token、领后 30 天有效、在客户端「新人专享」领取、每日限量，活动到 12-31 止（12-05 核验）——这是模型 token，不是 GPU 卡时，别混着算。无问芯穹 2024 年的「百亿 tokens 免费补贴」早已终结，官方战略转向付费 MaaS（10-27 核验）。看到攻略先看发文时间，再看平台活动页横幅还在不在，别拿旧截图当通行证。</p>
+
+<h2>五、判断口径：三种「免费」是三种东西</h2>
+
+<p>领之前先分清手里拿到的是什么：卡时（魔搭 MI300 的 100 小时，按开机时长扣，单次 8 小时上限）、折扣资格（AutoDL 会员价，花钱更少但不白送）、credits/魔粒（按量抵扣，消耗速度取决于模型大小）。最贵的坑从来不是「没领到」，而是误以为免费：AutoDL 会员价跑原价任务、MI300 重启后忘把数据挪进 /mnt/workspace、InstaBox 空闲超 30 分钟以为还在跑——每一条都写在规则页原文里。</p>
+
+<p>各平台当前可领的完整清单（含云服务器免费层，如 Oracle、GCP、Vultr）见站内持续更新的<a href="https://tokenmost.com/free-cloud-servers.html">免费云服务器汇总页</a>；魔搭的算力与推理额度规则在<a href="https://tokenmost.com/platform/%E9%AD%94%E6%90%AD-modelscope.html">魔搭 ModelScope 平台页</a>；AutoDL 会员价与学生认证细节在 <a href="https://tokenmost.com/platform/autodl.html">AutoDL 平台页</a>。</p>
+
+<footer class="src"><a href="../guides/">全部领取攻略</a> · <a href="../free-ai-api.html">免费 API 对比</a> · <a href="../free-llm-api-summary.html">月度汇总</a> · <a href="../platform/">平台目录</a> · <a href="../verified.xml">订阅已核验权益</a> · <button type="button" data-share-page hidden>分享本页</button> <span role="status" data-share-status></span></footer>
+</body></html>

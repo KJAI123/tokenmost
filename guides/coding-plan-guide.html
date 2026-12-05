@@ -46,12 +46,8 @@ th{background:var(--card)}
 
 <p>绝大多数编程套餐的「积分」是黑箱，官方不给 token 换算。敢把公式写在文档里的目前只有三家：</p>
 
-<table>| 厂商 | 计量 | 官方折算口径（原文） | 出处 |
-|---|---|---|---|
-| 智谱 GLM Coding Plan | 积分 | 消耗积分=(输入×系数+缓存×系数+输出×系数)÷10000；GLM-5.3 系数 6.9/1.7/24、GLM-5.3-Flash 2.3/0.56/8；1 积分=1 万加权 token | docs.bigmodel.cn/cn/coding-plan/overview |
-| 讯飞 Token Plan | 积分 | 每百万 token 耗积分表：Spark-X2-Flash 输入 100/输出 200（最便宜档），GLM-5.2 800/2800，DeepSeek-V4-Pro 1200/2400 | xfyun.cn/doc/spark/TokenPlan |
-| SCNet Token Plan | Credits | 官方示例：6 万 Credits ≈ 缓存命中输入 1.2 亿 / 输出 170 万 / <strong>综合约 3000 万 tokens</strong>（Kimi-K2.6，倍率 1.0） | scnet.cn 官方 OpenAPI 文档 |
-</table>
+<table><thead><tr><th>厂商</th><th>计量</th><th>官方折算口径（原文）</th><th>出处</th></tr></thead><tbody><tr><td>智谱 GLM Coding Plan</td><td>积分</td><td>消耗积分=(输入×系数+缓存×系数+输出×系数)÷10000；GLM-5.3 系数 6.9/1.7/24、GLM-5.3-Flash 2.3/0.56/8；1 积分=1 万加权 token</td><td>docs.bigmodel.cn/cn/coding-plan/overview</td></tr><tr><td>讯飞 Token Plan</td><td>积分</td><td>每百万 token 耗积分表：Spark-X2-Flash 输入 100/输出 200（最便宜档），GLM-5.2 800/2800，DeepSeek-V4-Pro 1200/2400</td><td>xfyun.cn/doc/spark/TokenPlan</td></tr><tr><td>SCNet Token Plan</td><td>Credits</td><td>官方示例：6 万 Credits ≈ 缓存命中输入 1.2 亿 / 输出 170 万 / <strong>综合约 3000 万 tokens</strong>（Kimi-K2.6，倍率 1.0）</td><td>scnet.cn 官方 OpenAPI 文档</td></tr></tbody></table>
+
 <p><strong>快算口诀</strong>：按智谱公式，Lite 档（官网公示月付优惠 ¥94.4，标价 ¥118）周额度 10000 积分 ≈ <strong>Flash 输出 1250 万 tokens/周</strong>；把重活排到「非高峰时段」（工作日 14-18 点以外，按 50% 计）直接翻倍。</p>
 
 <h2>积分→token 快速换算表（仅列官方数字可推的）</h2>
@@ -91,32 +87,12 @@ th{background:var(--card)}
 
 <h3>国内（¥ 计价）</h3>
 
-<table>| 厂商/套餐 | 月费 | 额度口径 | 编程工具兼容 | 备注 |
-|---|---|---|---|---|
-| <strong>讯飞 Token Plan 基础版</strong> | <strong>¥30</strong> | 6 万积分 ≈ Flash 输出 3 亿 / Kimi 综合 3000 万 | 官方编程工具（禁 API 自动化） | <strong>正规最低档</strong>；¥3.9 不限量前车之鉴 |
-| <strong>SCNet Token Plan 基础版</strong> | <strong>¥30</strong> | 6 万 Credits ≈ 综合 3000 万（Flash 倍率 0.13-0.15 → 放大 6-7 倍） | 同上（禁 API 自动化） | 与讯飞并列最低；倍率玩法上限更高 |
-| 阿里云百炼 Token Plan ◆ | ¥39 / ¥139 / ¥499 | Credits 11,500 / 45,000 / 180,000 | 千问桌面端+Qoder+Qwen Code+Claude Code 通享 | 原 Coding Plan（Lite 首月 ¥7.9 已停售，Pro 曾 ¥39.9）；一份钱捆 Qwen3.5+GLM+Kimi+MiniMax；用量包 ¥100/2 万 Credits |
-| 智谱 GLM Coding Plan Lite | ¥94.4 官网展示 / ¥118 标价 | 2000 积分/5h + 10000/周 ≈ Flash 输出 1250 万/周（闲时 ×2） | Claude Code/Cline/OpenCode 等 | <strong>公式最透明</strong>；老用户 ¥49 V2 若能续=全场最划算；禁多 IP |
-| 智谱 Pro / Max | ¥269 起 / ¥885 起（官方页为准） | 12000/60000 与 28000/140000 积分 | 同上 | 同公式线性放大 |
-| Kimi 会员（Plus ¥99+） | ¥99 起 | Kimi Code 5 小时滚动窗（新版取消周限） | Kimi Code | ⚠️ Go ¥49 档<strong>无</strong> coding 额度 |
-| 通义灵码 专业版 ◆ | ¥49/人/月 | 官方未公布 token 换算 | 自家 IDE/插件 | 深度适配千问 3 |
-| TRAE 国内个人版 Free | ¥0 | 500 TRAE 积分/月 | TRAE 产品内 | 国际版按独立规则 |
-| Qoder CN | 以国内定价为准 | 固定月赠待核；符合条件可日领 100 通用 Credits | Qoder CN 产品 | 国内版活动资格见上文 |
-| CodeBuddy（腾讯）◆ | 积分制两档（500/2000） | 补全免费 5000 次/月，会员无限 | 自家 IDE | 官方页金额未列全，TK 复核 |
-| 文心快码 | ¥199（旗舰） | Auto-Free「不限量至 2026-12-31」绑旗舰档；免费档只有补全 | 自家 | 「不限量」标题党重灾区 |
-</table>
+<table><thead><tr><th>厂商/套餐</th><th>月费</th><th>额度口径</th><th>编程工具兼容</th><th>备注</th></tr></thead><tbody><tr><td><strong>讯飞 Token Plan 基础版</strong></td><td><strong>¥30</strong></td><td>6 万积分 ≈ Flash 输出 3 亿 / Kimi 综合 3000 万</td><td>官方编程工具（禁 API 自动化）</td><td><strong>正规最低档</strong>；¥3.9 不限量前车之鉴</td></tr><tr><td><strong>SCNet Token Plan 基础版</strong></td><td><strong>¥30</strong></td><td>6 万 Credits ≈ 综合 3000 万（Flash 倍率 0.13-0.15 → 放大 6-7 倍）</td><td>同上（禁 API 自动化）</td><td>与讯飞并列最低；倍率玩法上限更高</td></tr><tr><td>阿里云百炼 Token Plan ◆</td><td>¥39 / ¥139 / ¥499</td><td>Credits 11,500 / 45,000 / 180,000</td><td>千问桌面端+Qoder+Qwen Code+Claude Code 通享</td><td>原 Coding Plan（Lite 首月 ¥7.9 已停售，Pro 曾 ¥39.9）；一份钱捆 Qwen3.5+GLM+Kimi+MiniMax；用量包 ¥100/2 万 Credits</td></tr><tr><td>智谱 GLM Coding Plan Lite</td><td>¥94.4 官网展示 / ¥118 标价</td><td>2000 积分/5h + 10000/周 ≈ Flash 输出 1250 万/周（闲时 ×2）</td><td>Claude Code/Cline/OpenCode 等</td><td><strong>公式最透明</strong>；老用户 ¥49 V2 若能续=全场最划算；禁多 IP</td></tr><tr><td>智谱 Pro / Max</td><td>¥269 起 / ¥885 起（官方页为准）</td><td>12000/60000 与 28000/140000 积分</td><td>同上</td><td>同公式线性放大</td></tr><tr><td>Kimi 会员（Plus ¥99+）</td><td>¥99 起</td><td>Kimi Code 5 小时滚动窗（新版取消周限）</td><td>Kimi Code</td><td>⚠️ Go ¥49 档<strong>无</strong> coding 额度</td></tr><tr><td>通义灵码 专业版 ◆</td><td>¥49/人/月</td><td>官方未公布 token 换算</td><td>自家 IDE/插件</td><td>深度适配千问 3</td></tr><tr><td>TRAE 国内个人版 Free</td><td>¥0</td><td>500 TRAE 积分/月</td><td>TRAE 产品内</td><td>国际版按独立规则</td></tr><tr><td>Qoder CN</td><td>以国内定价为准</td><td>固定月赠待核；符合条件可日领 100 通用 Credits</td><td>Qoder CN 产品</td><td>国内版活动资格见上文</td></tr><tr><td>CodeBuddy（腾讯）◆</td><td>积分制两档（500/2000）</td><td>补全免费 5000 次/月，会员无限</td><td>自家 IDE</td><td>官方页金额未列全，TK 复核</td></tr><tr><td>文心快码</td><td>¥199（旗舰）</td><td>Auto-Free「不限量至 2026-12-31」绑旗舰档；免费档只有补全</td><td>自家</td><td>「不限量」标题党重灾区</td></tr></tbody></table>
+
 <h3>海外（$ 计价）</h3>
 
-<table>| 厂商/套餐 | 月费 | 额度口径 | 编程工具 | 备注 |
-|---|---|---|---|---|
-| GitHub Copilot Pro / Pro+ / Max | $10 / $39 / $100 | AI Credits 1500 / 7000 / 20000 | VS Code/JetBrains 等 | 老「300 premium requests」口径已作废 |
-| Claude Pro | $20（年付 $17） | 黑箱（Settings>Usage 进度条） | Claude Code | 满 7 天 Max/Team 可领 API credits |
-| Claude Max 5x / 20x | $100 / $200 | 5× / 20× Pro 用量 | Claude Code | 官方拒公布绝对数 |
-| ChatGPT Plus | $20 | Codex 随档 | Codex/Claude 类工具 | — |
-| ChatGPT Pro 100 / 200 / 500 ◆ | $100 / $200 / $500 | 5× / 10-20× / 顶级（主打 Codex） | Codex | ⚠️ 10-30 起 $200 档 Codex 用量<strong>砍半</strong>；$500 新档顶配 |
-| Cursor X Subscription | Plus $8 / Premium $30 / Super $100 / Ultra $200 | Credit 池周刷新，Grok 系为主 | Cursor IDE | SpaceX 收购后新体系；老攻略全过期 |
-| Windsurf Free / Pro / Max ◆ | $0 / $20 / $200 | ~25 / ~500 credits / 重度档；Pro 主打 SWE-1.5 无限 | Windsurf IDE | 被 Devin 收购，定价页已跳转 devin.ai |
-</table>
+<table><thead><tr><th>厂商/套餐</th><th>月费</th><th>额度口径</th><th>编程工具</th><th>备注</th></tr></thead><tbody><tr><td>GitHub Copilot Pro / Pro+ / Max</td><td>$10 / $39 / $100</td><td>AI Credits 1500 / 7000 / 20000</td><td>VS Code/JetBrains 等</td><td>老「300 premium requests」口径已作废</td></tr><tr><td>Claude Pro</td><td>$20（年付 $17）</td><td>黑箱（Settings>Usage 进度条）</td><td>Claude Code</td><td>满 7 天 Max/Team 可领 API credits</td></tr><tr><td>Claude Max 5x / 20x</td><td>$100 / $200</td><td>5× / 20× Pro 用量</td><td>Claude Code</td><td>官方拒公布绝对数</td></tr><tr><td>ChatGPT Plus</td><td>$20</td><td>Codex 随档</td><td>Codex/Claude 类工具</td><td>—</td></tr><tr><td>ChatGPT Pro 100 / 200 / 500 ◆</td><td>$100 / $200 / $500</td><td>5× / 10-20× / 顶级（主打 Codex）</td><td>Codex</td><td>⚠️ 10-30 起 $200 档 Codex 用量<strong>砍半</strong>；$500 新档顶配</td></tr><tr><td>Cursor X Subscription</td><td>Plus $8 / Premium $30 / Super $100 / Ultra $200</td><td>Credit 池周刷新，Grok 系为主</td><td>Cursor IDE</td><td>SpaceX 收购后新体系；老攻略全过期</td></tr><tr><td>Windsurf Free / Pro / Max ◆</td><td>$0 / $20 / $200</td><td>~25 / ~500 credits / 重度档；Pro 主打 SWE-1.5 无限</td><td>Windsurf IDE</td><td>被 Devin 收购，定价页已跳转 devin.ai</td></tr></tbody></table>
+
 <h3>怎么选（30 秒版）</h3>
 
 <ol start='1' style='margin:0;padding-left:22px'><li><strong>月预算 ≤¥30</strong>：讯飞或 SCNet 基础版（二选一，SCNet Flash 倍率更狠）</li></ol>

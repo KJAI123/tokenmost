@@ -54,10 +54,21 @@ th{{background:var(--card)}}
 </body></html>"""
 
 
+def _cells(row):
+    return [c.strip() for c in row.strip().strip("|").split("|")]
+
+
+def _row(cells, tag):
+    return "<tr>" + "".join("<%s>%s</%s>" % (tag, c, tag) for c in cells) + "</tr>"
+
+
 def md2html(md: str) -> str:
     lines = md.split("\n")
     out, in_code, code_buf = [], False, []
-    for ln in lines:
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        i += 1
         if ln.strip().startswith("```"):
             if in_code:
                 out.append("<pre><code>" + html.escape("\n".join(code_buf)) + "</code></pre>")
@@ -75,6 +86,16 @@ def md2html(md: str) -> str:
         if s.startswith("💡"):
             out.append('<div class="tip">' + s + "</div>")
             continue
+        # 表格：表头行 + 分隔行 + 数据行 → 真 tr/th/td（缺分隔行的竖线文本不当表格）
+        if s.startswith("|") and i < len(lines) and re.match(r"^\|[\s:|-]+\|$", lines[i].strip()):
+            rows = [_cells(s)]
+            i += 1
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append(_cells(lines[i]))
+                i += 1
+            out.append("<table><thead>%s</thead><tbody>%s</tbody></table>" % (
+                _row(rows[0], "th"), "".join(_row(r, "td") for r in rows[1:])))
+            continue
         if s.startswith("### "):
             out.append("<h3>" + s[4:] + "</h3>")
         elif s.startswith("## "):
@@ -86,8 +107,6 @@ def md2html(md: str) -> str:
             out.append(f"<ol start='{n}' style='margin:0;padding-left:22px'><li>{rest}</li></ol>")
         elif s.startswith("- "):
             out.append("<ul style='margin:0;padding-left:22px'><li>" + s[2:] + "</li></ul>")
-        elif s.startswith("|"):
-            out.append(s)  # 表格行原样，稍后包裹
         elif not s:
             out.append("")
         else:
@@ -105,8 +124,6 @@ def md2html(md: str) -> str:
         return '<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (m.group(2), m.group(1))
 
     text = re.sub(r"\[([^\]]+)\]\((https?[^)]+)\)", _link, text)
-    # 连续表格行包 table
-    text = re.sub(r"((?:^\|.*\|\n?)+)", lambda m: "<table>" + m.group(1).replace("\n\n", "\n") + "</table>", text, flags=re.M)
     return text
 
 
