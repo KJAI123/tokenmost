@@ -9,12 +9,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GDIR = ROOT / "guides"
 OUT = GDIR
+DESC = re.compile(r"^<!--\s*desc:\s*(.+?)\s*-->\s*\n", re.S)
 
 TEMPLATE = """<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>{title} — tokenmost 攻略</title>
+<html lang="{lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{title} — {suffix}</title>
 <meta name="description" content="{desc}">
-<meta property="og:title" content="{title} — tokenmost 攻略">
+<meta property="og:title" content="{title} — {suffix}">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://tokenmost.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +24,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://tokenmost.com/guides/{gid}.html">
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"Article","headline":"{title}","description":"{desc}","url":"https://tokenmost.com/guides/{gid}.html","inLanguage":"zh-CN","publisher":{{"@type":"Organization","name":"tokenmost.com","url":"https://tokenmost.com/"}}}}
+{{"@context":"https://schema.org","@type":"Article","headline":"{title}","description":"{desc}","url":"https://tokenmost.com/guides/{gid}.html","inLanguage":"{lang}","publisher":{{"@type":"Organization","name":"tokenmost.com","url":"https://tokenmost.com/"}}}}
 </script>
 <style>
 :root{{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#00e5a0;--amber:#d29922;--red:#f85149}}
@@ -95,7 +96,15 @@ def md2html(md: str) -> str:
     text = "\n".join(out)
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
-    text = re.sub(r"\[([^\]]+)\]\((https?[^)]+)\)", r'<a href="\2" target="_blank" rel="noopener nofollow">\1</a>', text)
+
+    def _link(m):
+        # 站内链接要传权重（不加 nofollow）：网页同页打开，文件（证据 JSON 等）仍新开；外链才 nofollow 新开
+        if re.match(r"https?://(www\.)?tokenmost\.com/", m.group(2)):
+            same_tab = re.search(r"(\.html?|/)(\?|#|$)", m.group(2))
+            return '<a href="%s"%s>%s</a>' % (m.group(2), "" if same_tab else ' target="_blank"', m.group(1))
+        return '<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (m.group(2), m.group(1))
+
+    text = re.sub(r"\[([^\]]+)\]\((https?[^)]+)\)", _link, text)
     # 连续表格行包 table
     text = re.sub(r"((?:^\|.*\|\n?)+)", lambda m: "<table>" + m.group(1).replace("\n\n", "\n") + "</table>", text, flags=re.M)
     return text
@@ -108,15 +117,21 @@ def main():
     index = []
     for f in sorted(GDIR.glob("*.md")):
         md = f.read_text(encoding="utf-8")
+        explicit = DESC.match(md)                 # 首行 HTML 注释里的 desc: 作为页面描述，不进正文
+        if explicit:
+            md = md[explicit.end():]
         title = md.split("\n")[0].lstrip("# ").strip() if md.startswith("#") else f.stem
         body = md2html(md)
-        desc = ""
-        m = re.search(r"\n(?!#|\n)([^\n]{20,90})", md)
+        desc = explicit.group(1).strip() if explicit else ""
+        m = None if explicit else re.search(r"\n(?!#|\n)([^\n]{20,90})", md)
         if m:
             desc = re.sub(r"[⚠️💡#*`>|]", "", m.group(1)).strip()[:80]
+        en = len(re.findall(r"[\u4e00-\u9fff]", md)) < 20   # 正文几乎没有汉字 = 英文攻略
         (OUT / (f.stem + ".html")).write_text(
             TEMPLATE.format(title=html.escape(title), body=body,
-                            desc=html.escape(desc, quote=True), gid=f.stem), encoding="utf-8")
+                            desc=html.escape(desc, quote=True), gid=f.stem,
+                            lang="en" if en else "zh-CN",
+                            suffix="TokenMost Guides" if en else "tokenmost 攻略"), encoding="utf-8")
         index.append({"id": f.stem, "title": title, "desc": desc})
         print(f"  {f.stem}.html ← {title[:40]}")
     (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")

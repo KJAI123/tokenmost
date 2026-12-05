@@ -1,7 +1,5 @@
+<!-- desc: Three free LLM API entry points that need no credit card — BlockRun, cheapllm.shop Beta and CCode Free — with verified quota rules and the catch behind each. -->
 # Free LLM API Without a Credit Card: 3 Verified Entry Points (December 2026)
-
-> Adopted from page-queue 2026-12-04 (TM16 rotation b, owner-reviewed). Figures verified against deals.json:
-> BlockRun 11-24 · cheapllm.shop 11-24 · CCode Free 12-03. Re-verify before republishing elsewhere.
 
 Most "free AI API" pages end with the same catch: add a card, start a trial, remember to cancel. The three entry points below are different — none of them asks for a payment method. Everything here was re-checked against the providers' own pages in late November / early December 2026, and each item carries its verification date.
 
