@@ -63,9 +63,12 @@ def open_own_tab(url):
     tabs = browser_tabs()
     if not tabs:
         raise RuntimeError("浏览器没有任何标签页：Chrome 未开或 Kimi 扩展掉线")
-    idle = [t for t in tabs if not t.get("active")]
-    launch = (next((t for t in idle if t["url"].startswith(("file://", "about:", "chrome://"))), None)
-              or (idle[0] if idle else tabs[0]))["tabId"]
+    idle = [t for t in tabs if not t.get("active")] or tabs
+    # 借道页必须能被扩展附着：Chrome 里那份 v2.0.24 扩展对 chrome:// / about: 页报
+    # 「Cannot access a chrome:// URL」（12-06 实锤，窗口里多了一个新标签页就全挂），所以只在 file:// 和 http(s) 里挑
+    attachable = [t for t in idle if t["url"].startswith(("file://", "http://", "https://"))]
+    launch = (next((t for t in attachable if t["url"].startswith("file://")), None)
+              or (attachable[0] if attachable else idle[0]))["tabId"]
     if not wb({"action": "attach_tab", "args": {"tabId": launch}, "session": OWN_SESSION}).get("data", {}).get("success"):
         raise RuntimeError("借道标签页 attach_tab 失败")
     before = {t["tabId"] for t in browser_tabs()}
