@@ -164,6 +164,7 @@
 - 页面列出的入口：`订阅、充值、发票和签到入口`；`具体档位、可用模型、计费和额度规则以产品内展示为准。`
 - 英文页：`Daily check-ins earn 400 points`、`Check-ins on day 4 and day 7 award 1,000 points per day`、`A full week of check-ins earns 4,000 points`、`Check-in points can be accumulated and are valid for 30 days from the day they are credited`
 - 连带改动：`tools/sources.json` 里该记录的监控源 `quota-review-dec05-minimax-code-daily-400` 改指向文档「用量」页，并从 `.sync-state.json` 删掉它的旧哈希（否则下一轮 sync 会把它当成页面变更再降级一次）。只改这一条 URL，`auto_verify` 仍是 false。
+- 更正（14:4x）：第一版把两条旧的功能页信源从 `sources` 里换掉了，GitHub Pages 的发布闸门 `tools/source_audit.py --against <上一版 deals.json>` 当场拦下（`ERROR: minimax-code-daily-400: 丢失信源 …`）——记录里的信源只能增不能删。已改回：两条旧链接保留，标题注明「原签到表出处，12-07 复核时已不含签到表」，文档页作为新增信源。平台页只显示信源类型、不显示标题，页面内容没有变化。
 
 #### OpenCode Console 免费型号 — https://opencode.ai/docs/console/models.md 、https://opencode.ai/inference/v1/models
 
