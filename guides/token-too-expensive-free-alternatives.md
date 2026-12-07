@@ -6,7 +6,7 @@
 
 ## 先选适合当前任务的入口
 
-- 只想试几次请求：先用 [BlockRun 免费入口](https://blockrun.ai/free)。目录当前列 9 款免费模型，无需密钥或钱包，忙时可能由别的免费模型回答。需要指定模型时，检查响应的 `model` 字段。
+- 只想试几次请求：先用 [BlockRun 免费入口](https://blockrun.ai/free)。免费模型无需密钥或钱包，忙时可能由别的免费模型回答。需要指定模型时，检查响应的 `model` 字段。
 - 需要自己的 API 密钥： [cheapllm.shop 官方文档](https://cheapllm.shop/docs) 已公告 Beta 结束。免费账号按小时分别限制输入和输出，公告当前给到每小时 25,000 输入和 5,000 输出 Tokens，超出后按量计费；当前额度以公告及账户用量为准。
 - 主要做编码： [CCode Free 官方说明](https://ccode.si/docs/plans/free-plan) 列出免绑卡的 GitHub 连接方式。公开文档的 5 小时、每周和每月额度分别为 2、5 和 10 美元使用额度，三档共用，请在启用前确认当前账户的额度。免费档用于 CCode 应用。
 
