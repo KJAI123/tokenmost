@@ -19,9 +19,9 @@
 | [MiniMax Code](https://tokenmost.com/platform/minimax-code.html#deal-minimax-code-daily-400) | 4,000 积分/周 | 2026-12-07 |
 | [华为果办 OfficeAce](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E6%9E%9C%E5%8A%9E.html#deal-officeace-daily-100) | 50 积分/日 | 2026-12-05 |
 | [Cloudflare Workers AI](https://tokenmost.com/platform/cloudflare-workers-ai.html#deal-cloudflare-workers-ai-free) | 10,000 Neurons/日 | 2026-12-07 |
-| [Vikasit AI](https://tokenmost.com/platform/vikasit-ai.html#deal-vikasit-nova-free) | 200 万 Token/日 | 2026-11-23 |
-| [Free.ai](https://tokenmost.com/platform/free.ai.html#deal-freeai-selfhosted-chat) | 3 万 Token/日 | 2026-11-23 |
-| [DreamPrompting](https://tokenmost.com/platform/dreamprompting.html#deal-dreamprompting-free) | 50 万 Token/日 | 2026-11-23 |
+| [Vikasit AI](https://tokenmost.com/platform/vikasit-ai.html#deal-vikasit-nova-free) | 200 万 Token/日 | 2026-12-07 |
+| [Free.ai](https://tokenmost.com/platform/free.ai.html#deal-freeai-selfhosted-chat) | 3 万 Token/日 | 2026-12-07 |
+| [DreamPrompting](https://tokenmost.com/platform/dreamprompting.html#deal-dreamprompting-free) | 50 万 Token/日 | 2026-12-07 |
 | [Suno](https://tokenmost.com/platform/suno.html#deal-suno-free-daily) | 50 积分/日 | 2026-11-28 |
 
 ## 月度额度
@@ -33,12 +33,12 @@
 | [Rime](https://tokenmost.com/platform/rime.html#deal-rime-monthly-50usd) | $50/月 | 2026-12-05 |
 | [Drex](https://tokenmost.com/platform/drex.html#deal-drex-monthly-5usd) | $5/月 | 2026-12-05 |
 | [LiveKit Inference](https://tokenmost.com/platform/livekit.html#deal-livekit-monthly-2.5usd) | $2.5/月 | 2026-12-07 |
-| [腾讯 EdgeOne Makers](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF-edgeone.html#deal-edgeone-makers-50w) | 50 万 Token/月 | 2026-11-23 |
+| [腾讯 EdgeOne Makers](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF-edgeone.html#deal-edgeone-makers-50w) | 50 万 Token/月 | 2026-12-07 |
 | [腾讯云 ADP](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF%E4%BA%91-adp.html#deal-tencent-adp-15k) | 15,000 PU/月 | 2026-12-05 |
 | [ElevenLabs](https://tokenmost.com/platform/elevenlabs.html#deal-elevenlabs-free-10k) | 10,000 积分/月 | 2026-12-07 |
 | [Zed](https://tokenmost.com/platform/zed.html#deal-zed-student-10usd) | $10/月 | 2026-12-05 |
-| [IBM watsonx.ai](https://tokenmost.com/platform/ibm-watsonx.ai.html#deal-ibm-watsonx-lite) | 30 万 Token/月 | 2026-11-23 |
-| [Clean APIs](https://tokenmost.com/platform/clean-apis.html#deal-cleanapis-free-chat) | 50 万 Token/月 | 2026-11-23 |
+| [IBM watsonx.ai](https://tokenmost.com/platform/ibm-watsonx.ai.html#deal-ibm-watsonx-lite) | 30 万 Token/月 | 2026-12-07 |
+| [Clean APIs](https://tokenmost.com/platform/clean-apis.html#deal-cleanapis-free-chat) | 50 万 Token/月 | 2026-12-07 |
 | [Kiro](https://tokenmost.com/platform/kiro.html#deal-kiro-free-monthly) | 50 积分/月 | 2026-11-28 |
 
 ## 新人一次性 / 限时试用
@@ -52,9 +52,9 @@
 | [VModel](https://tokenmost.com/platform/vmodel.html#deal-vmodel-new-10usd) | $10 | 2026-12-05 |
 | [Reducto](https://tokenmost.com/platform/reducto.html#deal-reducto-free-150usd) | $150 | 2026-12-07 |
 | [QuWork](https://tokenmost.com/platform/quwork.html#deal-quwork-free-points) | 1,000 积分 | 2026-12-07 |
-| [恒源云](https://tokenmost.com/platform/%E6%81%92%E6%BA%90%E4%BA%91.html#deal-gpushare-invite) | ¥10 | 2026-11-23 |
+| [恒源云](https://tokenmost.com/platform/%E6%81%92%E6%BA%90%E4%BA%91.html#deal-gpushare-invite) | ¥10 | 2026-12-07 |
 | [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-referral) | 活动至 2026-12-31 · 邀请券到账后 180 天有效 | 2026-11-27 |
-| [GitHub Student Pack](https://tokenmost.com/platform/github.html#deal-github-student-pack) | $100 | 2026-11-23 |
+| [GitHub Student Pack](https://tokenmost.com/platform/github.html#deal-github-student-pack) | $100 | 2026-12-07 |
 | [ZCode](https://tokenmost.com/platform/zcode.html#deal-deep-zhipu-trialplan-r7) | 300 万 Token/日 · 500 万 Token/日 | 2026-12-05 |
 | [MonkeyCode](https://tokenmost.com/platform/monkeycode.html#deal-monkeycode-daily) | 5,000 积分 | 2026-11-28 |
 | [MonkeyCode](https://tokenmost.com/platform/monkeycode.html#deal-monkeycode-referral) | 5,000 积分 | 2026-11-28 |
@@ -66,7 +66,7 @@
 | [讯飞 AStudio](https://tokenmost.com/platform/%E8%AE%AF%E9%A3%9E-astudio.html#deal-astudio-daily-100) | 1,000 积分 | 2026-12-05 |
 | [华为果办 OfficeAce](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E6%9E%9C%E5%8A%9E.html#deal-officeace-daily-100) | 300 积分 | 2026-12-05 |
 | [Telnyx](https://tokenmost.com/platform/telnyx.html#deal-telnyx-25usd) | $25 | 2026-12-05 |
-| [Scaleway](https://tokenmost.com/platform/scaleway.html#deal-scaleway-generative-welcome) | 100 万 Token | 2026-11-23 |
+| [Scaleway](https://tokenmost.com/platform/scaleway.html#deal-scaleway-generative-welcome) | 100 万 Token | 2026-12-07 |
 | [讯飞星辰 MaaS](https://tokenmost.com/platform/%E8%AE%AF%E9%A3%9E.html#deal-xfyun-spark-x26-nov17) | 10 亿 Token | 2026-12-07 |
 
 ## 零价 API 与限免模型

@@ -174,3 +174,109 @@
 - 数据政策：`Big Pickle: During its free period, collected data may be used to improve the model.`、`Tinsel Alpha Free: Not used for model training. Data is retained for 30 days.`、Tidepool Alpha Free / Seaglass Alpha Free / Iceman Free 三条均为 `During its free period, collected data is retained and used to improve the model.`、`Flint 40B Free: During its free period, collected data may be used to improve the model. Data is retained for 30 days.`、`SubQ Savant 1.4 Free: Not used for model training, but requests are retained and may be reviewed by the provider to detect misuse.`、`DeepSeek V4.1 Flash Free is free on OpenCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.`（Hy4 flash Free 同句）
 - 模型接口（110 个型号里输入、输出单价都是 0 的 12 个）：big-pickle、mimo-v2.6-flash-free、deepseek-v4.1-flash-free、iceman-free、flint-40b-free、nemotron-3.5-super-vl-free、jev-1.13-free、nemotron-3.5-lightning-free、hy4-flash-free、seaglass-alpha-free、subq-savant-1.4-free、tinsel-alpha-free。接口没有返回 tidepool-alpha-free。
 - 对照旧记录：「现列 11 个」已过期；Beam Free 不在今天的 Console 价格表零价行里。按「站内不写死模型个数」改成列型号与各自限制。
+
+---
+
+## 傍晚前追加：明天满 14 天的 12 条已核验记录（14:3x–14:5x）
+
+背景：sync 每天 06:30 / 18:30（北京时间）跑，`verified_at` 超过 14 天自动降级。这 12 条的核验日期是 11-23，12-08 06:30 那轮会掉级；其中 11 个平台页只有这一条已核验记录，会同时掉出 sitemap。12-07 下午逐条重新打开官方页对照：多数用 curl 直取原文；Scaleway、IBM 文档、OpenAI 帮助页被 403 拦，改用 webReader 读原文；GitHub 的两个公告页 curl 直取。没有登录，没有调用任何需要密钥的 API。本节与 deals.json 的改动同一提交入库。
+
+### 结论一览（12 条全部续证，其中 8 条内容有改动）
+
+| 记录 | 处置 | 依据 |
+|---|---|---|
+| autodl-student | 续证 | autodl.com/docs/student、/docs/coupon |
+| dmxapi-discount | 续证 | dmxapi.com/shouye.html |
+| ibm-watsonx-lite | 续证 | ibm.com/products/watsonx-ai/pricing、IBM Docs「watsonx.ai Runtime service plans」 |
+| gpushare-invite | 续证 | gpushare.com/docs/free_ride/coupon |
+| cleanapis-free-chat | 续证；补计量与超额规则，记下页面两处限速数字不一致 | cleanapis.com/pricing |
+| dreamprompting-free | 续证；「上游拥堵会影响实际用量」页面没有，改为 503 行为 | dreamprompting.com/api-docs |
+| freeai-selfhosted-chat | 续证；API 限额写具体 | free.ai/developer、/tokens |
+| github-student-pack | 续证；标题补「新激活已暂停」，补三处官方来源 | education.github.com/pack、azure.microsoft.com/en-us/free/students、GitHub Community #192963 |
+| openai-api-data-sharing-tokens | 续证；补不包含项与 30 天通知 | help.openai.com 文章 10306912 |
+| scaleway-generative-welcome | 续证；去掉没有出处的「新客户」，类型改长期免费档 | scaleway.com/en/docs/generative-apis/faq |
+| vikasit-nova-free | 续证；补「免费日额可能调整」 | vikasit.ai/inference、/pricing |
+| edgeone-makers-50w | 续证；补「限时赠送」 | pages.edgeone.ai/document/limits-and-quotas、/zh/use-cases/free-llm-api |
+
+### 页面原文
+
+#### AutoDL — https://www.autodl.com/docs/student/ 、https://www.autodl.com/docs/coupon
+
+- `学生认证进入会员快速升级通道，优享 会员价 。`、`单次认证周期为一年有效期，过期需再次认证。`
+- `认证方式 ：注册后进入 控制台首页 ，点击下方截图中的按钮通过教育邮件进行认证。`、`如无法进行邮箱认证，请微信扫描客服二维码进行认证。`
+- 注册福利页：`新用户注册立送30天会员。`
+
+#### DMXAPI — https://dmxapi.com/shouye.html
+
+- `💰 7 折优惠，小额可充`、`提供 Openai 等官方价格 7 折优惠，1美金只需要人民币 5元，1美金起充。`、`充值5元 作为 API 余额`
+
+#### IBM watsonx.ai — https://www.ibm.com/products/watsonx-ai/pricing 、https://www.ibm.com/docs/en/watsonx/saas?topic=cloud-watsonxai-runtime-plans （文档标注 Last Updated: 2026-08-19）
+
+- 定价页 Free 档：`Foundation Models : Up to 300,000 tokens per month`、`Machine Learning Tools: Up to 20 Compute Usage Hours (CUH) per month`、`Text Extraction: Up to 100 documents per month`
+- 文档表 1：`watsonx.ai Runtime usage in CUH | 20 CUH per month`、`Foundation model inferencing (1000 tokens = 1 RU) | 300,000 tokens per month`、`Rate limit per plan ID | 2 inference requests per second`、`Document text classification and extraction | 100 pages per month`
+- `Lite plan: A free plan with limited capacity.`
+
+#### 恒源云 — https://gpushare.com/docs/free_ride/coupon/
+
+- `邀请有礼作为平台的日常活动，给予了大家强有力的支持， 不仅邀请人可以获得高额奖励（20元/人），不限人数，被邀请人也能获得额外奖励（10元）。`
+- `同时，平台会不定期发放邀请限定福利，比如学生邀请福利翻倍（2倍、3倍甚至更多）`
+- `大家邀请成功后，双方所获得的代金券，均可以直接消费代金券专区的机器（目前支持多卡RTX 3090、RTX 5000等）。`、`平台代金券，与现金是 1:1 的比例，下单时优先抵扣`
+- `好友注册成功后，继而绑定微信，再开启一下实例，便完成了邀请行为，经平台确认无异常（双方均为云GPU训练的真实用户），邀请奖励将发放至双方账户里。`
+
+#### Clean APIs — https://www.cleanapis.com/pricing
+
+- `Start free with 0.5M tokens — no card required`
+- Free 档：`Free` / `Forever — no card required` / `0.5M tokens / month` / `60 requests / min` / `All chat models` / `Streaming, tools & vision` / `Community support`
+- `Tokens count prompt + completion combined. Rate limits are enforced per minute and reported in X-RateLimit-* response headers.`
+- `Once your allowance is used, requests bill against your account balance at each model's per-token rate … With an empty balance you get a clear 402 instead of a surprise invoice.`
+- 注：同页「Compare plans」表里 Free 一行写 `80` requests / min、`100,000` tokens / min，与套餐卡的 60 不一致；记录沿用套餐卡口径并在备注里注明。
+
+#### DreamPrompting — https://dreamprompting.com/api-docs?lang=en
+
+- `Your account has a generous daily quota, shared across all of its keys; usage is shown on your account page .`
+- `Tokens 500,000 / 24h per account, rolling`、`Requests 5,000 / 24h per account, rolling`
+- `Both 24 hour budgets free up on a rolling window rather than resetting at midnight.`
+- `If it is unavailable you get 503 model_unavailable instead of a different model answering in its place.`
+- 注：旧规则里的「上游拥堵会影响实际用量」今日文档没有对应文字，已删。
+
+#### Free.ai — https://free.ai/developer/ 、https://free.ai/tokens/
+
+- `Sign up free at /signup/ and confirm your email to unlock the 30,000-token daily free pool.`、`The 30,000-token daily free pool covers self-hosted models on both web and API.`
+- `No credit card required 30,000 free tokens/day once your email is confirmed.`
+- `API requests are governed by your purchased balance and a per-key monthly cap tied to your plan: 1,000 calls free, 10,000 on Basic, 100,000 on Pro, 1M on Business.`、`There's no per-second throttle on top`
+- tokens 页：`Daily tokens reset at midnight UTC and are applied automatically when you generate`、`Email verification Unlocks the full 30,000/day pool`、`Anonymous users get 6,000 tokens per day.`
+
+#### GitHub 学生包 — https://education.github.com/pack 、https://azure.microsoft.com/en-us/free/students/ 、https://github.com/orgs/community/discussions/192963
+
+- 学生包页 Copilot：`GitHub Copilot Student is available to verified students. The plan includes unlimited code completions and an allowance of GitHub AI Credits, plus limited chat and agent usage with models available through auto model selection only.`
+- 学生包页 Azure：`Access to Microsoft Azure cloud services and learning resources – no credit card required`、`Free access to 25+ Microsoft Azure cloud services plus $100 in Azure credit. For students aged 18+.`
+- 学生包页 Microsoft 365：`Microsoft 365 brings Copilot, your AI assistant, into familiar apps, like Word, Excel, and PowerPoint…`；Notion：`Everything in the Notion Education plan with additional AI responses.`
+- 学生包页全文没有 `OpenAI`、`Mistral`、`Cohere` 字样（0 次）。
+- Azure for Students 页：`Use your school email to sign up and renew yearly while you're a student.`、`$ 100 credit to use on Azure services within 12 months`、`Renew your subscription annually and continue to get free access to Azure as long as you're a student.`、`No credit card required`、`Gain access to industry-leading technology like Azure OpenAI`、`There is a limit of one account per person.`
+- Community #192963（`Announcement & FAQ: Changes to GitHub Copilot Individual Plans`，GitHub Community Admin，Apr 17, 2026）：`New sign-ups for GitHub Copilot Pro, Pro+, and Student plans are paused`；FAQ 第 7 条 `New signups for Copilot Student are currently paused while we work to provide a more reliable experience for all users. If you already have access, it will remain active.`；第 8 条 `New signups for Copilot Student, Copilot Pro, and Copilot Pro+ are paused`、`Existing users will not be removed.`；`Copilot Free remains available for signups`。12-07 读取时该公告未更新为恢复。
+
+#### OpenAI 数据共享赠送 Token — https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai （页面标注 Updated: 17 days ago）
+
+- `Some organizations may qualify for daily complimentary tokens on traffic shared with OpenAI.`
+- `Each model group listed above has a separate daily complimentary-token limit, shared across the models in that group. Eligible Build organizations receive up to 250,000 tokens for the first group and 2.5 million for the second. Eligible Launch and Grow organizations receive up to 1 million tokens for the first group and 10 million for the second.`
+- `You need a positive account balance to use OpenAI models and the free tokens.`、`Only Org Owners have access to the setting and the ability to turn it on / off.`
+- `The free‑token counter resets at 00:00 UTC each day.`、`If a single request would make your daily total exceed the token quota, that entire request is billed at normal rates.`
+- `Fine-tuned models, fine-tuning training, evals, and tool use are not included.`、`OpenAI will give 30 days notice before terminating this program.`
+
+#### Scaleway — https://www.scaleway.com/en/docs/generative-apis/faq/ （页面标注 Reviewed on April 13, 2026）、https://www.scaleway.com/en/generative-apis/
+
+- `There is a Free Tier available for Serverless. The Free Tier allows you to process, without incurring any costs, up to:` `1,000,000 tokens for models billed by tokens` `60 minutes of audio transcription for models billed by audio minutes`
+- `After reaching this limit, you will be charged per million tokens processed and per minutes of audio processed.`、`The Free Tier is applied to the most expensive tokens first.`、`The minimum billing unit is 1,000 tokens.`
+- `If you are using multiple projects … Free Tier will be applied to each project proportionally to their Generative APIs consumption.`
+- 注：FAQ 与产品页都没有「仅限新客户」或「按月重置」的表述（产品页写 `Access to this service is open to all Scaleway customers.`）。旧记录的「新客户」没有出处，已删；额度仍按一次性计。
+
+#### Vikasit — https://vikasit.ai/inference 、https://vikasit.ai/pricing
+
+- `Pure pay-as-you-go per token — plus 2M free tokens a day on Vikasit Nova.`、`Vikasit Nova` `2M tokens / day · free forever*`
+- `2 million tokens every day, no card required.`、`Every signed-in developer gets 2 million tokens per day at no cost.`、`*Free daily allowance is subject to change.`
+- 定价页：`Free tier: 2M tokens/day on Vikasit Nova.`
+
+#### EdgeOne Pages — https://pages.edgeone.ai/document/limits-and-quotas 、https://pages.edgeone.ai/zh/use-cases/free-llm-api
+
+- 限额文档 Free Edition 表：`Models` `Free Quota for Built-in Models` `500,000 tokens/month`
+- 免费模型页：`限时每月免费 Token`、`新用户获赠 50 万免费 Token（限时赠送）。`、`免费额度在同账号所有项目间共享。`
