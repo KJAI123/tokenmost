@@ -122,16 +122,20 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
                 '<p class="intro">下面各栏按 30 天可用量从高到低排列：日额度 × 30、周额度 × 30/7，月额度与一次性额度按单次计。'
                 '卡片额度均为官方原值，附核验日期；含实名、绑卡等前置条件的权益单列在「有条件领取」。</p></section>' + body)
     # TM17（12-04）建议采纳：对比页补 FAQPage + ItemList 结构化数据（答案与页面可见内容一致，日期取自已核验记录）
+    # 日期取记录自身的 verified_at：BlockRun、cheapllm 这类按次/按小时计的条目不进卡片（included 里没有），要回到 eligible 里找
+    verified_by_id = {d['id']: d for d in eligible if d.get('verify_status') == 'verified'}
+
     def _vdate(deal_id):
-        row = included.get(deal_id)
+        row = included.get(deal_id) or verified_by_id.get(deal_id)
         return (row.get('verified_at') or '')[:10] if row else ''
     faq_cmp = [
         ('哪个平台的免费 token 额度最大？',
          re.sub(r'<[^>]+>', '', geo_facts.lead(rows, geo_facts.today().isoformat(), True)) + '完整清单见本页各栏，逐条附核验日期。'),
         ('有哪些不用注册、不用 API Key 就能试的免费模型？',
-         f'BlockRun 的实时目录提供 9 款免费模型，无需注册、Key 或绑卡，按 IP 限速（核验 {_vdate("blockrun-free-models") or "2026-11-24"}）。'),
+         f'BlockRun 的实时目录提供 9 款免费模型，无需注册、Key 或绑卡，按 IP 限速（核验 {_vdate("blockrun-free-models") or "2026-12-07"}）。'),
         ('哪些免费 API 注册时不要求绑卡？',
-         f'cheapllm.shop Beta 注册即取 Key、免绑卡（核验 {_vdate("cheapllm-beta-free") or "2026-11-24"}）；CCode Free 用 GitHub 登录、免绑卡（核验 {_vdate("ccode-free-monthly") or "2026-12-03"}）。'),
+         f'cheapllm.shop 注册即取 Key、免绑卡，Beta 已结束，免费账号每小时分别限制输入和输出 Token（核验 {_vdate("cheapllm-beta-free") or "2026-12-07"}）；'
+         f'CCode Free 用 GitHub 登录、免绑卡（核验 {_vdate("ccode-free-monthly") or "2026-12-07"}）。'),
         ('「有条件领取」栏是什么意思？',
          '这些权益的官方规则含实名认证或绑卡等前置条件，满足后才可领取或提到更高额度；卡片额度为官方原值，条件写在规则里。'),
     ]
