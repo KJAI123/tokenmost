@@ -234,8 +234,8 @@
       <title>OpenRouter：OpenRouter 当前有 11 个 :free 模型，共用免费调用池</title>
       <link>https://openrouter.ai/models?max_price=0</link>
       <guid isPermaLink="false">openrouter-free</guid>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
-      <description>长期免费 · 规则：:free 基础 50 次/日、20 次/分，失败请求也计日额；ERNIE 5.5 Flash Preview :free 同属共享池。付费提档和 BYOK 依官方规则另列。（优惠以官方页面为准）</description>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>长期免费 · 规则：:free 模型共用一个请求池：累计购买不足 10 credits 的账号每分钟 20 次、每天 50 次；累计购买至少 10 credits 的账号每分钟 20 次、每天 1,000 次（为吸收充值手续费，高档从 9 credits 起给）。剩余日额用 GET /api/v1/key 的 free_model_daily_requests 查看，超限返回 429 并带 X-RateLimit-* 响应头。BYOK 请求不受这项限制。（优惠以官方页面为准）</description>
     </item>
     <item>
       <title>NVIDIA NIM：NVIDIA API Catalog 免费原型推理：按账号速率限流</title>
@@ -1496,13 +1496,6 @@
       <guid isPermaLink="false">codearts-skill-1000</guid>
       <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
       <description>长期活动 · 规则：仅已报名用户。在码道 IDE 或网页端「活动福利」手动领取；官方现行签到为每日 100 积分，领取至 12 月 5 日 23:59:59，积分至 12 月 26 日 23:59:59（北京时间）。 · 截止 2026-12-05T23:59:59+08:00（优惠以官方页面为准）</description>
-    </item>
-    <item>
-      <title>百度 ERNIE：OpenRouter 免费模型 ERNIE 5.5 Flash Preview，共享每日 50 次</title>
-      <link>https://openrouter.ai/baidu/ernie-5.5-flash-preview:free</link>
-      <guid isPermaLink="false">ernie-5.5-flash-free</guid>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
-      <description>限时活动 · 规则：与其他 OpenRouter 免费模型共池，模型可随目录调整。（优惠以官方页面为准）</description>
     </item>
     <item>
       <title>美团 LongCat：**LongCat 2.5 自 11-09 起限免两周**（WorkBuddy 内 Hy4 flash 可用</title>
