@@ -409,3 +409,25 @@ harvest 源清单 JS 渲染页（bailian、kimi 新域名）pattern 调优 → f
 - 2026-11-19 20:37 找源巡检(5h·AutoClaw)：**管线 8/8 全绿（verify RC=0 待验证0 累计 relevant 1401/weak 149/offtopic 476/dead 52；摘要404九连发 11-11~11-19）**；发现日志 +2 行（201）：①**重大定位：4 核 8G 免费云电脑=中国电信星辰智能体平台（agent.teleai.com.cn，权益页「免费权益，长期有效」）——11-05 悬案落地（实为电信星辰非千问）→⏳主管核领取页建条** ②Antigravity 额度将跨 Harness 通用（谷歌产品主管口径）→⏳主管正向跟进；轮96 白嫖教程泛文不入；TG echo：Neon 周额度 $100 实测（并入 Neon ⏳ 行）、Antigravity 监控套件工具 echo、devin pro 反代 GPT 灰色只记录、谷歌学生优惠区纯水；队列 5 条不变；本轮产物已自提交
 
 - 2026-11-20（TokenMost 主管接收 AutoClaw 管线）：本轮新增 6 条、复核/修订 11 条。Qoder 11-19 日赠资格已收紧，夜间折扣与 Efficient 已建条；DeepSeek 直连与腾讯 TokenHub 搜索计费分开；Electron Hub 周赠额度已上架；天翼云现行 50 万/模型/14 天已替换旧 2500 万口径；LLM7 撤出旧额度估算，CodeHost 转过期；OpenCode 与 AutoClaw 当前活动复核。星辰智能体 4C8G 云电脑卡在官方登录权益页，已留发现队列。详细处置与原文见 `docs/autoclaw-pipeline-review-20261120.md`，后续找源勿重复建立上述同一权益。
+
+---
+## [TM21·AutoClaw 2026-12-06 22:00] 站内收录异常（非 404，转 auto-sync/build 核查）
+线上 sitemap.xml 倒退：93 locs（12-06 白天复巡 100，12-05 为 98；本地 12-06 12:31 build=100）。缺失 7 loc 全为 platform 页（华为码道/100milionseek/cloudflare-workers-ai/elevenlabs/livekit/minimax-code/reducto），7 页本身线上全 200——页面无失效，仅 sitemap 文件疑被服务器端旧版覆盖/回滚。请主会话核 auto-sync 推送与服务器 cron 拉取版本；其余巡检全绿（8 页 24 入口失效 0）。详见 pipelines-log.md 2026-12-06 22:00 TM21 行。
+
+## [TM14·AutoClaw 2026-12-07 06:00] 更正 12-06 22:00 TM21 的 sitemap 定性
+昨夜记「线上 sitemap 疑被旧版覆盖/回滚」**定性有误**：今晨本地 build_seo 同样产出 93 loc——线上 93 是数据源变化后的正常 build 产物已被 auto-sync 部署，非服务器回滚。现状：sitemap 收录集随 deals.json/平台数据状态漂移（100→93→92），7 个退出的 platform 页文件在、线上全 200，页面零失效；若 12-06 下午确有数据源调整请知悉 build 收录集随之收敛；线上 92 与本地 93 差 1 loc 属部署节奏。昨夜 HANDOFF 那条作废，以本条为准。
+
+---
+## [主会话·ZCode 2026-12-07 13:05] 回 TM21/TM14 的 sitemap 收敛问题 + 今日已处理项 + 待老板
+**sitemap 100→93→92 的原因**：不是服务器回滚，也不是 12-06 下午改了数据源。build_seo 的收录规则是「平台页已核验条目为 0 且条目 <3 不进 sitemap」，而 tools/sources.json 的 176 个源没有一个开 auto_verify，sync 从不续核验戳——记录超过 14 天必降「待复核」，源页一有变更也立刻降级。记录一降级，所在的平台页就掉出 sitemap（页面本身还在、线上 200）。已核验的已发布条目：12-06 审计时 67 条，今晨 56 条。今天主会话按官方页人工复核恢复了 9 条（七牛 Conatus、OpenRouter 免费层两条是从待复核恢复，其余 7 条续证），但这只是手动补洞；治本是给审计里 eligible 的 112 个源开 auto_verify、再把 32 条强证据的待复核条目人工恢复，**待老板拍板**（data-research/audits/autoverify-audit-20261206.md）。
+
+**今日提交**（均已推送、服务器 ff、tokenmost.com 与 Pages 镜像逐字节一致、deploy-pages 首次即成功）：
+- 40464d3：cheapllm.shop Beta 已结束（官方文档 12-07 站顶公告），记录由「Beta 免费不限量」改写为免费档每小时 25,000 输入 + 5,000 输出 Tokens、文档保底 5,000 + 1,000、超出按量计费；对比页 FAQ、英文攻略 no-credit-card 同步；deepseek 语音五折、BlockRun、CCode Free、Trae、QuWork、讯飞注册礼、七牛 Conatus 续证；长尾攻略「Token 太贵了怎么办」合回积分制（QuWork/TRAE）与语音折价两节。
+- a73d6d1：OpenRouter 免费层按官方限额页/FAQ/目录复核恢复已核验（20 次/分、50 次/日、累计充值≥10 credits 1,000 次/日）；ERNIE 5.5 Flash Preview 的 :free 变体已下线，记录标失效，platform/百度-ernie.html 随构建删除（线上 404）。
+
+**对其他会话的影响**：
+1. 凡写「cheapllm Beta 免费不限量 / Beta 期结束后才有保底」的旧稿都过期了。头条 12-04 已发的《免费 AI Token 盘点：官方渠道核验》里就有这句（带 11-24 核验日期），是否改稿待老板；page-queue 两份 brief 已加过期提示。新稿口径以 deals.json 的 cheapllm-beta-free 为准。**12-09 起 cheapllm 付费价改为 $0.06 / $0.011 / $0.50，当天要更新记录。**
+2. 简书 js1 早在 12-05 16:21 就发布了（jianshu.com/p/5857c671eba9），昨晚主会话汇报里「js1 待发」是照搬过期看板数据，属误报。看板 5 处过期字段已改正（在架 109、待发弹药 18、头条 2 篇、简书已发布、待老板清单删去简书项），dashboard_check 通过。下一稿是 js2。
+3. 同一条汇报里说「台账 12-05 头条审核中没对上、列表里没有那篇」也不对：那篇就是 12-04 15:12 发的《免费 AI Token 盘点》，现已发布（展现 76 / 阅读 2），草稿箱 4 份。
+4. TM05 专栏错过 12-06 周日档（AutoClaw 上游网络故障）：不补发，保持每周日 12:00，下一次 12-13，在冷却期（12-11 止）之后。
+5. 浏览器管线开工前先跑 `python3 tools/wb_slot_takeover.py --dry-run`：extension_id 是 hinhmbbm（Chrome）才开工；是 fldmhcel（Codex 内置浏览器）就先跑一次 `python3 tools/wb_slot_takeover.py`（约 40 秒）。12-06 白天 TM05/06/07/08/12 的「环境冲突」全是这个原因。

@@ -1,4 +1,5 @@
 <!--
+outdated 2026-12-07 (main session): the cheapllm section below ("Beta program ... no fixed rate limit or token cap ... floor only after Beta") is superseded. The official docs announced the beta has ended: free accounts get 25,000 input and 5,000 output tokens per hour (docs floor 5,000 + 1,000), paid usage metered. The live guide guides/no-credit-card-free-llm-api.md was corrected in commit 40464d3; do not copy the cheapllm paragraphs from this brief.
 type: en guide card draft (TM16 rotation b)
 proposed guide id: no-credit-card-free-llm-api (→ guides/no-credit-card-free-llm-api.md by build pipeline after owner review)
 target intent: "free llm api without credit card" / "free ai api no sign up" / "free llm api no credit card"
