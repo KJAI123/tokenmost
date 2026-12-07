@@ -25,15 +25,16 @@
   > 执行方式=OCR-CDP-RPA 三合一（tools/rpa_browser.py）：OCR 验登录态→真实输入管线回帖→截图多模态复核。**待 v2ex 登录**。
 
 - ⬜ **B1. v2ex 帖 1247809 回帖/跟帖**：该帖已提 token.pencilai.top（竞品），以真实用户身份补充「还有 tokenmost.com，更新勤」类对比体验（注意 v2ex 规则：新号发链接易被判定广告，需老号或先参与讨论）——**2026-11-14 实测：浏览器 v2ex 未登录（头部=注册/登录，此前 logged 判断为误报）待老板登录后执行；经验：CF 盾在后台标签卡死，需 /json/activate 激活到前台才放行**
-- 🔄 **B2. GitHub awesome 清单 PR/Issue 矩阵**（5 发在途）：
-  - ✅ FreeLLM-API-KeyHub **PR #13**：https://github.com/guihuashaoxiang/FreeLLM-API-KeyHub/pull/13 ——待审（11-14 复查 open 无留言）
-  - ✅ awesome-coding-plan **PR #44**：https://github.com/mahonzhan/awesome-coding-plan/pull/44 ——待审（11-14 复查 open 无留言）
-  - ✅ ai-coding-welfare **Issue #63**（1316⭐，2026-11-14）：https://github.com/panxunying/ai-coding-welfare/issues/63 ——该仓 README 明文「Issue 区就是免费推广位」，走官方钦定通道；[收录申请] 标题格式对齐其惯例
-  - ✅ linktre-tools **PR #49**（616⭐，2026-11-14）：https://github.com/PennyJoly/linktre-tools/pull/49 ——「国内热门AI产品」表新增一行（对齐 momoai/aitoolsradar 同类行式）
-  - ✅ AI-Catalog **PR #205**（505⭐，2026-11-14）：https://github.com/mehmetkahya0/AI-Catalog/pull/205 ——Developer Tools 节英文条目（Contributing.md 格式：🆓 徽标+≤100 字符描述）
-  - ✅ awesome-ai-coding **PR #171**（47⭐，2026-11-14）：https://github.com/dalisoft/awesome-ai-coding/pull/171 ——「Subscription plan trackers」表加行（TokenMost 就是 plan tracker，精准落点）
-  - ✅ ai-megalist **PR #81**（88⭐，2026-11-14）：https://github.com/IrtezaAsadRizvi/ai-megalist/pull/81 ——新建 tools/tokenmost.md 实测风 writeup + Model APIs 表加行（其 Contributing 明文要求 one writeup per tool）
-  - ✅ wool-gathering **Issue #1**（19⭐，2026-11-14）：https://github.com/jiuyuan233/wool-gathering/issues/1 ——其 README 由 Actions 每日重写，故走 Issue 申请进「社区整理的免费资源」表（AI/LLM 节加 tokenmost+free-ai-tokens 两行）
+- 🔄 **B2. GitHub awesome 清单 PR/Issue 矩阵**（首批 8 发：4 在途、2 已合并、1 已收录、1 已关闭不收录；逐条最新状态以 `github-backlinks-log.md` 最近一轮轮查为准。**2026-12-07 更正**：本清单自 11-14 起没跟上，此前把已关闭的 #13、#49 和已合并的 #171、#81、已收录的 #1 都标成「待审」）：
+  - ❌ FreeLLM-API-KeyHub **PR #13**：https://github.com/guihuashaoxiang/FreeLLM-API-KeyHub/pull/13 ——已关闭未合并（11-23 核，不重投）
+  - ✅ awesome-coding-plan **PR #44**：https://github.com/mahonzhan/awesome-coding-plan/pull/44 ——在途待审（12-07 核 open，无留言，不催审）
+  - ✅ ai-coding-welfare **Issue #63**（1316⭐，2026-11-14）：https://github.com/panxunying/ai-coding-welfare/issues/63 ——该仓 README 明文「Issue 区就是免费推广位」，走官方钦定通道；[收录申请] 标题格式对齐其惯例；在途待审
+  - ❌ linktre-tools **PR #49**（616⭐，2026-11-14）：https://github.com/PennyJoly/linktre-tools/pull/49 ——已关闭未收录（不重投）
+  - ✅ AI-Catalog **PR #205**（505⭐，2026-11-14）：https://github.com/mehmetkahya0/AI-Catalog/pull/205 ——Developer Tools 节英文条目（Contributing.md 格式：🆓 徽标+≤100 字符描述）；维护者质疑「是否真的用 AI」，12-02 已沿 PR 回复并附 AI 初审实证，待复检
+  - ✅ awesome-ai-coding **PR #171**（47⭐，2026-11-14）：https://github.com/dalisoft/awesome-ai-coding/pull/171 ——「Subscription plan trackers」表加行；**已合并**（README 行在，12-07 核）
+  - ✅ ai-megalist **PR #81**（88⭐，2026-11-14）：https://github.com/IrtezaAsadRizvi/ai-megalist/pull/81 ——新建 tools/tokenmost.md 实测风 writeup + Model APIs 表加行；**已合并**（11-18，README 与 tools/tokenmost.md 均在）
+  - ✅ wool-gathering **Issue #1**（19⭐，2026-11-14）：https://github.com/jiuyuan233/wool-gathering/issues/1 ——其 README 由 Actions 每日重写，故走 Issue 申请进「社区整理的免费资源」表；**已收录**（README 两行在，12-07 核）
+  - 🆕 2026-12-07 第五轮新增 3 发（详见 github-backlinks-log.md 12-07 节）：cssmagic/Awesome-AI **PR #80**、ai-for-developers/awesome-ai-coding-tools **PR #1594**、阮一峰周刊 **Issue #14427**（工具自荐）
   - 跳过记录：liuda30201/AI-Coding（608⭐）=全自动化仓（每 3h workflow 重生成 README，PR 必被覆盖）；YD4223/aihub=App 项目非清单；QAInsights/awesome-ai-tools=34⭐ 拉伸匹配，宁缺毋滥；agentdeals=MCP 插件仓非清单
 - ✅ **B12. tokenmost 仓库自身可发现性**（新增完成）：description+homepage+14 个 topics（ai-tools/free-tokens/llm/price-comparison 等）已设——GitHub topic 搜索与生成引擎引用面扩大
 - ✅ **B3. 知乎相关问题回答**：已完成——问题「有哪些网站，一旦知道，你就离不开了？」（关注者 14.2 万/被浏览 8562 万，3,546 答）
