@@ -34,7 +34,7 @@
   - ✅ awesome-ai-coding **PR #171**（47⭐，2026-11-14）：https://github.com/dalisoft/awesome-ai-coding/pull/171 ——「Subscription plan trackers」表加行；**已合并**（README 行在，12-07 核）
   - ✅ ai-megalist **PR #81**（88⭐，2026-11-14）：https://github.com/IrtezaAsadRizvi/ai-megalist/pull/81 ——新建 tools/tokenmost.md 实测风 writeup + Model APIs 表加行；**已合并**（11-18，README 与 tools/tokenmost.md 均在）
   - ✅ wool-gathering **Issue #1**（19⭐，2026-11-14）：https://github.com/jiuyuan233/wool-gathering/issues/1 ——其 README 由 Actions 每日重写，故走 Issue 申请进「社区整理的免费资源」表；**已收录**（README 两行在，12-07 核）
-  - 🆕 2026-12-07 第五轮新增 4 发（详见 github-backlinks-log.md 12-07 节）：cssmagic/Awesome-AI **PR #80**、ai-for-developers/awesome-ai-coding-tools **PR #1594**、阮一峰周刊 **Issue #14427**（工具自荐）、howardpen9/awesome-ai-api-proxy **PR #312**（comparison_tools 一条，YAML-only）
+  - 🆕 2026-12-07 第五轮新增 5 发（详见 github-backlinks-log.md 12-07 节）：cssmagic/Awesome-AI **PR #80**、ai-for-developers/awesome-ai-coding-tools **PR #1594**、阮一峰周刊 **Issue #14427**（工具自荐）、howardpen9/awesome-ai-api-proxy **PR #312**（comparison_tools 一条，YAML-only）、DobroslavRadosavljevic/awesome-startup-deals **PR #17**（Deal Aggregators 一行）
   - 跳过记录：liuda30201/AI-Coding（608⭐）=全自动化仓（每 3h workflow 重生成 README，PR 必被覆盖）；YD4223/aihub=App 项目非清单；QAInsights/awesome-ai-tools=34⭐ 拉伸匹配，宁缺毋滥；agentdeals=MCP 插件仓非清单
 - ✅ **B12. tokenmost 仓库自身可发现性**（新增完成）：description+homepage+14 个 topics（ai-tools/free-tokens/llm/price-comparison 等）已设——GitHub topic 搜索与生成引擎引用面扩大
 - ✅ **B3. 知乎相关问题回答**：已完成——问题「有哪些网站，一旦知道，你就离不开了？」（关注者 14.2 万/被浏览 8562 万，3,546 答）
