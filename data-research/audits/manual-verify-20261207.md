@@ -280,3 +280,57 @@
 
 - 限额文档 Free Edition 表：`Models` `Free Quota for Built-in Models` `500,000 tokens/month`
 - 免费模型页：`限时每月免费 Token`、`新用户获赠 50 万免费 Token（限时赠送）。`、`免费额度在同账号所有项目间共享。`
+
+---
+
+## 第三批：零核验平台页背后的 19 条待复核（15:0x–21:2x，其中 LongCat 标失效）
+
+背景：18 个平台页因「已核验条目为 0 且条目少于 3」不进 sitemap。这批把其中 17 个页面的 19 条记录按官方页恢复已核验（美团 LongCat 一页的限免活动已结束，改标失效，该页保持不收录）；OhMyGPT 推荐计划、OpenDesign 开源条目、天翼券 3 条公开页找不到依据，保持待复核。复核方式同前两批：curl 直取原文为主，未登录、未调用任何需要密钥的 API。本节与 deals.json 的改动同一提交入库。
+
+### 结论一览（19 条恢复、1 条标失效、3 条不动）
+
+| 记录 | 处置 | 依据 |
+|---|---|---|
+| atlassian-rovo-dev-free | 待复核 → 已核验 | support.atlassian.com/rovo/docs/view-your-rovo-dev-credit-usage |
+| azure-student | 待复核 → 已核验 | azure.microsoft.com/en-us/free/students |
+| cohere-trial | 待复核 → 已核验 | docs.cohere.com/docs/rate-limits |
+| deep-cursor-x-subscription | 待复核 → 已核验 | cursor.com/pricing、/docs/models-and-pricing |
+| deep-luchentech-opensource | 待复核 → 已核验 | colossalai.org/zh-Hans/docs/get_started/bonus |
+| deep-luchentech-welfare | 待复核 → 已核验 | cloud.luchentech.com/doc/docs/welfare/invitation-bonus |
+| dify-selfhost | 待复核 → 已核验 | dify.ai/pricing |
+| fastgpt-free | 待复核 → 已核验 | fastgpt.cn/price（页内 FAQ） |
+| freepi-terminal-free | 待复核 → 已核验（notes 补复核日期） | freepi.ai/credits、/docs |
+| gongji-subsidy | 待复核 → 已核验 | gongjiyun.com/activities/rfiuwpe9liory1kc25jcoxv2ntg |
+| miao-wu-daily-2000 | 待复核 → 已核验 | docs.meoo.com/pricing |
+| minimax-h3-image-4k-half-price | 待复核 → 已核验 | platform.minimax.cn/docs/pricing/overview.md |
+| minimax-m3-half | 待复核 → 已核验 | 同上 |
+| ohmygpt-glmfree | 待复核 → 已核验（value/rule/sources 重写） | ohmygpt.com/pricing |
+| opendesign-reset-card-invite | 待复核 → 已核验（删「不含 Top Models 额度」） | go.open-design.ai |
+| sambanova-free | 待复核 → 已核验 | docs.sambanova.ai/docs/en/models/rate-limits |
+| serv00-free-hosting | 待复核 → 已核验 | serv00.com、/register-account、/terms-of-service |
+| workbuddy-intl-free | 待复核 → 已核验 | workbuddy.ai/docs/workbuddy/pricing |
+| workbuddy-intl-pro | 待复核 → 已核验 | 同上 |
+| longcat-2.5-free-2w | 待复核 → 已失效（限免两周已结束） | longcat.chat/platform/docs/change-log |
+| ohmygpt-referral / opendesign-free / teleai-xing41-preview-1b | 不恢复，保持待复核 | 见下文说明 |
+
+### 页面原文（摘要）
+
+- **Atlassian Rovo Dev**：`With Rovo Dev Free, you’ll get 350 credits per user per month per Jira site where you’re a member and Rovo Dev Free is activated.`、`When you reach your Rovo Dev credit limit, Rovo Dev will stop working until your usage resets in the next billing cycle (usually monthly).`、`Rovo Dev credits can only be used for Rovo Dev.`
+- **Azure for Students**：`$ 100 credit` / `to use on Azure services within 12 months`、`No credit card required`、`Available only to full-time university students*`、`Renew your subscription annually and continue to get free access to Azure as long as you're a student.`、`There is a limit of one account per person.`
+- **Cohere**：`Trial keys are free but limited in usage.`、`Trial keys (and prod keys on newer Chat model variants) are limited to 1,000 API calls a month.`、`Evaluation keys are free and have the same rate limits as production keys.`
+- **Cursor X 订阅**：定价页 `Free $ 0 Plus $ 8 Premium $ 30 Super $ 100 Ultra $ 200`；计费文档 `Paid plans include a weekly pool of usage for included models, shared across Grok and Grok Build.`、`Third-party models aren't included; on Premium and above you can use them at API list price, paid from prepaid credit.`、表 `Premium 4x Plus`、`Super 15x Plus`、`Ultra 50x Plus`
+- **潞晨云（开源福利）**：`即可领取 潞晨云 500元或 hpc-ai.com 的H200 GPU 100美元算力代金券`、`发布相关开源项目，即可领取 潞晨云 50元或 hpc-ai.com 的H200 GPU 10美元算力代金券`、`预计将在约3个工作日内完成申请审核并发放代金券，代金券发放后有效期两周`、`每个开源项目及云平台账户，仅能领取一次`
+- **潞晨云（福利中心）**：`用户首次注册并充值 10 元及以上，奖励 10 元代金券 (有效期 30 天)`、`有效分享…一次可得 50 元代金券（有效期 7 天）`、`邀请者和被邀请者都得 10 元代金券`、`拉新成功指的是：在活动期间，完成首次充值并已消费 10 元及以上的新用户`
+- **Dify**：Sandbox 档 `Free`、`200 message credits`
+- **FastGPT**：定价页 `免费版 ¥0/月` `100 AI 积分` `10 个 Agent` `3 个 知识库` `30 QPM`；页内 FAQ `会过期。当前套餐过期后，AI积分将会清空，并更新为新套餐的AI积分。`、`免费版团队（免费版且未购买额外套餐）连续 30 天未登录系统，系统会自动清除该团队下所有知识库内容。`
+- **free-pi**：`+ 5,000 credits for showing up. Sign up with GitHub to claim it. Your GitHub account must be at least 30 days old. One claim per person.`、`+ 2,000 credits, once.`（次日请求触发）、`+ 1,000 credits, once.`（第 7–9 天）、`Each friend who signs up with GitHub and makes a first request gets + 5,000 credits a day for 30 days, and so do you.`；docs 目录 `how the free daily allowance works`
+- **共绩算力**：`扫码进群，填写申请表单立即领取 50 元 （等价 24 小时 4090 显卡）算力体验积分，需携带申请项目的简要说明`、`每月 200 元起 的持续算力支持`、`累计最高 1500 元 算力资源`
+- **秒悟 Meoo**：`每日登录赠送积分 500 1,000 1,500 2,000`（Free→Max）、`订阅会员积分 0（新人首月5,000）`
+- **MiniMax 定价概览**：`| MiniMax-M3 ≤ 512k 输入 tokens 永久五折 | ~~4.20~~ 2.10 | ~~16.80~~ 8.40 |`、`| MiniMax-M3.1-Flash | 1.00 | 4.00 |`、`4K 生图限时 5 折： MiniMax-H3-Image 和 MiniMax-H3-Image-Highspeed 最终交付图片的宽 × 高 ≥ 1660 万像素，即享整次请求费用 5 折。`
+- **OhMyGPT 价格表**：`GLM-4.7-Flash zhipu/glm-4.7-flash Input Free Output Free`、`GLM-4.6V-Flash zhipu/glm-4.6v-flash Input Free Output Free`。推荐计划的「双方各 $20」在定价页、docs 首页和 invite 页脚本里都找不到文字依据，保持待复核。
+- **OpenDesign Go**：`$ 8 / mo $10`（首月）、`Go up to $220/month`、`Get up to $220 in credits for $8 in your first month`、`Shared plan credits`（API 与各类客户端共用）。原规则里的「不含 Top Models 额度」页面无对应文字，已删。开源条目（opendesign-free）引用的仓库 opendesign-ai/opendesign 返回 404，等找到现行仓库再核。
+- **SambaNova**：`Free Tier : Applied when there is no payment method linked with your account`、表 `gpt-oss-120b 20 20 200000`（RPM／RPD／TPD）、`All SambaCloud models are Preview models: they are intended for evaluation purposes and developer experimentation only…`
+- **Serv00**：`3 GB of SSD disk space , unlimited data transfer, and support for up to 100 websites and 16 databases`、`RAM memory 512 MB`、注册页 `awaiting manual review… usually takes anywhere from a few hours up to 72 hours`、条款 `A user account that has not been properly logged in by the DevilWEB or SSH panel for a period of 90 days will be automatically removed`、`It is forbidden to have more than one account.`、`Proxy software` `VPN` `Tunneling software`（禁止清单）
+- **WorkBuddy 国际版**：表 `Total Credits / Month 100 2,000`、`Promotional Bonus (Limited-Time Offer) 30 credits / day 50 credits / day`、`Monthly Subscription Free $10.00 / month ( $7 for the first month for new users )`、`Users who make a chat request that day are considered active.`、`bonus credits are issued monthly and are valid for that month; they do not roll over.`
+- **LongCat**：官方更新日志只有 `Version: 2026-11-02 LongCat-2.5 Now Available` 等条目，无限免表述；记录自身写「自 11-09 起限免两周」，已过期，标失效。
+- **天翼**：首页正文只有 `10亿 Tokens 免费领` 横幅与 `国产万卡集群训练直播，限时福利放送中`，仍无活动日期与领券细节（curl 直取核过原 HTML），保持待复核，12-15 截止前需老板登录领券页确认。
