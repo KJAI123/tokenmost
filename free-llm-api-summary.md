@@ -6,6 +6,7 @@
 
 | 权益 | 额度 | 核验日期 |
 | --- | --- | --- |
+| [100milionseek](https://tokenmost.com/platform/100milionseek.html#deal-100milionseek-free-daily) | 1 亿 Token/日 | 2026-12-07 |
 | [QuWork](https://tokenmost.com/platform/quwork.html#deal-quwork-free-points) | 100 积分/日 | 2026-12-07 |
 | [OpenRouter](https://tokenmost.com/platform/openrouter.html#deal-openrouter-free) | 50 次请求/日 | 2026-12-07 |
 | [Groq](https://tokenmost.com/platform/groq.html#deal-groq-free) | 20 万 Token/日 | 2026-12-05 |
@@ -15,7 +16,9 @@
 | [华为云码道 CodeArts](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E4%BA%91%E7%A0%81%E9%81%93-codearts.html#deal-huawei-codearts-daily) | 50 积分/日 | 2026-12-04 |
 | [clixad](https://tokenmost.com/platform/clixad.html#deal-clixad-free) | 60,000 积分/日 | 2026-12-03 |
 | [讯飞 AStudio](https://tokenmost.com/platform/%E8%AE%AF%E9%A3%9E-astudio.html#deal-astudio-daily-100) | 100 积分/日 | 2026-12-05 |
+| [MiniMax Code](https://tokenmost.com/platform/minimax-code.html#deal-minimax-code-daily-400) | 4,000 积分/周 | 2026-12-07 |
 | [华为果办 OfficeAce](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E6%9E%9C%E5%8A%9E.html#deal-officeace-daily-100) | 50 积分/日 | 2026-12-05 |
+| [Cloudflare Workers AI](https://tokenmost.com/platform/cloudflare-workers-ai.html#deal-cloudflare-workers-ai-free) | 10,000 Neurons/日 | 2026-12-07 |
 | [Vikasit AI](https://tokenmost.com/platform/vikasit-ai.html#deal-vikasit-nova-free) | 200 万 Token/日 | 2026-11-23 |
 | [Free.ai](https://tokenmost.com/platform/free.ai.html#deal-freeai-selfhosted-chat) | 3 万 Token/日 | 2026-11-23 |
 | [DreamPrompting](https://tokenmost.com/platform/dreamprompting.html#deal-dreamprompting-free) | 50 万 Token/日 | 2026-11-23 |
@@ -29,8 +32,10 @@
 | [Trae](https://tokenmost.com/platform/trae-%E5%9B%BD%E5%86%85%E7%89%88.html#deal-trae-free-tier) | 500 积分/月 | 2026-12-07 |
 | [Rime](https://tokenmost.com/platform/rime.html#deal-rime-monthly-50usd) | $50/月 | 2026-12-05 |
 | [Drex](https://tokenmost.com/platform/drex.html#deal-drex-monthly-5usd) | $5/月 | 2026-12-05 |
+| [LiveKit Inference](https://tokenmost.com/platform/livekit.html#deal-livekit-monthly-2.5usd) | $2.5/月 | 2026-12-07 |
 | [腾讯 EdgeOne Makers](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF-edgeone.html#deal-edgeone-makers-50w) | 50 万 Token/月 | 2026-11-23 |
 | [腾讯云 ADP](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF%E4%BA%91-adp.html#deal-tencent-adp-15k) | 15,000 PU/月 | 2026-12-05 |
+| [ElevenLabs](https://tokenmost.com/platform/elevenlabs.html#deal-elevenlabs-free-10k) | 10,000 积分/月 | 2026-12-07 |
 | [Zed](https://tokenmost.com/platform/zed.html#deal-zed-student-10usd) | $10/月 | 2026-12-05 |
 | [IBM watsonx.ai](https://tokenmost.com/platform/ibm-watsonx.ai.html#deal-ibm-watsonx-lite) | 30 万 Token/月 | 2026-11-23 |
 | [Clean APIs](https://tokenmost.com/platform/clean-apis.html#deal-cleanapis-free-chat) | 50 万 Token/月 | 2026-11-23 |
@@ -45,6 +50,7 @@
 | [Zed](https://tokenmost.com/platform/zed.html#deal-zed-pro-trial-5usd) | $5 | 2026-12-05 |
 | [Runway](https://tokenmost.com/platform/runway.html#deal-runway-free-125) | 125 积分 | 2026-12-05 |
 | [VModel](https://tokenmost.com/platform/vmodel.html#deal-vmodel-new-10usd) | $10 | 2026-12-05 |
+| [Reducto](https://tokenmost.com/platform/reducto.html#deal-reducto-free-150usd) | $150 | 2026-12-07 |
 | [QuWork](https://tokenmost.com/platform/quwork.html#deal-quwork-free-points) | 1,000 积分 | 2026-12-07 |
 | [恒源云](https://tokenmost.com/platform/%E6%81%92%E6%BA%90%E4%BA%91.html#deal-gpushare-invite) | ¥10 | 2026-11-23 |
 | [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-referral) | 活动至 2026-12-31 · 邀请券到账后 180 天有效 | 2026-11-27 |
@@ -72,6 +78,7 @@
 | [七牛云](https://tokenmost.com/platform/%E4%B8%83%E7%89%9B%E4%BA%91.html#deal-qiniu-nemotron-ultra-free) | 七牛云：Nemotron 3 Ultra 550B Free 模型体验 | 2026-12-05 |
 | [BlockRun](https://tokenmost.com/platform/blockrun.html#deal-blockrun-free-models) | BlockRun 实时目录 9 款免费模型 · 无需 Key 或钱包 | 2026-12-07 |
 | [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-freemodels) | 硅基流动零价模型：BGE 向量/重排、Hunyuan-MT-7B、PaddleOCR-VL-1.5、Kolors、SenseVoiceSmall 等 | 2026-12-05 |
+| [OpenCode](https://tokenmost.com/platform/opencode.html#deal-opencode-zen-free) | 限时免费型号随官方目录滚动 · 免费对话限 OpenCode | 2026-12-07 |
 
 ## 申请制权益
 
