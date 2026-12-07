@@ -181,7 +181,7 @@ tokenmost.com 主站 HTTP 200（12-04 08:32 核）。
 - 本轮 4 条状态变化（#171 merged / #1 closed=收录 / #8 closed婉拒 / #12 closed未收录），轮查中 0 评论 0 新 review 的待审项维持「不催审」纪律
 - 下轮可议：FreeToken 维护者建议的「第三方情报站/工具」专区 issue 改开路径（新投稿决策，非本管线权限）
 
-## 12-07 第五轮：新增 3 发（2026-12-07 13:5x，主会话执行；后台只读调研 → 主会话逐仓核规则与落点 → 串行提交）
+## 12-07 第五轮：新增 4 发（2026-12-07 13:5x–14:09，主会话执行；后台只读调研 → 主会话逐仓核规则与落点 → 串行提交）
 
 ### 一、本轮提交（全部披露维护者身份；每仓一个提交；作者用 noreply 邮箱）
 
@@ -190,19 +190,19 @@ tokenmost.com 主站 HTTP 200（12-04 08:32 核）。
 | cssmagic/Awesome-AI（309⭐，中英双语，维护者极活跃：0 个积压 PR） | #80 | PR | More Models and Resources 节末，Free LLM API Hub 行之后；README.md + README.zh.md 各加一行 | 🔄 open（+2/−0，1 commit，mergeable） | https://github.com/cssmagic/Awesome-AI/pull/80 |
 | ai-for-developers/awesome-ai-coding-tools（2345⭐） | #1594 | PR | Developer Productivity Tools 节末（gas 之后）；正文按该仓 PR 模板填 Summary / Checklist / Why / Link | 🔄 open（+1/−0，mergeable） | https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1594 |
 | ruanyf/weekly（109k⭐，科技爱好者周刊） | #14427 | Issue（工具自荐） | 标题「【工具自荐】TokenMost：…每条带官方来源和核验日期」，正文注明「我是该站维护者，这是自荐」 | 🔄 open（每期从 issue 选工具，滞后数周；**只能投一次**） | https://github.com/ruanyf/weekly/issues/14427 |
+| howardpen9/awesome-ai-api-proxy（134⭐，三语，12-06 仍在合并） | #312 | PR（YAML-only） | data/providers.yaml 的 comparison_tools 列表末尾加一条（`type: comparison`、`status: unverified`、`risk_flags: [operator_submitted]`，en/zh-TW/zh-CN 各一句）；三语 README 表格不碰 | 🔄 open（+13/−0，1 file，1 commit 805a48af；上游两条本地检查 exit 0；CI「Validate PR」是首次贡献者，`action_required` 等维护者放行） | https://github.com/howardpen9/awesome-ai-api-proxy/pull/312 |
 
 - **文案口径**：只写「每条记录附服务商官方页面与核验日期」，英文清单落 https://tokenmost.com/en.html ，中文清单落根域；不写「持续核验 / 过期自动下架」（已核验条目目前只有 58/262，措辞沿用 12-02 chid 单的用户修订口径）。
 - **适配与「在收稿」证据（主会话 12-07 亲核）**：cssmagic 仓无 CONTRIBUTING，按其已合并 PR 的标题正文风格；awesome-ai-coding-tools 的 CONTRIBUTING 与 PR 模板逐条对照，同节已有 Quotadex、LimitWatch、FreeAITokens；weekly README 明文「欢迎投稿文章/软件/资源，请提交 issue」，当天 issue 区标题惯例即【工具自荐】。
-- **材料与回执**：`~/Documents/Codex/2026-11-21/zhu/work/backlinks-1000/tokenmost/awesome-quickwins-20261207T134702+0800/`（run_batch.py、receipt-pr-cssmagic.json、receipt-pr-afd.json、receipt-issue-weekly.json、batch-summary.json，含上游基底 sha）。
+- **howardpen9 一发的依据（14:0x 追加）**：该仓 `docs/agent-contribute.md` 的 Path D 允许第三方目录 PR，工具运营方自荐走 `risk_flags: [operator_submitted]` + `status: unverified` 有合并先例（#53 China AI Arbitrage、#140 gateway-price-check）。条目字段照该节现有自荐条目写；上游 CONTRIBUTING 要求的两条本地检查（`scripts.validate`、`build_provider_tables --check-pr`）在一次性 venv 里跑过、均 exit 0——先在上游干净克隆上干跑，再正式提交。上游文件里 CoderPlan 一条落在 `global_gateways:` 键之前（YAML 上仍属 comparison_tools），所以插在 Folkbench 之后、CoderPlan 之前。
+- **材料与回执**：`~/Documents/Codex/2026-11-21/zhu/work/backlinks-1000/tokenmost/awesome-quickwins-20261207T134702+0800/`（run_batch.py、run_batch2.py、receipt-pr-cssmagic.json、receipt-pr-afd.json、receipt-issue-weekly.json、receipt-pr-howardpen.json、batch-summary.json，含上游基底 sha）。
 - **边界**：未催审、未重复任何旧投稿（两仓与 issue 区查重均为零）、未新号、未发邮件或私信、未付费；token 只在进程环境变量里用，未落盘未回显。
 
-### 二、调研出但本轮未提交（下轮候选，按优先级）
+### 二、调研出但本轮未提交（14:1x 按亲核结果改判；下轮候选按优先级）
 
-1. nowork-studio/awesome-ai-startups（188⭐）：12-04~06 合并 6 个外部 PR。contributing 要求个人/自筹项目、开 PR 前先 star、条目「以有意义的方式使用 AI」——PR 描述要如实写「读者提交的折扣码有 AI 初审」，别为凑标准包装。
-2. howardpen9/awesome-ai-api-proxy（134⭐，三语）：只能改 data/providers.yaml（CI 拦手改 README），自荐必须 `status: unverified` + `risk_flags: [operator_submitted]`，要本地跑校验脚本，约 30–40 分钟。
-3. avinash201199/awesome-startup-credits（126⭐）：Related Resources 节加一行即可；维护者批量处理，可能等数周。
-4. 不做：Console（console.dev，follow 外链但只能邮件投稿——邮件私信不在 backlinks-1000 授权范围）；Tiny Startups（表单疑似需注册，不得新号；与 clicks.page 等互链小网络）。
-5. 已排除及原因：ikaijua/Awesome-AITools（强制用户量证据）、best-of-ai/best-of-ai（明文禁 self-promotion）、KrishMunot/awesome-startup（近 12 个 PR 合并 0）、uhub/awesome-llm（PR 入口 404）、caramaschiHG/awesome-ai-agents-2026（停更）、best-ai.org（不收目录站）、AIxploria（取消免费档）、Dang.ai（要互链）、Uneed（免费排队暂停到 1/1）、DevHunt（免费档 nofollow 且要登录）、AI Valley（sitemap 停在 2024-12）、AI NavHub（首页以 NSFW 为主）、directory.llmstxthub.com（要登录）、Ben's Bites / Changelog News / MLWeekly（无入口 / 停更 / 收费）、Startup Collections / startupfame.com / bigbraindaily.com（停更或域名变质）。
+1. avinash201199/awesome-startup-credits（126⭐）：Related Resources 节加一行即可，栏目对口——但**暂缓**：维护者 2026-10-29 之后没合并过任何 PR，待审 20 个里 9 个是同类「Add X to Related Resources」自荐（含 free-llm-apihub 的 #26）。投了只会堆在队列里，等维护者恢复合并再看。
+2. 不做：Console（console.dev，follow 外链但只能邮件投稿——邮件私信不在 backlinks-1000 授权范围）；Tiny Startups（表单疑似需注册，不得新号；与 clicks.page 等互链小网络）。
+3. 已排除及原因：nowork-studio/awesome-ai-startups（188⭐；contributing 要求条目「产品以有意义的方式使用 AI」且开 PR 前必须 star——TokenMost 是人工与 AI 会话维护的情报账本，为凑标准改口径属于硬塞，不投）；ikaijua/Awesome-AITools（强制用户量证据）、best-of-ai/best-of-ai（明文禁 self-promotion）、KrishMunot/awesome-startup（近 12 个 PR 合并 0）、uhub/awesome-llm（PR 入口 404）、caramaschiHG/awesome-ai-agents-2026（停更）、best-ai.org（不收目录站）、AIxploria（取消免费档）、Dang.ai（要互链）、Uneed（免费排队暂停到 1/1）、DevHunt（免费档 nofollow 且要登录）、AI Valley（sitemap 停在 2024-12）、AI NavHub（首页以 NSFW 为主）、directory.llmstxthub.com（要登录）、Ben's Bites / Changelog News / MLWeekly（无入口 / 停更 / 收费）、Startup Collections / startupfame.com / bigbraindaily.com（停更或域名变质）。
 
 ### 三、台账纠错（本轮一并改）
 
@@ -212,5 +212,5 @@ tokenmost.com 主站 HTTP 200（12-04 08:32 核）。
 
 ### 四、轮查口径更新
 
-- 在途 PR 由 10 发变为 **12 发**（+#80、#1594）；另有 Issue 自荐 2 个（ai-coding-welfare #63、ruanyf/weekly #14427）。TM11 下轮请把这 3 个编号并入轮查（含 `/pulls/N/reviews`）。
+- 在途 PR 由 10 发变为 **13 发**（+#80、#1594、howardpen9 #312）；另有 Issue 自荐 2 个（ai-coding-welfare #63、ruanyf/weekly #14427）。TM11 下轮请把这 4 个编号并入轮查（含 `/pulls/N/reviews`；#312 另看 CI「Validate PR」是否被维护者放行）。
 - #80 最可能先出结果：该仓近 60 个已关闭 PR 合并 55 个，同类条目 #74 约 29 小时合并。
