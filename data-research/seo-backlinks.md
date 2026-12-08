@@ -1274,3 +1274,14 @@
 - **证据口径**：官方 pricing 页为 JS 壳无法文本直核，按「实测记录」先例以老板产品内实读截图为核验证据（verified 12-08，verify_by manual）；是否需绑卡未核，领取页以实际为准。
 - **上线链**：build 三连 + check.py 绿（仅既有 WARN）→ 提交推送（与 08:06 Actions sync 撞同一批生成文件，冲突以「重新构建」解决：deals.json 干净叠加、6 个生成文件重建后一致）→ 服务器 ff-only → 线上验证 /platform/manus.html 200 含邀请链接、sitemap 116 loc 含 manus → IndexNow 200（3 URL）。
 - **提醒**：该条目 14 天后（约 12-22）会自动转「待复核」，与全库续证问题同源——`auto_verify` 批量开启仍待老板拍板。
+
+## 🔍 12-08 全天：全站积分/额度大校验（老板令「全部校验更新，丰富内容」）
+
+- **规模**：146 条待复核 + 12 条未核实逐条过完。**已核验 85→176 条**（+91），sitemap 116→**147 URL**（31 个平台页随核验恢复重新进图，61 个带证据 lastmod）。`4e8e4ba`
+- **方法**：autoverify_audit 全量重抓（167 源新快照）→ 锚点复核；复核不清的 70 条逐个 WebFetch 官方页带提问直核；JS 壳/登录墙/403 的 44 条如实标注「待产品内复核」不硬凑。
+- **6 条按官方新口径更新（offer_history 留痕）**：①Anthropic API 无免费层（官方明示新账号无赠金，改判反向情报）②七牛免费体验模型轮换（Kimi-K3 Free 转付费 0.1 元/K，现挂 Nemotron 3 Ultra Free / Conatus Free）③商汤免费档换代（6.8 Flash / U1.6 Lite）④Simular Box 免费档改版（一次性 5,000 credits、盒 200 credits/小时、休眠 14 天删）⑤Novita 130+→200+ 模型 ⑥Kimi 文件 API 免费仍在、100MiB 细节官方页已撤。
+- **1 条判下线**：智谱 Coding Plan 体验卡（官方文档已无表述）。**HF 免费月度 credits 确认取消**（只剩 PRO $2/月），expired 维持不复活。
+- **新增条目**：AutoClaw 官网新人礼「领取 2 亿 tokens（标注价值 120 元）」（官网横幅 12-08 直读）。
+- **丰富细节**（写入规则/notes）：DeepSeek 错峰官方窗口（UTC 01:00-04:00/06:00-10:00，半价）与搜索计费 $0.75/千次、火山协作奖励（次日返等量包/单日采集上限 5M/包 30 天/两波退出名单）、Cerebras $5 赠金、Experiential 1M tokens/天、Kimi Code 新会员口径、Copilot 积分表、AIHubMix 81 款免费模型、Qoder Efficient 限时零扣分等。
+- **诚实边界**：登录墙/反爬/壳页（Perplexity/Poe/Vultr/魔搭 SPA/联通/蚂蚁百灵等）不硬判，notes 标注复核方式与日期；`tools/autoverify_audit.py` 补一个 Counter 缺键 bug（零失败场景崩溃）。
+- **上线链**：check.py 绿 → 提交推送（zsh 路径分词坑用 --pathspec-from-file 解决）→ 服务器 ff-only → 线上抽查 6 页全「已核验」→ IndexNow 200（8 URL）。
