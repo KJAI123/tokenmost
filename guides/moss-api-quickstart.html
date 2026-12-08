@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MOSS API Quickstart: Base URL, Nex-N2.6 Pricing, and Free Vision Beta — TokenMost Guides</title>
+<meta name="description" content="Set up the MOSS API with the OpenAI SDK, check Nex-N2.6 chat prices, and find the vision endpoints currently listed as zero-credit beta.">
+<meta property="og:title" content="MOSS API Quickstart: Base URL, Nex-N2.6 Pricing, and Free Vision Beta — TokenMost Guides">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tokenmost.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tokenmost.com/og-image.png">
+<link rel="canonical" href="https://tokenmost.com/guides/moss-api-quickstart.html">
+<meta property="og:description" content="Set up the MOSS API with the OpenAI SDK, check Nex-N2.6 chat prices, and find the vision endpoints currently listed as zero-credit beta.">
+<meta property="og:url" content="https://tokenmost.com/guides/moss-api-quickstart.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"MOSS API Quickstart: Base URL, Nex-N2.6 Pricing, and Free Vision Beta","description":"Set up the MOSS API with the OpenAI SDK, check Nex-N2.6 chat prices, and find the vision endpoints currently listed as zero-credit beta.","url":"https://tokenmost.com/guides/moss-api-quickstart.html","inLanguage":"en","publisher":{"@type":"Organization","name":"tokenmost.com","url":"https://tokenmost.com/"}}
+</script>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#00e5a0;--amber:#d29922;--red:#f85149}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:28px 18px 80px}
+a{color:#58a6ff}
+h1{font-size:1.5rem;color:var(--accent);margin-bottom:6px}
+.meta{color:var(--muted);font-size:.8rem;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+h2{font-size:1.1rem;margin:22px 0 8px;color:var(--accent)}
+h3{font-size:.98rem;margin:16px 0 6px}
+ol,ul{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+code{background:#0a0e14;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.85em;font-family:monospace;color:#c9d1d9;word-break:break-all}
+pre{background:#0a0e14;border:1px solid var(--border);border-radius:9px;padding:12px;overflow-x:auto;margin:10px 0}
+pre code{border:none;padding:0}
+.warn{background:rgba(248,81,73,.08);border:1px solid var(--red);border-radius:9px;padding:10px 14px;margin:12px 0;font-size:.9rem}
+.tip{background:rgba(0,229,160,.06);border:1px solid var(--accent);border-radius:9px;padding:10px 14px;margin:12px 0;font-size:.9rem}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.86rem}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left}
+th{background:var(--card)}
+.back{display:inline-block;margin-bottom:16px;color:var(--muted);font-size:.85rem}
+.src{color:var(--muted);font-size:.78rem;margin-top:26px;padding-top:12px;border-top:1px solid var(--border)}
+</style><script defer src="../assets/engagement.js"></script></head><body data-surface="guide">
+<a class="back" href="../en.html">← Back to TokenMost</a>
+<h1>MOSS API Quickstart: Base URL, Nex-N2.6 Pricing, and Free Vision Beta</h1>
+
+<p>MOSS uses <code>https://api.mosi.cn/v1</code> as the base URL for OpenAI-compatible chat. The quickstart uses <code>nex-n2.6</code>, a metered text model. Two separate vision endpoints are listed at zero credits during beta. TokenMost checked the provider’s public documentation on 8 December 2026.</p>
+
+<h2>Set up Nex-N2.6 chat</h2>
+
+<ol start='1' style='margin:0;padding-left:22px'><li>Sign into the MOSS console and create an API key. Store it in an environment variable such as <code>MOSS_API_KEY</code>.</li></ol>
+<ol start='2' style='margin:0;padding-left:22px'><li>Set the OpenAI SDK base URL to <code>https://api.mosi.cn/v1</code>. Set the model to <code>nex-n2.6</code> and call the SDK’s chat completions method (<code>POST /v1/chat/completions</code>).</li></ol>
+<ol start='3' style='margin:0;padding-left:22px'><li>Check charges before sending requests. Per million tokens, the official rates are <strong>¥0.48 uncached input</strong>, <strong>¥0.138 cached input</strong>, and <strong>¥1.68 output</strong>.</li></ol>
+
+<p><a href="https://platform.moss.cn/en/docs/getting-started/quickstart/" target="_blank" rel="noopener nofollow">English quickstart</a> · <a href="https://platform.moss.cn/en/docs/models" target="_blank" rel="noopener nofollow">Model catalogue and pricing</a></p>
+
+<h2>Which MOSS APIs are free?</h2>
+
+<p>The model catalogue marks <strong>MOSS-VL-1.0</strong> and <strong>MOSS-VL-Realtime-1.0</strong> at zero credits during beta. Use <code>POST /v1/responses</code> for an image or video with a text instruction, or connect to <code>/v1/realtime</code> over WebSocket for realtime vision. Both require a key. The public catalogue gives no fixed allowance or end date, and account eligibility by country remains unverified.</p>
+
+<p><a href="https://platform.moss.cn/en/docs/reference/" target="_blank" rel="noopener nofollow">API reference</a> · <a href="https://tokenmost.com/platform/moss-api.html#deal-moss-api-vision-beta">MOSS offers on TokenMost</a></p>
+
+<footer class="src"><a href="../guides/">All guides</a> · <a href="../free-ai-api.html">Compare free APIs</a> · <a href="../free-llm-api-summary-en.html">Quota tables</a> · <a href="../platform/">Platform directory</a> · <a href="../verified.xml">Subscribe to verified offers</a> · <button type="button" data-share-page hidden>Share this guide</button> <span role="status" data-share-status></span></footer>
+</body></html>

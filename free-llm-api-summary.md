@@ -89,6 +89,7 @@
 
 | 权益 | 额度 | 核验日期 |
 | --- | --- | --- |
+| [MOSS API](https://tokenmost.com/platform/moss-api.html#deal-moss-api-vision-beta) | MOSS 视觉 API：两款模型 Beta 限时零积分 | 2026-12-08 |
 | [Nous Portal](https://tokenmost.com/platform/nous-portal.html#deal-nous-portal-free-models) | Nous Portal：Solar Mini 4.5 与 Step 3.7 Flash 标示 FREE | 2026-12-05 |
 | [七牛云](https://tokenmost.com/platform/%E4%B8%83%E7%89%9B%E4%BA%91.html#deal-qiniu-nemotron-ultra-free) | 七牛云：Nemotron 3 Ultra 550B Free 模型体验 | 2026-12-05 |
 | [BlockRun](https://tokenmost.com/platform/blockrun.html#deal-blockrun-free-models) | BlockRun 实时目录 9 款免费模型 · 无需 Key 或钱包 | 2026-12-07 |

@@ -3,6 +3,35 @@
  "note": "JSON 接口更新模型目录，watch 页面用于发现条款变化。仅显式允许的来源可自动更新核验日期。RSS 只生成草稿。",
  "sources": [
   {
+   "id": "moss-api-quickstart-zh",
+   "type": "watch",
+   "url": "https://platform.moss.cn/docs/getting-started/quickstart",
+   "deals": [
+    "moss-api-quickstart"
+   ],
+   "auto_verify": false
+  },
+  {
+   "id": "moss-api-quickstart-en",
+   "type": "watch",
+   "url": "https://platform.moss.cn/en/docs/getting-started/quickstart/",
+   "deals": [
+    "moss-api-quickstart"
+   ],
+   "auto_verify": false
+  },
+  {
+   "id": "moss-api-model-catalogue",
+   "type": "watch",
+   "url": "https://platform.moss.cn/en/docs/models",
+   "deals": [
+    "moss-api-quickstart",
+    "moss-api-vision-beta",
+    "moss-live-11-launch"
+   ],
+   "auto_verify": false
+  },
+  {
    "id": "100milionseek-free-api-rules",
    "type": "watch",
    "url": "https://100milionseek.top/docs",

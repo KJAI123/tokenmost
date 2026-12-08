@@ -48,10 +48,36 @@ th{{background:var(--card)}}
 .back{{display:inline-block;margin-bottom:16px;color:var(--muted);font-size:.85rem}}
 .src{{color:var(--muted);font-size:.78rem;margin-top:26px;padding-top:12px;border-top:1px solid var(--border)}}
 </style><script defer src="../assets/engagement.js"></script></head><body data-surface="guide">
-<a class="back" href="../">← 回 tokenmost 情报流</a>
+<a class="back" href="{home_path}">{home_label}</a>
 {body}
-<footer class="src"><a href="../guides/">全部领取攻略</a> · <a href="../free-ai-api.html">免费 API 对比</a> · <a href="../free-llm-api-summary.html">月度汇总</a> · <a href="../platform/">平台目录</a> · <a href="../verified.xml">订阅已核验权益</a> · <button type="button" data-share-page hidden>分享本页</button> <span role="status" data-share-status></span></footer>
+<footer class="src"><a href="../guides/">{guides_label}</a> · <a href="../free-ai-api.html">{compare_label}</a> · <a href="{summary_path}">{summary_label}</a> · <a href="../platform/">{platforms_label}</a> · <a href="../verified.xml">{rss_label}</a> · <button type="button" data-share-page hidden>{share_label}</button> <span role="status" data-share-status></span></footer>
 </body></html>"""
+
+
+NAVIGATION = {
+    "en": {
+        "home_path": "../en.html",
+        "home_label": "← Back to TokenMost",
+        "guides_label": "All guides",
+        "compare_label": "Compare free APIs",
+        "summary_path": "../free-llm-api-summary-en.html",
+        "summary_label": "Quota tables",
+        "platforms_label": "Platform directory",
+        "rss_label": "Subscribe to verified offers",
+        "share_label": "Share this guide",
+    },
+    "zh-CN": {
+        "home_path": "../",
+        "home_label": "← 回 tokenmost 情报流",
+        "guides_label": "全部领取攻略",
+        "compare_label": "免费 API 对比",
+        "summary_path": "../free-llm-api-summary.html",
+        "summary_label": "月度汇总",
+        "platforms_label": "平台目录",
+        "rss_label": "订阅已核验权益",
+        "share_label": "分享本页",
+    },
+}
 
 
 def _cells(row):
@@ -144,11 +170,12 @@ def main():
         if m:
             desc = re.sub(r"[⚠️💡#*`>|]", "", m.group(1)).strip()[:80]
         en = len(re.findall(r"[\u4e00-\u9fff]", md)) < 20   # 正文几乎没有汉字 = 英文攻略
+        lang = "en" if en else "zh-CN"
         (OUT / (f.stem + ".html")).write_text(
             TEMPLATE.format(title=html.escape(title), body=body,
-                            desc=html.escape(desc, quote=True), gid=f.stem,
-                            lang="en" if en else "zh-CN",
-                            suffix="TokenMost Guides" if en else "tokenmost 攻略"), encoding="utf-8")
+                            desc=html.escape(desc, quote=True), gid=f.stem, lang=lang,
+                            suffix="TokenMost Guides" if en else "tokenmost 攻略",
+                            **NAVIGATION[lang]), encoding="utf-8")
         index.append({"id": f.stem, "title": title, "desc": desc})
         print(f"  {f.stem}.html ← {title[:40]}")
     (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -1,5 +1,23 @@
 # tokenmost.com — 全量情报（Markdown 版）
 
+## MOSS API｜情报
+- 内容：MOSS API 快速开始：OpenAI 兼容接口，Nex-N2.6 按量计费
+- 规则：在控制台创建 API Key。SDK Base URL 为 https://api.mosi.cn/v1，聊天路径为 /v1/chat/completions，模型 ID 为 nex-n2.6。每百万 Token 分别为输入 ¥0.48、缓存命中输入 ¥0.138、输出 ¥1.68。
+- 链接：https://platform.moss.cn/docs/getting-started/quickstart
+- 状态：已验证（核验时间 2026-12-08T21:24:55+08:00）
+
+## MOSS API｜免费模型
+- 内容：MOSS 视觉 API：两款模型 Beta 限时零积分
+- 规则：MOSS-VL-1.0 通过 /v1/responses 处理图片或视频。MOSS-VL-Realtime-1.0 通过 /v1/realtime 的 WebSocket 提供实时视觉。均需 API Key。公开模型表未列固定额度或结束日期，地区可用性待核。
+- 链接：https://platform.moss.cn/en/docs/models
+- 状态：已验证（核验时间 2026-12-08T21:24:55+08:00）
+
+## MOSS API｜限时活动
+- 内容：MOSS-Live 1.1：官方预告 12 月 9 日 12:00 北京时间上线，体验免费一周
+- 规则：官网预告 2026 年 12 月 9 日 12:00（北京时间）上线，免费一周。站内按一周推算结束时间为 12 月 16 日 12:00，具体可用性以官方为准。公告未给固定额度。
+- 链接：https://platform.moss.cn/en/docs/models
+- 状态：已验证（核验时间 2026-12-08T21:24:55+08:00）
+
 ## 国家超算互联网｜注册赠送
 - 内容：超算互联网年终新人礼：一次性 1 亿 Token，领后 30 天有效
 - 规则：限活动期新注册账号，每号一次、每日限量；在客户端「新人专享」领取。初始默认 GLM-5.3-Flash，实际型号以到账为准。额度用完前停止，超额自动扣现金余额。
