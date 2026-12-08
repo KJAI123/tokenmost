@@ -26,6 +26,7 @@
 | [Free.ai](https://tokenmost.com/platform/free.ai.html#deal-freeai-selfhosted-chat) | 3 万 Token/日 | 2026-12-07 |
 | [DreamPrompting](https://tokenmost.com/platform/dreamprompting.html#deal-dreamprompting-free) | 50 万 Token/日 | 2026-12-07 |
 | [Suno](https://tokenmost.com/platform/suno.html#deal-suno-free-daily) | 50 积分/日 | 2026-11-28 |
+| [Manus](https://tokenmost.com/platform/manus.html#deal-manus-free-credits) | 300 积分/日 | 2026-12-08 |
 
 ## 月度额度
 
@@ -78,6 +79,7 @@
 | [华为果办 OfficeAce](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E6%9E%9C%E5%8A%9E.html#deal-officeace-daily-100) | 300 积分 | 2026-12-05 |
 | [Telnyx](https://tokenmost.com/platform/telnyx.html#deal-telnyx-25usd) | $25 | 2026-12-05 |
 | [Scaleway](https://tokenmost.com/platform/scaleway.html#deal-scaleway-generative-welcome) | 100 万 Token | 2026-12-07 |
+| [Manus](https://tokenmost.com/platform/manus.html#deal-manus-free-credits) | 1,000 积分 · 400 积分 · 2,500 积分 | 2026-12-08 |
 
 ## 零价 API 与限免模型
 
