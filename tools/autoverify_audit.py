@@ -190,12 +190,12 @@ def main():
              "",
              "- 全库待复核 %d 条；本次审计覆盖到其中 %d 条（其余 %d 条没有挂任何监控源）" % (stale_total, len(stale_covered), stale_total - len(stale_covered)),
              "- **eligible（可开自动续证）**：%d 个源 / %d 条条目，其中待复核 %d 条" % (
-                 c["eligible"], len(deal_sets["eligible"]), sum(1 for r in results if r["verdict"] == "eligible" for d in r["deals"] if d["status"] == "stale")),
+                 c.get("eligible", 0), len(deal_sets.get("eligible", ())), sum(1 for r in results if r["verdict"] == "eligible" for d in r["deals"] if d["status"] == "stale")),
              "    - 其上当前**已核验**的 %d 条：开了自动续证就不会再掉成待复核" % n_keep,
              "    - 待复核里**强证据**（锚点 ≥3 且覆盖 ≥80%%）%d 条：人工复核一遍即可恢复；**弱证据**（锚点 ≤2 或覆盖 <80%%）%d 条：必须逐条读页面原文" % (n_strong, n_weak),
-             "- changed（页面在但数字对不上，需人工复核）：%d 个源 / %d 条" % (c["changed"], len(deal_sets["changed"])),
-             "- shell（JS 空壳，静态页不含规则）：%d 个源 / %d 条" % (c["shell"], len(deal_sets["shell"])),
-             "- fetch-fail（抓不到）：%d 个源 / %d 条" % (c["fetch-fail"], len(deal_sets["fetch-fail"])),
+             "- changed（页面在但数字对不上，需人工复核）：%d 个源 / %d 条" % (c.get("changed", 0), len(deal_sets.get("changed", ()))),
+             "- shell（JS 空壳，静态页不含规则）：%d 个源 / %d 条" % (c.get("shell", 0), len(deal_sets.get("shell", ()))),
+             "- fetch-fail（抓不到）：%d 个源 / %d 条" % (c.get("fetch-fail", 0), len(deal_sets.get("fetch-fail", ()))),
              "",
              "处置建议：`eligible` 的源把 `auto_verify` 改 true（sync 在页面哈希不变时续证、连续两次观测到变化仍会降级待复核）。"
              "注意 sync 的续证只作用于「仍是 verified」的条目——已经待复核的要人工核实恢复之后，自动续证才接得上。"
