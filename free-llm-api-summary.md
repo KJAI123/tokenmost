@@ -78,7 +78,6 @@
 | [华为果办 OfficeAce](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E6%9E%9C%E5%8A%9E.html#deal-officeace-daily-100) | 300 积分 | 2026-12-05 |
 | [Telnyx](https://tokenmost.com/platform/telnyx.html#deal-telnyx-25usd) | $25 | 2026-12-05 |
 | [Scaleway](https://tokenmost.com/platform/scaleway.html#deal-scaleway-generative-welcome) | 100 万 Token | 2026-12-07 |
-| [讯飞星辰 MaaS](https://tokenmost.com/platform/%E8%AE%AF%E9%A3%9E.html#deal-xfyun-spark-x26-nov17) | 10 亿 Token | 2026-12-07 |
 
 ## 零价 API 与限免模型
 
@@ -88,7 +87,6 @@
 | [Nous Portal](https://tokenmost.com/platform/nous-portal.html#deal-nous-portal-free-models) | Nous Portal：Solar Mini 4.5 与 Step 3.7 Flash 标示 FREE | 2026-12-05 |
 | [七牛云](https://tokenmost.com/platform/%E4%B8%83%E7%89%9B%E4%BA%91.html#deal-qiniu-nemotron-ultra-free) | 七牛云：Nemotron 3 Ultra 550B Free 模型体验 | 2026-12-05 |
 | [BlockRun](https://tokenmost.com/platform/blockrun.html#deal-blockrun-free-models) | BlockRun 实时目录 9 款免费模型 · 无需 Key 或钱包 | 2026-12-07 |
-| [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-freemodels) | 硅基流动零价模型：BGE 向量/重排、Hunyuan-MT-7B、PaddleOCR-VL-1.5、Kolors、SenseVoiceSmall 等 | 2026-12-05 |
 | [OpenCode](https://tokenmost.com/platform/opencode.html#deal-opencode-zen-free) | 限时免费型号随官方目录滚动 · 免费对话限 OpenCode | 2026-12-07 |
 
 ## 申请制权益
