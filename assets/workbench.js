@@ -193,7 +193,6 @@ const Workbench = (() => {
 
   function pinnedInvites(deals, now = new Date()) {
     const invites = deals.filter(deal => deal.published !== false && deal.pinned_invite_rank > 0
-      && (deal.type === 'coupon' || (deal.type === 'invite_bonus' && deal.via === 'invite'))
       && !deal.placeholder && /^https:\/\//i.test(deal.url || '')
       && TokenMath.phase(deal, now) === 'active')
       .sort((a,b) => a.pinned_invite_rank - b.pinned_invite_rank);
