@@ -150,6 +150,8 @@ def md2html(md: str) -> str:
         return '<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (m.group(2), m.group(1))
 
     text = re.sub(r"\[([^\]]+)\]\((https?[^)]+)\)", _link, text)
+    # 站内相对链接（../ ./ /）：同页打开、不加 nofollow，双宿主（主站/GitHub Pages 镜像）都指向本域
+    text = re.sub(r"\[([^\]]+)\]\(((?:\.\./|\./|/)[^)]+)\)", lambda m: '<a href="%s">%s</a>' % (m.group(2), m.group(1)), text)
     return text
 
 

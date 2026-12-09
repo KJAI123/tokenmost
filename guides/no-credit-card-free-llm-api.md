@@ -11,7 +11,7 @@ Good for: quick questions, comparing model behavior, one-off tasks where signup 
 
 ## 2. cheapllm.shop free tier — DeepSeek V4.1 Flash, key without a card
 
-cheapllm.shop issues an API key at signup with no card required. Its Beta has ended: free accounts now get 25,000 input and 5,000 output tokens per hour, and the docs promise a permanent floor of at least 5,000 input + 1,000 output tokens per rolling hour. Free requests are for your own use only — no reselling and no shared proxy. Paid usage is metered at $0.05 input, $0.009 cached input and $0.42 output per million tokens, changing to $0.06 / $0.011 / $0.50 from 9 December 2026. (Verified 2026-12-07.)
+cheapllm.shop issues an API key at signup with no card required. Its Beta has ended: free accounts get 25,000 input and 5,000 output tokens per hour, and the docs promise a permanent floor of at least 5,000 input + 1,000 output tokens per rolling hour. Free requests are for your own use only — no reselling and no shared proxy. Paid overage is metered at the rates that took effect 9 December 2026 — $0.06 input, $0.011 cached input and $0.50 output per million tokens ($0.05 / $0.009 / $0.42 applied 8 December and earlier) — while the rolling-hour free floor above stays in place. Details: [official docs](https://cheapllm.shop/docs) · [TokenMost's verified deal page](../platform/cheapllm.shop.html). (Verified 2026-12-07; prices re-checked against the official pages 2026-12-09.)
 
 Good for: light personal scripts that need a DeepSeek-class model and can live within an hourly allowance.
 
