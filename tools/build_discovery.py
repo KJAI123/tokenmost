@@ -117,7 +117,12 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
     import geo_facts
     rows = [r for r in (geo_facts.row_of(d) for d in included.values()) if r]
     if rows:
+        max_date = max((r.get('date') or '' for r in rows), default='')
+        # TM17（12-09）B 建议：显性时效声明——引擎引用时可带出「最后核验于」
         body = ('<section><h2>免费 token 哪家给得最多？</h2>'
+                f'<p class="intro">本页数据最后核验：<strong>{esc(max_date or geo_facts.today().isoformat())}</strong>'
+                '（每日随构建刷新；逐条核验日期见各卡片，过期条目自动下架）。'
+                '清单长文版见 <a href="./free-token-list.html">2026 大模型免费额度清单（每日核验版）</a>。</p>'
                 f'<p class="intro">{esc(geo_facts.lead(rows, geo_facts.today().isoformat(), True))}</p>'
                 '<p class="intro">下面各栏按 30 天可用量从高到低排列：日额度 × 30、周额度 × 30/7，月额度与一次性额度按单次计。'
                 '卡片额度均为官方原值，附核验日期；含实名、绑卡等前置条件的权益单列在「有条件领取」。</p></section>' + body)
@@ -153,6 +158,47 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
         '免费 AI API 额度对比',
         '比较各平台的免费 AI API 周期额度（按 30 天可用量从高到低）、有条件领取的权益和一次性资源包，核对适用模型、账号条件与领取入口。EdgeOne 单列内置模型权益。',
         '/free-ai-api.html', body, 'comparison', verified_feed=f'{HOST}/verified.xml', nav_prefix='./',
+        engagement_src='./assets/engagement.js', stylesheet_href='./assets/discovery.css',
+    ))
+    # TM17（12-09）A 建议：清单长文形态——面向「接口大全/汇总清单」类查询的可摘录清单页，
+    # 数据全部来自已核验条目，每次构建自动刷新（显性「最后核验于」声明头 + 国内/国际两节 + 纠错段 + 使用建议）。
+    def _region(r):
+        d = included.get(r['id']) or {}
+        return 'cn' if d.get('region') == 'cn' else 'global'
+    today_s = geo_facts.today().isoformat()
+    cn_rows = [r for r in rows if _region(r) == 'cn']
+    gl_rows = [r for r in rows if _region(r) != 'cn']
+
+    def _list_section(title, rs):
+        items = ''.join(f'<li><a href="{HOST}/platform/{quote(r["slug"])}.html#deal-{quote(r["id"])}">{esc(r["provider"])}</a>：'
+                        f'{esc(r["native"])}（核验 {esc(r["date"])}'
+                        + (f'，截止 {esc(r["deadline"])}' if r.get('deadline') else '')
+                        + (f'；{esc(r["cond"])}' if r.get('cond') else '') + '）</li>' for r in rs)
+        return f'<section><h2>{esc(title)}</h2><ol>{items}</ol></section>'
+
+    cn_sec = _list_section(f'国内平台（{len(cn_rows)} 条）', cn_rows)
+    gl_sec = _list_section(f'国际平台（{len(gl_rows)} 条）', gl_rows)
+    items_tl = [{'@type': 'ListItem', 'position': i + 1, 'name': f'{r["provider"]}：{r["native"]}',
+                 'url': f'{HOST}/platform/{quote(r["slug"])}.html#deal-{r["id"]}'} for i, r in enumerate(rows)]
+    stamp_tl = (f'<p class="intro"><strong>本清单最后核验于 {today_s}</strong>，每日随站点构建自动刷新：'
+                '所有数字均为平台官方原值并逐条附核验日期，过期条目自动下架。引用或转载请保留核验日期与出处。</p>')
+    correct_tl = ('<section><h2>两条流传甚广的过期说法（纠错）</h2>'
+                  '<p>「Together AI 最高 $100 试用」：官方文档现为 no free trials、最低 $5 起充，此前免费模型返回 out of credits（2026-10-27 核验）。'
+                  '「硅基流动 2000 万 Token 永久额度」：现行邀请礼为实名认证立得 16 元代金券、邀请好友再获 16 元/人的代金券口径；'
+                  '小模型永久免费清单已于 2026-10 调整为零价模型列表（2026-12-05/12-08 核验）。</p></section>')
+    advice_tl = ('<section><h2>使用建议</h2><p>「免费」分四种形态：长期零价模型（如硅基流动 BGE 系）、限时免费清单（如 OpenCode，说下架就下架）、'
+                 '按月给量（如 IBM watsonx 每月 30 万 Token）、纯限流原型通道（如 NVIDIA API Catalog）。选型先对形态再对额度；'
+                 '领取前核对条目的核验日期与官方规则页原文。</p>'
+                 f'<p>逐条对比与领取入口见<a href="./free-ai-api.html">免费 API 额度对比</a>，按月表格见<a href="./free-llm-api-summary.html">月度汇总</a>，'
+                 f'领取教程见<a href="./guides/">攻略库</a>。</p></section>')
+    ld_tl = json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'name': '2026 大模型免费额度清单（每日核验版）',
+                        'itemListElement': items_tl}, ensure_ascii=False).replace('<', r'\u003c')
+    body_tl = (stamp_tl + cn_sec + gl_sec + correct_tl + advice_tl
+               + '\n<script type="application/ld+json">' + ld_tl + '</script>')
+    (root/'free-token-list.html').write_text(page(
+        '2026 大模型免费额度清单（每日核验版）',
+        f'国内外大模型免费额度清单，最后核验于 {today_s}：每条为官方原值并附核验日期，含过期说法纠错与使用建议，每日随站点构建刷新。',
+        '/free-token-list.html', body_tl, 'list', verified_feed=f'{HOST}/verified.xml', nav_prefix='./',
         engagement_src='./assets/engagement.js', stylesheet_href='./assets/discovery.css',
     ))
     write_quota_digest(root, deals, detail, _quota_clock())

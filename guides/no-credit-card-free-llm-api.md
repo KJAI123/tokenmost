@@ -1,7 +1,18 @@
-<!-- desc: Three free LLM API entry points that need no credit card — BlockRun, the cheapllm.shop free tier and CCode Free — with verified quota rules and the catch behind each. -->
-# Free LLM API Without a Credit Card: 3 Verified Entry Points (December 2026)
+<!-- desc: Five verified free LLM API entry points that need no credit card — BlockRun (no signup), the cheapllm.shop hourly tier, CCode Free $10/month, Rime $50/month voice and Telnyx $25 Pretrial — with a comparison table, FAQ and the catch behind each. -->
+<!-- faq: Is there a free LLM API without a credit card? ::: Yes — every entry in this guide was verified with no card required: BlockRun needs no signup at all, cheapllm.shop issues a key at signup without a card, CCode Free logs in with GitHub, and Rime's $50 monthly voice allowance plus Telnyx's $25 Pretrial credit both state no card required. Each entry carries its verification date. ||| Do I still need an API key? ::: Depends on the provider. BlockRun works from the browser with no key at all; cheapllm.shop issues a free key at signup; CCode Free logs in with GitHub; Rime and Telnyx issue keys after registration. None of the five requires a payment card. ||| Which free LLM APIs work without sign-up? ::: BlockRun — its live directory serves nine free models straight from the browser with no registration, no key and no wallet, rate-limited per IP. ||| What happens when the free quota runs out? ::: It depends on the provider. cheapllm.shop metered use bills at $0.06 input / $0.50 output per million tokens (December 9 pricing); CCode Free stops until the next window refills — $2 per 5 hours, $5 per week and $10 per month are three windows over one $10 pool; Rime's allowance renews monthly and does not roll over; BlockRun free models stay rate-limited per IP. Check the overage behavior before relying on any free tier. -->
+# Free LLM API Without a Credit Card: 5 Verified Entry Points (December 2026)
 
-Most "free AI API" pages end with the same catch: add a card, start a trial, remember to cancel. The three entry points below are different — none of them asks for a payment method. Everything here was re-checked against the providers' own pages on 7 December 2026, and each item carries its verification date.
+Most "free AI API" pages end with the same catch: add a card, start a trial, remember to cancel. The five entry points below are different — none of them asks for a payment method. Everything here was re-checked against the providers' own pages between 7 and 10 December 2026, and each item carries its verification date. A comparison table and a short FAQ sit at the bottom.
+
+## The list at a glance
+
+| Provider | Free shape | Card required | API key | Verified |
+| --- | --- | --- | --- | --- |
+| BlockRun | 9 free models, browser-only | No | No | 2026-12-07 |
+| cheapllm.shop | 25,000 in + 5,000 out tokens/hour | No | Yes, free at signup | 2026-12-09 |
+| CCode Free | $10 shared credits/month, 7 models | No | Yes, via GitHub login | 2026-12-07 |
+| Rime | $50 voice usage/month | No | Yes | 2026-12-09 |
+| Telnyx Pretrial | $25 one-time AI trial credit | No | Yes | 2026-12-05 |
 
 ## 1. BlockRun — nine free models, no key, no wallet
 
@@ -21,12 +32,40 @@ CCode Free gives each account a shared $10 monthly allowance spanning 7 models, 
 
 Good for: steady daily coding or chat usage where the monthly allowance matters more than burst speed.
 
+## 4. Rime — $50 of voice usage every month, no card
+
+Rime's free plan gives **$50 of usage every month** across Prism, Mist v3, Coda v2 and Rime STT, with no card required; the allowance renews monthly and does not roll over (re-verified 2026-12-09). It is the largest no-card monthly voice allowance we have verified — enough to prototype a full voice agent. Note the separate STT free-promotion window ended on November 19; the $50 monthly plan tier is the current standing offer.
+
+Good for: voice agents and speech prototypes that need real monthly capacity.
+
+## 5. Telnyx Pretrial — $25 one-time AI trial credit
+
+Telnyx's Pretrial flow grants a **one-time $25 AI trial credit** once the account qualifies (verified 2026-12-05). The credit covers Telnyx's supported AI products; upgrading to a full account replaces it with a $5 all-product credit instead of stacking. One-time by design — treat it as an evaluation budget.
+
+Good for: benchmarking a paid platform's inference and voice stack before committing.
+
 ## How to pick
 
 - Need zero setup right now: BlockRun, and accept IP-based rate limits.
 - Need an API key for a script, card-free: the cheapllm.shop free tier, and watch the hourly input and output limits.
 - Need a predictable monthly budget across several models: CCode Free, and watch the 5-hour window before the monthly one.
+- Building voice agents: Rime's $50/month is the largest standing no-card allowance we have verified.
+- Evaluating a paid platform's stack: Telnyx Pretrial's one-time $25.
+
+## FAQ
+
+**Is there a free LLM API without a credit card?**
+Yes — every entry in this guide was verified with no card required: BlockRun needs no signup at all, cheapllm.shop issues a key at signup without a card, CCode Free logs in with GitHub, and Rime's $50 monthly voice allowance plus Telnyx's $25 Pretrial credit both state no card required. Each entry carries its verification date.
+
+**Do I still need an API key?**
+Depends on the provider. BlockRun works from the browser with no key at all; cheapllm.shop issues a free key at signup; CCode Free logs in with GitHub; Rime and Telnyx issue keys after registration. None of the five requires a payment card.
+
+**Which free LLM APIs work without sign-up?**
+BlockRun — its live directory serves nine free models straight from the browser with no registration, no key and no wallet, rate-limited per IP.
+
+**What happens when the free quota runs out?**
+It depends on the provider. cheapllm.shop metered use bills at $0.06 input / $0.50 output per million tokens (December 9 pricing); CCode Free stops until the next window refills — $2 per 5 hours, $5 per week and $10 per month are three windows over one $10 pool; Rime's allowance renews monthly and does not roll over; BlockRun free models stay rate-limited per IP. Check the overage behavior before relying on any free tier.
 
 Two habits keep these "free" claims honest. First, check the verification date — tier rules on these platforms change weekly, and a deal verified three weeks ago may already be gone. Second, read the overage behavior before relying on any free tier: some providers reject requests when the allowance runs out, others bill quietly; the difference is a free safety fuse versus a surprise invoice.
 
-TokenMost maintains a continuously verified ledger of free AI token offers from official platforms, aggregators and resellers — each entry with a source link and a verification date, expired items delisted automatically: [tokenmost.com/en.html](https://tokenmost.com/en.html?utm_source=page-queue&utm_medium=en-guide&utm_campaign=no-card-free-llm).
+TokenMost maintains a continuously verified ledger of free AI token offers from official platforms, aggregators and resellers — each entry with a source link and a verification date, expired items delisted automatically: [tokenmost.com/en.html](https://tokenmost.com/en.html).

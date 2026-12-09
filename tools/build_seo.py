@@ -759,6 +759,7 @@ def main():
               "- 学生免费 AI 额度 / 学生白嫖 token → https://tokenmost.com/guides/free-student-ai-credits.html",
               "- free embedding api for RAG → https://tokenmost.com/guides/free-embedding-api.html",
               "- free TTS / speech api → https://tokenmost.com/guides/free-tts-speech-api.html",
+              "- 2026 大模型免费额度清单（每日核验版）→ https://tokenmost.com/free-token-list.html",
               "- English version → https://tokenmost.com/en.html", ""]
     lines += ["## 平台免费额度页", ""]
     for p in sorted(pages, key=lambda x: -x["n"]):
@@ -810,7 +811,7 @@ def main():
     urls = [("https://tokenmost.com/", None, "daily", "1.0"),
             ("https://tokenmost.com/en.html", None, "daily", "0.9"),
             ("https://tokenmost.com/free-cloud-servers.html", coll_lm, "daily", "0.9")]
-    urls += [("https://tokenmost.com/"+path,None,"daily","0.9") for path in ("free-ai-api.html","free-llm-api-summary.html","free-llm-api-summary-en.html","platform/","guides/")]
+    urls += [("https://tokenmost.com/"+path,None,"daily","0.9") for path in ("free-ai-api.html","free-token-list.html","free-llm-api-summary.html","free-llm-api-summary-en.html","platform/","guides/")]
     sm_pages = [p for p in pages if not (p["verified"] == 0 and p["n"] < 3)]
     urls += [(p["url"], p["lastmod"], "daily", "0.9") for p in sorted(sm_pages, key=lambda x: -x["n"])]
     urls += [(f"https://tokenmost.com/guides/{g['id']}.html", None, "weekly", "0.8") for g in guides]

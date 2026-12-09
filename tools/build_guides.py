@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GDIR = ROOT / "guides"
 OUT = GDIR
 DESC = re.compile(r"^<!--\s*desc:\s*(.+?)\s*-->\s*\n", re.S)
+FAQ = re.compile(r"^<!--\s*faq:\s*(.+?)\s*-->\s*\n", re.S)   # 格式：Q1:::A1 ||| Q2:::A2 → FAQPage JSON-LD（可见正文须有同样问答）
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -25,7 +26,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta property="og:url" content="https://tokenmost.com/guides/{gid}.html">
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Article","headline":"{title}","description":"{desc}","url":"https://tokenmost.com/guides/{gid}.html","inLanguage":"{lang}","publisher":{{"@type":"Organization","name":"tokenmost.com","url":"https://tokenmost.com/"}}}}
-</script>
+</script>{ld_faq}
 <style>
 :root{{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#00e5a0;--amber:#d29922;--red:#f85149}}
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -169,6 +170,21 @@ def main():
         explicit = DESC.match(md)                 # 首行 HTML 注释里的 desc: 作为页面描述，不进正文
         if explicit:
             md = md[explicit.end():]
+        faqm = FAQ.match(md)                      # 首行 faq: 注释 → FAQPage JSON-LD
+        ld_faq = ""
+        if faqm:
+            md = md[faqm.end():]
+            qa = []
+            for pair in faqm.group(1).split("|||"):
+                if ":::" in pair:
+                    q, a = pair.split(":::", 1)
+                    qa.append({"q": q.strip(), "a": a.strip()})
+            if qa:
+                ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+                                 "mainEntity": [{"@type": "Question", "name": x["q"],
+                                                 "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in qa]},
+                                ensure_ascii=False).replace("<", r"\u003c")
+                ld_faq = '\n<script type="application/ld+json">' + ld + "</script>"
         title = md.split("\n")[0].lstrip("# ").strip() if md.startswith("#") else f.stem
         body = md2html(md)
         desc = explicit.group(1).strip() if explicit else ""
@@ -181,6 +197,7 @@ def main():
             TEMPLATE.format(title=html.escape(title), body=body,
                             desc=html.escape(desc, quote=True), gid=f.stem, lang=lang,
                             suffix="TokenMost Guides" if en else "tokenmost 攻略",
+                            ld_faq=ld_faq,
                             **NAVIGATION[lang]), encoding="utf-8")
         index.append({"id": f.stem, "title": title, "desc": desc})
         print(f"  {f.stem}.html ← {title[:40]}")
