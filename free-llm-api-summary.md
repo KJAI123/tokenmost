@@ -47,6 +47,7 @@
 
 | 权益 | 额度 | 核验日期 |
 | --- | --- | --- |
+| [MOSS API](https://tokenmost.com/platform/moss-api.html#deal-moss-live-11-launch) | MOSS-Live 1.1：官方预告 12 月 9 日 12:00 北京时间上线，体验免费一周 | 2026-12-08 |
 | [国家超算互联网](https://tokenmost.com/platform/%E5%9B%BD%E5%AE%B6%E8%B6%85%E7%AE%97%E4%BA%92%E8%81%94%E7%BD%91.html#deal-scnet-double11-100m) | 1 亿 Token | 2026-12-05 |
 | [百度千帆](https://tokenmost.com/platform/%E7%99%BE%E5%BA%A6%E5%8D%83%E5%B8%86.html#deal-qianfan-new-20cny) | ¥20 | 2026-12-05 |
 | [Zed](https://tokenmost.com/platform/zed.html#deal-zed-pro-trial-5usd) | $5 | 2026-12-05 |
