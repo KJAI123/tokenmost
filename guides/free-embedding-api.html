@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Free Embedding APIs for RAG: Verified Zero-Cost Options (December 2026) — TokenMost Guides</title>
+<meta name="description" content="Verified free embedding and rerank options for RAG: SiliconFlow zero-price BGE models, OpenCode limited-time list, IBM watsonx and Vercel monthly quotas, Cohere trial keys — four shapes of &quot;free&quot;, each with a verification date.">
+<meta property="og:title" content="Free Embedding APIs for RAG: Verified Zero-Cost Options (December 2026) — TokenMost Guides">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://tokenmost.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tokenmost.com/og-image.png">
+<link rel="canonical" href="https://tokenmost.com/guides/free-embedding-api.html">
+<meta property="og:description" content="Verified free embedding and rerank options for RAG: SiliconFlow zero-price BGE models, OpenCode limited-time list, IBM watsonx and Vercel monthly quotas, Cohere trial keys — four shapes of &quot;free&quot;, each with a verification date.">
+<meta property="og:url" content="https://tokenmost.com/guides/free-embedding-api.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Free Embedding APIs for RAG: Verified Zero-Cost Options (December 2026)","description":"Verified free embedding and rerank options for RAG: SiliconFlow zero-price BGE models, OpenCode limited-time list, IBM watsonx and Vercel monthly quotas, Cohere trial keys — four shapes of &quot;free&quot;, each with a verification date.","url":"https://tokenmost.com/guides/free-embedding-api.html","inLanguage":"en","publisher":{"@type":"Organization","name":"tokenmost.com","url":"https://tokenmost.com/"}}
+</script>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#00e5a0;--amber:#d29922;--red:#f85149}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:760px;margin:0 auto;padding:28px 18px 80px}
+a{color:#58a6ff}
+h1{font-size:1.5rem;color:var(--accent);margin-bottom:6px}
+.meta{color:var(--muted);font-size:.8rem;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+h2{font-size:1.1rem;margin:22px 0 8px;color:var(--accent)}
+h3{font-size:.98rem;margin:16px 0 6px}
+ol,ul{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+code{background:#0a0e14;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.85em;font-family:monospace;color:#c9d1d9;word-break:break-all}
+pre{background:#0a0e14;border:1px solid var(--border);border-radius:9px;padding:12px;overflow-x:auto;margin:10px 0}
+pre code{border:none;padding:0}
+.warn{background:rgba(248,81,73,.08);border:1px solid var(--red);border-radius:9px;padding:10px 14px;margin:12px 0;font-size:.9rem}
+.tip{background:rgba(0,229,160,.06);border:1px solid var(--accent);border-radius:9px;padding:10px 14px;margin:12px 0;font-size:.9rem}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.86rem}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:left}
+th{background:var(--card)}
+.back{display:inline-block;margin-bottom:16px;color:var(--muted);font-size:.85rem}
+.src{color:var(--muted);font-size:.78rem;margin-top:26px;padding-top:12px;border-top:1px solid var(--border)}
+</style><script defer src="../assets/engagement.js"></script></head><body data-surface="guide">
+<a class="back" href="../en.html">← Back to TokenMost</a>
+<h1>Free Embedding APIs for RAG: Verified Zero-Cost Options (December 2026)</h1>
+
+<p>Building a RAG pipeline or a site-search feature means calling embedding and rerank models on every single request. Each call is cheap, but the volume makes it a stubborn line item — and unlike chat models, this is exactly the category where providers keep genuine zero-cost options open. The list below sorts the current options into four shapes, each with its verification date.</p>
+
+<h2>1. Long-term zero-price models</h2>
+
+<p>SiliconFlow lists a full row of ¥0 models on its price page (verified 2026-12-05): BGE embedding and rerank — the two workhorses of a RAG stack — plus Hunyuan-MT-7B for translation, PaddleOCR-VL-1.5 for document parsing, SenseVoiceSmall for speech-to-text, and Kolors for image generation. The official rule: pick the exact model currently marked free on the price table, and expect rate limits at both the model and account level. Zero price is not zero limit.</p>
+
+<h2>2. Time-limited free lists</h2>
+
+<p>OpenCode Console currently shows 11 free models (verified 2026-12-05), including DeepSeek V4.1 Flash, Hy4 flash and MiMo V2.6 Flash, alongside Seaglass Alpha, Tidepool Alpha, Big Pickle, Iceman, Flint 40B, two Nemotron 3.5 variants and Jev 1.13 Free. LongCat 2.5 is *not* on the list — don't count it from older community posts. How fast these lists move: SiliconFlow announced Xing4.0-29B would go offline on December 4 (verified 2026-12-05) — listed one week, gone the next. Always re-check the official free-model IDs before hardcoding one into a config.</p>
+
+<h2>3. Monthly quota tiers</h2>
+
+<p>IBM watsonx Lite includes 300,000 foundation-model inference tokens per month, capped at two requests per second (verified 2026-11-23). Vercel AI Gateway gives every team a monthly allowance of free inference credits covering Free Tier models only — no BYOK, over-limit returns 429, and if you hit customer_verification_required, the team must add a valid payment method before the free quota resumes (verified 2026-11-24; the official page stopped publishing the dollar amount, so treat the console figure as authoritative). Cohere trial keys allow up to 1,000 API calls per month, evaluation use only (verified 2026-11-25) — not production-grade, but enough to benchmark embedding options.</p>
+
+<h2>4. Rate-limited prototyping tiers</h2>
+
+<p>NVIDIA API Catalog offers free prototype inference with no fixed monthly token grant — throughput is account- and model-limited; one account measured about 40 requests per minute (verified 2026-11-21). Fine for development, not something you can convert into a guaranteed monthly volume.</p>
+
+<h2>One cautionary tale</h2>
+
+<p>Together AI's free trial credits are gone: the official docs now say "no free trials" with a $5 minimum top-up, and previously free models return "out of credits" (verified 2026-10-27). Free tiers shrink. Whatever you pick here, re-verify weekly — that habit is the whole point of a verification date.</p>
+
+<p>Current chat-model free tiers and the full verified list live on <a href="https://tokenmost.com/en.html">TokenMost</a>, updated daily with source links and verification dates.</p>
+
+<footer class="src"><a href="../guides/">All guides</a> · <a href="../free-ai-api.html">Compare free APIs</a> · <a href="../free-llm-api-summary-en.html">Quota tables</a> · <a href="../platform/">Platform directory</a> · <a href="../verified.xml">Subscribe to verified offers</a> · <button type="button" data-share-page hidden>Share this guide</button> <span role="status" data-share-status></span></footer>
+</body></html>

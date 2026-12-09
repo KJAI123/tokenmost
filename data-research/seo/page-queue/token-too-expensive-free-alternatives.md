@@ -5,7 +5,7 @@
 > 目标搜索意图：「token 太贵了怎么办」「token太贵了，有没有免费的或者性价比高的」「哪里有便宜的token」（知乎题库 2062558963623899662 / 2053399737085212410 / 2061550957931107725 同簇）
 > 内链：tokenmost.com/free-ai-api.html、tokenmost.com/platform/运营商云.html、tokenmost.com/platform/deepseek.html（均带 UTM）
 > 素材纪律：全部数字来自 deals.json 官方页核验记录（12-03/12-04/11-26/11-24/11-18），无编造；发布前需主会话审核
-> 主会话审核：✅ 通过（12-04 16:45，逐条对照 deals.json：CCode/BlockRun/cheapllm/QuWork 与已核验记录一致，Trae/秒悟/WorkBuddy 动作要求由 TM22 12-04 核验轮背书，七牛云/AWS/DeepSeek 语音一致；内链三目标页均在架）
+> 主会话审核：✅ 已采纳上线（guides/token-too-expensive-free-alternatives.html，12-05 上线 ecdf61e，12-09 补标记）
 
 订阅 AI 服务一个月几十到几百块，token 用起来却像流水，这是大多数重度用户 12 月的真实处境。与其纠结要不要续费，不如先把三件事做对：把还在活动期的官方免费额度领干净、把轻量免费入口当日常替补、让需要付费的部分按折扣价跑。这篇按这个顺序盘一遍，所有数字都标了核实日期。
 

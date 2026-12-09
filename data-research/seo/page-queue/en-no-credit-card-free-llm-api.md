@@ -38,3 +38,4 @@ Good for: steady daily coding or chat usage where the monthly allowance matters 
 Two habits keep these "free" claims honest. First, check the verification date — tier rules on these platforms change weekly, and a deal verified three weeks ago may already be gone. Second, read the overage behavior before relying on any free tier: some providers reject requests when the allowance runs out, others bill quietly; the difference is a free safety fuse versus a surprise invoice.
 
 TokenMost maintains a continuously verified ledger of free AI token offers from official platforms, aggregators and resellers — each entry with a source link and a verification date, expired items delisted automatically: [tokenmost.com/en.html](https://tokenmost.com/en.html?utm_source=page-queue&utm_medium=en-guide&utm_campaign=no-card-free-llm).
+> 主会话审核：✅ 已采纳上线（guides/no-credit-card-free-llm-api.html，12-05 上线 ecdf61e，12-09 补标记）
