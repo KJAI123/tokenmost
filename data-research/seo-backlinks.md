@@ -1285,3 +1285,9 @@
 - **丰富细节**（写入规则/notes）：DeepSeek 错峰官方窗口（UTC 01:00-04:00/06:00-10:00，半价）与搜索计费 $0.75/千次、火山协作奖励（次日返等量包/单日采集上限 5M/包 30 天/两波退出名单）、Cerebras $5 赠金、Experiential 1M tokens/天、Kimi Code 新会员口径、Copilot 积分表、AIHubMix 81 款免费模型、Qoder Efficient 限时零扣分等。
 - **诚实边界**：登录墙/反爬/壳页（Perplexity/Poe/Vultr/魔搭 SPA/联通/蚂蚁百灵等）不硬判，notes 标注复核方式与日期；`tools/autoverify_audit.py` 补一个 Counter 缺键 bug（零失败场景崩溃）。
 - **上线链**：check.py 绿 → 提交推送（zsh 路径分词坑用 --pathspec-from-file 解决）→ 服务器 ff-only → 线上抽查 6 页全「已核验」→ IndexNow 200（8 URL）。
+
+## 📄 12-09：首页 GEO 问答折叠上线 + 4 份长尾/英文攻略采纳
+
+- **首页折叠**：主会话 e5d3292 实现的 GEO 摘要 details/summary 折叠（「现在哪些 AI 平台在送免费 token」点击展开/收起）部署上线并线上验证（details=2）。
+- **4 份攻略采纳**（bd3f4f9，攻略库 15→20 篇、sitemap 131→136）：①免费 embedding 清单（中）②学生免费额度盘点（中）③Free TTS（英）④Free Embedding for RAG（英）。审核修正 3 处：Vercel 月度额度改定性口径（12-08 官方页撤 $5 数额）、Google AI Pro 学生通道加 302 跳转诚实标注、ElevenLabs 10k credits 官方页直核翻绿（条目 stale→verified + 非商用/无克隆细节）；内链全部去 UTM；llms.txt 增 4 条问题→页面映射；IndexNow 200（7 URL）。
+- **GEO 待办**：geo-free-ai-api / geo-llm-quota-list / geo-no-credit-card-guide 三份缺口笔记的建议还没落地（下一轮）；idea-* 弹药 15 份属内容线不在站内范围。
