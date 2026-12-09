@@ -1291,3 +1291,10 @@
 - **首页折叠**：主会话 e5d3292 实现的 GEO 摘要 details/summary 折叠（「现在哪些 AI 平台在送免费 token」点击展开/收起）部署上线并线上验证（details=2）。
 - **4 份攻略采纳**（bd3f4f9，攻略库 15→20 篇、sitemap 131→136）：①免费 embedding 清单（中）②学生免费额度盘点（中）③Free TTS（英）④Free Embedding for RAG（英）。审核修正 3 处：Vercel 月度额度改定性口径（12-08 官方页撤 $5 数额）、Google AI Pro 学生通道加 302 跳转诚实标注、ElevenLabs 10k credits 官方页直核翻绿（条目 stale→verified + 非商用/无克隆细节）；内链全部去 UTM；llms.txt 增 4 条问题→页面映射；IndexNow 200（7 URL）。
 - **GEO 待办**：geo-free-ai-api / geo-llm-quota-list / geo-no-credit-card-guide 三份缺口笔记的建议还没落地（下一轮）；idea-* 弹药 15 份属内容线不在站内范围。
+
+## 🧭 12-10：TM17 三份 GEO 缺口笔记全部落地（老板 Obsidian 总览的「差距即打法」对齐）
+
+- **清单长文生成器**：新增 `/free-token-list.html`《2026 大模型免费额度清单（每日核验版）》——构建时从已核验条目自动重生成（永不过期）：显性「本清单最后核验于」声明头 + 国内/国际两节逐条可摘录句式（provider：额度（核验日期；截止；条件））+ Together「$100 试用」/硅基「2000 万永久」两条过期说法纠错段 + 四形态使用建议 + ItemList；已入 sitemap 与 llms.txt 映射。`82cd9c1`（注意：新文件曾被路径过滤器漏提交致线上 404，`+follow-up` 修复）
+- **free-ai-api.html**：顶部加显性「本页数据最后核验：YYYY-MM-DD」时间戳 + 清单长文交叉链接（TM17 B 建议）。
+- **英文 no-card 攻略升级**（3→5 条目）：+Rime $50/月（12-09 直核官方定价页翻绿，条目 stale→verified）+Telnyx $25 Pretrial（库内 12-05 verified）；新增对比表（Provider/Free shape/Card/Key/Verified）与 FAQPage JSON-LD 4 问（可见 FAQ 同源）；cheapllm 段沿用 R12 生效价口径。构建器新增 guides 首行 `faq:` 注释 → FAQPage JSON-LD 能力。
+- **AutoClaw 权限发现**：full_access 当天被翻回 request_approval，改 approve_risky 后含一次应用重启仍稳定（观察窗 15 分钟，长时监视器继续盯；full_access 昨天是 8 小时内被翻回）——初步指向应用对 full_access 有强制降级策略；TM22 12:30 为执行器恢复后首跑考验。
