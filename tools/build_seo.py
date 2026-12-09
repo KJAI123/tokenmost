@@ -37,6 +37,7 @@ RELATED_GUIDES = {
 }
 
 RELATED_OFFICIAL_RULES = {
+    "cheapllm-beta-free": ("https://cheapllm.shop/docs", "查看 CheapLLM 官方免费额度与计费"),
     "huawei-codearts-daily": ("https://devcloud.cn-north-4.huaweicloud.com/chat/home?utm_source=mkt-02&utm_medium=mkt&utm_campaign=codearts&utm_adplace=AdPlace103545", "打开华为云码道工作台"),
     "suno-free-daily": ("https://help.suno.com/en/articles/9601601", "查看 Suno 免费档作品使用权"),
     "kiro-free-monthly": ("https://kiro.dev/docs/billing/related-questions/", "查看 Kiro 免费档与计费问答"),
@@ -669,10 +670,13 @@ def main():
             if d["id"] == "monkeycode-referral":
                 action = "打开邀请链接"
                 link_rel += " sponsored"
+            rule = d.get("rule", "以官方页为准")
+            if d["id"] != "cheapllm-beta-free":
+                rule = rule[:90]
             blocks.append(
                 f'<div class="deal" id="deal-{esc_quote(d["id"])}"><b>{esc_quote(d["value"][:80])}{"…" if len(d["value"])>80 else ""}</b>'
                 f'<span class="tag">{esc_quote(tag)}</span><span class="tag">{badge}</span><span class="tag">{esc_quote(vtag)}</span>{source_tag}{dl}'
-                f'<p>💰 {esc_quote(deal_value(d))} ｜ 📐 {esc_quote(d.get("rule","以官方页为准")[:90])}</p>'
+                f'<p>💰 {esc_quote(deal_value(d))} ｜ 📐 {esc_quote(rule)}</p>'
                 + estimate_note +
                 f'<a class="go" href="{esc_quote(primary_url)}" target="_blank" rel="{link_rel}">{action} →</a>'
                 + guide_link + extra_terms + '</div>')
