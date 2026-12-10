@@ -1,4 +1,4 @@
-<!-- desc: Verified free embedding and rerank options for RAG: SiliconFlow zero-price BGE models, OpenCode limited-time list, IBM watsonx and Vercel monthly quotas, Cohere trial keys — four shapes of "free", each with a verification date. -->
+<!-- desc: Verified free embedding and rerank options for RAG: SiliconFlow zero-price BGE models, IBM watsonx and Vercel monthly quotas, Cohere trial keys — plus why OpenCode's free chat list is not free embeddings — each with a verification date. -->
 # Free Embedding APIs for RAG: Verified Zero-Cost Options (December 2026)
 
 Building a RAG pipeline or a site-search feature means calling embedding and rerank models on every single request. Each call is cheap, but the volume makes it a stubborn line item — and unlike chat models, this is exactly the category where providers keep genuine zero-cost options open. The list below sorts the current options into four shapes, each with its verification date.
@@ -7,9 +7,9 @@ Building a RAG pipeline or a site-search feature means calling embedding and rer
 
 SiliconFlow lists a full row of ¥0 models on its price page (verified 2026-12-05): BGE embedding and rerank — the two workhorses of a RAG stack — plus Hunyuan-MT-7B for translation, PaddleOCR-VL-1.5 for document parsing, SenseVoiceSmall for speech-to-text, and Kolors for image generation. The official rule: pick the exact model currently marked free on the price table, and expect rate limits at both the model and account level. Zero price is not zero limit.
 
-## 2. Time-limited free lists
+## 2. A boundary check: OpenCode's free list is chat models, not embeddings
 
-OpenCode Console currently shows 11 free models (verified 2026-12-05), including DeepSeek V4.1 Flash, Hy4 flash and MiMo V2.6 Flash, alongside Seaglass Alpha, Tidepool Alpha, Big Pickle, Iceman, Flint 40B, two Nemotron 3.5 variants and Jev 1.13 Free. LongCat 2.5 is *not* on the list — don't count it from older community posts. How fast these lists move: SiliconFlow announced Xing4.0-29B would go offline on December 4 (verified 2026-12-05) — listed one week, gone the next. Always re-check the official free-model IDs before hardcoding one into a config.
+OpenCode Console keeps a limited-time free list (verified 2026-12-10) — DeepSeek V4.1 Flash, Hy4 flash, MiMo V2.6 Flash, Seaglass Alpha, Tidepool Alpha, Big Pickle, Iceman, Flint 40B, Tinsel Alpha, two Nemotron 3.5 variants, SubQ Savant 1.4 and Jev 1.13 — but it is a **chat-model roster, not an embedding one**. The official docs are explicit: embedding models are pay-as-you-go ("Embedding models charge for input tokens only"), they "never appear in /models, and the free tier doesn't include them", and the paid Go subscription "includes some of them" — with per-model prices published on the same page. Rosters also move fast: SiliconFlow announced Xing4.0-29B would go offline on December 4 (verified 2026-12-05) — listed one week, gone the next. Re-check the official IDs before hardcoding one into a config.
 
 ## 3. Monthly quota tiers
 
