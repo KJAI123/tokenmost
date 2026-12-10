@@ -7,7 +7,7 @@ Voice is the modality where free tiers are surprisingly generous — some provid
 
 Rime's free tier includes **$50 of voice usage per month, no credit card required** (verified 2026-12-05). That is the largest no-card monthly voice allowance we have verified this quarter — enough to prototype a full voice agent before paying anything.
 
-ElevenLabs' free tier includes **10,000 credits per month** for voice generation and related features (verified 2026-12-09). TTS costs 1 credit per character, so that is roughly 10,000 characters (~10 minutes) per month. ElevenLabs remains the quality benchmark for English TTS; the free tier is enough to evaluate voices, it is non-commercial only, and voice cloning is not included.
+ElevenLabs' free tier includes **10,000 credits per month** shared across products (verified 2026-12-09). Credit burn depends on where and what you run: on the website, every model costs 1 credit per character; through the API, Eleven v4, v3 and Multilingual v2 also cost 1 credit per character, while Turbo, Flash and v3 Conversational cost 0.5 — so the same 10k credits stretch twice as far on those API models. There is no fixed minutes-per-month figure. The free tier is for personal, non-commercial use and requires attribution to ElevenLabs; voice cloning is not included. Credit rules: [official pricing FAQ](https://elevenlabs.io/pricing) (verified 2026-12-09; re-checked 2026-12-10).
 
 ## Character and hour quotas
 
