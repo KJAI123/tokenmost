@@ -51,7 +51,7 @@
       "expression": "0 14 * * *",
       "timezone": "Asia/Shanghai"
     },
-    "timeout": 7200,
+    "timeout": 5400,
     "prompt": "【环境预检·最先执行】① curl -s -m 5 http://127.0.0.1:10086/status ，确认返回的 JSON 里 \"extension_connected\" 为 true；② 向 http://127.0.0.1:10086/command 发 {\"action\":\"list_browser_tabs\",\"args\":{},\"session\":\"<任意会话名>\"}，确认标签页数 > 0。两步都过才继续；任一步不过＝老板的 Chrome 没开或 Kimi 扩展掉线，本管线今天无法执行——只在 data-research/growth/pipelines-log.md 追加一行「<日期时间> <本管线ID> 跳过：WebBridge 未连接」，然后立即结束，一行结论写「已跳过（WebBridge 未连接）」。\n桥接使用纪律：list_tabs 只列「本会话已绑定的标签页」，自己的新会话查它永远是 0，不能拿它判断环境；会话必须先用 attach_tab 绑定一个现成的活标签页（优先非前台的 file:// 或 about: 页），之后 navigate / evaluate / cdp 才可用——没绑定的会话发指令会返回 502，这不是浏览器坏了，补一次 attach_tab 即可。本管线一律用自己的会话名，不要用共享会话 tokenmost-ops-1128。只读探查页面（账号状态、题目三态、后台读数）一律用 `python3 tools/wb_probe.py --session <本管线会话名>-probe --url <网址> [--js '<表达式>']`，它自开自关标签页、不点任何东西；**借道的现成标签页只用来发 CDP，绝不 navigate**——那是老板的页（12-05 TM01 的探查脚本把看板页导航到了知乎）。**发布/提交类操作在当轮新开的标签页里做，跑完关掉自己开的页，不复用上一轮遗留的标签页**——久置后台的页会被 Chrome 冻结，页内请求挂起不回（12-05 SaaSHub 类目下拉「永挂 Loading」即此因）。\n预检不通过时严禁：自行启动任何浏览器、使用 9223 无头浏览器（老板令「都用 webbridge 搞，别开新页面」，9223 已退役）、用 curl/脚本模拟表单提交或登录、换别的账号。\n\n执行 TM管线06·掘金日更（每日 1 篇，库存发完则产新稿）。工作区同 TM01，会话名 autoclaw-tm06。\n硬协议：掘金=完整 Markdown（#/##/**/- 保留）；一稿一号不跨站复制；发布前文章页读回验证。\n步骤：从 data-research/seo/juejin-daily/ 取未发稿（对照 pipelines-log.md 里 TM06 历史标记）→ juejin.cn 编辑器（WebBridge，会话 autoclaw-tm06）：新建文章 → 标题填入 → Markdown 粘贴进编辑器 → 发布 → 验证 URL 变 /post/<id>；库存尽则按 c 系列模式新写 1 篇 AI 案例复盘再发。\n结果：追加 pipelines-log.md 一行 `<日期时间> TM06 掘金 post/<id> <标题>`。一行结论。"
   },
   {
@@ -62,7 +62,7 @@
       "expression": "30 14 * * *",
       "timezone": "Asia/Shanghai"
     },
-    "timeout": 7200,
+    "timeout": 5400,
     "prompt": "【环境预检·最先执行】① curl -s -m 5 http://127.0.0.1:10086/status ，确认返回的 JSON 里 \"extension_connected\" 为 true；② 向 http://127.0.0.1:10086/command 发 {\"action\":\"list_browser_tabs\",\"args\":{},\"session\":\"<任意会话名>\"}，确认标签页数 > 0。两步都过才继续；任一步不过＝老板的 Chrome 没开或 Kimi 扩展掉线，本管线今天无法执行——只在 data-research/growth/pipelines-log.md 追加一行「<日期时间> <本管线ID> 跳过：WebBridge 未连接」，然后立即结束，一行结论写「已跳过（WebBridge 未连接）」。\n桥接使用纪律：list_tabs 只列「本会话已绑定的标签页」，自己的新会话查它永远是 0，不能拿它判断环境；会话必须先用 attach_tab 绑定一个现成的活标签页（优先非前台的 file:// 或 about: 页），之后 navigate / evaluate / cdp 才可用——没绑定的会话发指令会返回 502，这不是浏览器坏了，补一次 attach_tab 即可。本管线一律用自己的会话名，不要用共享会话 tokenmost-ops-1128。只读探查页面（账号状态、题目三态、后台读数）一律用 `python3 tools/wb_probe.py --session <本管线会话名>-probe --url <网址> [--js '<表达式>']`，它自开自关标签页、不点任何东西；**借道的现成标签页只用来发 CDP，绝不 navigate**——那是老板的页（12-05 TM01 的探查脚本把看板页导航到了知乎）。**发布/提交类操作在当轮新开的标签页里做，跑完关掉自己开的页，不复用上一轮遗留的标签页**——久置后台的页会被 Chrome 冻结，页内请求挂起不回（12-05 SaaSHub 类目下拉「永挂 Loading」即此因）。\n预检不通过时严禁：自行启动任何浏览器、使用 9223 无头浏览器（老板令「都用 webbridge 搞，别开新页面」，9223 已退役）、用 curl/脚本模拟表单提交或登录、换别的账号。\n\n执行 TM管线07·百家号日更（隔天日更节奏，库存尽则产稿）。工作区同 TM01，会话名 autoclaw-tm07。\n硬协议：百家号纯文本+小标题版式（参考 saas-dead-publish-20261129/05）；不发敏感承诺；发布后次日核「已推荐」状态。\n步骤：baijiahao.baidu.com 后台（WebBridge，会话 autoclaw-tm07）→ 发布文章 → 标题+正文填入 → 提交 → 后台列表验证在架/审核中；库存尽（bjh-daily 3 篇已发完）则先产 1 篇新稿（题材：AI 免费额度/云服务器/效率工具，800-1200 字）存 data-research/seo/bjh-daily/ 再发。\n结果：追加 pipelines-log.md 一行（以 `<日期时间> TMxx` 开头，日期时间都要写，如 2026-12-04 14:21）。一行结论：发布+审核状态。"
   },
   {
@@ -73,7 +73,7 @@
       "expression": "0 15 * * *",
       "timezone": "Asia/Shanghai"
     },
-    "timeout": 7200,
+    "timeout": 5400,
     "prompt": "【环境预检·最先执行】① curl -s -m 5 http://127.0.0.1:10086/status ，确认返回的 JSON 里 \"extension_connected\" 为 true；② 向 http://127.0.0.1:10086/command 发 {\"action\":\"list_browser_tabs\",\"args\":{},\"session\":\"<任意会话名>\"}，确认标签页数 > 0。两步都过才继续；任一步不过＝老板的 Chrome 没开或 Kimi 扩展掉线，本管线今天无法执行——只在 data-research/growth/pipelines-log.md 追加一行「<日期时间> <本管线ID> 跳过：WebBridge 未连接」，然后立即结束，一行结论写「已跳过（WebBridge 未连接）」。\n桥接使用纪律：list_tabs 只列「本会话已绑定的标签页」，自己的新会话查它永远是 0，不能拿它判断环境；会话必须先用 attach_tab 绑定一个现成的活标签页（优先非前台的 file:// 或 about: 页），之后 navigate / evaluate / cdp 才可用——没绑定的会话发指令会返回 502，这不是浏览器坏了，补一次 attach_tab 即可。本管线一律用自己的会话名，不要用共享会话 tokenmost-ops-1128。只读探查页面（账号状态、题目三态、后台读数）一律用 `python3 tools/wb_probe.py --session <本管线会话名>-probe --url <网址> [--js '<表达式>']`，它自开自关标签页、不点任何东西；**借道的现成标签页只用来发 CDP，绝不 navigate**——那是老板的页（12-05 TM01 的探查脚本把看板页导航到了知乎）。**发布/提交类操作在当轮新开的标签页里做，跑完关掉自己开的页，不复用上一轮遗留的标签页**——久置后台的页会被 Chrome 冻结，页内请求挂起不回（12-05 SaaSHub 类目下拉「永挂 Loading」即此因）。\n预检不通过时严禁：自行启动任何浏览器、使用 9223 无头浏览器（老板令「都用 webbridge 搞，别开新页面」，9223 已退役）、用 curl/脚本模拟表单提交或登录、换别的账号。\n\n执行 TM管线08·头条号（每日：先读数备稿，能发则发）。工作区同 TM01，会话名 autoclaw-tm08。\n硬协议：头条首发声明合规（11-28 首篇已取消声明的口径沿用）；发文后回读 URL。\n步骤：mp.toutiao.com 后台读昨日数据（展现/阅读）→ 草稿箱有稿则完善发布（头条号后台编辑器，正文纯文本+配图可选）→ 无稿则按 omqq/c 系列模式产 1 篇 700-1000 字（AI 免费额度主题）→ 发布 → 验证 toutiao.com/article/<id> 公开可读。后台若卡登录/验证即停写台账。\n结果：追加 pipelines-log.md 一行（以 `<日期时间> TMxx` 开头，日期时间都要写，如 2026-12-04 14:21）。一行结论。"
   },
   {
@@ -117,7 +117,7 @@
       "expression": "30 15 * * *",
       "timezone": "Asia/Shanghai"
     },
-    "timeout": 7200,
+    "timeout": 5400,
     "prompt": "【环境预检·最先执行】① curl -s -m 5 http://127.0.0.1:10086/status ，确认返回的 JSON 里 \"extension_connected\" 为 true；② 向 http://127.0.0.1:10086/command 发 {\"action\":\"list_browser_tabs\",\"args\":{},\"session\":\"<任意会话名>\"}，确认标签页数 > 0。两步都过才继续；任一步不过＝老板的 Chrome 没开或 Kimi 扩展掉线，本管线今天无法执行——只在 data-research/growth/pipelines-log.md 追加一行「<日期时间> <本管线ID> 跳过：WebBridge 未连接」，然后立即结束，一行结论写「已跳过（WebBridge 未连接）」。\n桥接使用纪律：list_tabs 只列「本会话已绑定的标签页」，自己的新会话查它永远是 0，不能拿它判断环境；会话必须先用 attach_tab 绑定一个现成的活标签页（优先非前台的 file:// 或 about: 页），之后 navigate / evaluate / cdp 才可用——没绑定的会话发指令会返回 502，这不是浏览器坏了，补一次 attach_tab 即可。本管线一律用自己的会话名，不要用共享会话 tokenmost-ops-1128。只读探查页面（账号状态、题目三态、后台读数）一律用 `python3 tools/wb_probe.py --session <本管线会话名>-probe --url <网址> [--js '<表达式>']`，它自开自关标签页、不点任何东西；**借道的现成标签页只用来发 CDP，绝不 navigate**——那是老板的页（12-05 TM01 的探查脚本把看板页导航到了知乎）。\n预检不通过时严禁：自行启动任何浏览器、使用 9223 无头浏览器（老板令「都用 webbridge 搞，别开新页面」，9223 已退役）、用 curl/脚本模拟表单提交或登录、换别的账号。\n\n执行 TM管线12·目录站提交轮（每日 1 个新目录）。工作区同 TM01，会话名 autoclaw-tm12。\n硬协议：只用 data-research/seo/directory-targets.md 里既有清单，不开新账号、不付费；已验证有效渠道优先（aiziyou.ai 单站 7 天带 28 会话、smartbiztools.io 26 会话——找同类导航/工具目录）；每条提交带可复用 UTM（utm_source=<目录名>）。**表单类操作一律在当轮新开的标签页里完成，跑完关掉自己开的页，绝不复用上一轮遗留的标签页**——久置后台的页会被 Chrome 冻结、页内请求挂起（12-05 SaaSHub 类目下拉「永挂 Loading」即此因，12-06 新开页实测 1.4 秒返回）。SaaSHub 暂缓提交：其审核通知与条目管理权限都发到联系邮箱，tokenmost.com 目前无 MX、hello@ 收不到信，等 directory-targets.md 该行解除「待老板」标注后再提交。\n步骤：对照 pipelines-log.md 里 TM12 历史选下一个未提交目录 → 按其收录规则准备资料（name/tagline/description 用 submission-manifest.json 口径）→ 提交（表单或 PR）→ 公开回读（提交记录/PR URL）→ directory-targets.md 标记状态。\n结果：追加 pipelines-log.md 一行 `<日期> TM12 提交 <目录名> <回执URL/状态>`。一行结论。"
   },
   {
