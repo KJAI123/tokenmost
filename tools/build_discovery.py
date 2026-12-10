@@ -57,7 +57,7 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
                 and d.get('gate')!='student' and d.get('type') not in ('student','paid_discount')]
     def detail(d):
         return 'platform/'+quote(slugify(d.get('group') or d['provider']))+'.html#deal-'+quote(d['id'])
-    native, others, one_time, conditional = [], [], [], []
+    native, others, one_time, conditional, builtin = [], [], [], [], []
     included = {}
     # 各栏按「30 天可用量」从高到低排（daily×30、weekly×30/7、monthly/once×1），同量按平台名。
     # 有条件领取：官方规则含实名、绑卡等前置条件（gate=verify/card）的权益单独成栏，不混进常规免费层。
@@ -80,6 +80,9 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
             elif period in ('daily', 'weekly', 'monthly'):
                 if unit == 'tokens':
                     dest = conditional if gated else native
+                    if d['id'] == 'edgeone-makers-50w':
+                        # R19：内置模型网关月额度单列成栏，不并入通用「按 Token 发放」排名口径
+                        dest = builtin
                 elif unit in ('requests', 'neurons') and d.get('api_via') in ('api', 'gateway') and d.get('sources'):
                     dest = conditional if gated else others
                     # 次数与算力不是同一计量，栏内先按单位分组再按量排
@@ -104,6 +107,12 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
     body = ''
     if native:
         body += f'<section><h2>按 Token 发放</h2>{cards(native)}</section>'
+    if builtin:
+        body += ('<section><h2>内置模型权益（EdgeOne Makers）</h2>'
+                 '<p class="intro">EdgeOne Pages 的免费额度发给<strong>内置模型网关</strong>：用 Makers 网关 Key 调用 '
+                 '@makers/* 等内置模型时按这份月度额度扣；接入自带供应商 Key 的第三方模型走供应商计费，'
+                 '不占这份额度——这份额度也不代表网关对任意模型免费。</p>'
+                 f'{cards(builtin)}</section>')
     if others:
         body += f'<section><h2>按调用次数或算力发放</h2>{cards(others)}</section>'
     if conditional:
@@ -116,6 +125,8 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
     # GEO：先给结论——由本页卡片数据算出「日额度 / 一次性额度最大的是谁」，卡片页才有可被整段引用的答案块
     import geo_facts
     rows = [r for r in (geo_facts.row_of(d) for d in included.values()) if r]
+    # R19：EdgeOne 内置模型额度是网关专用额度，不并入通用/无条件排名口径（清单长文仍用全量 rows）
+    rank_rows = [r for r in rows if r['id'] != 'edgeone-makers-50w']
     if rows:
         max_date = max((r.get('date') or '' for r in rows), default='')
         # TM17（12-09）B 建议：显性时效声明——引擎引用时可带出「最后核验于」
@@ -123,9 +134,10 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
                 f'<p class="intro">本页数据最后核验：<strong>{esc(max_date or geo_facts.today().isoformat())}</strong>'
                 '（每日随构建刷新；逐条核验日期见各卡片，过期条目自动下架）。'
                 '清单长文版见 <a href="./free-token-list.html">2026 大模型免费额度清单（每日核验版）</a>。</p>'
-                f'<p class="intro">{esc(geo_facts.lead(rows, geo_facts.today().isoformat(), True))}</p>'
+                f'<p class="intro">{esc(geo_facts.lead(rank_rows, geo_facts.today().isoformat(), True))}</p>'
                 '<p class="intro">下面各栏按 30 天可用量从高到低排列：日额度 × 30、周额度 × 30/7，月额度与一次性额度按单次计。'
-                '卡片额度均为官方原值，附核验日期；含实名、绑卡等前置条件的权益单列在「有条件领取」。</p></section>' + body)
+                '卡片额度均为官方原值，附核验日期；含实名、绑卡等前置条件的权益单列在「有条件领取」；'
+                'EdgeOne 内置模型额度单列在「内置模型权益」栏（网关专用，不参与本排名）。</p></section>' + body)
     # TM17（12-04）建议采纳：对比页补 FAQPage + ItemList 结构化数据（答案与页面可见内容一致，日期取自已核验记录）
     # 日期取记录自身的 verified_at：BlockRun、cheapllm 这类按次/按小时计的条目不进卡片（included 里没有），要回到 eligible 里找
     verified_by_id = {d['id']: d for d in eligible if d.get('verify_status') == 'verified'}
@@ -150,7 +162,7 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
     }
     items_cmp = [{'@type': 'ListItem', 'position': i + 1,
                   'name': f'{r["provider"]} {r["native"]}', 'url': f'{HOST}/platform/{quote(r["slug"])}.html#deal-{r["id"]}'}
-                 for i, r in enumerate(rows)]
+                 for i, r in enumerate(rank_rows)]
     body += ('\n<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'ItemList',
              'name': '已核验免费 API 额度', 'itemListElement': items_cmp}, ensure_ascii=False).replace('<', r'\u003c') + '</script>'
              '\n<script type="application/ld+json">' + json.dumps(ld_cmp, ensure_ascii=False).replace('<', r'\u003c') + '</script>')
