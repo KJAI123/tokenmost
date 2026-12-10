@@ -1,4 +1,4 @@
-<!-- desc: 免费 embedding API 清单：硅基流动 BGE 向量/重排长期零价、OpenCode 限时免费型号、IBM watsonx/Vercel/Cohere 月度额度、NVIDIA 按限流原型——四种「免费」形态逐条带核实日期。 -->
+<!-- desc: 免费 embedding API 清单：硅基流动 BGE 向量/重排长期零价、IBM watsonx/Vercel/Cohere 月度额度、NVIDIA 按限流原型——四种「免费」形态逐条带核实日期，附 OpenCode 限免清单（聊天向）的适用边界。 -->
 # 免费 embedding 模型 API 有哪些？RAG 向量与重排的白嫖清单（每条带核实日期）
 
 做 RAG、做站内搜索，embedding 和 rerank 是每次请求都要调的基础件——单次便宜、架不住量大，长期累积下来是账单里最顽固的一块。好消息是这类「基础件」恰好是免费层最丰富的品类：向量、重排、文档解析、语音转写，都有平台长期挂零价。坏消息是「免费」的形态五花八门：有长期零价的型号、有按月给量的试用档、有纯按限流的原型通道，还有说撤就撤的限时清单。这篇按四种形态盘一遍，每条都标核实日期，最后给一个复查纪律。
@@ -7,9 +7,9 @@
 
 硅基流动的价表里有一整排零价模型（12-05 核验）：BGE 系的向量与重排是 RAG 场景的核心——embedding 负责把文本变向量，rerank 负责召回后的精排，两步都能白嫖；此外 Hunyuan-MT-7B（翻译）、PaddleOCR-VL-1.5（文档解析）、SenseVoiceSmall（语音转写）、Kolors（生图）也在零价清单。规则页口径：按官方价表选择当前标为免费的精确型号，资源和额度按模型及账户限流。注意「零价」不等于「无限」——限流在模型和账户两个维度都存在，压并发前先看价表脚注。
 
-## 二、限时免费层：说下架就下架的清单
+## 二、限时免费清单的边界：OpenCode 限免是聊天，不是向量
 
-OpenCode Console 有一批限时免费型号（12-07 核验）：对话与代码向有 DeepSeek V4.1 Flash、Hy4 flash、MiMo V2.6 Flash，另有 Seaglass Alpha、Tidepool Alpha、Tinsel Alpha、Big Pickle、Iceman、Flint 40B、SubQ Savant 1.4、Nemotron 3.5 两款和 Jev 1.13 Free；注意 LongCat 2.5 不在这份零价清单里，别按社区旧帖多算。限时清单位的风险用硅基流动自己的例子最直观：Xing4.0-29B 已公告 12 月 4 日下线（12-05 核验）——上一周还在列表里，这一周就走了。这类清单的正确用法是「用到就查一遍官方文档的 Free 模型 ID」，别把型号写死进配置。
+OpenCode Console 的限时免费名单（12-10 复核）是一批**聊天与决策模型**，不是 embedding——官方文档原话：embedding 按量计费（「Embedding models charge for input tokens only」）、它们「never appear in /models, and the free tier doesn't include them」、付费 Go 套餐「includes some of them」。现值名单不硬编码，直接看[官方价格表](https://opencode.ai/docs/console/models/#pricing)：两天内 Flint 40B 已被 Flint 1.1 Free 替换、新增 Muse Ember 1.1 Free（12-10 复核），硅基流动的 Xing4.0-29B 也是 12-04 下线先例（12-05 核验）。这类清单的正确用法是「用到就查一遍官方文档的 Free 模型 ID」，别把型号写死进配置。
 
 ## 三、按月给量层：月度额度制
 

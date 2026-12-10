@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>免费 embedding 模型 API 有哪些？RAG 向量与重排的白嫖清单（每条带核实日期） — tokenmost 攻略</title>
-<meta name="description" content="免费 embedding API 清单：硅基流动 BGE 向量/重排长期零价、OpenCode 限时免费型号、IBM watsonx/Vercel/Cohere 月度额度、NVIDIA 按限流原型——四种「免费」形态逐条带核实日期。">
+<meta name="description" content="免费 embedding API 清单：硅基流动 BGE 向量/重排长期零价、IBM watsonx/Vercel/Cohere 月度额度、NVIDIA 按限流原型——四种「免费」形态逐条带核实日期，附 OpenCode 限免清单（聊天向）的适用边界。">
 <meta property="og:title" content="免费 embedding 模型 API 有哪些？RAG 向量与重排的白嫖清单（每条带核实日期） — tokenmost 攻略">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://tokenmost.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tokenmost.com/og-image.png">
 <link rel="canonical" href="https://tokenmost.com/guides/free-embedding-api-list.html">
-<meta property="og:description" content="免费 embedding API 清单：硅基流动 BGE 向量/重排长期零价、OpenCode 限时免费型号、IBM watsonx/Vercel/Cohere 月度额度、NVIDIA 按限流原型——四种「免费」形态逐条带核实日期。">
+<meta property="og:description" content="免费 embedding API 清单：硅基流动 BGE 向量/重排长期零价、IBM watsonx/Vercel/Cohere 月度额度、NVIDIA 按限流原型——四种「免费」形态逐条带核实日期，附 OpenCode 限免清单（聊天向）的适用边界。">
 <meta property="og:url" content="https://tokenmost.com/guides/free-embedding-api-list.html">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"免费 embedding 模型 API 有哪些？RAG 向量与重排的白嫖清单（每条带核实日期）","description":"免费 embedding API 清单：硅基流动 BGE 向量/重排长期零价、OpenCode 限时免费型号、IBM watsonx/Vercel/Cohere 月度额度、NVIDIA 按限流原型——四种「免费」形态逐条带核实日期。","url":"https://tokenmost.com/guides/free-embedding-api-list.html","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"tokenmost.com","url":"https://tokenmost.com/"}}
+{"@context":"https://schema.org","@type":"Article","headline":"免费 embedding 模型 API 有哪些？RAG 向量与重排的白嫖清单（每条带核实日期）","description":"免费 embedding API 清单：硅基流动 BGE 向量/重排长期零价、IBM watsonx/Vercel/Cohere 月度额度、NVIDIA 按限流原型——四种「免费」形态逐条带核实日期，附 OpenCode 限免清单（聊天向）的适用边界。","url":"https://tokenmost.com/guides/free-embedding-api-list.html","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"tokenmost.com","url":"https://tokenmost.com/"}}
 </script>
 <style>
 :root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#00e5a0;--amber:#d29922;--red:#f85149}
@@ -44,9 +44,9 @@ th{background:var(--card)}
 
 <p>硅基流动的价表里有一整排零价模型（12-05 核验）：BGE 系的向量与重排是 RAG 场景的核心——embedding 负责把文本变向量，rerank 负责召回后的精排，两步都能白嫖；此外 Hunyuan-MT-7B（翻译）、PaddleOCR-VL-1.5（文档解析）、SenseVoiceSmall（语音转写）、Kolors（生图）也在零价清单。规则页口径：按官方价表选择当前标为免费的精确型号，资源和额度按模型及账户限流。注意「零价」不等于「无限」——限流在模型和账户两个维度都存在，压并发前先看价表脚注。</p>
 
-<h2>二、限时免费层：说下架就下架的清单</h2>
+<h2>二、限时免费清单的边界：OpenCode 限免是聊天，不是向量</h2>
 
-<p>OpenCode Console 有一批限时免费型号（12-07 核验）：对话与代码向有 DeepSeek V4.1 Flash、Hy4 flash、MiMo V2.6 Flash，另有 Seaglass Alpha、Tidepool Alpha、Tinsel Alpha、Big Pickle、Iceman、Flint 40B、SubQ Savant 1.4、Nemotron 3.5 两款和 Jev 1.13 Free；注意 LongCat 2.5 不在这份零价清单里，别按社区旧帖多算。限时清单位的风险用硅基流动自己的例子最直观：Xing4.0-29B 已公告 12 月 4 日下线（12-05 核验）——上一周还在列表里，这一周就走了。这类清单的正确用法是「用到就查一遍官方文档的 Free 模型 ID」，别把型号写死进配置。</p>
+<p>OpenCode Console 的限时免费名单（12-10 复核）是一批<strong>聊天与决策模型</strong>，不是 embedding——官方文档原话：embedding 按量计费（「Embedding models charge for input tokens only」）、它们「never appear in /models, and the free tier doesn't include them」、付费 Go 套餐「includes some of them」。现值名单不硬编码，直接看<a href="https://opencode.ai/docs/console/models/#pricing" target="_blank" rel="noopener nofollow">官方价格表</a>：两天内 Flint 40B 已被 Flint 1.1 Free 替换、新增 Muse Ember 1.1 Free（12-10 复核），硅基流动的 Xing4.0-29B 也是 12-04 下线先例（12-05 核验）。这类清单的正确用法是「用到就查一遍官方文档的 Free 模型 ID」，别把型号写死进配置。</p>
 
 <h2>三、按月给量层：月度额度制</h2>
 
