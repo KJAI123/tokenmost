@@ -4,19 +4,19 @@
 - 内容：MOSS API 快速开始：OpenAI 兼容接口，Nex-N2.6 按量计费
 - 规则：在控制台创建 API Key。SDK Base URL 为 https://api.mosi.cn/v1，聊天路径为 /v1/chat/completions，模型 ID 为 nex-n2.6。每百万 Token 分别为输入 ¥0.48、缓存命中输入 ¥0.138、输出 ¥1.68。
 - 链接：https://platform.moss.cn/docs/getting-started/quickstart
-- 状态：已验证（核验时间 2026-12-08T21:24:55+08:00）
+- 状态：待复核（核验时间 2026-12-08T21:24:55+08:00）
 
 ## MOSS API｜免费模型
 - 内容：MOSS 视觉 API：两款模型 Beta 限时零积分
 - 规则：MOSS-VL-1.0 通过 /v1/responses 处理图片或视频。MOSS-VL-Realtime-1.0 通过 /v1/realtime 的 WebSocket 提供实时视觉。均需 API Key。公开模型表未列固定额度或结束日期，地区可用性待核。
 - 链接：https://platform.moss.cn/en/docs/models
-- 状态：已验证（核验时间 2026-12-08T21:24:55+08:00）
+- 状态：待复核（核验时间 2026-12-08T21:24:55+08:00）
 
 ## MOSS API｜限时活动
 - 内容：MOSS-Live 1.1：官方预告 12 月 9 日 12:00 北京时间上线，体验免费一周
 - 规则：官网预告 2026 年 12 月 9 日 12:00（北京时间）上线，免费一周。站内按一周推算结束时间为 12 月 16 日 12:00，具体可用性以官方为准。公告未给固定额度。
 - 链接：https://platform.moss.cn/en/docs/models
-- 状态：已验证（核验时间 2026-12-08T21:24:55+08:00）
+- 状态：待复核（核验时间 2026-12-08T21:24:55+08:00）
 
 ## 国家超算互联网｜注册赠送
 - 内容：超算互联网年终新人礼：一次性 1 亿 Token，领后 30 天有效
@@ -210,7 +210,7 @@
 - 状态：待复核（核验时间 2026-11-27T15:52:03Z）
 
 ## OpenRouter｜长期免费
-- 内容：OpenRouter 当前有 12 个 :free 模型，共用免费调用池
+- 内容：OpenRouter 当前有 11 个 :free 模型，共用免费调用池
 - 规则：:free 模型共用一个请求池：累计购买不足 10 credits 的账号每分钟 20 次、每天 50 次；累计购买至少 10 credits 的账号每分钟 20 次、每天 1,000 次（为吸收充值手续费，高档从 9 credits 起给）。剩余日额用 GET /api/v1/key 的 free_model_daily_requests 查看，超限返回 429 并带 X-RateLimit-* 响应头。BYOK 请求不受这项限制。
 - 链接：https://openrouter.ai/models?max_price=0
 - 状态：已验证（核验时间 2026-12-07T12:39:34+08:00）
@@ -277,7 +277,7 @@
 - 内容：Claude API 无免费层：官方明示新账号不含免费赠金，最低 $5 充值起步；订阅 Pro/Max/Team 的内置额度另算
 - 规则：官方定价页 12-08 原文「The Claude API has no free tier or self-serve trial, and new accounts don't include free credits」。订阅（Pro/Max/Team）自带额度只限订阅内使用，与 API 独立计费。历史记录的「新用户 API 测试额度」已不存在。
 - 链接：https://platform.claude.com/docs/en/about-claude/pricing
-- 状态：已验证（核验时间 2026-12-08T12:30:00+08:00）
+- 状态：待复核（核验时间 2026-12-08T12:30:00+08:00）
 
 ## 智谱 BigModel｜长期免费
 - 内容：BigModel 定价表列出 8 款免费模型，覆盖文本、视觉、图像与视频生成
@@ -408,7 +408,7 @@
 - 内容：Claude 付费订阅有每 5 小时会话限额和每周限额
 - 规则：用量随模型、功能、会话长短不同，部分方案另有限制
 - 链接：https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work
-- 状态：已验证（核验时间 2026-12-08T12:30:00+08:00）
+- 状态：待复核（核验时间 2026-12-08T12:30:00+08:00）
 
 ## GitHub Copilot｜套餐订阅
 - 内容：Copilot按AI Credits计费：1积分对应0.01美元用量，Pro月总1500积分
@@ -811,7 +811,7 @@
 - 内容：TRAE 国内免费档：每月登录 500、新注册一次 1,500、每日签到 100 通用积分
 - 规则：每月登录赠 500 积分，仅当前自然月有效。新注册赠 1,500 积分一次，每天手动签到 100 积分，两类各有效 31 个自然日。邀请新用户，邀请人与被邀请人各得 500 积分，有效 31 个自然日。
 - 链接：https://trae.cn
-- 状态：已验证（核验时间 2026-12-07T12:24:25+08:00）
+- 状态：待复核（核验时间 2026-12-07T12:24:25+08:00）
 
 ## 小米 MiMo｜注册赠送
 - 内容：小米 MiMo 中国大陆新客首次实名领 ¥5 API 赠金，40 天有效
@@ -1309,7 +1309,7 @@
 - 内容：Drex 每月 $5，注册满一个月后开始发放
 - 规则：官方定价确认月赠 $5，从注册满一月开始，符合个人资格才发放，余额不结转。注册赠金金额在官方 Quickstart 与价表不同，单笔额度暂不按任一口径纳入。
 - 链接：https://www.nace.ai/developers
-- 状态：已验证（核验时间 2026-12-05T01:32:59+08:00）
+- 状态：待复核（核验时间 2026-12-05T01:32:59+08:00）
 
 ## LiveKit Inference｜长期活动
 - 内容：LiveKit Build 免费档每月含 $2.50 推理额度，由 LiveKit Inference 模型共享。
@@ -1519,7 +1519,7 @@
 - 内容：Lite 免费档基础模型推理每月 30 万 Token
 - 规则：每个 Lite 计划限 2 次推理请求/秒，工具算力和文档额度另计。
 - 链接：https://www.ibm.com/products/watsonx-ai/pricing
-- 状态：已验证（核验时间 2026-12-07T14:47:37+08:00）
+- 状态：待复核（核验时间 2026-12-07T14:47:37+08:00）
 
 ## Free.ai｜长期免费
 - 内容：验证邮箱后，自托管聊天每天最多 3 万 Token
