@@ -86,12 +86,13 @@ th{background:var(--card)}
 
 <h2>6. OpenRouter——免费模型聚合，按累计购买金额区分调用上限</h2>
 
-<ul style='margin:0;padding-left:22px'><li><strong>规则（官方 FAQ/Limits 口径）</strong>：<code>:free</code> 结尾模型限额取决于<strong>累计充值金额</strong>：</li></ul>
-<p>  - 未充值/累计 <$10：<strong>50 次/天</strong>（20 req/min）</p>
-<p>  - <strong>累计充值 ≥$10：解锁 1000 次/天</strong>（20 req/min 不变）</p>
-<p>  - $10 是正常买的可用额度（付费模型也能花），不是「门票费」；超限返回 429。</p>
+<ul style='margin:0;padding-left:22px'><li><strong>规则（官方 Limits 页，2026-12-10 复核）</strong>：ID 以 <code>:free</code> 结尾的模型按<strong>累计充值金额</strong>分两档，且<strong>同账号所有 :free 请求共享同一个日配额池</strong>：</li></ul>
+<p>  - 累计充值 <$10：<strong>20 次/分 + 50 次/天</strong>；累计充值 ≥$10：<strong>20 次/分 + 1,000 次/天</strong>（$10 是正常充值余额，不是门票费）。</p>
+<p>  - 两个维度分开对待：<strong>20 次/分是短期刹车</strong>，等约一分钟即恢复；<strong>日限是同账号 UTC 日窗的总额</strong>——换型号、加账号或加 API key 都不会刷新它（官方原文：多账号/多 key 无助绕过限速）。</p>
+<ul style='margin:0;padding-left:22px'><li><strong>429 怎么处理</strong>：响应带 <code>X-RateLimit-*</code> 头可看剩余；<code>GET /api/v1/key</code> 的 <code>free_model_daily_requests</code> 字段报日计数与上限。分钟限速等窗即可；<strong>日限到顶只能停或等 UTC 0 点重置</strong>。429 也可能来自上游服务商限流，看错误体里的 <code>error_type</code> 分辨。</li></ul>
+<ul style='margin:0;padding-left:22px'><li><strong>固定 <code>:free</code> 型号是权益不是模型</strong>：收藏的 model id 随时可能 404（如 ERNIE 5.5 Flash Preview 的 <code>:free</code> 变体已于 12-07 下线）。备选路由用官方 <strong>free router：<code>openrouter/free</code></strong>——它从当前可用免费模型里随机挑选并按请求所需能力过滤，不用自己维护型号清单；其调用同样是 :free 请求，<strong>计入同一个日配额池，不回退到付费模型</strong>。</li></ul>
 <ul style='margin:0;padding-left:22px'><li><strong>历史</strong>：免费层曾 200 次/天 → 砍到 50 次/天 → 充值解锁机制。</li></ul>
-<ul style='margin:0;padding-left:22px'><li>⚠️ 免费模型请求可能带「数据用于训练」条款；到顶还可能被额外限流。玩法：充 $10 一次性解锁 1000/天，把 :free 模型池当「多厂商免费轮换层」，按天轮换不同厂商的免费档。</li></ul>
+<ul style='margin:0;padding-left:22px'><li>⚠️ 部分免费模型带「数据用于训练」条款；规则核验 2026-12-07，Limits/Router 页 2026-12-10 复读。</li></ul>
 
 <p><a href="../platform/openrouter.html">查看 OpenRouter 的额度与使用规则</a></p>
 
