@@ -137,35 +137,21 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
                 f'<p class="intro">{esc(geo_facts.lead(rank_rows, geo_facts.today().isoformat(), True))}</p>'
                 '<p class="intro">下面各栏按 30 天可用量从高到低排列：日额度 × 30、周额度 × 30/7，月额度与一次性额度按单次计。'
                 '卡片额度均为官方原值，附核验日期；含实名、绑卡等前置条件的权益单列在「有条件领取」；'
-                'EdgeOne 内置模型额度单列在「内置模型权益」栏（网关专用，不参与本排名）。</p></section>' + body)
+                'EdgeOne 内置模型额度单列在「内置模型权益」栏（网关专用，不参与本排名）。'
+                '不用绑卡的接入指引见 <a href="./guides/no-credit-card-free-llm-api.html">免绑卡免费 API 指南</a>。</p></section>' + body)
     # TM17（12-04）建议采纳：对比页补 FAQPage + ItemList 结构化数据（答案与页面可见内容一致，日期取自已核验记录）
     # 日期取记录自身的 verified_at：BlockRun、cheapllm 这类按次/按小时计的条目不进卡片（included 里没有），要回到 eligible 里找
     verified_by_id = {d['id']: d for d in eligible if d.get('verify_status') == 'verified'}
 
-    def _vdate(deal_id):
-        row = included.get(deal_id) or verified_by_id.get(deal_id)
-        return (row.get('verified_at') or '')[:10] if row else ''
-    faq_cmp = [
-        ('哪个平台的免费 token 额度最大？',
-         re.sub(r'<[^>]+>', '', geo_facts.lead(rows, geo_facts.today().isoformat(), True)) + '完整清单见本页各栏，逐条附核验日期。'),
-        ('有哪些不用注册、不用 API Key 就能试的免费模型？',
-         f'BlockRun 的实时目录提供 9 款免费模型，无需注册、Key 或绑卡，按 IP 限速（核验 {_vdate("blockrun-free-models") or "2026-12-07"}）。'),
-        ('哪些免费 API 注册时不要求绑卡？',
-         f'cheapllm.shop 注册即取 Key、免绑卡，Beta 已结束，免费账号每小时分别限制输入和输出 Token（核验 {_vdate("cheapllm-beta-free") or "2026-12-07"}）；'
-         f'CCode Free 用 GitHub 登录、免绑卡（核验 {_vdate("ccode-free-monthly") or "2026-12-07"}）。'),
-        ('「有条件领取」栏是什么意思？',
-         '这些权益的官方规则含实名认证或绑卡等前置条件，满足后才可领取或提到更高额度；卡片额度为官方原值，条件写在规则里。'),
-    ]
-    ld_cmp = {
-        '@context': 'https://schema.org', '@type': 'FAQPage',
-        'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq_cmp],
-    }
     items_cmp = [{'@type': 'ListItem', 'position': i + 1,
                   'name': f'{r["provider"]} {r["native"]}', 'url': f'{HOST}/platform/{quote(r["slug"])}.html#deal-{r["id"]}'}
                  for i, r in enumerate(rank_rows)]
     body += ('\n<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'ItemList',
              'name': '已核验免费 API 额度', 'itemListElement': items_cmp}, ensure_ascii=False).replace('<', r'\u003c') + '</script>'
-             '\n<script type="application/ld+json">' + json.dumps(ld_cmp, ensure_ascii=False).replace('<', r'\u003c') + '</script>')
+             # R20：隐藏 FAQPage 已按工单移除——正文不可见的标记违反结构化数据政策，旧答案含会变的型号数与固定回落日期。
+             # 为免绑卡需求的读者保留一条中性站内入口（目标页双宿主 200、自规范）。
+             '\n<section><h2>不用绑卡怎么接入？</h2><p>三种免绑卡入口（BlockRun 实时目录、cheapllm.shop 免费档、CCode Free）的卡片都在上方各栏，'
+             '逐步接入指引见 <a href="./guides/no-credit-card-free-llm-api.html">免绑卡免费 API 指南</a>。</p></section>')
     (root/'free-ai-api.html').write_text(page(
         '免费 AI API 额度对比',
         '比较各平台的免费 AI API 周期额度（按 30 天可用量从高到低）、有条件领取的权益和一次性资源包，核对适用模型、账号条件与领取入口。EdgeOne 单列内置模型权益。',
