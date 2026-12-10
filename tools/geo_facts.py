@@ -204,7 +204,7 @@ def render(rows, zh=True):
                  f'<p {NOTE}>Amounts above are native provider values, each with its verification date. TokenMost separately '
                  'computes a first-month reference (one-time + daily x active days + monthly) used only for ordering; '
                  'it is not a provider-published quota. See the <a href="./free-ai-api.html">free API comparison</a> '
-                 'and <a href="./platform/">platform directory</a>, or the <a href="./free-llm-api-summary.html">monthly summary</a>.</p></details></div></section>')
+                 'and <a href="./platform/">platform directory</a>, or the <a href="./free-llm-api-summary-en.html">monthly summary (English)</a>.</p></details></div></section>')
         faq = head + f" Full list with conditions and verification dates above (updated {t})."
     # ItemList 只复述可见清单（名称+链接），不新增可见内容之外的事实
     jd = json.dumps({"@context": "https://schema.org", "@type": "ItemList",
