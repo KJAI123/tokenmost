@@ -1449,8 +1449,8 @@ function closeRedeem(){document.getElementById('redeemOverlay').classList.remove
 document.getElementById('redeemClose').addEventListener('click',closeRedeem);
 document.getElementById('redeemOverlay').addEventListener('click',closeRedeem);
 function openWx(group='wechat'){
-  const feishu=group==='feishu';
-  if(!feishu){group='feishu';}/* 微信群二维码已于 2026-12-09 过期（R22 下线），统一落到飞书页签 */
+  if(group!=='feishu'){group='feishu';}/* 微信群二维码已于 2026-12-09 过期（R22 下线），统一归一到飞书页签 */
+  const feishu=group==='feishu';/* 微信群二维码已于 2026-12-09 过期（R22 下线），统一落到飞书页签 */
   const img=document.getElementById('wxQrImg'),miss=document.getElementById('wxMiss');
   document.querySelectorAll('[data-community]').forEach(button=>{
     button.setAttribute('aria-pressed',String(button.dataset.community===(feishu?'feishu':'wechat')));

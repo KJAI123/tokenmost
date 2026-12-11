@@ -1419,8 +1419,8 @@ function closeRedeem(){document.getElementById('redeemOverlay').classList.remove
 document.getElementById('redeemClose').addEventListener('click',closeRedeem);
 document.getElementById('redeemOverlay').addEventListener('click',closeRedeem);
 function openWx(group='wechat'){
-  const feishu=group==='feishu';
-  if(!feishu){group='feishu';}/* The WeChat group QR expired 2026-12-09 (taken offline in R22); land on the Feishu tab */
+  if(group!=='feishu'){group='feishu';}/* The WeChat group QR expired 2026-12-09 (R22 offline); normalize to the Feishu tab */
+  const feishu=group==='feishu';/* The WeChat group QR expired 2026-12-09 (taken offline in R22); land on the Feishu tab */
   const img=document.getElementById('wxQrImg'),miss=document.getElementById('wxMiss');
   document.querySelectorAll('[data-community]').forEach(button=>{
     button.setAttribute('aria-pressed',String(button.dataset.community===(feishu?'feishu':'wechat')));
