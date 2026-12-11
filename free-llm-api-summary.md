@@ -49,7 +49,6 @@
 | [恒源云](https://tokenmost.com/platform/%E6%81%92%E6%BA%90%E4%BA%91.html#deal-gpushare-invite) | ¥10 | 2026-12-07 |
 | [GitHub Student Pack](https://tokenmost.com/platform/github.html#deal-github-student-pack) | $100 | 2026-12-07 |
 | [潞晨云](https://tokenmost.com/platform/%E6%BD%9E%E6%99%A8%E4%BA%91.html#deal-deep-luchentech-welfare) | 潞晨云首充满 ¥10 送 ¥10 券，体验分享认证可领 ¥50 券 | 2026-12-07 |
-| [MonkeyCode](https://tokenmost.com/platform/monkeycode.html#deal-monkeycode-daily) | 5,000 积分 | 2026-11-28 |
 | [MonkeyCode](https://tokenmost.com/platform/monkeycode.html#deal-monkeycode-referral) | 5,000 积分 | 2026-11-28 |
 | [Novita](https://tokenmost.com/platform/novita.html#deal-novita-freetostart) | Novita AI 云 free-to-start：200+ 模型（含 DeepSeek 系）注册即用，官方页标「Free to start, scales as you grow」 | 2026-12-08 |
 | [商汤小浣熊](https://tokenmost.com/platform/%E5%95%86%E6%B1%A4.html#deal-deep-sensenova-xiaohuanxiong) | 9,000 积分 | 2026-12-05 |
