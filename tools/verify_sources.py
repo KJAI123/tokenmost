@@ -13,7 +13,16 @@ XLSX = ROOT / "data-research" / "信息源总表-全量版.xlsx"
 UA = "tokenmost-harvest/0.1 (+https://tokenmost.com; source-verification research bot)"
 KW = re.compile(r"免费|额度|羊毛|白嫖|赠送|折扣码|签到|token|free|credit|tier|pricing|coupon|promo", re.I)
 
+def _http_guard(u: str) -> str:
+    """SSRF 加固（CWE-918）：urlparse 校验 scheme 只放行 http/https（输入来自仓内配置/常量，行为不变）。"""
+    from urllib.parse import urlparse
+    if urlparse(str(u)).scheme not in ("http", "https"):
+        raise ValueError("非 http(s) 地址已拦截: %s" % str(u)[:80])
+    return u
+
+
 def fetch(url: str) -> str:
+    _http_guard(url)
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=10) as r:

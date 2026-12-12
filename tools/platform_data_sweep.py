@@ -37,6 +37,8 @@ def log(*a):
 
 
 def wb(req):
+    if not BRIDGE.lower().startswith(("http://", "https://")):  # SSRF 加固：桥地址只放行 http(s)
+        raise ValueError("非 http(s) 桥地址已拦截: %s" % BRIDGE[:80])
     r = urllib.request.Request(BRIDGE, data=json.dumps(req, ensure_ascii=False).encode("utf-8"),
                                headers={"Content-Type": "application/json"}, method="POST")
     return json.loads(urllib.request.urlopen(r, timeout=40).read())
@@ -310,6 +312,8 @@ def dump_json_same_style(path, obj):
         if m:
             indent = m.group(1)
         tail = "\n" if raw.endswith("\n") else ""
+    if ".." in str(path).replace("\\", "/").split("/"):  # 写路径收口：拒绝 .. 穿越（合法调用传仓内绝对路径，行为不变）
+        raise ValueError("路径包含 .. 已拦截: %s" % path)
     open(path, "w", encoding="utf-8").write(json.dumps(obj, ensure_ascii=False, indent=indent) + tail)
 
 
@@ -365,6 +369,8 @@ def main():
         if r.get("ok"):
             hist[r["platform"]] = r
     os.makedirs(os.path.dirname(METRICS), exist_ok=True)
+    if ".." in str(METRICS).replace("\\", "/").split("/"):  # 写路径收口：拒绝 .. 穿越
+        raise ValueError("路径包含 .. 已拦截: %s" % METRICS)
     json.dump({"updated": time.strftime("%Y-%m-%dT%H:%M+08:00"), "platforms": list(hist.values())},
               open(METRICS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     log("已写", os.path.relpath(METRICS, ROOT))

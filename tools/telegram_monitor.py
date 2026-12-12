@@ -22,7 +22,16 @@ KW = re.compile(r"免费|额度|羊毛|白嫖|token|credit|free tier|赠送|折�
 MSG_RE = re.compile(r'class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)</div>')
 LINK_RE = re.compile(r'href="([^"]*?)"')  # 消息内 t.me 深链
 
+def _http_guard(u: str) -> str:
+    """SSRF 加固（CWE-918）：urlparse 校验 scheme 只放行 http/https（输入来自仓内配置/常量，行为不变）。"""
+    from urllib.parse import urlparse
+    if urlparse(str(u)).scheme not in ("http", "https"):
+        raise ValueError("非 http(s) 地址已拦截: %s" % str(u)[:80])
+    return u
+
+
 def fetch(url: str) -> str:
+    _http_guard(url)
     try:
         return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}),
                                       timeout=12).read(500_000).decode("utf-8", "ignore")

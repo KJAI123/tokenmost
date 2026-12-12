@@ -37,5 +37,7 @@ if __name__ == "__main__":
     out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "dashboard.html")
 
     data = load_data(data_path)
+    if ".." in str(out_path).replace("\\", "/").split("/"):  # 写路径收口：拒绝 .. 穿越（合法传仓内路径或绝对路径，行为不变）
+        raise ValueError("输出路径包含 .. 已拦截: %s" % out_path)
     open(out_path, "w", encoding="utf-8").write(render(data))
     print(f"refreshed: {out_path} ({os.path.getsize(out_path)} bytes) from {data_path} (updated={data.get('updated')})")

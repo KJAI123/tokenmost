@@ -15,6 +15,7 @@ FAQPage 结构化数据按同一份数据同步生成。
 """
 import html
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone, timedelta
@@ -240,6 +241,8 @@ def inject(path, data, zh=True):
     new = patch_faq_json(new, FAQ_QUESTION_ZH, data["faq"])
     if new == s:
         return "unchanged"
+    if ".." in str(path).replace("\\", "/").split("/"):  # 写路径收口：拒绝 .. 穿越
+        raise ValueError("路径包含 .. 已拦截: %s" % path)
     open(path, "w", encoding="utf-8").write(new)
     return f"updated（可见 FAQ 答案{'已' if n_p else '未'}同步）"
 

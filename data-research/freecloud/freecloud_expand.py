@@ -98,13 +98,21 @@ GH_TOPICS = ["free-tier", "free-cloud", "free-vps", "free-hosting", "student-pac
              "free-shell", "trial-credits", "serverless", "aws-credits", "free-credits"]
 
 
+def _http_guard(u: str) -> str:
+    """SSRF 加固（CWE-918）：urlparse 校验 scheme 只放行 http/https（输入来自仓内配置/常量，行为不变）。"""
+    from urllib.parse import urlparse
+    if urlparse(str(u)).scheme not in ("http", "https"):
+        raise ValueError("非 http(s) 地址已拦截: %s" % str(u)[:80])
+    return u
+
+
 def gitee_repos() -> list[str]:
     """Gitee 搜索：中文免费云聚合仓。"""
     repos: list[str] = []
     for q in ["免费云", "免费vps", "白嫖云服务器", "免费主机", "免费服务器", "云电脑", "免费算力"]:
         try:
             req = urllib.request.Request(
-                f"https://gitee.com/api/v5/search/repositories?q={urllib.parse.quote(q)}&sort=stars_count&per_page=10",
+                _http_guard(f"https://gitee.com/api/v5/search/repositories?q={urllib.parse.quote(q)}&sort=stars_count&per_page=10"),
                 headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=15) as r:
                 data = json.loads(r.read().decode("utf-8"))
@@ -138,6 +146,7 @@ def crawl_hot(cap: int = 150) -> list[str]:
 
 def fetch(url: str, timeout: int = 20) -> str:
     """urllib 直抓，被挡（403/000）时 fallback pagesift 浏览器内核。"""
+    _http_guard(url)
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -223,7 +232,7 @@ def gh_repos() -> list[str]:
     queries += [f"search/repositories?q=topic:{t}&sort=stars&per_page=15" for t in GH_TOPICS]
     for q in queries:
         try:
-            req = urllib.request.Request(f"https://api.github.com/{q}", headers=headers)
+            req = urllib.request.Request(_http_guard(f"https://api.github.com/{q}"), headers=headers)
             with urllib.request.urlopen(req, timeout=15) as r:
                 data = json.loads(r.read().decode("utf-8"))
             for it in data.get("items", []):
@@ -260,7 +269,7 @@ def probe(items: list[dict]) -> None:
     def one(c: dict) -> None:
         for method in ("HEAD", "GET"):
             try:
-                req = urllib.request.Request(c["url"], headers={"User-Agent": UA}, method=method)
+                req = urllib.request.Request(_http_guard(c["url"]), headers={"User-Agent": UA}, method=method)
                 with urllib.request.urlopen(req, timeout=12) as r:
                     c["status"] = r.status
                     return

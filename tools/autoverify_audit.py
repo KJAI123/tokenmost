@@ -32,8 +32,17 @@ UNIT_CN = {"tokens": ("tokens", "Token", "tokens"), "credits": ("credits", "积�
            "hours": ("小时", "h"), "requests": ("次", "requests"), "days": ("天",), "GB": ("GB", "GiB"), "months": ("个月", "月")}
 
 
+def _http_guard(u: str) -> str:
+    """SSRF 加固（CWE-918）：urlparse 校验 scheme 只放行 http/https（输入来自仓内配置/常量，行为不变）。"""
+    from urllib.parse import urlparse
+    if urlparse(str(u)).scheme not in ("http", "https"):
+        raise ValueError("非 http(s) 地址已拦截: %s" % str(u)[:80])
+    return u
+
+
 def fetch(url, timeout=20):
     """与 sync.py 同款抓取：手动跟随重定向（含 308），失败返回 (None, 原因)"""
+    _http_guard(url)
     for _ in range(5):
         req = urllib.request.Request(url, headers=UA)
         try:

@@ -90,6 +90,8 @@ class Runner:
         self.s, self.tab = session, tab
 
     def wb(self, req):
+        if not BRIDGE.lower().startswith(("http://", "https://")):  # SSRF 加固：桥地址只放行 http(s)
+            raise ValueError("非 http(s) 桥地址已拦截: %s" % BRIDGE[:80])
         r = urllib.request.Request(BRIDGE, data=json.dumps(req, ensure_ascii=False).encode("utf-8"),
                                    headers={"Content-Type": "application/json"}, method="POST")
         return json.loads(urllib.request.urlopen(r, timeout=40).read())
@@ -393,6 +395,8 @@ def main():
         except Exception as e:                      # 收尾超时不能吞掉结果（12-05：close_tab 40s 超时崩在落盘前）
             log("关闭自开标签页失败", own, str(e)[:60])
     if a.out:
+        if ".." in a.out.replace("\\", "/").split("/"):   # 写路径收口：拒绝 .. 穿越（合法传绝对路径或仓内名字，行为不变）
+            raise ValueError("输出路径包含 .. 已拦截: %s" % a.out)
         json.dump(results, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("=== SUMMARY ===")
     for k, v in results.items():

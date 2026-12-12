@@ -159,6 +159,8 @@ def flash_review(provider: str, code: str, note: str, kind: str = "code") -> Dic
                 "messages": [{"role": "user", "content": prompt}],
                 "temperature": 0.1,
             }).encode()
+            if not FLASH_URL.lower().startswith(("http://", "https://")):  # SSRF 加固：上游地址只放行 http(s)
+                raise ValueError("非 http(s) 上游地址已拦截")
             req = urllib.request.Request(FLASH_URL, data=body, headers={
                 "Content-Type": "application/json", "Authorization": "Bearer " + ZHIPU_API_KEY})
             try:
@@ -282,8 +284,12 @@ def _news_grab():
         items = []
         for src, url in feeds:
             try:
+                if not str(url).lower().startswith(("http://", "https://")):  # SSRF 加固：feed 地址只放行 http(s)
+                    raise ValueError("非 http(s) 地址已拦截: %s" % str(url)[:80])
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 tokenmost/0.10"})
                 raw = urllib.request.urlopen(req, timeout=15).read()
+                if b"<!ENTITY" in raw[:65536]:  # XML 实体扩展防护：新闻 feed 不需要 DTD 实体
+                    raise ValueError("feed 含 DTD 实体，已拒绝解析")
                 root = ET.fromstring(raw)
                 for n in root.findall('.//{*}item')[:20] + root.findall('.//{*}entry')[:20]:
                     title = (n.findtext('{*}title') or '').strip()

@@ -121,12 +121,20 @@ def extract(text: str, patterns: list[str]) -> list[dict]:
     return hits
 
 
+def _http_guard(u: str) -> str:
+    """SSRF 加固（CWE-918）：urlparse 校验 scheme 只放行 http/https（输入来自仓内配置/常量，行为不变）。"""
+    from urllib.parse import urlparse
+    if urlparse(str(u)).scheme not in ("http", "https"):
+        raise ValueError("非 http(s) 地址已拦截: %s" % str(u)[:80])
+    return u
+
+
 def robots_allows(url: str, cache: dict) -> bool:
     host = "/".join(url.split("/")[:3])
     if host not in cache:
         rp = urllib.robotparser.RobotFileParser()
         try:
-            with urllib.request.urlopen(urllib.request.Request(host + "/robots.txt", headers={"User-Agent": UA}), timeout=TIMEOUT) as r:
+            with urllib.request.urlopen(urllib.request.Request(_http_guard(host + "/robots.txt"), headers={"User-Agent": UA}), timeout=TIMEOUT) as r:
                 rp.parse(r.read().decode("utf-8", "ignore").splitlines())
         except Exception:
             rp = None  # 拿不到 robots.txt 时按允许处理
@@ -136,6 +144,7 @@ def robots_allows(url: str, cache: dict) -> bool:
 
 
 def fetch(url: str) -> str:
+    _http_guard(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         # 响应可能带压缩体（部分 CDN 对未声明 Accept-Encoding 的请求也强制压缩）

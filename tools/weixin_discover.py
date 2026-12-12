@@ -24,11 +24,20 @@ _CJ = http.cookiejar.CookieJar()
 _OP = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(_CJ))
 _OP.addheaders = [("User-Agent", UA)]
 
+def _http_guard(u: str) -> str:
+    """SSRF 加固（CWE-918）：urlparse 校验 scheme 只放行 http/https（输入来自仓内配置/常量，行为不变）。"""
+    from urllib.parse import urlparse
+    if urlparse(str(u)).scheme not in ("http", "https"):
+        raise ValueError("非 http(s) 地址已拦截: %s" % str(u)[:80])
+    return u
+
+
 def fetch(url: str, referer: str = "") -> tuple[int, str]:
     try:
         h = {"User-Agent": UA}
         if referer:
             h["Referer"] = referer
+        _http_guard(url)
         req = urllib.request.Request(url, headers=h)
         with urllib.request.urlopen(req, timeout=15) as r:
             return r.status, r.read(800_000).decode("utf-8", "ignore")

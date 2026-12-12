@@ -28,6 +28,10 @@ import urllib.request
 import websocket
 
 CDP_HTTP = "http://127.0.0.1:9223"  # 每日任务 v3（2026-11-20）：专用无头浏览器；绝不碰老板 Chrome 9222（仅 CDP 读 cookie 除外）
+# 安全校验（SSRF 硬化）：本工具只允许连本机 Chrome 调试端口，禁止任何远端地址
+from urllib.parse import urlparse as _urlparse
+_cdp = _urlparse(CDP_HTTP)
+assert _cdp.scheme == "http" and _cdp.hostname in ("127.0.0.1", "localhost"), "CDP_HTTP 仅允许本机地址"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OCR_JS = os.path.join(HERE, "rpa_ocr.js")
 
@@ -170,6 +174,8 @@ class Tab(object):
 
     # ---------- OCR ----------
     def screenshot(self, path):
+        if ".." in str(path).replace("\\", "/").split("/"):  # 写路径收口：拒绝 .. 穿越
+            raise ValueError("截图路径包含 .. 已拦截: %s" % path)
         r = self.send("Page.captureScreenshot", {"format": "png"})
         with open(path, "wb") as f:
             f.write(base64.b64decode(r["data"]))
