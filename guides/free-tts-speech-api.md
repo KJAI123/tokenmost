@@ -1,5 +1,5 @@
-<!-- desc: Verified free TTS and speech APIs: Rime $50 monthly with no card, ElevenLabs 10k credits, Bailian speech buckets, SiliconFlow zero-price SenseVoice, plus DeepSeek's 50% discount anchor — each with a verification date. -->
-# Free TTS & Speech APIs: Verified Free Tiers (December 2026)
+<!-- desc: Verified free TTS and speech APIs: Rime $50/month with no card, ElevenLabs 10k credits, Bailian speech buckets, SiliconFlow zero-price SenseVoice. -->
+# Free TTS & Speech APIs: Verified Free Tiers
 
 Voice is the modality where free tiers are surprisingly generous — some providers hand out $50 of monthly usage without asking for a card. The catch is that every voice platform measures "free" differently: monthly credits, character quotas, or zero-price models. Here are the verified options as of December 2026, each with its verification date.
 

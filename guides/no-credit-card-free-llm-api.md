@@ -1,6 +1,6 @@
-<!-- desc: Five verified free LLM API entry points that need no credit card — BlockRun (no signup), the cheapllm.shop hourly tier, CCode Free $10/month, Rime $50/month voice and Telnyx $25 Pretrial — with a comparison table, FAQ and the catch behind each. -->
+<!-- desc: Five verified free LLM APIs that need no credit card: BlockRun, cheapllm.shop, CCode Free, Rime and Telnyx, with a comparison table and FAQ. -->
 <!-- faq: Is there a free LLM API without a credit card? ::: Yes — every entry in this guide was verified with no card required: BlockRun needs no signup at all, cheapllm.shop issues a key at signup without a card, CCode Free logs in with GitHub, and Rime's $50 monthly voice allowance plus Telnyx's $25 Pretrial credit both state no card required. Each entry carries its verification date. ||| Do I still need an API key? ::: Depends on the provider. BlockRun works from the browser with no key at all; cheapllm.shop issues a free key at signup; CCode Free logs in with GitHub; Rime and Telnyx issue keys after registration. None of the five requires a payment card. ||| Which free LLM APIs work without sign-up? ::: BlockRun — its live directory serves nine free models straight from the browser with no registration, no key and no wallet, rate-limited per IP. ||| What happens when the free quota runs out? ::: It depends on the provider. cheapllm.shop metered use bills at $0.06 input / $0.50 output per million tokens (December 9 pricing); CCode Free stops until the next window refills — $2 per 5 hours, $5 per week and $10 per month are three windows over one $10 pool; Rime's allowance renews monthly and does not roll over; BlockRun free models stay rate-limited per IP. Check the overage behavior before relying on any free tier. -->
-# Free LLM API Without a Credit Card: 5 Verified Entry Points (December 2026)
+# Free LLM API Without a Credit Card: 5 Verified Entry Points
 
 Most "free AI API" pages end with the same catch: add a card, start a trial, remember to cancel. The five entry points below are different — none of them asks for a payment method. Everything here was re-checked against the providers' own pages between 7 and 10 December 2026, and each item carries its verification date. A comparison table and a short FAQ sit at the bottom.
 
@@ -9,7 +9,7 @@ Most "free AI API" pages end with the same catch: add a card, start a trial, rem
 | Provider | Free shape | Card required | API key | Verified |
 | --- | --- | --- | --- | --- |
 | BlockRun | 9 free models, browser-only | No | No | 2026-12-07 |
-| cheapllm.shop | 25,000 in + 5,000 out tokens/hour | No | Yes, free at signup | 2026-12-09 |
+| cheapllm.shop | 25,000 in + 2,000 out tokens/hour, plus a free Qwen model with no hourly cap | No | Yes, free at signup | 2026-12-12 |
 | CCode Free | $10 shared credits/month, 7 models | No | Yes, via GitHub login | 2026-12-07 |
 | Rime | $50 voice usage/month | No | Yes | 2026-12-09 |
 | Telnyx Pretrial | $25 one-time AI trial credit | No | Yes | 2026-12-05 |
@@ -22,7 +22,7 @@ Good for: quick questions, comparing model behavior, one-off tasks where signup 
 
 ## 2. cheapllm.shop free tier — DeepSeek V4.1 Flash, key without a card
 
-cheapllm.shop issues an API key at signup with no card required. Its Beta has ended: free accounts get 25,000 input and 5,000 output tokens per hour, and the docs promise a permanent floor of at least 5,000 input + 1,000 output tokens per rolling hour. Free requests are for your own use only — no reselling and no shared proxy. Paid overage is metered at the rates that took effect 9 December 2026 — $0.06 input, $0.011 cached input and $0.50 output per million tokens ($0.05 / $0.009 / $0.42 applied 8 December and earlier) — while the rolling-hour free floor above stays in place. Details: [official docs](https://cheapllm.shop/docs) · [TokenMost's verified deal page](../platform/cheapllm.shop.html). (Verified 2026-12-07; prices re-checked against the official pages 2026-12-09.)
+cheapllm.shop issues an API key at signup with no card required. Its Beta has ended: free accounts get 25,000 input and 2,000 output tokens per hour on DeepSeek V4.1 Flash 1017 (the docs cut the output cap from 5,000 on December 12), and a second model, qwen4-35b-a3b, is free with no hourly limit and does not draw on that allowance. The docs promise a permanent floor of at least 5,000 input + 1,000 output tokens per rolling hour. Free requests are for your own use only — no reselling and no shared proxy. Paid overage is metered at the rates that took effect 9 December 2026 — $0.06 input, $0.011 cached input and $0.50 output per million tokens ($0.05 / $0.009 / $0.42 applied 8 December and earlier) — while the rolling-hour free floor above stays in place. Details: [official docs](https://cheapllm.shop/docs) · [TokenMost's verified deal page](../platform/cheapllm.shop.html). (Verified 2026-12-07; allowance re-checked against the official docs 2026-12-12; prices re-checked 2026-12-09.)
 
 Good for: light personal scripts that need a DeepSeek-class model and can live within an hourly allowance.
 

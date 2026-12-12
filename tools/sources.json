@@ -1,6 +1,7 @@
 {
  "stale_days": 14,
- "note": "JSON 接口更新模型目录，watch 页面用于发现条款变化。仅显式允许的来源可自动更新核验日期。RSS 只生成草稿。",
+ "extra_fetch_seconds": 480,
+ "note": "JSON 接口更新模型目录，watch 页面用于发现条款变化。每日核验一天一次：有 evidence 原文句的条目机器直接核对原文；只有数字锚点的条目要源（或条目）开了 auto_verify 才自动续期。extra_fetch_seconds 是每轮给「另抓官方页」的总时限，没排上的当天下一轮补抓。RSS 只生成草稿。",
  "sources": [
   {
    "id": "moss-api-quickstart-zh",
@@ -117,9 +118,9 @@
     {
      "do": "update_deal",
      "deal": "modelscope-free-infer",
-     "template": "魔搭 API-Inference 当前列出 {n_models} 个模型，日调用上限以账号页面为准",
+     "template": "魔搭 API-Inference 免费推理 API：非商业用途，模型清单以官方模型接口实时为准，日调用上限以账号页面为准",
      "auto_verify": false,
-     "template_en": "ModelScope API-Inference lists {n_models} models. See your account for the daily call limit."
+     "template_en": "ModelScope API-Inference is a free, non-commercial inference API; the model list follows the official models endpoint and daily limits follow your account page."
     }
    ]
   },
@@ -133,7 +134,7 @@
     "deepseek-cache",
     "deepseek-server-search-billing"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "zhipu-promotion",
@@ -231,7 +232,8 @@
    "deals": [
     "minimax-m3-half",
     "minimax-h3-image-4k-half-price"
-   ]
+   ],
+   "auto_verify": true
   },
   {
    "id": "groq-limits",
@@ -264,7 +266,8 @@
    "url": "https://education.github.com/pack",
    "deals": [
     "github-student-pack"
-   ]
+   ],
+   "auto_verify": true
   },
   {
    "id": "azure-students",
@@ -272,7 +275,8 @@
    "url": "https://azure.microsoft.com/en-us/free/students",
    "deals": [
     "azure-student"
-   ]
+   ],
+   "auto_verify": true
   },
   {
    "id": "sambanova-limits",
@@ -348,7 +352,8 @@
    "deals": [
     "gpushare-invite",
     "gpushare-nov"
-   ]
+   ],
+   "auto_verify": true
   },
   {
    "id": "xfyun-spark-docs",
@@ -545,7 +550,7 @@
    "deals": [
     "atlassian-rovo-dev-free"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "lightning-studio-free-policy",
@@ -573,7 +578,7 @@
     "rime-monthly-50usd",
     "rime-stt-free-nov19"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "livekit-inference-credit-policy",
@@ -582,7 +587,7 @@
    "deals": [
     "livekit-monthly-2.5usd"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "elevenlabs-free-credit-policy",
@@ -655,7 +660,7 @@
     "workbuddy-intl-free",
     "workbuddy-intl-pro"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "minimax-credit-pack-estimates",
@@ -693,7 +698,7 @@
     "huawei-codearts-daily",
     "codearts-skill-1000"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "opencode-go-limits",
@@ -775,7 +780,7 @@
    "deals": [
     "serv00-free-hosting"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "serv00-registration-review",
@@ -887,7 +892,7 @@
     "deep-codebuddy-free-kimi",
     "workbuddy-free"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "quota-review-9ee8e8cdb5",
@@ -906,7 +911,7 @@
    "deals": [
     "clixad-free"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "quota-review-fc936a6181",
@@ -942,7 +947,7 @@
    "deals": [
     "tencent-adp-15k"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "quota-review-992d4df445",
@@ -1023,7 +1028,7 @@
    "deals": [
     "sensenova-lite"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "adp-new-plan-pu-value",
@@ -1086,7 +1091,7 @@
    "deals": [
     "edgeone-makers-50w"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "scaleway-generative-new-customer",
@@ -1095,7 +1100,7 @@
    "deals": [
     "scaleway-generative-welcome"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "openrouter-free-rate-policy",
@@ -1105,7 +1110,7 @@
     "openrouter-free",
     "ernie-5.5-flash-free"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "vikasit-nova-free-policy",
@@ -1123,7 +1128,7 @@
    "deals": [
     "gongji-subsidy"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "terms-d04d024154b8",
@@ -1150,7 +1155,7 @@
    "deals": [
     "openrouter-boost"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "terms-6b43c566b2b6",
@@ -1197,7 +1202,7 @@
     "deep-scnet-token-plan",
     "deep-scnet-deepseek-price"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "terms-7614ee811dba",
@@ -1233,7 +1238,7 @@
    "deals": [
     "deep-trae-cn-pricing"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "terms-8f53c2809275",
@@ -1260,7 +1265,7 @@
    "deals": [
     "deep-luchentech-welfare"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "terms-b23f724e0ad5",
@@ -1269,7 +1274,7 @@
    "deals": [
     "deep-luchentech-opensource"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "terms-30a2f70dbd33",
@@ -1404,7 +1409,7 @@
    "deals": [
     "freeai-selfhosted-chat"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "terms-dbd4189b5f3e",
@@ -1440,7 +1445,7 @@
    "deals": [
     "dreamprompting-free"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "terms-f36b673693af",
@@ -1494,7 +1499,7 @@
    "deals": [
     "astudio-daily-100"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "quota-review-dec05-minimax-code-daily-400",
@@ -1521,7 +1526,7 @@
    "deals": [
     "qoder-cn-daily-credits"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "quota-review-dec05-officeace-daily-100",
@@ -1548,7 +1553,7 @@
    "deals": [
     "telnyx-25usd"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "quota-review-dec05-wx-miniprogram-growth-1b",
@@ -1566,7 +1571,7 @@
    "deals": [
     "scnet-double11-100m"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "quota-review-dec05-qianfan-new-20cny",
@@ -1575,7 +1580,7 @@
    "deals": [
     "qianfan-new-20cny"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "quota-review-dec05-zed-pro-trial-5usd",
@@ -1602,7 +1607,7 @@
    "deals": [
     "vmodel-new-10usd"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "quota-review-dec05-reducto-free-150usd",
@@ -1611,7 +1616,7 @@
    "deals": [
     "reducto-free-150usd"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "quota-review-dec05-somark-oxr-free-api",
@@ -1629,7 +1634,7 @@
    "deals": [
     "nous-portal-free-models"
    ],
-   "auto_verify": false
+   "auto_verify": true
   },
   {
    "id": "quota-review-dec05-qiniu-nemotron-ultra-free",

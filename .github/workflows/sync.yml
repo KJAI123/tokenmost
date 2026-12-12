@@ -23,7 +23,8 @@ jobs:
       - name: Run sync pipeline
         run: |
           python3 tools/check.py        # 前置校验（当前数据必须合法）
-          python3 tools/sync.py         # 抓取 → 更新 → 规则引擎 → 校验 + 重生成 rss
+          python3 tools/test_verify_rules.py   # 每日核验规则的单元测试
+          python3 tools/sync.py         # 抓取 → 每日核验 → 规则引擎 → 校验 + 重生成 rss
       - name: Harvest keyword snapshots (零 token 盯防)
         run: |
           python3 tools/harvest.py || true          # 采集失败不阻塞主流水线

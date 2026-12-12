@@ -7,19 +7,24 @@
 
 流程：
   1. 按 tools/sources.json 逐源抓取（json API / watch 页面 / rss）
-     - json  : 结构化 API → 按 action 更新模型目录 / 比价行，显式允许时才续验证戳（verify_by=auto）
-     - watch : 官方页面哈希监控 → 哈希不变时，仅允许已配置自动续期的来源更新核验戳；
-               变了=内容可能过期 → 相关 deal 降级「待复核」+ 写入 review-queue.md
+     - json  : 结构化 API → 按 action 更新模型目录 / 比价行，显式允许时才续核验戳（verify_by=auto）
+     - watch : 官方页面哈希监控。页面变了不再直接降级——留痕后交给下面的每日核验按原文判定
      - rss   : linux.do 等社区源 → 关键词白/黑名单过滤 → 只生成 published:false 草稿
-  2. 规则引擎：deadline 已过 → 自动标「已失效」；verified_at 超 stale_days → 自动降级待复核
-  3. 写回 deals.json / prices.json / .sync-state.json / review-queue.md
-  4. 调 tools/check.py 校验并重生成 rss.xml（失败则以非零码退出，CI 不提交坏数据）
+  2. 每日核验（一天一次，规则在 tools/verify_rules.py）：每条已核验的已发布记录拿官方页原文对证据——
+     有 evidence 原文句的看句子还在不在；没有的退而用数字锚点。通过 → 当天续一次核验戳；
+     不通过 → 连续两次（两天）才降级「待复核」；判不了（壳页 / 403 / 超时）→ 不动状态，进复核队列提醒人工复看。
+     当天第二轮运行只补抓上一轮判不了的和没排上的，判出结果的不重复抓。
+  3. 规则引擎：deadline 已过 → 自动标「已失效」；verified_at 超 stale_days 没被核验过 → 自动降级待复核
+  4. 写回 deals.json / prices.json / .sync-state.json / review-queue.md
+  5. 调 tools/check.py 校验并重生成 rss.xml（失败则以非零码退出，CI 不提交坏数据）
 
 设计约束：GitHub Actions 公共仓免费额度内运行；对目标站点礼貌抓取（每日 2 次、单线程、带 UA）。
+机器只维持「已核验」，不把「待复核」恢复成「已核验」——恢复必须人工核实并留下 evidence 原文句。
 """
 import json
 import sys
 import re
+import time
 import hashlib
 import html as htmlmod
 import datetime
@@ -30,17 +35,22 @@ from http.client import HTTPException
 from urllib.parse import urljoin
 from pathlib import Path
 from source_audit import evidence_snapshot, lost_evidence, link_key
+from verify_rules import check_deal, page_text
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = {"User-Agent": "Mozilla/5.0 (compatible; tokenmost-sync/1.0; +https://tokenmost.com)"}
 NOW = datetime.datetime.now(datetime.timezone.utc)
 NOW_ISO = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
 TODAY = NOW.date()
+BJ = datetime.timezone(datetime.timedelta(hours=8))
+TODAY_BJ = NOW.astimezone(BJ).date()
 DRY = "--dry-run" in sys.argv
 
 
 def open_url(url: str, timeout: int, ua=None):
     for _ in range(5):  # 手动跟随重定向（urllib 不处理 308）
+        if not url.lower().startswith(("http://", "https://")):  # SSRF 加固：只放行网络 scheme（入口与每跳重定向都查）
+            raise ValueError("非 http(s) 地址已拦截: %s" % str(url)[:80])
         req = urllib.request.Request(url, headers={"User-Agent": ua or UA["User-Agent"]})
         try:
             return urllib.request.urlopen(req, timeout=timeout)
@@ -90,6 +100,37 @@ def deadline_passed(value, now):
         return now >= end
     except ValueError:
         return False
+
+
+def parse_stamp(value):
+    """ISO 时间戳 → aware datetime；解析不了返回 None。"""
+    try:
+        return datetime.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+
+
+def verified_on(deal, day, tz=BJ):
+    """核验戳是否落在指定日期（默认北京时间）——「一天核验一次」靠它去重，同一天第二次运行不重复写。"""
+    stamp = parse_stamp(deal.get("verified_at"))
+    return bool(stamp) and stamp.astimezone(tz).date() == day
+
+
+def judged_today(check, day, tz=BJ):
+    """这一条今天（默认北京时间）是否已经判出「通过 / 不通过」。判出的当天不再重复抓；
+    判不了的、没排上的不算，留给当天下一轮补抓。"""
+    check = check or {}
+    at = parse_stamp(check.get("at"))
+    return bool(at) and at.astimezone(tz).date() == day and check.get("verdict") in ("pass", "fail")
+
+
+def days_since(value, now=NOW):
+    stamp = parse_stamp(value)
+    if not stamp:
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=BJ)
+    return (now - stamp).days
 
 
 def free_model_rows(catalog):
@@ -143,13 +184,33 @@ def check_entry_links(deals, sources, state, now, probe=probe_entry):
     return current
 
 
-def review_items(deals, src_state, entry_links=None):
-    queue = []
+def review_items(deals, src_state, entry_links=None, checks=None, stale_days=14, relook_days=90):
+    """复核队列分节：待复核 / 即将超期 / 证据不足 / 到期人工复看 / RSS 草稿 / 源失联 / 领取入口。"""
+    checks = checks or {}
+    queue, aging, thin, relook = [], [], [], []
     for d in deals:
-        if d.get("published", True) and d.get("verify_status") == "stale":
-            queue.append(f"- **待复核** `{d['id']}`（{d['provider']}）：{d.get('stale_reason', '原因见 sync 运行摘要')} → 核实后更新 value/notes 并改 `verify_status:\"verified\"`")
-        elif not d.get("published", True) and str(d.get("notes", "")).startswith("🤖"):
-            queue.append(f"- **RSS 草稿** `{d['id']}`：{d.get('value', '')[:60]} <{d.get('url', '')}> → 核实官方来源后改 `published:true` 并补 category/provider；不实就删条目")
+        if not d.get("published", True):
+            if str(d.get("notes", "")).startswith("🤖"):
+                queue.append(f"- **RSS 草稿** `{d['id']}`：{d.get('value', '')[:60]} <{d.get('url', '')}> → 核实官方来源后改 `published:true` 并补 category/provider；不实就删条目")
+            continue
+        if d.get("verify_status") == "stale":
+            queue.append(f"- **待复核** `{d['id']}`（{d['provider']}）：{d.get('stale_reason', '原因见 sync 运行摘要')} → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:\"verified\"`")
+            continue
+        if d.get("verify_status") != "verified":
+            continue
+        check = checks.get(d["id"]) or {}
+        age = days_since(d.get("verified_at"))
+        if age is not None and age >= stale_days - 3 and not check.get("last_pass", "").startswith(NOW_ISO[:10]):
+            aging.append(f"- **即将超期** `{d['id']}`：{age} 天没被核验通过（{check.get('detail', '本次没查到')}）→ 用浏览器复看官方页，把原文句写进 `evidence`")
+        if check.get("verdict") == "fail" and check.get("fail_streak", 0) >= 1:
+            queue.append(f"- **疑似已变** `{d['id']}`：{str(check.get('detail', ''))[:150]} → 复看官方页；下次核验仍对不上会自动降为待复核")
+        if not d.get("evidence") and d.get("type") != "warning":
+            detail = str(check.get("detail", ""))
+            if check.get("verdict") == "unknown" and ("锚点对不上" in detail or "没有可用数字锚点" in detail or "抓不到" in detail):
+                thin.append(f"- **待补证据** `{d['id']}`：{detail[:150]} → 打开官方页核对，把原文句写进 `evidence: [{{\"url\",\"quote\"}}]`；不实就改值或归档")
+        reviewed = days_since(d.get("reviewed_at"))
+        if reviewed is not None and reviewed >= relook_days:
+            relook.append(f"- **到期人工复看** `{d['id']}`：人工复核已 {reviewed} 天（{str(d.get('reviewed_at'))[:10]}），机器续期不等于人看过")
     for sid, st in sorted(src_state.items()):
         if st.get("fail_streak", 0) >= 3:
             queue.append(f"- **源失联** `{sid}`：连续 {st['fail_streak']} 次失败（{st.get('last_error', '')}）→ 检查 URL 是否失效，或从 tools/sources.json 移除")
@@ -157,7 +218,7 @@ def review_items(deals, src_state, entry_links=None):
     for entry in (entry_links or {}).values():
         if entry.get("fail_streak", 0) >= 3:
             queue.append(f"- **领取入口需检查** {', '.join(entry['deals'])}：连续 {entry['fail_streak']} 次未确认可达（{entry['status']}）；权益保持原核验状态")
-    return queue
+    return queue + aging + thin + relook
 
 
 def main() -> int:
@@ -173,9 +234,12 @@ def main() -> int:
     summary = []        # 运行摘要
     deals_dirty = False
     prices_dirty = False
+    pages = {}          # url → 可见正文（抓不到为 None）；本次运行每个 URL 只抓一次
+    fetch_errors = {}
+    passed = []         # 本次核验通过的条目
 
-    def bump(deal_ids, src_id):
-        """自动续验证戳。只处理仍为 verified 的已发布条目——
+    def bump(deal_ids, src_id=None):
+        """一天核验一次：已发布且仍为 verified 的条目，当天（北京时间）还没续过才写核验戳。
         被降级（stale）的条目必须人工核实后才能恢复，页面恢复稳定不算数。"""
         nonlocal deals_dirty
         for did in deal_ids:
@@ -183,7 +247,7 @@ def main() -> int:
             if not d:
                 summary.append(f"WARN 源 {src_id} 引用的 deal {did} 不存在")
                 continue
-            if not d.get("published", True) or d.get("verify_status") != "verified":
+            if not d.get("published", True) or d.get("verify_status") != "verified" or verified_on(d, TODAY_BJ):
                 continue
             d["verified_at"] = NOW_ISO
             d["verify_by"] = "auto"
@@ -255,48 +319,34 @@ def main() -> int:
             st["hash"], st["len"] = h, len(text)
             continue
 
-        # ---- 哈希监控源：两次观测确认制 ----
+        # ---- 哈希监控源：两次观测确认制（只留痕，不直接降级）----
         # 页面「每次请求都在变」（计数器/轮换 banner/时间戳）会永远误报；只有同一新哈希
-        # 连续出现 confirm_runs 次才认定为真实变更。待确认期间保留上次验证日期。
+        # 连续出现 confirm_runs 次才认定为真实变更。变更本身不动条目：页面改版、加一行公告、换个 banner
+        # 都会变哈希，12-12 之前「一变就降级」三天误伤 100 条。条目的去留交给下面的每日核验按原文判定。
         if styp == "watch":
-            def renew_if_allowed():
-                # A stable document tracks changes; it does not prove an offer was redeemed.
-                if src.get("auto_verify", False):
-                    bump(src.get("deals", []), sid)
-
+            pages.setdefault(url, page_text(text))
             prev = st.get("hash")
             st["len"] = len(text)
             confirm_runs = src.get("confirm_runs", 2)
             if prev is None:
                 st["hash"] = h
                 summary.append(f"BASE  {sid}: 首次抓取，建立基线")
-                renew_if_allowed()
                 continue
             if h == prev:
                 st.pop("pending", None)
-                renew_if_allowed()
-                summary.append(f"OK    {sid}: 未变化" + ("，已自动续期" if src.get("auto_verify", False) else "，核验日期保持不变"))
                 continue
             pend = st.get("pending") or {}
             if pend.get("hash") == h:
                 pend["seen"] = pend.get("seen", 1) + 1
                 if pend["seen"] >= confirm_runs:
-                    # 确认真的变了：降级相关 deal（写明原因）+ 重设基线；复核队列会自动展示它们
                     st["hash"] = h
                     st.pop("pending", None)
-                    for did in src.get("deals", []):
-                        d = by_id.get(did)
-                        if d and d.get("published", True) and d.get("verify_status") != "expired":
-                            d["verify_status"] = "stale"
-                            d["stale_reason"] = f"源 {sid} 页面于 {TODAY} 变更（连续 {pend['seen']} 次观测一致）"
-                            deals_dirty = True
-                    summary.append(f"CHANGED {sid}: 连续 {pend['seen']} 次观测到新内容，{len(src.get('deals', []))} 条降级待复核")
+                    st["changed_at"] = NOW_ISO
+                    summary.append(f"CHANGED {sid}: 连续 {pend['seen']} 次观测到新内容，关联的 {len(src.get('deals', []))} 条交每日核验判定")
                 else:
                     st["pending"] = pend
-                    summary.append(f"WAIT  {sid}: 新哈希首次复现（{pend['seen']}/{confirm_runs}），待下次确认")
             else:
                 st["pending"] = {"hash": h, "seen": 1}
-                summary.append(f"WAIT  {sid}: 内容与基线不同（可能抖动），进入待确认")
             continue
 
         # ---- RSS 源：关键词过滤 → 只进草稿 ----
@@ -333,6 +383,100 @@ def main() -> int:
             st["hash"], st["len"] = h, len(text)
             continue
 
+    # ---- 每日核验（一天一次）：逐条拿官方页原文对证据 ----
+    # 通过 → 当天续一次核验戳；不通过 → 连续两次才降级（防单次渲染不全误伤）；判不了 → 不动状态。
+    # 有 evidence 原文句的条目一律可自动续（人核过这句，机器只确认它还在）；
+    # 只有数字锚点的条目，要源（或条目）显式开了 auto_verify 才续——锚点比原文句粗，默认不放开。
+    checks = state.setdefault("deal_checks", {})
+    watch_of = {}
+    for s in cfg["sources"]:
+        for did in s.get("deals") or []:
+            watch_of.setdefault(did, []).append(s)
+    extra = set()
+    # 没挂监控源的条目要另抓它自己的官方页；给这部分一个总时限，免得几个死链把 45 分钟的作业拖垮。
+    # 超时限没抓到的不算一次观测（状态原样留着），当天下一轮接着抓。
+    extra_deadline = time.monotonic() + cfg.get("extra_fetch_seconds", 240)
+    extra_timeouts = {}
+
+    def page_for(url, ua=None):
+        if url in pages:
+            return pages[url]
+        if url not in extra:
+            extra.add(url)
+            if time.monotonic() > extra_deadline:
+                extra_timeouts[url] = "本轮超出抓取时限，没查"
+                return None
+            time.sleep(0.5)
+            try:
+                pages[url] = page_text(fetch(url, timeout=12, ua=ua))
+            except Exception as e:                     # 403 / 超时 / DNS：记原因，不动条目
+                fetch_errors[url] = f"{type(e).__name__}: {e}"[:120]
+        return pages.get(url)
+
+    def last_check(d):
+        return parse_stamp((checks.get(d["id"]) or {}).get("at"))
+
+    # 一天核验一次：今天已经判出通过 / 不通过的条目不再抓；判不了的和没排上的留给当天下一轮。
+    # 最久没核验的排前面，超时限时不会总是同一批落在后面。
+    # warning 是历史事实/避雷备注，没有「额度在不在」可核，不进来，靠到期人工复看。
+    todo = [d for d in deals
+            if d.get("published", True) and d.get("verify_status") == "verified" and d.get("type") != "warning"]
+    todo.sort(key=lambda d: last_check(d) or datetime.datetime.min.replace(tzinfo=datetime.timezone.utc))
+    tally = {"pass": 0, "fail": 0, "unknown": 0}
+    deferred = 0
+    for d in todo:
+        c = checks.setdefault(d["id"], {})
+        if judged_today(c, TODAY_BJ):
+            tally[c["verdict"]] += 1
+            continue
+        evidence = [e for e in (d.get("evidence") or []) if isinstance(e, dict) and e.get("quote") and e.get("url")]
+        urls = list(dict.fromkeys(e["url"] for e in evidence)) if evidence else []
+        if not evidence:
+            for s in watch_of.get(d["id"], []):
+                if s["url"] not in urls:
+                    urls.append(s["url"])
+            for s in d.get("sources") or []:
+                if isinstance(s, dict) and s.get("kind") == "official" and s.get("url") and s["url"] not in urls:
+                    urls.append(s["url"])
+            if d.get("url") and d["url"] not in urls:
+                urls.append(d["url"])
+        texts = [(u, page_for(u, ua=next((s.get("ua") for s in watch_of.get(d["id"], []) if s["url"] == u), None))) for u in urls]
+        r = check_deal(d, texts)
+        if r["url"] in extra_timeouts:                 # 本轮没排上：不算观测，不动状态也不记时间
+            tally["unknown"] += 1
+            deferred += 1
+            continue
+        if r["verdict"] == "unknown" and r["url"] in fetch_errors:
+            r["detail"] = f"{r['detail']}（{fetch_errors[r['url']]}）"
+        # 数字锚点比原文句粗（派生合计、1M/100万 写法、状态记录里的日期都会对不上）：
+        # 没开 auto_verify 的条目锚点对不上只提醒，不降级——降级与否留给人。
+        opted_in = bool(d.get("auto_verify", False) or any(s["url"] == r["url"] and s.get("auto_verify") for s in watch_of.get(d["id"], [])))
+        if r["verdict"] == "pass" and not evidence and not opted_in:
+            r["verdict"], r["detail"] = "unknown", f"{r['detail']}；只有数字锚点且未开 auto_verify，不自动续期"
+        if r["verdict"] == "fail" and not evidence and not opted_in:
+            r["verdict"], r["detail"] = "unknown", f"锚点对不上（未开 auto_verify，不降级）：{r['detail']}"
+        c.update(at=NOW_ISO, verdict=r["verdict"], how=r["how"], url=r["url"], detail=r["detail"][:200])
+        tally[r["verdict"]] += 1
+        if r["verdict"] == "pass":
+            c["fail_streak"], c["last_pass"] = 0, NOW_ISO
+            if not verified_on(d, TODAY_BJ):
+                bump([d["id"]])
+                passed.append(d["id"])
+        elif r["verdict"] == "fail":
+            c["fail_streak"] = c.get("fail_streak", 0) + 1
+            if c["fail_streak"] >= 2:
+                d["verify_status"] = "stale"
+                d["stale_reason"] = f"每日核验未通过（连续 {c['fail_streak']} 次）：{r['detail']}"
+                deals_dirty = True
+                summary.append(f"STALE {d['id']}: {d['stale_reason']}")
+            else:
+                summary.append(f"WARN  {d['id']}: 核验未通过 1/2（{r['detail']}）")
+        else:
+            c["fail_streak"] = 0
+    state["deal_checks"] = {k: v for k, v in checks.items() if k in by_id}
+    summary.insert(0, f"VERIFY 通过 {tally['pass']} / 未通过 {tally['fail']} / 判不了 {tally['unknown']}"
+                      f"（已发布已核验 {sum(tally.values())} 条，续期 {len(passed)} 条，本轮没排上 {deferred} 条）")
+
     # ---- 规则引擎 1：截止日自动失效 ----
     for d in deals:
         dl = d.get("deadline")
@@ -342,24 +486,24 @@ def main() -> int:
             deals_dirty = True
             summary.append(f"EXPIRE {d['id']}: deadline {dl} 已过")
 
-    # ---- 规则引擎 2：超期未复核自动降级 ----
+    # ---- 规则引擎 2：超期没被核验过 → 自动降级（兜底：壳页 / 403 / 没证据的条目不能永远挂着「已核验」）----
     stale_days = cfg.get("stale_days", 14)
     for d in deals:
-        if d.get("verify_status") != "verified" or not d.get("published", True):
+        if d.get("verify_status") != "verified" or not d.get("published", True) or d.get("type") == "warning":
             continue
-        try:
-            age = (NOW - datetime.datetime.fromisoformat(d["verified_at"].replace("Z", "+00:00"))).days
-        except Exception:
+        age = days_since(d.get("verified_at"))
+        if age is None:
             continue
         if age > stale_days:
             d["verify_status"] = "stale"
-            d["stale_reason"] = f"超过 {stale_days} 天未被任何数据源自动续期（源失联或未配置监控）"
+            last = (state.get("deal_checks", {}).get(d["id"]) or {}).get("detail", "")
+            d["stale_reason"] = f"超过 {stale_days} 天没有被核验通过（{last or '没有可抓的源页'}）"
             deals_dirty = True
-            summary.append(f"STALE {d['id']}: {age} 天未复核")
+            summary.append(f"STALE {d['id']}: {age} 天未被核验")
 
     # ---- 复核队列 = 当前状态的实时视图（从 deals + 源健康推导，人工修复即自动出队）----
     entry_links = check_entry_links(deals, cfg["sources"], state, NOW)
-    queue = review_items(deals, src_state, entry_links)
+    queue = review_items(deals, src_state, entry_links, state.get("deal_checks", {}), stale_days)
 
     dropped = lost_evidence(original_evidence, evidence_snapshot(deals))
     if dropped:
@@ -379,8 +523,9 @@ def main() -> int:
         state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         (ROOT / "review-queue.md").write_text(
             "# 人工复核队列（sync.py 每次运行自动重算；人工修复对应条目后自动消失）\n\n"
-            "机器不能判断的事都在这里：官方页面有变、来源失联、超期未复核、RSS 草稿。\n"
-            "处理方式：改 deals.json 对应条目（核实→更新 value→verify_status:\"verified\"；不实→归档并保留证据）。\n\n"
+            "机器每天按官方页原文核验一次（有 `evidence` 原文句看句子在不在，没有的看数字锚点）。"
+            "机器判断不了或判断为「已变」的都在这里：待复核、即将超期、证据不足、到期人工复看、来源失联、RSS 草稿。\n"
+            "处理方式：打开官方页核对 → 改 deals.json 对应条目（更新 value → 把原文句写进 `evidence: [{\"url\",\"quote\"}]` → `verify_status:\"verified\"`；不实 → 归档并保留证据）。\n\n"
             + ("\n".join(queue) if queue else "✅ 当前为空 —— 没有待人工处理的事项") + "\n",
             encoding="utf-8")
         rc = subprocess.run([sys.executable, str(ROOT / "tools" / "check.py")]).returncode

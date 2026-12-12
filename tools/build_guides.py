@@ -22,6 +22,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tokenmost.com/og-image.png">
 <link rel="canonical" href="https://tokenmost.com/guides/{gid}.html">
+<link rel="alternate" type="text/markdown" href="https://tokenmost.com/guides/{gid}.md">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://tokenmost.com/guides/{gid}.html">
 <script type="application/ld+json">

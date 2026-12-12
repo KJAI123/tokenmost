@@ -146,7 +146,8 @@ def fmt_wan(w):
 
 def native_value(d):
     """只取官方原值（不含首月参考、情景估计与购买力折算），供标题、H1 与 GEO 事实块引用。
-    周期额度带 /天 /周 /月；全部为一次性额度时在末尾标「（一次性）」。无数值时返回空串。"""
+    周期额度带 /天 /周 /月；全部为一次性额度时在末尾标「（一次性）」。无数值时返回空串。
+    同一份原值连续重复出现（如百炼每个模型各 100 万）折叠成「× N」，否则标题和 llms.txt 会被刷成几十项。"""
     parts, periods = [], []
     for q in quota_entries(d):
         if not q.get("amount"):
@@ -160,9 +161,16 @@ def native_value(d):
         periods.append(period)
         text += {"daily": "/天", "monthly": "/月", "weekly": "/周"}.get(period, "")
         parts.append(text)
-    if parts and all(p == "once" for p in periods):
-        parts[-1] += "（一次性）"
-    return " + ".join(parts)
+    if not parts:
+        return ""
+    folded, i = [], 0
+    while i < len(parts):
+        j = i
+        while j < len(parts) and parts[j] == parts[i]:
+            j += 1
+        folded.append(f"{parts[i]} × {j - i}" if j - i >= 3 else " + ".join([parts[i]] * (j - i)))
+        i = j
+    return " + ".join(folded) + ("（一次性）" if all(p == "once" for p in periods) else "")
 
 
 def sentences(text, limit=170):
@@ -553,7 +561,17 @@ def main():
         if application_only:
             title = f"{name}申请指南（{vshort}）"
             h1 = f"{name}申请指南"
-            desc = f"收录 {len(ds)} 项申请制权益，附官方资格、额度和申请入口。"
+            # 描述带上这家自己的官方原值——只收 1 项的页面原来五张页共用一句套话
+            primary = next((d for d in ds if d.get("verify_status") == "verified"), ds[0])
+            lead = native_value(primary) or re.sub(r"[*`]", "", str(primary.get("value") or "")).strip()
+            if len(lead) > 70:  # 描述里只放前半句，截断处不留在半截括号里
+                head = lead[:70]
+                opens = head.rfind("（")
+                if opens > 30 and "）" not in head[opens:]:
+                    head = head[:opens]
+                lead = head.rstrip("，,、；;：+（ ") + "…"
+            desc = (f"{name}申请制权益：{lead}。共 {len(ds)} 项（{verified} 项已核验），附官方资格、额度与申请入口。" if lead
+                    else f"{name}：收录 {len(ds)} 项申请制权益，附官方资格、额度和申请入口。")
             intro = f"本页收录 {len(ds)} 项申请制权益，其中 {verified} 项已核验。请按各计划的官方条件申请。"
         elif input_budget:
             title = f"{name}额度领取攻略：免费余额与模型输入预算（{vshort}）"
@@ -721,21 +739,14 @@ def main():
 
     write_discovery(ROOT, pages, guides, deals, slugify, LAYER)
 
-    # llms.txt（AI 搜索站点地图）
+    # llms.txt（AI 搜索站点地图）。按 llmstxt.org 提案：H2 之前放站点概述，
+    # H2 节里只放「- [名称](地址): 说明」形态的清单项——不带链接的条目和裸地址解析器读不出来。
     lines = ["# tokenmost.com", "",
              "> AI 大模型额度与折扣情报站：原始额度、有官方公式的 Token 折算与 DS Flash 金额购买力参考分开显示。已核验首月参考排除付费订阅、申请制和无固定比例的权益。", "",
-             "## Entity", "",
-             "- Name: TokenMost",
-             "- URL: https://tokenmost.com/",
-             "- Type: AI token deals intelligence site",
-             "- Data freshness: per-offer verification status and dates; historical and pending records are retained",
-             "- Metric: native tokens, requests, credits, and purchasing-power scenarios reported separately",
-             "- Open data: deals.json / llms-full.txt / rss.xml / verified.xml",
-             "- Free API comparison: https://tokenmost.com/free-ai-api.html",
-             "- Free quota tables (English): https://tokenmost.com/free-llm-api-summary-en.html",
-             "- Monthly free-quota summary (中文): https://tokenmost.com/free-llm-api-summary.html",
-             "- Platform directory: https://tokenmost.com/platform/",
-             "- Contact: no signup required, site is fully public", ""]
+             "站点入口：[首页](https://tokenmost.com/) · [英文版](https://tokenmost.com/en.html) · [平台目录](https://tokenmost.com/platform/) · "
+             "[免费 API 对比](https://tokenmost.com/free-ai-api.html) · [英文额度表](https://tokenmost.com/free-llm-api-summary-en.html) · [月度免费额度汇总](https://tokenmost.com/free-llm-api-summary.html)", "",
+             "开放数据：[deals.json](https://tokenmost.com/deals.json) · [llms-full.txt](https://tokenmost.com/llms-full.txt) · "
+             "[RSS](https://tokenmost.com/rss.xml) · [已核验条目 verified.xml](https://tokenmost.com/verified.xml)", ""]
     # GEO：已核验额度事实摘要（与首页事实块同一数据源），AI 爬虫不进首页也能拿到带核验日期的官方原值
     import geo_facts
     geo_rows = geo_facts.collect()
@@ -744,24 +755,24 @@ def main():
         for r in geo_rows:
             cond = f"（需{GATE_TEXT[r['gate']]}）" if r["gate"] in ("verify", "card") else ""
             dl = f"，活动至 {r['deadline']}" if r["deadline"] else ""
-            lines.append(f"- {r['provider']}：{r['native']}{cond}{dl}。核验 {r['date']}。"
-                         f"https://tokenmost.com/platform/{quote(r['slug'])}.html#deal-{r['id']}")
+            lines.append(f"- [{r['provider']}](https://tokenmost.com/platform/{quote(r['slug'])}.html#deal-{r['id']}): "
+                         f"{r['native']}{cond}{dl}。核验 {r['date']}。")
         lines.append("")
     # TM17（12-04）建议：查询→页面映射，方便吃 llms.txt 的引擎落到深页
     lines += ["## 按问题找页面", "",
-              "- 哪个平台免费 token 最多 / 哪些 API 免注册 → https://tokenmost.com/free-ai-api.html",
-              "- 本月免费额度汇总（按天发放 / 一次性礼包 / 按月发放分表）→ https://tokenmost.com/free-llm-api-summary.html",
-              "- 免费云服务器与开发资源 → https://tokenmost.com/free-cloud-servers.html",
-              "- 各平台领取步骤攻略 → https://tokenmost.com/guides/",
-              "- token 太贵了怎么办 / 免费额度与低价替代方案 → https://tokenmost.com/guides/token-too-expensive-free-alternatives.html",
-              "- free LLM API without a credit card → https://tokenmost.com/guides/no-credit-card-free-llm-api.html",
-              "- 免费 GPU 算力怎么领 / 白嫖 GPU 跑大模型 → https://tokenmost.com/guides/free-gpu-compute-claim-guide.html",
-              "- 免费 embedding API / RAG 向量与重排 → https://tokenmost.com/guides/free-embedding-api-list.html",
-              "- 学生免费 AI 额度 / 学生白嫖 token → https://tokenmost.com/guides/free-student-ai-credits.html",
-              "- free embedding api for RAG → https://tokenmost.com/guides/free-embedding-api.html",
-              "- free TTS / speech api → https://tokenmost.com/guides/free-tts-speech-api.html",
-              "- 2026 大模型免费额度清单（每日核验版）→ https://tokenmost.com/free-token-list.html",
-              "- English version → https://tokenmost.com/en.html", ""]
+              "- [哪个平台免费 token 最多 / 哪些 API 免注册](https://tokenmost.com/free-ai-api.html)",
+              "- [本月免费额度汇总（按天发放 / 一次性礼包 / 按月发放分表）](https://tokenmost.com/free-llm-api-summary.html)",
+              "- [免费云服务器与开发资源](https://tokenmost.com/free-cloud-servers.html)",
+              "- [各平台领取步骤攻略](https://tokenmost.com/guides/)",
+              "- [token 太贵了怎么办 / 免费额度与低价替代方案](https://tokenmost.com/guides/token-too-expensive-free-alternatives.html)",
+              "- [free LLM API without a credit card](https://tokenmost.com/guides/no-credit-card-free-llm-api.html)",
+              "- [免费 GPU 算力怎么领 / 白嫖 GPU 跑大模型](https://tokenmost.com/guides/free-gpu-compute-claim-guide.html)",
+              "- [免费 embedding API / RAG 向量与重排](https://tokenmost.com/guides/free-embedding-api-list.html)",
+              "- [学生免费 AI 额度 / 学生白嫖 token](https://tokenmost.com/guides/free-student-ai-credits.html)",
+              "- [free embedding api for RAG](https://tokenmost.com/guides/free-embedding-api.html)",
+              "- [free TTS / speech api](https://tokenmost.com/guides/free-tts-speech-api.html)",
+              "- [2026 大模型免费额度清单（每日核验版）](https://tokenmost.com/free-token-list.html)",
+              "- [English version](https://tokenmost.com/en.html)", ""]
     lines += ["## 平台免费额度页", ""]
     for p in sorted(pages, key=lambda x: -x["n"]):
         label = (f"{p['name']}申请指南（{p['n']} 项）" if p["application_only"]

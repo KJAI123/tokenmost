@@ -46,7 +46,9 @@ jobs:
             python3 tools/source_audit.py
           fi
       - name: Check token conversion formulas and static-page parity
-        run: node tools/test_token_math.js
+        run: |
+          python3 tools/test_verify_rules.py
+          node tools/test_token_math.js
       - name: Assemble site (只发布站点文件，不含 .git/tools/工作流)
         run: |
           mkdir -p _site/guides _site/platform

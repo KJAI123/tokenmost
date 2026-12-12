@@ -1,5 +1,5 @@
-<!-- desc: Verified free embedding and rerank options for RAG: SiliconFlow zero-price BGE models, IBM watsonx and Vercel monthly quotas, Cohere trial keys — plus why OpenCode's free chat list is not free embeddings — each with a verification date. -->
-# Free Embedding APIs for RAG: Verified Zero-Cost Options (December 2026)
+<!-- desc: Verified free embedding and rerank APIs for RAG: SiliconFlow zero-price BGE models, IBM watsonx and Vercel monthly quotas, Cohere trial keys. -->
+# Free Embedding APIs for RAG: Verified Zero-Cost Options
 
 Building a RAG pipeline or a site-search feature means calling embedding and rerank models on every single request. Each call is cheap, but the volume makes it a stubborn line item — and unlike chat models, this is exactly the category where providers keep genuine zero-cost options open. The list below sorts the current options into four shapes, each with its verification date.
 

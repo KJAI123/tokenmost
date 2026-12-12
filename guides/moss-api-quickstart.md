@@ -1,5 +1,5 @@
 <!-- desc: Set up the MOSS API with the OpenAI SDK, check Nex-N2.6 chat prices, and find the vision endpoints currently listed as zero-credit beta. -->
-# MOSS API Quickstart: Base URL, Nex-N2.6 Pricing, and Free Vision Beta
+# MOSS API Quickstart: Base URL and Nex-N2.6 Pricing
 
 MOSS uses `https://api.mosi.cn/v1` as the base URL for OpenAI-compatible chat. The quickstart uses `nex-n2.6`, a metered model that accepts text, images and video and returns text. Two separate vision endpoints are listed at zero credits during beta. TokenMost checked the provider’s public documentation on 8 December 2026.
 

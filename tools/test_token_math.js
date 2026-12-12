@@ -310,10 +310,14 @@ near(math.monthlyLedger([datedGrant],new Date('2026-11-25T00:00:00+08:00')).firs
 const duplicate={...iFlytek,id:'alternate-source'};
 near(math.calendarLedger([iFlytek,duplicate],current).total,100000);
 assert.equal(math.calendarLedger([byId['openai-api-data-sharing-tokens']],current).total,0);
-assert.equal(bailian.token_quota.length,55);
-assert.equal(new Set(bailian.token_quota.map(q=>q.pool)).size,55);
+// 2026-12-12 按官方价格页逐池核对：原 55 池仍在，glm-5.4 / qwen4-35b-a3b / qwen3.8-omni-flash / qwen-audio-3.1-understanding 新标 100 万。
+const bailianPools=59;
+assert.equal(bailian.token_quota.length,bailianPools);
+assert.equal(new Set(bailian.token_quota.map(q=>q.pool)).size,bailianPools);
 assert.ok(bailian.token_quota.some(q=>q.model==='decision-model'&&q.amount===1000000));
 assert.ok(!bailian.token_quota.some(q=>['qwen3.7-max','qwen3.7-flash'].includes(q.model)));
+for(const model of ['glm-5.4','qwen4-35b-a3b','qwen3.8-omni-flash','qwen-audio-3.1-understanding'])
+  assert.ok(bailian.token_quota.some(q=>q.model===model&&q.amount===1000000&&q.pool==='bailian-bj:'+model),model);
 
 // The high scenario prices long context separately and chooses the incremental conditional tier once.
 const highDate = new Date('2026-12-03T12:00:00+08:00');

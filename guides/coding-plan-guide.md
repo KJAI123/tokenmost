@@ -21,12 +21,12 @@
 - **智谱 Lite**：2000 积分/5h + 10000/周 ≈ Flash 输出 250 万/5h 或 1250 万/周（闲时口径再 ×2）
 - **智谱 Pro/Max**：12000/60000 与 28000/140000（同公式线性放大）
 - **讯飞基础版**：¥30/月 6 万积分 ≈ Flash 输出 3 亿 tokens 或 Kimi 综合约 3000 万
-- **SCNet 基础版**：¥30/月 6 万 Credits ≈ 综合 3000 万 tokens（倍率 1.0 模型；Flash 类倍率 0.13-0.15 可放大 6-7 倍）
+- **SCNet 基础版**：¥30/月 6 万 Credits ≈ 综合 3000 万 tokens（倍率 1.0 模型；Flash 类倍率 0.12-0.13 可放大 7-8 倍，倍率按周调整）
 - **不可换算的黑箱**：Kimi（官方只给"简单请求约 ¥0.03、复杂任务约 ¥1.6"）、Claude（官方拒绝公布绝对数，Settings>Usage 进度条是唯一口径）、Copilot（AI Credits 无 token 换算）
 
 ## <span id="plan-eligibility">决策树</span>：你该买包月还是按量
 
-1. **每天写代码 <2 小时 / 只是偶尔问问题** → 别买包月。用免费层：智谱 BigModel 的 8 款免费模型、ZCode 新用户体验套餐（以登录后 Start Plan 页面显示可领为准。[官方文档](https://zcode.z.ai/cn/docs/configuration)列出 5 天体验期，每日 GLM-5.4 300 万 token、GLM-5.3-Flash 500 万 token，期满失效）、CodeBuddy 体验版 500 Credits/月和 TRAE 国内个人版免费档。Qoder 活动资格见下方。
+1. **每天写代码 <2 小时 / 只是偶尔问问题** → 别买包月。用免费层：智谱 BigModel 的多款输入输出均免费的模型（GLM-4.7-Flash、GLM-4.6V-Flash 等，以官方定价表零价行为准）、ZCode 新用户体验套餐（以登录后 Start Plan 页面显示可领为准。[官方文档](https://zcode.z.ai/cn/docs/configuration)列出 5 天体验期，每日 GLM-5.4 300 万 token、GLM-5.3-Flash 500 万 token，期满失效）、CodeBuddy 体验版 500 Credits/月和 TRAE 国内个人版免费档。Qoder 活动资格见下方。
 2. **重度但能接受限定模型** → 首选**智谱包月**：官方公式透明、闲时 5 折、Flash 限免兜底；¥49 V2 老价若还能续（老用户权益）是全场最划算档。
 3. **要多模型聚合（GLM+DeepSeek+Kimi 一份钱）** → **讯飞 Token Plan ¥30 档**或 **SCNet ¥30 档**，两家都有官方折算且 Flash 类倍率极低；注意都禁 API 自动化调用（仅编程工具交互式使用）。
 4. **海外模型刚需（Claude/GPT 原生）** → Claude Max/Team 订阅满 7 天可领 API credits（限 Max/Team，非 Pro）；GitHub Copilot 按新 AI Credits 体系选档。
@@ -56,7 +56,7 @@
 | 厂商/套餐 | 月费 | 额度口径 | 编程工具兼容 | 备注 |
 |---|---|---|---|---|
 | **讯飞 Token Plan 基础版** | **¥30** | 6 万积分 ≈ Flash 输出 3 亿 / Kimi 综合 3000 万 | 官方编程工具（禁 API 自动化） | **正规最低档**；¥3.9 不限量前车之鉴 |
-| **SCNet Token Plan 基础版** | **¥30** | 6 万 Credits ≈ 综合 3000 万（Flash 倍率 0.13-0.15 → 放大 6-7 倍） | 同上（禁 API 自动化） | 与讯飞并列最低；倍率玩法上限更高 |
+| **SCNet Token Plan 基础版** | **¥30** | 6 万 Credits ≈ 综合 3000 万（Flash 倍率 0.12-0.13 → 放大 7-8 倍） | 同上（禁 API 自动化） | 与讯飞并列最低；倍率玩法上限更高 |
 | 阿里云百炼 Token Plan ◆ | ¥39 / ¥139 / ¥499 | Credits 11,500 / 45,000 / 180,000 | 千问桌面端+Qoder+Qwen Code+Claude Code 通享 | 原 Coding Plan（Lite 首月 ¥7.9 已停售，Pro 曾 ¥39.9）；一份钱捆 Qwen3.5+GLM+Kimi+MiniMax；用量包 ¥100/2 万 Credits |
 | 智谱 GLM Coding Plan Lite | ¥94.4 官网展示 / ¥118 标价 | 2000 积分/5h + 10000/周 ≈ Flash 输出 1250 万/周（闲时 ×2） | Claude Code/Cline/OpenCode 等 | **公式最透明**；老用户 ¥49 V2 若能续=全场最划算；禁多 IP |
 | 智谱 Pro / Max | ¥269 起 / ¥885 起（官方页为准） | 12000/60000 与 28000/140000 积分 | 同上 | 同公式线性放大 |
