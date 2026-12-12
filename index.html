@@ -423,7 +423,7 @@ footer .disclaim{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.85}
     <div class="sgroup-body" id="fold-m">
       <a class="sitem" id="vaultBtnSide" href="#" onclick="return false"><svg class="ui-icon" aria-hidden="true"><use href="#tm-box"/></svg>账号库</a>
       <a class="sitem" id="guideBtnSide" href="#" onclick="return false"><svg class="ui-icon" aria-hidden="true"><use href="#tm-book"/></svg>领取攻略</a>
-      <span class="sitem expired" title="微信群二维码已于 12 月 9 日过期，暂不可用"><svg class="ui-icon" aria-hidden="true"><use href="#tm-chat"/></svg>微信交流群（已过期）</span>
+      <a class="sitem" data-wechat-entry href="#" onclick="openWx('wechat');return false"><svg class="ui-icon" aria-hidden="true"><use href="#tm-chat"/></svg>微信交流群</a>
       <a class="sitem" onclick="openWx('feishu');return false" href="#" ><svg class="ui-icon" aria-hidden="true"><use href="#tm-chat"/></svg>飞书交流群</a>
       <a class="sitem" href="#faq"><svg class="ui-icon" aria-hidden="true"><use href="#tm-help"/></svg>常见问题</a>
     </div>
@@ -468,12 +468,14 @@ footer .disclaim{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.85}
       <span class="gb-unit" id="gbEstimate"></span>
       <span class="gb-link">查看总账 <span aria-hidden="true">↗</span></span>
     </button>
-    <div class="hero-qr expired-qr" role="status">
+    <button type="button" class="hero-qr" data-wechat-entry onclick="openWx('wechat')" aria-label="放大微信群二维码">
+      <img id="heroQrImage" data-src="assets/wechat-qr-20261219.png" width="112" height="112" alt="" fetchpriority="high">
       <span class="hero-qr-copy">
-        <strong>微信群二维码已过期</strong>
-        <span>12 月 9 日前有效 · 暂不可扫码加入，请改用下方飞书群入口</span>
+        <strong>微信扫码进群</strong>
+        <span>点击放大</span>
+        <time id="wechatInviteExpiry" datetime="2026-12-19">12 月 19 日前有效</time>
       </span>
-    </div>
+    </button>
   </div>
   <div class="stats" aria-label="情报库概况">
     <div class="stat"><span>已核验 / 在架情报</span><b id="n-deals">—</b></div>
@@ -589,7 +591,7 @@ footer .disclaim{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.85}
   <nav aria-label="浏览目录"><a href="./free-ai-api.html">免费 API 额度对比</a> · <a href="./platform/">平台目录</a> · <a href="./guides/">领取攻略</a> · <a href="./en.html#api-guides" lang="en" hreflang="en">Free AI API guides in English</a></nav>
   <p>数据自动+人工双轨每日更新 · 优惠以各平台官方页面为准</p>
   <p class="disclaim">⚠️ 免责声明：本站为独立情报聚合站，与所列平台无关；所有优惠以各平台官方页面为准，请自行核实后再操作，本站不构成消费建议。</p>
-  <p><span title="微信群二维码已于 12 月 9 日过期，暂不可用">微信交流群（已过期）</span> · <a href="#" onclick="openWx('feishu');return false">飞书交流群</a> · <a href="rss.xml">RSS 订阅</a> · <a href="https://github.com/KJAI123/free-ai-tokens" target="_blank" rel="noopener">数据开源</a> · © 2026 tokenmost.com</p>
+  <p><span data-wechat-entry><a href="#" onclick="openWx('wechat');return false">微信交流群</a> · </span><a href="#" onclick="openWx('feishu');return false">飞书交流群</a> · <a href="rss.xml">RSS 订阅</a> · <a href="https://github.com/KJAI123/free-ai-tokens" target="_blank" rel="noopener">数据开源</a> · © 2026 tokenmost.com</p>
 </footer>
 </main><!-- /main -->
 <!-- ============ 底部导航（移动端） ============ -->
@@ -677,10 +679,9 @@ footer .disclaim{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.85}
   <button id="wxClose" type="button" aria-label="关闭">✕</button>
   <h3 id="communityTitle">交流社群</h3>
   <div class="community-options" role="group" aria-label="选择社群">
-    <button type="button" data-community="wechat" disabled title="微信群二维码已于 12 月 9 日过期，暂不可用">微信群（已过期）</button>
+    <button type="button" data-community="wechat" aria-pressed="false" onclick="openWx('wechat')">微信群</button>
     <button type="button" data-community="feishu" aria-pressed="false" onclick="openWx('feishu')">飞书群</button>
   </div>
-  <p class="wx-expired" style="margin:0 0 10px;color:var(--muted);font-size:.85rem">微信群二维码已于 2026-12-09 过期，暂不可扫码；请使用飞书群。新二维码核实有效期后会重新上架。</p>
   <p id="communityName" class="sub">AI 羊毛交流</p>
   <img id="wxQrImg" alt="社群入群二维码" style="display:none">
   <p id="wxExpiry" class="wx-expiry"></p>
@@ -1448,26 +1449,48 @@ function openRedeem(el){
 function closeRedeem(){document.getElementById('redeemOverlay').classList.remove('open');document.getElementById('redeemPanel').classList.remove('open')}
 document.getElementById('redeemClose').addEventListener('click',closeRedeem);
 document.getElementById('redeemOverlay').addEventListener('click',closeRedeem);
-function openWx(group='wechat'){
-  if(group!=='feishu'){group='feishu';}/* 微信群二维码已于 2026-12-09 过期（R22 下线），统一归一到飞书页签 */
-  const feishu=group==='feishu';/* 微信群二维码已于 2026-12-09 过期（R22 下线），统一落到飞书页签 */
+const wechatQr = document.getElementById('heroQrImage');
+const wechatExpiry = document.getElementById('wechatInviteExpiry');
+const wechatTab = document.querySelector('#wxPanel [data-community="wechat"]');
+const wechatDeadline = Date.parse(wechatExpiry.dateTime + 'T00:00:00+08:00');
+
+function expireWeChatInvite() {
+  document.querySelectorAll('[data-wechat-entry]').forEach(entry => entry.remove());
+  wechatTab.disabled = true;
+  wechatTab.textContent = Workbench.msg('微信群（已过期）', 'WeChat (expired)');
+  const panel = document.getElementById('wxPanel');
+  if (panel.classList.contains('open') && wechatTab.getAttribute('aria-pressed') === 'true') {
+    openWx('feishu');
+  }
+}
+const timeToWeChatExpiry = wechatDeadline - Date.now();
+if (timeToWeChatExpiry > 0) {
+  wechatQr.src = wechatQr.dataset.src;
+  setTimeout(expireWeChatInvite, timeToWeChatExpiry);
+} else {
+  expireWeChatInvite();
+}
+
+function openWx(group='feishu'){
+  const wechat = group === 'wechat' && Date.now() < wechatDeadline;
+  const feishu = !wechat;
   const img=document.getElementById('wxQrImg'),miss=document.getElementById('wxMiss');
   document.querySelectorAll('[data-community]').forEach(button=>{
     button.setAttribute('aria-pressed',String(button.dataset.community===(feishu?'feishu':'wechat')));
   });
   document.getElementById('communityName').textContent=feishu
     ? Workbench.msg('Tokenmost 的 ai 羊毛交流群 · 飞书个人版','TokenMost AI offers group · Feishu Personal')
-    : Workbench.msg('AI 羊毛交流 · 微信群','AI offers and discussion · WeChat');
+    : '跨氪 AI 交流 2 群';
   document.getElementById('wxExpiry').textContent=feishu
     ? Workbench.msg('仅限企业内部成员加入 · 二维码长期有效','Organization members only · QR code has no expiry')
-    : Workbench.msg('入群二维码 12 月 9 日前有效','Group QR code valid before December 9');
+    : wechatExpiry.textContent;
   document.getElementById('feishuJoinLink').hidden=!feishu;
   img.alt=feishu?Workbench.msg('飞书群入群二维码','Feishu group QR code'):Workbench.msg('微信群入群二维码','WeChat group QR code');
   img.style.display='none';
   miss.hidden=true;
   img.onload=()=>{img.style.display='block';miss.hidden=true};
   img.onerror=()=>{img.style.display='none';miss.hidden=false};
-  img.src=feishu?'assets/feishu-group-20261118.png':'';
+  img.src=feishu?'assets/feishu-group-20261118.png':wechatQr.src;
   openPanel('#wxOverlay','#wxPanel');
 }
 function closeWx(){document.getElementById('wxOverlay').classList.remove('open');document.getElementById('wxPanel').classList.remove('open')}

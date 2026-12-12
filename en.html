@@ -427,7 +427,7 @@ footer .disclaim{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.85}
     <div class="sgroup-body" id="fold-m">
       <a class="sitem" id="vaultBtnSide" href="#" onclick="return false"><svg class="ui-icon" aria-hidden="true"><use href="#tm-box"/></svg>Account vault</a>
       <a class="sitem" href="#api-guides"><svg class="ui-icon" aria-hidden="true"><use href="#tm-book"/></svg>Claim guides</a>
-      <span class="sitem expired" title="The WeChat group QR code expired on Dec 9 and is unavailable"><svg class="ui-icon" aria-hidden="true"><use href="#tm-chat"/></svg>WeChat group (expired)</span>
+      <a class="sitem" data-wechat-entry href="#" onclick="openWx('wechat');return false"><svg class="ui-icon" aria-hidden="true"><use href="#tm-chat"/></svg>WeChat group</a>
       <a class="sitem" onclick="openWx('feishu');return false" href="#" ><svg class="ui-icon" aria-hidden="true"><use href="#tm-chat"/></svg>Feishu group</a>
       <a class="sitem" href="#faq"><svg class="ui-icon" aria-hidden="true"><use href="#tm-help"/></svg>Frequently asked questions</a>
     </div>
@@ -472,12 +472,14 @@ footer .disclaim{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.85}
       <span class="gb-unit" id="gbEstimate"></span>
       <span class="gb-link">Credit breakdown <span aria-hidden="true">↗</span></span>
     </button>
-    <div class="hero-qr expired-qr" role="status">
+    <button type="button" class="hero-qr" data-wechat-entry onclick="openWx('wechat')" aria-label="Enlarge WeChat group QR code">
+      <img id="heroQrImage" data-src="assets/wechat-qr-20261219.png" width="112" height="112" alt="" fetchpriority="high">
       <span class="hero-qr-copy">
-        <strong>WeChat group QR code expired</strong>
-        <span>Valid before Dec 9 · scanning is unavailable — please use the Feishu group entry below</span>
+        <strong>Join on WeChat</strong>
+        <span>Tap to enlarge</span>
+        <time id="wechatInviteExpiry" datetime="2026-12-19">Valid before Dec 19</time>
       </span>
-    </div>
+    </button>
   </div>
   <div class="stats" aria-label="Directory statistics">
     <div class="stat"><span>Verified / listed offers</span><b id="n-deals">—</b></div>
@@ -595,7 +597,7 @@ footer .disclaim{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.85}
   <nav aria-label="Explore"><a href="./free-ai-api.html">Free API comparison (中文)</a> · <a href="./platform/">Platform directory (中文)</a> · <a href="#api-guides">Developer guides</a></nav>
   <p>Auto+manual daily updates · offers subject to official pages</p>
   <p class="disclaim">⚠️ Disclaimer: independent aggregator，not affiliated with listed platforms. Verify on official pages before acting. Not financial advice.</p>
-  <p><span title="The WeChat group QR code expired on Dec 9 and is unavailable">WeChat group (expired)</span> · <a href="#" onclick="openWx('feishu');return false">Feishu group</a> · <a href="rss.xml">RSS Feed</a> · <a href="https://github.com/KJAI123/free-ai-tokens" target="_blank" rel="noopener">Open dataset</a> · <a href="en.html" target="_blank" rel="noopener">English</a> · © 2026 tokenmost.com</p>
+  <p><span data-wechat-entry><a href="#" onclick="openWx('wechat');return false">WeChat group</a> · </span><a href="#" onclick="openWx('feishu');return false">Feishu group</a> · <a href="rss.xml">RSS Feed</a> · <a href="https://github.com/KJAI123/free-ai-tokens" target="_blank" rel="noopener">Open dataset</a> · <a href="en.html" target="_blank" rel="noopener">English</a> · © 2026 tokenmost.com</p>
 </footer>
 </main><!-- /main -->
 <!-- ============ 底部导航（移动端） ============ -->
@@ -683,10 +685,9 @@ footer .disclaim{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.85}
   <button id="wxClose" type="button" aria-label="Close">✕</button>
   <h3 id="communityTitle">Community groups</h3>
   <div class="community-options" role="group" aria-label="Choose a group">
-    <button type="button" data-community="wechat" disabled title="The WeChat group QR code expired on Dec 9 and is unavailable">WeChat (expired)</button>
+    <button type="button" data-community="wechat" aria-pressed="false" onclick="openWx('wechat')">WeChat</button>
     <button type="button" data-community="feishu" aria-pressed="false" onclick="openWx('feishu')">Feishu</button>
   </div>
-  <p class="wx-expired" style="margin:0 0 10px;color:var(--muted);font-size:.85rem">The WeChat group QR code expired on 2026-12-09 and cannot be scanned; please use the Feishu group. A verified new code will be restored later.</p>
   <p id="communityName" class="sub">AI offers and community discussion</p>
   <img id="wxQrImg" alt="Group invitation QR code" style="display:none">
   <p id="wxExpiry" class="wx-expiry"></p>
@@ -1414,26 +1415,48 @@ function openRedeem(el){
 function closeRedeem(){document.getElementById('redeemOverlay').classList.remove('open');document.getElementById('redeemPanel').classList.remove('open')}
 document.getElementById('redeemClose').addEventListener('click',closeRedeem);
 document.getElementById('redeemOverlay').addEventListener('click',closeRedeem);
-function openWx(group='wechat'){
-  if(group!=='feishu'){group='feishu';}/* The WeChat group QR expired 2026-12-09 (R22 offline); normalize to the Feishu tab */
-  const feishu=group==='feishu';/* The WeChat group QR expired 2026-12-09 (taken offline in R22); land on the Feishu tab */
+const wechatQr = document.getElementById('heroQrImage');
+const wechatExpiry = document.getElementById('wechatInviteExpiry');
+const wechatTab = document.querySelector('#wxPanel [data-community="wechat"]');
+const wechatDeadline = Date.parse(wechatExpiry.dateTime + 'T00:00:00+08:00');
+
+function expireWeChatInvite() {
+  document.querySelectorAll('[data-wechat-entry]').forEach(entry => entry.remove());
+  wechatTab.disabled = true;
+  wechatTab.textContent = Workbench.msg('微信群（已过期）', 'WeChat (expired)');
+  const panel = document.getElementById('wxPanel');
+  if (panel.classList.contains('open') && wechatTab.getAttribute('aria-pressed') === 'true') {
+    openWx('feishu');
+  }
+}
+const timeToWeChatExpiry = wechatDeadline - Date.now();
+if (timeToWeChatExpiry > 0) {
+  wechatQr.src = wechatQr.dataset.src;
+  setTimeout(expireWeChatInvite, timeToWeChatExpiry);
+} else {
+  expireWeChatInvite();
+}
+
+function openWx(group='feishu'){
+  const wechat = group === 'wechat' && Date.now() < wechatDeadline;
+  const feishu = !wechat;
   const img=document.getElementById('wxQrImg'),miss=document.getElementById('wxMiss');
   document.querySelectorAll('[data-community]').forEach(button=>{
     button.setAttribute('aria-pressed',String(button.dataset.community===(feishu?'feishu':'wechat')));
   });
   document.getElementById('communityName').textContent=feishu
     ? Workbench.msg('Tokenmost 的 ai 羊毛交流群 · 飞书个人版','TokenMost AI offers group · Feishu Personal')
-    : Workbench.msg('AI 羊毛交流 · 微信群','AI offers and discussion · WeChat');
+    : '跨氪 AI 交流 2 群';
   document.getElementById('wxExpiry').textContent=feishu
     ? Workbench.msg('仅限企业内部成员加入 · 二维码长期有效','Organization members only · QR code has no expiry')
-    : Workbench.msg('入群二维码 12 月 9 日前有效','Group QR code valid before December 9');
+    : wechatExpiry.textContent;
   document.getElementById('feishuJoinLink').hidden=!feishu;
   img.alt=feishu?Workbench.msg('飞书群入群二维码','Feishu group QR code'):Workbench.msg('微信群入群二维码','WeChat group QR code');
   img.style.display='none';
   miss.hidden=true;
   img.onload=()=>{img.style.display='block';miss.hidden=true};
   img.onerror=()=>{img.style.display='none';miss.hidden=false};
-  img.src=feishu?'assets/feishu-group-20261118.png':'';
+  img.src=feishu?'assets/feishu-group-20261118.png':wechatQr.src;
   openPanel('#wxOverlay','#wxPanel');
 }
 function closeWx(){document.getElementById('wxOverlay').classList.remove('open');document.getElementById('wxPanel').classList.remove('open')}
