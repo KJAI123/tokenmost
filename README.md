@@ -6,6 +6,10 @@
 
 五层来源：大模型官方（国内）/ Agent 平台 / 算力 / Token 中间商 / 大模型官方（海外）。
 
+## English developer guides
+
+[Find a free AI API for your project](https://tokenmost.com/en.html?utm_source=github_readme&utm_medium=readme&utm_campaign=free_ai_quota&utm_content=en_developer_guides#api-guides). Compare no-card options, choose an embedding API for RAG, or check speech and vision pricing before sending a request.
+
 ## 快速入口
 
 - [免费 AI API 额度对比](https://tokenmost.com/free-ai-api.html?utm_source=github_readme&utm_medium=readme&utm_campaign=free_ai_quota&utm_content=free_ai_api) 比较各平台的免费日额、月额和适用模型，查看绑卡或实名要求、调用限制与领取入口。
