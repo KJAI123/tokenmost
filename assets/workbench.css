@@ -277,7 +277,7 @@ body.side-folded .topbar{padding-left:26px}
 .empty{display:grid;justify-items:center;gap:5px;padding:40px 15px}
 .empty button{margin-top:7px}
 #bottomNav{padding-bottom:calc(4px + env(safe-area-inset-bottom))}
-#bottomNav button{justify-content:center;min-width:0;flex:1;padding:3px 4px;font-size:10px;font-weight:640;border-radius:8px}
+#bottomNav :is(button,a){justify-content:center;text-decoration:none;min-width:0;flex:1;padding:3px 4px;font-size:10px;font-weight:640;border-radius:8px}
 #bottomNav button.on{background:var(--soft);color:var(--accent)}
 #bottomNav .ui-icon{width:18px;height:18px}
 #apiPanel,#calcPanel,#sumPanel,#planPanel,#sharePanel,#subPanel,#authPanel{left:50%}

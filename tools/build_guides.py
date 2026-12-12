@@ -51,7 +51,7 @@ th{{background:var(--card)}}
 </style><script defer src="../assets/engagement.js"></script></head><body data-surface="guide">
 <a class="back" href="{home_path}">{home_label}</a>
 {body}
-<footer class="src"><a href="../guides/">{guides_label}</a> · <a href="../free-ai-api.html">{compare_label}</a> · <a href="{summary_path}">{summary_label}</a> · <a href="../platform/">{platforms_label}</a> · <a href="../verified.xml">{rss_label}</a> · <button type="button" data-share-page hidden>{share_label}</button> <span role="status" data-share-status></span></footer>
+<footer class="src"><a href="{guides_path}">{guides_label}</a> · <a href="../free-ai-api.html">{compare_label}</a> · <a href="{summary_path}">{summary_label}</a> · <a href="../platform/">{platforms_label}</a> · <a href="../verified.xml">{rss_label}</a> · <button type="button" data-share-page hidden>{share_label}</button> <span role="status" data-share-status></span></footer>
 </body></html>"""
 
 
@@ -59,7 +59,8 @@ NAVIGATION = {
     "en": {
         "home_path": "../en.html",
         "home_label": "← Back to TokenMost",
-        "guides_label": "All guides",
+        "guides_label": "English API guides",
+        "guides_path": "../en.html#api-guides",
         "compare_label": "Compare free APIs",
         "summary_path": "../free-llm-api-summary-en.html",
         "summary_label": "Quota tables",
@@ -71,6 +72,7 @@ NAVIGATION = {
         "home_path": "../",
         "home_label": "← 回 tokenmost 情报流",
         "guides_label": "全部领取攻略",
+        "guides_path": "../guides/",
         "compare_label": "免费 API 对比",
         "summary_path": "../free-llm-api-summary.html",
         "summary_label": "月度汇总",

@@ -193,7 +193,7 @@ def write_quota_digest(root, deals, detail, now):
             ('./en.html' if en else './', 'TokenMost'),
             ('./free-ai-api.html', 'API comparison' if en else '免费 API 对比'),
             ('./platform/', 'Platforms' if en else '平台目录'),
-            ('./guides/', 'Guides' if en else '领取攻略'),
+            ('./en.html#api-guides' if en else './guides/', 'Developer guides' if en else '领取攻略'),
             ('./' + alt, '中文' if en else 'English'),
         )
         links = ''.join(f'<a{(" class=brand" if i == 0 else "")} href="{e(href)}">{e(label)}</a>'
