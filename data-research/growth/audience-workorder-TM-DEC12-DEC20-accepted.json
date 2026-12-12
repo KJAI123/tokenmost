@@ -1,0 +1,33 @@
+{
+  "task_id": "TM-DEC12-DEC20-AUDIENCE",
+  "workorder": "/Users/a1234/Documents/Codex/2026-11-21/zhu/coordination/handoffs/tokenmost-verified-reader-growth/tokenmost-operator-20261212-first-comparable-week.json",
+  "accepted_by": "ZCode TokenMost operator session (native)",
+  "accepted_at_beijing": "2026-12-12T09:05:00+08:00",
+  "measurement_date_beijing": "2026-12-20（earliest_final_daily_aggregation）",
+  "compare_weeks": {
+    "baseline_frozen": "2026-12-05 ~ 2026-12-11（qualified_engaged_sessions = 156）",
+    "measured": "2026-12-13 ~ 2026-12-19",
+    "intervention_day": "2026-12-12",
+    "target": "15600（100×）",
+    "coverage_requirement": "168 小时全覆盖"
+  },
+  "口径": [
+    "输出剔除机器人、已知测试、验收与运维流量后的实际交互估算会话",
+    "归因只认 GitHub 与 RealTest 的首次落地 + 精确 README 标记数；仅引荐域单请求不得归因到具体文章",
+    "不叠加重叠指标；Search Console 仅报完整报告日的 web 点击/曝光与 /en.html、攻略页表现（注明时区与报告滞后）；无账号级个体数据",
+    "已上线入口单列可识别来源，无法细分标 unknown",
+    "可复跑材料：growth-dec12/baseline/run.py --start 2026-12-06 --through 2026-12-19 --output ../measurement-dec19；receipt.py --output ../measurement-dec19",
+    "12-20 前不试跑未来日期、不建定时器、不接触访客明细、不对第三方发测试流量"
+  ],
+  "english_entry_candidate": {
+    "name": "FreeLLMAPI Hub — no-credit-card collection",
+    "why": "国际英文开发者读者入口；TM17 EN 簇实测中该集合页列于引用候选池前列，形态=多条目聚合集合页",
+    "public_source": "https://freellmapihub.com/collections/no-credit-card",
+    "public_source_checked_live": "2026-12-12",
+    "status": "仅记录候选，不提交（不重投待审；不与 GitHub/RealTest/掘金旧文重复）"
+  },
+  "acknowledged_facts": [
+    "掘金原文已发布 https://juejin.cn/post/7709381318992134198（含实跑 JSON 样例与英文表），不重复发",
+    "GitHub cssmagic/Awesome-AI #80 已合并"
+  ]
+}
