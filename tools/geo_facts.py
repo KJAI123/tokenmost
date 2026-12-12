@@ -23,7 +23,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from token_math import entries, quota, _active_days  # noqa: E402
+from token_math import entries, free, quota, _active_days  # noqa: E402
 from build_seo import native_value, slugify as platform_slug  # noqa: E402  与平台页同一套 slug/原值格式
 
 N = 15
@@ -78,11 +78,9 @@ def evidence(d):
 def row_of(d):
     """把一条 deals.json 记录整理成事实行；不符合「已核验免费额度」口径时返回 None。"""
     t = today()
-    if d.get("verify_status") != "verified" or d.get("published") is False:
+    if d.get("verify_status") != "verified" or not free(d):
         return None
-    if d.get("category") in ("freecloud", "intel_source") or d.get("gate") in ("startup", "audit", "oss"):
-        return None
-    if d.get("type") in ("warning", "price_low", "pricing_plan", "status", "info"):
+    if d.get("type") in ("info", "paid_discount") or d.get("via") == "paid":
         return None
     if not _active_days(d, t):
         return None

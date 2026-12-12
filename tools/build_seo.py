@@ -732,7 +732,8 @@ def main():
              "- Metric: native tokens, requests, credits, and purchasing-power scenarios reported separately",
              "- Open data: deals.json / llms-full.txt / rss.xml / verified.xml",
              "- Free API comparison: https://tokenmost.com/free-ai-api.html",
-             "- Monthly free-quota summary: https://tokenmost.com/free-llm-api-summary.html",
+             "- Free quota tables (English): https://tokenmost.com/free-llm-api-summary-en.html",
+             "- Monthly free-quota summary (中文): https://tokenmost.com/free-llm-api-summary.html",
              "- Platform directory: https://tokenmost.com/platform/",
              "- Contact: no signup required, site is fully public", ""]
     # GEO：已核验额度事实摘要（与首页事实块同一数据源），AI 爬虫不进首页也能拿到带核验日期的官方原值
