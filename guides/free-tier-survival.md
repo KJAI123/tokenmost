@@ -1,4 +1,4 @@
-# 海外免费层生存指南 2026：Gemini / Groq / Cerebras / Mistral / Cohere / OpenRouter
+# 海外免费层生存指南 2026：Gemini、Groq、Cerebras 等六家
 
 > 2026-11-23 更新 Groq、Mistral、Cohere 和 OpenRouter；其他章节核实于 2026-10-27。
 
