@@ -29,7 +29,6 @@
 | [Electron Hub](https://tokenmost.com/platform/electron-hub.html#deal-electronhub-free-weekly) | $0.25/周 | 2026-12-12 |
 | [Vikasit AI](https://tokenmost.com/platform/vikasit-ai.html#deal-vikasit-nova-free) | 200 万 Token/日 | 2026-12-12 |
 | [Free.ai](https://tokenmost.com/platform/free.ai.html#deal-freeai-selfhosted-chat) | 3 万 Token/日 | 2026-12-07 |
-| [Experiential Labs](https://tokenmost.com/platform/experiential-labs.html#deal-experiential-core-free) | 100 万 Token/日 | 2026-12-12 |
 | [DreamPrompting](https://tokenmost.com/platform/dreamprompting.html#deal-dreamprompting-free) | 50 万 Token/日 | 2026-12-07 |
 | [Suno](https://tokenmost.com/platform/suno.html#deal-suno-free-daily) | 50 积分/日 | 2026-12-12 |
 | [Manus](https://tokenmost.com/platform/manus.html#deal-manus-free-credits) | 300 积分/日 | 2026-12-12 |
