@@ -22,11 +22,11 @@
 - **待复核** `wps-lingxi-daily`（WPS 灵犀）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `ace-music-daily-20`（ACE Music）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `experiential-core-free`（Experiential Labs）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「10 RPM, 250K TPM and 1M input and output tokens a day, reset」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **源失联** `linuxdo-rss`：连续 98 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-runway-free-125`：连续 16 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `scaleway-generative-new-customer`：连续 4 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `terms-96612fe5b9e2`：连续 36 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `terms-a43eab397933`：连续 3 次失败（HTTPError: HTTP Error 523: <none>）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `linuxdo-rss`：连续 99 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-runway-free-125`：连续 17 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `scaleway-generative-new-customer`：连续 5 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-96612fe5b9e2`：连续 37 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-a43eab397933`：连续 4 次失败（HTTPError: HTTP Error 523: <none>）→ 检查 URL 是否失效，或从 tools/sources.json 移除
 - **领取入口需检查** ace-music-daily-20：连续 15 次未确认可达（http_error）；权益保持原核验状态
 - **领取入口需检查** digitalplat-dpdns-free：连续 15 次未确认可达（access_limited）；权益保持原核验状态
 - **领取入口需检查** oracle-cloud-always-free：连续 15 次未确认可达（access_limited）；权益保持原核验状态
