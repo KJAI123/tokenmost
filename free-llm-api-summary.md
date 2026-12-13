@@ -21,7 +21,7 @@
 | [WorkBuddy 国际版](https://tokenmost.com/platform/workbuddy-%E5%9B%BD%E9%99%85%E7%89%88.html#deal-workbuddy-intl-free) | 30 积分/日 | 2026-12-07 |
 | [华为云码道 CodeArts](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E4%BA%91%E7%A0%81%E9%81%93-codearts.html#deal-huawei-codearts-daily) | 50 积分/日 | 2026-12-04 |
 | [魔搭 ModelScope](https://tokenmost.com/platform/%E9%98%BF%E9%87%8C%E4%BA%91.html#deal-modelscope-gpu-free) | 200 积分/日 | 2026-12-12 |
-| [clixad](https://tokenmost.com/platform/clixad.html#deal-clixad-free) | 60,000 积分/日 | 2026-12-03 |
+| [clixad](https://tokenmost.com/platform/clixad.html#deal-clixad-free) | 300,000 积分/日 | 2026-12-14 |
 | [讯飞 AStudio](https://tokenmost.com/platform/%E8%AE%AF%E9%A3%9E-astudio.html#deal-astudio-daily-100) | 100 积分/日 | 2026-12-05 |
 | [秒悟](https://tokenmost.com/platform/%E7%A7%92%E6%82%9F.html#deal-miao-wu-daily-2000) | 500 积分/日 | 2026-12-12 |
 | [华为果办 OfficeAce](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E6%9E%9C%E5%8A%9E.html#deal-officeace-daily-100) | 50 积分/日 | 2026-12-12 |
@@ -29,6 +29,7 @@
 | [Electron Hub](https://tokenmost.com/platform/electron-hub.html#deal-electronhub-free-weekly) | $0.25/周 | 2026-12-12 |
 | [Vikasit AI](https://tokenmost.com/platform/vikasit-ai.html#deal-vikasit-nova-free) | 200 万 Token/日 | 2026-12-12 |
 | [Free.ai](https://tokenmost.com/platform/free.ai.html#deal-freeai-selfhosted-chat) | 3 万 Token/日 | 2026-12-07 |
+| [Experiential Labs](https://tokenmost.com/platform/experiential-labs.html#deal-experiential-core-free) | 100 万 Token/日 | 2026-12-14 |
 | [DreamPrompting](https://tokenmost.com/platform/dreamprompting.html#deal-dreamprompting-free) | 50 万 Token/日 | 2026-12-07 |
 | [Suno](https://tokenmost.com/platform/suno.html#deal-suno-free-daily) | 50 积分/日 | 2026-12-12 |
 | [Manus](https://tokenmost.com/platform/manus.html#deal-manus-free-credits) | 300 积分/日 | 2026-12-12 |

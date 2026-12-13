@@ -83,7 +83,7 @@ assert.match(math.cell(byId['openrouter-free'],math.sum([byId['openrouter-free']
 assert.match(math.cell(byId['trae-free-tier'],math.sum([byId['trae-free-tier']],now)),/3 项独立额度/);
 near(math.quota({deadline:'2026-11-20',token_quota:[{amount:7,unit:'USD',period:'weekly'}]},now).total,3/.2625*100);
 near(math.estimate(byId['trae-free-tier'],now).month.typical,(500+1500+100*30)*(49/2000)/1.75*100);
-near(math.estimate(byId['clixad-free'],now).daily.typical,60000*21500/585/10000);
+near(math.estimate(byId['clixad-free'],now).daily.typical,300000*21500/585/10000);
 near(math.estimate(byId['cohere-trial'],now).month.typical,400);
 near(math.estimate(byId['cohere-trial'],now).daily.typical,0);
 near(math.estimate(byId['github-copilot-free'],now).month.typical,40); // 2K short completions, not 2K full chat requests.
@@ -198,7 +198,7 @@ const noFlash = {...flashGrant,quota_estimates:[{quota_index:0,method:'model_rat
   models:{...flashModelRates,high:{name:'DeepSeek V4 Pro',input:2,output:8}}}]};
 assert.equal(math.monthlyLedger([noFlash],current).flashCredits.count,0);
 assert.equal(math.monthlyLedger([byId['quwork-free-points']],current,{pointTokens:5000}).withCredits.typical,0);
-near(math.monthlyLedger([byId['clixad-free']],current).creditEstimates.month.typical,Math.floor(60000/585)*21500*30/10000);
+near(math.monthlyLedger([byId['clixad-free']],current).creditEstimates.month.typical,Math.floor(300000/585)*21500*30/10000);
 near(math.monthlyLedger([byId['miao-wu-daily-2000']],current).creditEstimates.month.typical,20000*1000/3.5/10000);
 near(math.monthlyLedger([byId['trae-free-tier']],current).withCredits.typical,5000*(49/2000)/1.75*100);
 const sharedFirst = {...verifiedFixture,id:'same-pool',token_quota:[{amount:30000000,unit:'tokens',period:'once',pool:'shared-models'}]};

@@ -505,7 +505,7 @@
 - 内容：国际版按月付现价：Free $0（仅 Auto 模式、限量）；Pro $20/月含 $20 使用额度+无限 Autocomplete+10 个并发云端任务；Pro+ $60、Ultra $200；年付省 17%
 - 规则：计费=Token 消耗折 Dollar 额度（Basic usage）；Free 档 Autocomplete 5000 次/月、2 个并发云端任务、标准队列；官方 pricing 页直核（2026-12-12）
 - 链接：https://www.trae.ai/pricing
-- 状态：待复核（核验时间 2026-12-12T08:57:03+08:00）
+- 状态：已验证（核验时间 2026-12-14T12:40:00+08:00）
 
 ## Qoder CN（阿里）｜长期免费
 - 内容：Qoder CN 体验版含 2 周 Pro 试用和 300 Credits
@@ -1193,10 +1193,10 @@
 - 状态：已验证（核验时间 2026-12-13T02:09:11Z）
 
 ## clixad｜长期免费
-- 内容：Clixad 免费模型共享每日60000 Credits用量上限；每天UTC 0点重置
-- 规则：GitHub 登录后，终端免费模型共用每账号 60,000 积分/天，UTC 00:00 重置；全站日预算可能先耗尽。用完后可等次日重置，继续调用会花余额。
-- 链接：https://clixad.io/
-- 状态：已验证（核验时间 2026-12-13T02:09:11Z）
+- 内容：Clixad 免费模型每日共享 300,000 Credits 池：Claude Haiku 5.5 / DeepSeek V4.1 Flash / Gemini 3.5 Flash-Lite，Gemini 3.8 Flash 同池免费（两款 Gemini 至 2027-01-15）；每天 00:00 UTC 重置
+- 规则：官方 docs/models 页（2026-12-13 更新）：一个账号一个池、非按模型配额——Gemini 3.5 Flash-Lite 一轮 1,463 credits、Claude Haiku 5.5 一轮 413，能撑多久看用哪几行；整池花在单一模型时免费轮数≈Claude Haiku 5.5 726 / DeepSeek V4.1 Flash 512 / Gemini 3.5 Flash-Lite 205；旧版客户端额度更低（/update 升级到当前版）；其余 budget 模型（GPT-5 Nano 等）按 credits 付费；网页搜索另收 1,050 credits。每天 00:00 UTC 重置。GitHub 登录后可用，用完等次日重置，继续调用花余额。
+- 链接：https://clixad.io/docs/models/
+- 状态：已验证（核验时间 2026-12-14T12:40:00+08:00）
 
 ## free-pi｜长期免费
 - 内容：free-pi：免费模型日额度动态调整；合资格GitHub账号首次登录送5000 Credits
@@ -1493,10 +1493,10 @@
 - 状态：已验证（核验时间 2026-12-12T08:57:03+08:00）
 
 ## Experiential Labs｜长期免费
-- 内容：验卡后，核心模型每天共享 100 万输入输出 Token
+- 内容：验卡后，核心模型（GPT-6 Luna / DeepSeek V4.1 Flash 1017 / Clef）每天共享 100 万输入输出 Token
 - 规则：需可退还的 1 美元验卡，UTC 零点重置。每分钟最多 10 次请求或 25 万 Token。
 - 链接：https://www.experientiallabs.ai/pricing
-- 状态：待复核（核验时间 2026-12-12T01:36:09+08:00）
+- 状态：已验证（核验时间 2026-12-14T12:40:00+08:00）
 
 ## DreamPrompting｜长期免费
 - 内容：托管 API 每个账号滚动 24 小时最多 50 万 Token
@@ -1563,4 +1563,10 @@
 - 规则：用量积分单次购买 $5–$1,000，每周限购 $50；在 Starter 或 Pro 之外按量扣（pay as you go），购买后保留。高峰时段按倍率计：DeepSeek 周一至周五 09:00–12:00 与 14:00–18:00（北京时间）按 2×，Kimi K3.1 Pro 按 3×（官方注记：需求增长）。升级套餐后免费档保留、带自身限额。
 - 链接：https://ccode.si/pricing
 - 状态：已验证（核验时间 2026-12-13T02:09:11Z）
+
+## 华为 DevEco Code｜长期免费
+- 内容：华为 DevEco Code：鸿蒙应用开发专属 AI Agent，内置 GLM-5.1 / GLM-5.3 免费用——登录华为账号即可、无需 API Key，单账号每分钟 50 次请求
+- 规则：免费内置模型=GLM-5.1 与 GLM-5.3（官方「配置Models」文档 2026-11-11 更新）；多模态图片输入仅 Qwen 系列，登录后 UI 检查默认用内置 Qwen3-VL；单账号默认每分钟 50 次请求；npm install -g @deveco/deveco-code@stable 全局安装、独立 CLI 可用，DevEco Studio 6.1+ 仅编译构建/真机推包需要；DeepSeek 等第三方模型需自备 API Key 经 Provider 或 deveco.jsonc 配置——官方无免费 DeepSeek 额度
+- 链接：https://developer.huawei.com/consumer/cn/deveco-studio/
+- 状态：已验证（核验时间 2026-12-14T11:10:00+08:00）
 
