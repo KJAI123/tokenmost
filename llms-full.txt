@@ -210,7 +210,7 @@
 - 状态：已验证（核验时间 2026-12-13T02:09:11Z）
 
 ## OpenRouter｜长期免费
-- 内容：OpenRouter 当前有 11 个 :free 模型，共用免费调用池
+- 内容：OpenRouter 当前有 13 个 :free 模型，共用免费调用池
 - 规则：:free 模型共用一个请求池：累计购买不足 10 credits 的账号每分钟 20 次、每天 50 次；累计购买至少 10 credits 的账号每分钟 20 次、每天 1,000 次（为吸收充值手续费，高档从 9 credits 起给）。剩余日额用 GET /api/v1/key 的 free_model_daily_requests 查看，超限返回 429 并带 X-RateLimit-* 响应头。BYOK 请求不受这项限制。
 - 链接：https://openrouter.ai/models?max_price=0
 - 状态：已验证（核验时间 2026-12-13T02:09:11Z）
