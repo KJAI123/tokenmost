@@ -3,3 +3,7 @@ server/__pycache__/
 server/.admin-token-local
 server/.env
 data-research/notify-outbox.md
+
+# Python 字节码不入库（CI git add -A 污染）
+tools/__pycache__/
+__pycache__/

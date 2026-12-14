@@ -394,7 +394,7 @@ a{{color:#065e47}}
 <p>当前申请资格、库存、审批和实领额度以服务商及账户信息为准。</p>
 <h2>平台规则与信源核验</h2>
 <table aria-label="平台规则与信源核验">
-  <thead><tr><th scope="col">平台与入口</th><th scope="col">权益与条件</th><th scope="col">信源核验</th></tr></thead>
+  <thead><tr><th scope="col">平台与入口</th><th scope="col">权益与条件</th><th scope="col">公网 IP</th><th scope="col">信源核验</th></tr></thead>
   <tbody>
 {rows}
   </tbody>
@@ -411,6 +411,16 @@ def render_freecloud(records, gen_day):
     heading = "免费云服务器与免费域名"
     title = f"{heading}：额度、条件与核验状态"
     statuses = {"verified": "规则已核验", "stale": "待复核", "unverified": "未核验", "expired": "已失效"}
+    # 公网 IP 三态口径（老板令 2026-12-14）：每条标注是否带公网 IP，含四大云的官方依据
+    net_labels = {
+        "yes": "🌐 独立公网 IP",
+        "port_forward": "🔌 端口/域名发布",
+        "api": "🔗 平台 API（无主机）",
+        "domain": "🏷️ 域名服务（无主机）",
+        "none": "🚫 无公网入口",
+        "no": "💸 公网 IP 另付",
+    }
+    net_counts = {"yes": 0, "port_forward": 0, "no": 0}
     ordered = sorted(records, key=lambda d: -(d.get("eq_wan") or d.get("tokens_wan") or 0))
     state_counts = dict.fromkeys(statuses, 0)
     rows, items = [], []
@@ -426,6 +436,10 @@ def render_freecloud(records, gen_day):
         name = deal["provider"]
         value = str(deal.get("value") or "详见平台")
         rule = str(deal.get("rule") or "详见平台")
+        net = deal.get("net")
+        net_html = net_labels.get(net, '<span class="limits">未标注</span>') if state != "expired" else '<span class="limits">—</span>'
+        if net in net_counts:
+            net_counts[net] += 1
         provider_slug = quote(slugify(deal.get("group") or name))
         platform_url = f"https://tokenmost.com/platform/{provider_slug}.html"
         row_id = f'deal-{deal["id"]}'
@@ -434,15 +448,18 @@ def render_freecloud(records, gen_day):
             f'<td><a href="{esc_quote(deal["url"])}" rel="nofollow noopener" target="_blank">{esc_quote(name)}</a>'
             f'<a href="{platform_url}">详情</a></td>'
             f'<td><p>{esc_quote(value)}</p><p class="limits">{esc_quote(rule)}</p></td>'
+            f'<td>{net_html}</td>'
             f'<td><span class="status status-{state}">{status}</span>{date_html}</td></tr>'
         )
         items.append({"@type": "ListItem", "position": position, "name": name,
                       "url": f"{canonical}#{quote(row_id)}",
                       "description": f"{status} · {date_text}。{value}"})
+    net_line = (f"公网 IP：{net_counts['yes']} 条带独立公网 IP，{net_counts['port_forward']} 条经端口或平台域名发布，"
+                f"{net_counts['no']} 条的公网 IP 需另付。")
     breakdown = "，".join([f'{state_counts["verified"]} 条规则已核验', f'{state_counts["stale"]} 条待复核']
                        + ([f'{state_counts["unverified"]} 条未核验'] if state_counts["unverified"] else [])
                        + ([f'{state_counts["expired"]} 条已失效'] if state_counts["expired"] else []))
-    intro = f"这里收录 {len(ordered)} 条免费云服务器、托管和域名权益，{breakdown}。每条附服务商入口、使用条件及核验日期。"
+    intro = f"这里收录 {len(ordered)} 条免费云服务器、托管和域名权益，{breakdown}。{net_line}每条附服务商入口、使用条件及核验日期。"
     # TM17（12-05）建议采纳：页顶给结论先行的直答段，由本页条目算出，数字与下方表格一致
     try:
         stale_days = int(json.load(open(ROOT / "tools" / "sources.json", encoding="utf-8")).get("stale_days") or 14)
@@ -459,8 +476,10 @@ def render_freecloud(records, gen_day):
             break
     lead = (f"先说结论：云服务器的「免费」只有两类——长期免费档（{len(long_term)} 条，如 {'、'.join(picked)}）"
             f"和新用户试用或限期活动（{len(trial)} 条）；前者附带区域、闲置回收等条件，后者有时限和额度上限。"
+            f"{net_line}"
             f"本页共 {len(ordered)} 条，每条附信源核验日期：{state_counts['verified']} 条在复核期内，"
-            f"{state_counts['stale']} 条超过 {stale_days} 天未复核、标为「待复核」，领取前先看日期。")
+            f"{state_counts['stale']} 条超过 {stale_days} 天未复核、标为「待复核」，领取前先看日期。"
+            f"「公网 IP」列标着 💸 的两条（Google Cloud、Azure）机器免费但公网 IP 单独计费，挂公网前先算这笔钱。")
     faq = [
         ("免费云服务器分哪几类？",
          f"两类：长期免费档（本页 {len(long_term)} 条）和新用户试用或限期活动（{len(trial)} 条）。"
@@ -473,6 +492,11 @@ def render_freecloud(records, gen_day):
          "免费 GPU 卡时的领取入口见本站攻略《免费 GPU 算力怎么领》。"),
         ("规则已核验代表什么？", "本站核查了所列权益规则。申请结果和实际领取额度取决于服务商审核、库存和账户条件。"),
         ("免费套餐可能产生哪些费用？", "请核对套餐适用区域、用量限制和账单规则。超额使用或启用收费功能可能产生费用。"),
+        ("「公网 IP」一列是什么意思？",
+         f"标注这台免费机器能不能直接被公网访问：{net_counts['yes']} 条带独立公网 IP（如 Oracle 官方写明 Always Free 虚机网络含一个公网 IP）；"
+         f"{net_counts['port_forward']} 条无独立 IP 但提供端口或平台域名发布（如 InstaBox 的 16 个公网 HTTPS 端口、Cloudflare Workers 的 workers.dev 域名）；"
+         f"{net_counts['no']} 条要特别留意——机器本身免费，但公网 IP 是单独计费资源（Google Cloud 官方网络定价页：标准虚拟机外部 IPv4 每小时 $0.005、免费层无减免；Azure 12 个月免费清单不含公网 IP），"
+         "挂公网 IP 前先算这笔钱，或用 $300/$200 赠金期覆盖。"),
         ("Oracle A1 额度怎么确认？", "Free Tier 文档与价格表分别列 A1 免费和付费租户的额度。Arm 参考页还把试用列入较大档。实际适用范围以租户额度和账单为准，闲置实例可能被回收。"),
     ]
     faq_html = "".join(f"<h3>{esc_quote(question)}</h3><p>{esc_quote(answer)}</p>" for question, answer in faq)
