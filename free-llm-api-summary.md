@@ -6,16 +6,13 @@
 
 | 权益 | 额度 | 核验日期 |
 | --- | --- | --- |
-| [100milionseek](https://tokenmost.com/platform/100milionseek.html#deal-100milionseek-free-daily) | 1 亿 Token/日 | 2026-12-12 |
 | [QuWork](https://tokenmost.com/platform/quwork.html#deal-quwork-free-points) | 100 积分/日 | 2026-12-12 |
 | [OpenRouter](https://tokenmost.com/platform/openrouter.html#deal-openrouter-free) | 50 次请求/日 | 2026-12-07 |
-| [Groq](https://tokenmost.com/platform/groq.html#deal-groq-free) | 20 万 Token/日 | 2026-12-12 |
 | [SambaNova](https://tokenmost.com/platform/sambanova.html#deal-sambanova-free) | 20 万 Token/日 | 2026-12-12 |
 | [Qoder CN（阿里）](https://tokenmost.com/platform/qoder%E9%98%BF%E9%87%8C.html#deal-qoder-cn-daily-credits) | 100 积分/日 | 2026-12-08 |
 | [Qoder 国际版](https://tokenmost.com/platform/qoder%E9%98%BF%E9%87%8C.html#deal-deep-qoder-daily-credits) | 100 积分/日 | 2026-12-12 |
 | [豆包](https://tokenmost.com/platform/%E8%B1%86%E5%8C%85.html#deal-doubao-daily-quota) | 200 积分/日 | 2026-12-12 |
 | [MonkeyCode](https://tokenmost.com/platform/monkeycode.html#deal-monkeycode-daily) | 100 积分/日 | 2026-12-12 |
-| [Trae](https://tokenmost.com/platform/trae-%E5%9B%BD%E5%86%85%E7%89%88.html#deal-trae-free-tier) | 100 积分/日 | 2026-12-12 |
 | [七牛云](https://tokenmost.com/platform/%E4%B8%83%E7%89%9B%E4%BA%91.html#deal-qiniu-conatus-1e8) | 1 亿 Token/日 | 2026-12-12 |
 | [商汤小浣熊](https://tokenmost.com/platform/%E5%95%86%E6%B1%A4.html#deal-deep-sensenova-xiaohuanxiong) | 300 积分/日 | 2026-12-12 |
 | [WorkBuddy 国际版](https://tokenmost.com/platform/workbuddy-%E5%9B%BD%E9%99%85%E7%89%88.html#deal-workbuddy-intl-free) | 30 积分/日 | 2026-12-07 |
@@ -43,7 +40,6 @@
 | [Cohere](https://tokenmost.com/platform/cohere.html#deal-cohere-trial) | 1,000 次请求/月 | 2026-12-12 |
 | [CodeBuddy（腾讯）](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF.html#deal-deep-codebuddy-free-kimi) | 500 积分/月 | 2026-12-08 |
 | [腾讯 WorkBuddy](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF.html#deal-workbuddy-free) | 500 积分/月 | 2026-12-12 |
-| [Trae](https://tokenmost.com/platform/trae-%E5%9B%BD%E5%86%85%E7%89%88.html#deal-trae-free-tier) | 500 积分/月 | 2026-12-12 |
 | [WorkBuddy 国际版](https://tokenmost.com/platform/workbuddy-%E5%9B%BD%E9%99%85%E7%89%88.html#deal-workbuddy-intl-free) | 100 积分/月 | 2026-12-07 |
 | [Rime](https://tokenmost.com/platform/rime.html#deal-rime-monthly-50usd) | $50/月 | 2026-12-10 |
 | [Drex](https://tokenmost.com/platform/drex.html#deal-drex-monthly-5usd) | $5/月 | 2026-12-12 |
@@ -70,7 +66,6 @@
 | [Runway](https://tokenmost.com/platform/runway.html#deal-runway-free-125) | 125 积分 | 2026-12-12 |
 | [VModel](https://tokenmost.com/platform/vmodel.html#deal-vmodel-new-10usd) | $10 | 2026-12-05 |
 | [Reducto](https://tokenmost.com/platform/reducto.html#deal-reducto-free-150usd) | $150 | 2026-12-07 |
-| [天翼 AI 开放平台](https://tokenmost.com/platform/%E5%A4%A9%E7%BF%BC-ai.html#deal-teleai-xing41-preview-1b) | 10 亿 Token | 2026-12-12 |
 | [QuWork](https://tokenmost.com/platform/quwork.html#deal-quwork-free-points) | 1,000 积分 | 2026-12-12 |
 | [Kimi 开放平台](https://tokenmost.com/platform/kimi%E6%9C%88%E4%B9%8B%E6%9A%97%E9%9D%A2.html#deal-kimi-voucher) | ¥15 | 2026-12-12 |
 | [文心千帆](https://tokenmost.com/platform/%E7%99%BE%E5%BA%A6.html#deal-qianfan-signup) | 1700 万 Token | 2026-12-12 |
@@ -93,7 +88,6 @@
 | [ZCode](https://tokenmost.com/platform/zcode.html#deal-deep-zhipu-trialplan-r7) | 300 万 Token/日 · 500 万 Token/日 | 2026-12-12 |
 | [MonkeyCode](https://tokenmost.com/platform/monkeycode.html#deal-monkeycode-referral) | 5,000 积分 | 2026-12-12 |
 | [Novita](https://tokenmost.com/platform/novita.html#deal-novita-freetostart) | Novita AI 云 free-to-start：200+ 模型（含 DeepSeek 系）注册即用，官方页标「Free to start, scales as you grow」 | 2026-12-12 |
-| [Trae](https://tokenmost.com/platform/trae-%E5%9B%BD%E5%86%85%E7%89%88.html#deal-trae-free-tier) | 1,500 积分 | 2026-12-12 |
 | [小米 MiMo](https://tokenmost.com/platform/%E5%B0%8F%E7%B1%B3-mimo.html#deal-xiaomi-mimo-free5) | ¥5 | 2026-12-12 |
 | [小米 MiMo](https://tokenmost.com/platform/%E5%B0%8F%E7%B1%B3-mimo.html#deal-xiaomi-mimo-refer) | ¥10 | 2026-12-12 |
 | [天翼云星辰 TokenHub](https://tokenmost.com/platform/%E8%BF%90%E8%90%A5%E5%95%86%E4%BA%91.html#deal-ecloud-tianyi-25m) | 50 万 Token | 2026-12-12 |
