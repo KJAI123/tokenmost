@@ -479,7 +479,8 @@ def render_freecloud(records, gen_day):
             f"{net_line}"
             f"本页共 {len(ordered)} 条，每条附信源核验日期：{state_counts['verified']} 条在复核期内，"
             f"{state_counts['stale']} 条超过 {stale_days} 天未复核、标为「待复核」，领取前先看日期。"
-            f"「公网 IP」列标着 💸 的两条（Google Cloud、Azure）机器免费但公网 IP 单独计费，挂公网前先算这笔钱。")
+            "「公网 IP」列标着 💸 的条目需单独核算公网 IP 费用。AWS 新客抵扣额按账户发放，"
+            "标准公网 IPv4 的公示费率为每地址每小时 $0.005，开通前请核对账单与可抵扣范围。")
     faq = [
         ("免费云服务器分哪几类？",
          f"两类：长期免费档（本页 {len(long_term)} 条）和新用户试用或限期活动（{len(trial)} 条）。"
@@ -493,10 +494,10 @@ def render_freecloud(records, gen_day):
         ("规则已核验代表什么？", "本站核查了所列权益规则。申请结果和实际领取额度取决于服务商审核、库存和账户条件。"),
         ("免费套餐可能产生哪些费用？", "请核对套餐适用区域、用量限制和账单规则。超额使用或启用收费功能可能产生费用。"),
         ("「公网 IP」一列是什么意思？",
-         f"标注这台免费机器能不能直接被公网访问：{net_counts['yes']} 条带独立公网 IP（如 Oracle 官方写明 Always Free 虚机网络含一个公网 IP）；"
+         f"标注公网接入方式和费用：{net_counts['yes']} 条带独立公网 IP（如 Oracle 官方写明 Always Free 虚机网络含一个公网 IP）；"
          f"{net_counts['port_forward']} 条无独立 IP 但提供端口或平台域名发布（如 InstaBox 的 16 个公网 HTTPS 端口、Cloudflare Workers 的 workers.dev 域名）；"
-         f"{net_counts['no']} 条要特别留意——机器本身免费，但公网 IP 是单独计费资源（Google Cloud 官方网络定价页：标准虚拟机外部 IPv4 每小时 $0.005、免费层无减免；Azure 12 个月免费清单不含公网 IP），"
-         "挂公网 IP 前先算这笔钱，或用 $300/$200 赠金期覆盖。"),
+         f"{net_counts['no']} 条的公网 IP 单独计费。AWS 提供的标准公网 IPv4 在用或闲置均为每地址每小时 $0.005。Google Cloud 标准虚拟机在用外部 IPv4 每小时 $0.005，Azure 12 个月免费清单不含公网 IP。"
+         "AWS 旧制 750 小时/月窗口已经结束，现行新客抵扣额适用范围以账号账单为准。挂公网 IP 前先核各平台的账单规则。"),
         ("Oracle A1 额度怎么确认？", "Free Tier 文档与价格表分别列 A1 免费和付费租户的额度。Arm 参考页还把试用列入较大档。实际适用范围以租户额度和账单为准，闲置实例可能被回收。"),
     ]
     faq_html = "".join(f"<h3>{esc_quote(question)}</h3><p>{esc_quote(answer)}</p>" for question, answer in faq)
