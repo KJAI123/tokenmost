@@ -35,7 +35,6 @@
 
 | 权益 | 额度 | 核验日期 |
 | --- | --- | --- |
-| [CCode](https://tokenmost.com/platform/ccode.html#deal-ccode-free-monthly) | $10/月 | 2026-12-12 |
 | [GitHub Copilot](https://tokenmost.com/platform/github.html#deal-github-copilot-free) | 2,000 次请求/月 | 2026-12-12 |
 | [Cohere](https://tokenmost.com/platform/cohere.html#deal-cohere-trial) | 1,000 次请求/月 | 2026-12-12 |
 | [CodeBuddy（腾讯）](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF.html#deal-deep-codebuddy-free-kimi) | 500 积分/月 | 2026-12-08 |
