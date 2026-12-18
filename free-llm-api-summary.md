@@ -68,7 +68,6 @@
 | [Kimi 开放平台](https://tokenmost.com/platform/kimi%E6%9C%88%E4%B9%8B%E6%9A%97%E9%9D%A2.html#deal-kimi-voucher) | ¥15 | 2026-12-12 |
 | [文心千帆](https://tokenmost.com/platform/%E7%99%BE%E5%BA%A6.html#deal-qianfan-signup) | 1700 万 Token | 2026-12-12 |
 | [腾讯云 TokenHub](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF.html#deal-tencenthub-signup) | 100 万 Token | 2026-12-12 |
-| [Dify 自部署](https://tokenmost.com/platform/dify-%E8%87%AA%E9%83%A8%E7%BD%B2.html#deal-dify-selfhost) | 200 积分 | 2026-12-12 |
 | [恒源云](https://tokenmost.com/platform/%E6%81%92%E6%BA%90%E4%BA%91.html#deal-gpushare-invite) | ¥10 | 2026-12-07 |
 | [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-signup) | ¥16 | 2026-12-12 |
 | [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-referral) | 活动至 2026-12-31 · 邀请券到账后 180 天有效 | 2026-12-12 |
