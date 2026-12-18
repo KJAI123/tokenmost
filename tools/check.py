@@ -254,6 +254,12 @@ try:
     geo_facts.main()
 except Exception as e:
     errors.append(f"geo_facts: {e}")
+# 额度重置看板（quota-reset.html）：四家最新官方重置 + 下次预计，构建期算天数
+try:
+    import build_reset_board
+    build_reset_board.main()
+except Exception as e:
+    errors.append(f"build_reset_board: {e}")
 for e in errors: print("ERROR:", e)
 for w in warns: print("WARN:", w)
 sys.exit(1 if errors else 0)

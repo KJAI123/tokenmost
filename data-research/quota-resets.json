@@ -1,0 +1,83 @@
+{
+  "updated": "2026-12-18",
+  "tz": "UTC+8",
+  "caliber_note": "只记录官方宣布的全员重置/官方重置卡，以及社区跟踪站逐轮记录的官方重置；部分用户反馈的重置不记为官方重置；日期一律北京时间；无法核实的条目标注口径，不强行标「无重置」",
+  "platforms": [
+    {
+      "id": "codex",
+      "name": "Codex",
+      "vendor": "OpenAI",
+      "chip": "C",
+      "color": "#10a37f",
+      "note_short": "12 月起与 ChatGPT 共享 token 池",
+      "last_reset": {
+        "date": "2026-12-12",
+        "type": "全局重置",
+        "scope": "官方重置（社区雷达逐轮记录）",
+        "note": "北京时间约 12:00；12 月起 ChatGPT 智能任务与 Codex 共享同一 token 池",
+        "sources": ["https://vgot.ai/codex-reset", "https://limittracker.com/zh"]
+      },
+      "next_hint": {
+        "text": "社区统计近 30 天约每 8.9 天一次（非官方承诺）",
+        "kind": "community_median"
+      }
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "vendor": "Anthropic",
+      "chip": "A",
+      "color": "#d97757",
+      "note_short": "常规机制：5 小时会话 + 每周窗口",
+      "last_reset": {
+        "date": "2026-11-11",
+        "type": "重置卡",
+        "scope": "社区跟踪口径（官方未公告）",
+        "note": "微信公众号「额度观察」2026-12-18 快照记录 11-11 重置卡；官方常规机制为按账号滚动的 5 小时/每周窗口",
+        "sources": []
+      },
+      "next_hint": {
+        "text": "固定周期：5 小时会话 + 每周窗口，按账号滚动",
+        "kind": "fixed_cycle"
+      }
+    },
+    {
+      "id": "gemini-antigravity",
+      "name": "Gemini · 反重力",
+      "vendor": "Google",
+      "chip": "反",
+      "color": "#4285f4",
+      "note_short": "Antigravity 全员重置不定期",
+      "last_reset": {
+        "date": "2026-12-06",
+        "type": "全员重置",
+        "scope": "官方宣布（负责人 X 帖，周活破 500 万里程碑）",
+        "note": "社区站记录为第 18 次全员重置；12-01 亦有一次；常伴随新模型或里程碑，无固定时刻表",
+        "sources": ["https://geminiresets.net/zh-CN/resets/2026-12-05-antigravity-resets-gemini-quota-for-everyone-after-reaching", "https://geminireset.com/zh/history"]
+      },
+      "next_hint": {
+        "text": "不定期：官方无时刻表，通常伴随新模型发布或里程碑",
+        "kind": "irregular"
+      }
+    },
+    {
+      "id": "grok-bot",
+      "name": "Grok Bot",
+      "vendor": "xAI",
+      "chip": "G",
+      "color": "#8b949e",
+      "note_short": "与 Cursor 共享同一个周池",
+      "last_reset": {
+        "date": "2026-11-10",
+        "type": "每周额度重置",
+        "scope": "官方宣布（11-09 官方 X 帐号宣布全量重置，一次性）",
+        "note": "Grok / Grok Bot / Cursor 共享同一周池；常规为每周按 Settings → Usage 周期滚动，无 5 小时窗口",
+        "sources": ["https://didreset.com/zh/grok", "https://xiaohu.ai/article/grok-bot-usage-rereading"]
+      },
+      "next_hint": {
+        "text": "每周滚动：按账号 Settings → Usage 周期刷新",
+        "kind": "fixed_cycle"
+      }
+    }
+  ]
+}
