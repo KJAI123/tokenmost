@@ -122,6 +122,11 @@ body.side-folded .topbar{padding-left:26px}
 .market-hero .stat{display:flex;gap:9px;align-items:baseline;justify-content:space-between;min-width:0;padding:7px 13px;color:#e2efff;font-size:11px;font-weight:610}
 .market-hero .stat:not(:last-child){border-right:1px solid #bdd9ff4d}
 .market-hero .stat b{color:#fff;font:690 14px/1.2 var(--mono);white-space:nowrap}
+.market-hero .stats:has(.stat-link){grid-template-columns:repeat(5,minmax(0,1fr))}
+.market-hero .stat-link{text-decoration:none;cursor:pointer}
+.market-hero .stat-link b{color:#ffd97a}
+.market-hero .stat-link:hover{background:#ffffff14}
+.market-hero .stat-link:hover b{color:#fff}
 #newsTicker{display:flex;align-items:center;overflow:hidden;gap:8px;margin:6px 0 13px;padding:2px 3px;min-height:30px;background:transparent}
 #newsTicker .ntk-label{display:flex;white-space:nowrap;flex:none;font-weight:760;align-items:center;gap:8px;color:var(--accent);font-size:11px}
 #newsTicker .ntk-scroll{min-width:0;flex:1;overflow:hidden}
