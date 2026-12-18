@@ -67,6 +67,59 @@ h1{{font-size:1.35rem;color:var(--accent);margin-bottom:2px}}
 </body></html>"""
 
 
+def inline_strip(data, today, zh=True):
+    """首页 hero 内联迷你看板（深蓝底同款风格）；构建期算天数。"""
+    L = {
+        "zh": {"last": "上次", "next": "下次预计", "board": "看板", "title": "额度重置",
+               "today_none": "四家均无今日重置记录", "irregular": "不定期"},
+        "en": {"last": "Last reset", "next": "Next", "board": "Board", "title": "Quota resets",
+               "today_none": "no resets recorded today", "irregular": "irregular"},
+    }[("zh" if zh else "en")]
+    cells = []
+    for p in data["platforms"]:
+        ev = p["last_reset"]
+        d = date.fromisoformat(ev["date"])
+        days = (today - d).days
+        days_text = "today" if zh is False and days == 0 else ("今天" if days == 0 else "%d 天前" % days)
+        if zh is False and days == 0:
+            days_text = "today"
+        elif days == 0:
+            days_text = "今天"
+        else:
+            days_text = "%d 天前" % days if zh else "%dd ago" % days
+        nh = p["next_hint"]["text"]
+        nh_short = nh if len(nh) <= 26 else nh[:24] + "…"
+        date_short = ev["date"][5:].replace("-", "/")
+        cells.append(
+            '<div class="rscell"><div class="rstop"><span class="chip" style="background:%s">%s</span>'
+            '<b>%s</b><span class="rsdays">%s</span></div>'
+            '<div class="rsmid">%s · %s</div>'
+            '<div class="rsnext">%s：%s</div></div>'
+            % (html.escape(p["color"]), html.escape(p["chip"]), html.escape(p["name"]),
+               html.escape(days_text), html.escape(ev["type"]), date_short,
+               html.escape(L["next"]), html.escape(nh_short)))
+    link = '<a class="rsboard" href="quota-reset.html">%s →</a>' % L["board"]
+    title = '<div class="rstitle">%s</div>' % L["title"]
+    return ('<div class="reset-strip">%s<div class="rscell rscell-cta">%s%s</div></div>'
+            % (title + "".join(cells), link, L["today_none"] if False else ""))
+
+
+def inject_inline(path, block):
+    """标记间回填（同 geo_facts 模式）；无标记则 SKIP。"""
+    p = Path(path)
+    s = p.read_text(encoding="utf-8")
+    if "<!--RESET-BOARD-->" not in s:
+        return "SKIP（无标记）"
+    new = re.sub(r"<!--RESET-BOARD-->[\s\S]*?<!--/RESET-BOARD-->",
+                 lambda m: "<!--RESET-BOARD-->" + block + "<!--/RESET-BOARD-->", s, count=1)
+    if new == s:
+        return "unchanged"
+    if ".." in str(path).replace("\\", "/").split("/"):
+        raise ValueError("路径包含 .. 已拦截: %s" % path)
+    p.write_text(new, encoding="utf-8")
+    return "updated"
+
+
 def main() -> int:
     data = json.loads(DATA.read_text(encoding="utf-8"))
     today = datetime.now(BJ).date()
@@ -113,7 +166,10 @@ def main() -> int:
                      cards="\n".join(cards), caliber=caliber,
                      not_official="不是", sources=sources_html, updated=html.escape(data.get("updated", "")))
     OUT.write_text(out, encoding="utf-8")
+    today = datetime.now(BJ).date()
     print("额度重置看板: quota-reset.html（今天 %d 家有重置，%d 卡）" % (today_count, len(cards)))
+    print("index.html:", inject_inline(ROOT / "index.html", inline_strip(data, today, zh=True)))
+    print("en.html:", inject_inline(ROOT / "en.html", inline_strip(data, today, zh=False)))
     return 0
 
 
