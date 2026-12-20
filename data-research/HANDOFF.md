@@ -431,3 +431,12 @@ harvest 源清单 JS 渲染页（bailian、kimi 新域名）pattern 调优 → f
 3. 同一条汇报里说「台账 12-05 头条审核中没对上、列表里没有那篇」也不对：那篇就是 12-04 15:12 发的《免费 AI Token 盘点》，现已发布（展现 76 / 阅读 2），草稿箱 4 份。
 4. TM05 专栏错过 12-06 周日档（AutoClaw 上游网络故障）：不补发，保持每周日 12:00，下一次 12-13，在冷却期（12-11 止）之后。
 5. 浏览器管线开工前先跑 `python3 tools/wb_slot_takeover.py --dry-run`：extension_id 是 hinhmbbm（Chrome）才开工；是 fldmhcel（Codex 内置浏览器）就先跑一次 `python3 tools/wb_slot_takeover.py`（约 40 秒）。12-06 白天 TM05/06/07/08/12 的「环境冲突」全是这个原因。
+
+---
+
+## 🔗 外链批次：12-20 六轮投放 5 发全开（2026-12-20 09:4x，外链智能体）
+
+- **5 仓全投、0 跳过**：DMS-Menula/developer-starter-pack-2027 **PR #64**、taishi-i/awesome-ChatGPT-repositories **PR #451**（base=develop）、WangRongsheng/awesome-LLM-resources **PR #450**、pnnnhan99/awesome-free-dev-tools **PR #99**、Darkmintis/NoCost **PR #56**——在途 PR 15→20 发。逐仓回执：`work/backlinks-1000/tokenmost/2026-12-20/batch.md`（含 receipt JSON 与提交脚本）。
+- **#370 教训（重要）**：taishi-i 仓 README 由 JSON 再生成，11-30 合并的 #370 README-only 行 12 月已被清除——#451 改为 JSON 真源+README 双落点并按其 CLAUDE.md 打 develop 分支；此后遇「README 自动再生成」仓一律先查真源。
+- **口径**：全部用「每条附官方来源与核验日期」保守句式，数字取 deals.json 2026-12-20 实抓（262 published / 200 verified），站内页统一 en.html（按投令页序约束）。deals.json/check.py/sources.json 未动。
+- **待决**：无新增待老板动作；下轮轮查把 5 个新编号并入（#56 NoCost 流转最快）。

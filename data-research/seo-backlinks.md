@@ -36,6 +36,7 @@
   - ✅ wool-gathering **Issue #1**（19⭐，2026-11-14）：https://github.com/jiuyuan233/wool-gathering/issues/1 ——其 README 由 Actions 每日重写，故走 Issue 申请进「社区整理的免费资源」表；**已收录**（README 两行在，12-07 核）
   - 🆕 2026-12-07 第五轮新增 5 发（详见 github-backlinks-log.md 12-07 节）：cssmagic/Awesome-AI **PR #80**、ai-for-developers/awesome-ai-coding-tools **PR #1594**、阮一峰周刊 **Issue #14427**（工具自荐）、howardpen9/awesome-ai-api-proxy **PR #312**（comparison_tools 一条，YAML-only）、DobroslavRadosavljevic/awesome-startup-deals **PR #17**（Deal Aggregators 一行）
   - 跳过记录：liuda30201/AI-Coding（608⭐）=全自动化仓（每 3h workflow 重生成 README，PR 必被覆盖）；YD4223/aihub=App 项目非清单；QAInsights/awesome-ai-tools=34⭐ 拉伸匹配，宁缺毋滥；agentdeals=MCP 插件仓非清单
+  - 🆕 2026-12-20 第六轮新增 5 发（详见 github-backlinks-log.md 12-20 节，回执 work/backlinks-1000/tokenmost/2026-12-20/batch.md）：DMS-Menula/developer-starter-pack-2027 **PR #64**（AI Tools for Developers 节末）、taishi-i/awesome-ChatGPT-repositories **PR #451**（JSON+README 双落点，base=develop，条目=free-ai-tokens 数据集仓）、WangRongsheng/awesome-LLM-resources **PR #450**（推理 Inference 节末 58 号）、pnnnhan99/awesome-free-dev-tools **PR #99**（ai-ml.json JSON-only）、Darkmintis/NoCost **PR #56**（tools.json AI & Machine Learning，validate.js 通过）
 - ✅ **B12. tokenmost 仓库自身可发现性**（新增完成）：description+homepage+14 个 topics（ai-tools/free-tokens/llm/price-comparison 等）已设——GitHub topic 搜索与生成引擎引用面扩大
 - ✅ **B3. 知乎相关问题回答**：已完成——问题「有哪些网站，一旦知道，你就离不开了？」（关注者 14.2 万/被浏览 8562 万，3,546 答）
   - 回答 URL：https://www.zhihu.com/question/398193048/answer/2104731980583678667

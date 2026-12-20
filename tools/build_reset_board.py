@@ -69,6 +69,9 @@ h1{{font-size:1.35rem;color:var(--accent);margin-bottom:2px}}
 
 def inline_strip(data, today, zh=True):
     """首页浅色清爽版内联看板：白卡一行四格，每格三短行。构建期算天数。"""
+    TYPE_EN = {"额度重置": "quota reset", "储备重置": "credit bank reset", "全局重置": "global reset",
+               "重置卡": "reset card", "全员重置": "all-user reset", "每周额度重置": "weekly quota reset"}
+    NAME_EN = {"Gemini · 反重力": "Gemini · Antigravity"}
     if zh:
         title, board = "额度重置 · 上次与下次", "看板 →"
     else:
@@ -85,13 +88,15 @@ def inline_strip(data, today, zh=True):
             days_text = "昨天" if zh else "1d ago"
         else:
             days_text = "%d 天前" % days if zh else "%dd ago" % days
+        type_text = ev["type"] if zh else TYPE_EN.get(ev["type"], ev["type"])
+        name_text = p["name"] if zh else NAME_EN.get(p["name"], p["name"])
         cells.append(
             '<div class="qscell"><div class="qstop"><span class="chip" style="background:%s">%s</span>'
             '<b>%s</b><span class="qsdays">%s</span></div>'
             '<div class="qsmeta">%s · %s</div>'
             '<div class="qsnext">%s</div></div>'
-            % (html.escape(p["color"]), html.escape(p["chip"]), html.escape(p["name"]),
-               html.escape(days_text), html.escape(ev["type"]),
+            % (html.escape(p["color"]), html.escape(p["chip"]), html.escape(name_text),
+               html.escape(days_text), html.escape(type_text),
                html.escape(ev["date"][5:].replace("-", "/")), html.escape(p[key])))
     return ('<div class="quota-strip"><div class="qs-head"><span class="qs-title">%s</span>'
             '<a href="quota-reset.html">%s</a></div>'

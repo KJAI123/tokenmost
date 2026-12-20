@@ -216,3 +216,21 @@ tokenmost.com 主站 HTTP 200（12-04 08:32 核）。
 
 - 在途 PR 由 10 发变为 **14 发**（+#80、#1594、howardpen9 #312、awesome-startup-deals #17）；另有 Issue 自荐 2 个（ai-coding-welfare #63、ruanyf/weekly #14427）。TM11 下轮请把这 5 个编号并入轮查（含 `/pulls/N/reviews`；#312 另看 CI「Validate PR」是否被维护者放行）。
 - #80 最可能先出结果：该仓近 60 个已关闭 PR 合并 55 个，同类条目 #74 约 29 小时合并。
+
+## 12-20 第六轮投放：新批次 5 发（2026-12-20 08:0x-09:4x，外链智能体执行；12-16 patrol 五卡全投，0 跳过）
+
+### 一、本轮提交（全部披露维护者身份；每仓一个提交；作者用 noreply 邮箱；凭据 git credential fill）
+
+| 仓 | 编号 | 落点 | diff | 状态 | 链接 |
+|---|---|---|---|---|---|
+| DMS-Menula/developer-starter-pack-2027（144★，29/30 合并） | #64 | AI Tools for Developers 节末；en.html | README.md +1/−0 | 🔄 open | https://github.com/DMS-Menula/developer-starter-pack-2027/pull/64 |
+| taishi-i/awesome-ChatGPT-repositories（3,438★，21/30 合并） | #451 | Awesome-lists 节末，条目=free-ai-tokens 数据集仓；**base=develop**（CLAUDE.md 规定） | JSON +25/−0 + README +1/−0 | 🔄 open | https://github.com/taishi-i/awesome-ChatGPT-repositories/pull/451 |
+| WangRongsheng/awesome-LLM-resources（9,212★，8/100 慢队列） | #450 | 推理 Inference 节末 58 号；en.html | README.md +1/−0 | 🔄 open | https://github.com/WangRongsheng/awesome-LLM-resources/pull/450 |
+| pnnnhan99/awesome-free-dev-tools（19★，5/10，71 天无人工合并） | #99 | AI & ML 类目 JSON-only（README 留 auto-check workflow） | data/tools/ai-ml.json +6/−0 | 🔄 open | https://github.com/pnnnhan99/awesome-free-dev-tools/pull/99 |
+| Darkmintis/NoCost（4★，25/30 合并） | #56 | tools.json「AI & Machine Learning」（同 #39 Free LLM API Hub 先例）；en.html；validate.js exit 0 | tools.json +6/−0 | 🔄 open | https://github.com/Darkmintis/NoCost/pull/56 |
+
+- **在途 PR 由 15 发变为 20 发**（+#64、#451、#450、#99、#56），下轮轮查并入；#56 或最先出结果（该仓 12-19 仍在合并、队列空）。
+- **卡 2 重大发现（#370 教训）**：taishi-i 仓 README 由 awesome-ChatGPT-repositories.json 再生成（12-03/12-10 两次「add repositories」提交把 11-30 合并的 #370 README-only 行清掉，现 main/develop JSON↔README 99↔99 严格对应）——README-only 投稿不可持续；#451 已双落点（JSON 真源+README 行）并打 develop 分支。后续凡遇「README 再生成」仓，先查真源再双落点。
+- **口径**：全部沿用「每条附官方来源与核验日期」保守句式；数字口径取 deals.json 2026-12-20 实抓（262 published / 200 verified / 最新核验批 2026-12-19）；未写「每日核验/过期自动下架」等未证表述。站内页统一 en.html（任务页序约束；卡 3 patrol 建议根域、卡 5 建议 free-cloud-servers.html，均按投令收敛）。
+- **材料与回执**：`work/backlinks-1000/tokenmost/2026-12-20/`（batch.md 逐仓回执 + receipt-pr-r1..r5.json + 提交脚本）。
+- **边界**：未催审、未动旧 PR、未新号、未付费、未发邮件；NoCost 本地跑其官方 search.js（名称+URL 双查零命中）与 validate.js（Errors: 0 / Warnings: 0）后才提交。

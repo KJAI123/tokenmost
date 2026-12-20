@@ -33,6 +33,14 @@ GATE_ZH = {"verify": "需实名认证", "card": "需绑定银行卡"}
 GATE_KEY = {"verify": "实名", "card": "卡"}
 GATE_EN = {"verify": "identity verification required", "card": "bank card required"}
 PERIOD_EN = {"once": "", "daily": "/day", "weekly": "/week", "monthly": "/month"}
+# 英文页平台名映射（中文组名 → 英文名；未收录的组名原样保留，如 OpenAI/Vercel 等本就是英文）
+NAME_EN = {
+    "七牛云": "Qiniu", "讯飞": "iFlytek Spark", "阿里云": "Alibaba Cloud", "百度": "Baidu AI Cloud",
+    "国家超算互联网": "National Supercomputing Center", "硅基流动": "SiliconFlow", "智谱": "Zhipu GLM",
+    "月之暗面": "Moonshot Kimi", "深度求索": "DeepSeek", "火山引擎": "Volcano Engine",
+    "腾讯混元": "Tencent Hunyuan", "商汤": "SenseTime", "面壁智能": "ModelBest",
+    "中国电信天翼云": "China Telecom TeleCloud", "移动云": "China Mobile Cloud",
+}
 HOST = "https://tokenmost.com"
 FAQ_QUESTION_ZH = "目前免费额度最大的平台有哪些？"
 BOX = 'style="max-width:920px;margin:28px auto 8px;padding:0 16px"'
@@ -60,8 +68,26 @@ def fmt_en(q):
     return f"{a:,} {u}"
 
 
+def en_name(name):
+    return NAME_EN.get(name, name)
+
+
 def native_en(d):
-    return " + ".join(fmt_en(q) for q in entries(d) if q.get("amount"))
+    """英文原值串：相同 (金额/单位/周期) 的条目折叠成 N × X，避免逐条连加噪音。"""
+    seen, parts = {}, []
+    for q in entries(d):
+        if not q.get("amount"):
+            continue
+        key = (q.get("amount"), q.get("unit"), q.get("period"))
+        if key in seen:
+            seen[key][1] += 1
+        else:
+            seen[key] = [fmt_en(q), 1]
+            parts.append(seen[key])
+    out = []
+    for text, n in parts:
+        out.append(f"{n} × {text}" if n > 1 else text)
+    return " + ".join(out)
 
 
 def brief(text, limit=COND_LIMIT):
@@ -137,13 +163,13 @@ def lead(rows, t, zh):
             parts.append(f"一次性发放的最高是{'与'.join(r['provider'] for r in once)}（{seg(best_once, once, '')}）")
         return cjk_spacing(f"截至 {t}，本站已核验且当前有效的记录里，" + "，".join(parts) + "。")
     def seg(best, hits, unit):
-        gated = [r["provider"] for r in hits if r["gate"] in GATE_EN]
+        gated = [en_name(r["provider"]) for r in hits if r["gate"] in GATE_EN]
         return (f"{fmt_en({'amount': best, 'unit': 'tokens'})}{unit} each" + (f"; {gated[0]} requires identity verification" if len(gated) == 1 else f"; {' and '.join(gated)} require identity verification" if gated else ""))
     parts = []
     if best_daily:
-        parts.append(f"the largest daily allowance is {' and '.join(r['provider'] for r in daily)} ({seg(best_daily, daily, '/day')})")
+        parts.append(f"the largest daily allowance is {' and '.join(en_name(r['provider']) for r in daily)} ({seg(best_daily, daily, '/day')})")
     if best_once:
-        parts.append(f"the largest one-time grant is {' and '.join(r['provider'] for r in once)} ({seg(best_once, once, '')})")
+        parts.append(f"the largest one-time grant is {' and '.join(en_name(r['provider']) for r in once)} ({seg(best_once, once, '')})")
     return f"As of {t}, among the offers TokenMost has verified as active, " + " and ".join(parts) + "."
 
 
@@ -157,7 +183,8 @@ def render(rows, zh=True):
     items, lst = [], []
     for r in rows:
         url = f'./platform/{quote(r["slug"])}.html#deal-{r["id"]}'
-        name, native = html.escape(r["provider"]), html.escape(r["native"] if zh else r["native_en"])
+        name = html.escape(r["provider"] if zh else en_name(r["provider"]))
+        native = html.escape(r["native"] if zh else r["native_en"])
         gate = r["gate"]
         cond = html.escape(r["cond"] if zh else r["cond_en"])
         dl = f'<time datetime="{r["deadline"]}">{r["deadline"]}</time>' if r["deadline"] else ""
@@ -172,7 +199,7 @@ def render(rows, zh=True):
                          + (f' ({GATE_EN[gate]})' if gate in GATE_EN else "")
                          + (f', until {dl}' if dl else "") + (f". {cond}" if cond else "")
                          + f". Verified {ver}.</li>")
-        lst.append({"@type": "ListItem", "position": len(items), "name": f'{r["provider"]} {r["native"] if zh else r["native_en"]}',
+        lst.append({"@type": "ListItem", "position": len(items), "name": f'{r["provider"] if zh else en_name(r["provider"])} {r["native"] if zh else r["native_en"]}',
                     "url": f'{HOST}/platform/{quote(r["slug"])}.html#deal-{r["id"]}'})
     head = lead(rows, t, zh)
     ol = f'<ol style="padding-left:1.4em">{" ".join(items)}</ol>'
@@ -192,6 +219,14 @@ def render(rows, zh=True):
                  '<a href="./platform/">平台目录</a> 与 <a href="./guides/">领取攻略</a>。</p></details></div></section>')
         faq = head + f"逐项数值、领取条件与核验日期见上方清单（{t} 更新）。"
     else:
+        try:
+            all_deals = json.load(open(ROOT / "deals.json", encoding="utf-8"))
+            n_all = len(all_deals)
+            n_ok = sum(1 for d in all_deals if d.get("verify_status") == "verified")
+            dataset = (f" Per TokenMost's own daily verification pass on {t}: {n_all} offers tracked, "
+                       f"{n_ok} currently verified active; each carries its official source URL and a dated verification record.")
+        except Exception:
+            dataset = ""
         block = (f'<section id="geo-facts" aria-label="Verified free quota summary" {BOX}><div {CARD}>{fold_css}'
                  '<details><summary style="font-weight:800">'
                  '<h2 style="font-size:1.15rem;font-weight:800;display:inline;margin:0">Which AI platforms give free tokens right now, and how much?</h2>'
@@ -200,7 +235,7 @@ def render(rows, zh=True):
                  '</summary>'
                  f"<p style=\"margin-top:10px\">{head} The {len(rows)} verified offers below are sorted by first-month reference volume; "
                  "every amount is the provider's own published value:</p>" + ol +
-                 f'<p {NOTE}>Amounts above are native provider values, each with its verification date. TokenMost separately '
+                 f'<p {NOTE}>Amounts above are native provider values, each with its verification date.{dataset} TokenMost separately '
                  'computes a first-month reference (one-time + daily x active days + monthly) used only for ordering; '
                  'it is not a provider-published quota. See the <a href="./free-ai-api.html">free API comparison</a> '
                  'and <a href="./platform/">platform directory</a>, or the <a href="./free-llm-api-summary-en.html">monthly summary (English)</a>.</p></details></div></section>')
