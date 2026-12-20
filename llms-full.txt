@@ -1570,3 +1570,39 @@
 - 链接：https://developer.huawei.com/consumer/cn/deveco-studio/
 - 状态：已验证（核验时间 2026-12-14T11:10:00+08:00）
 
+## Railway｜长期免费
+- 内容：Railway Free 计划：每月 $5 用量额度，无需信用卡，永不过期
+- 规则：官方 FAQ 原文：Free 计划「includes $5 of usage credits every month, with no credit card required」且「The Free plan does not expire」。额度按用量计扣；免费层服务在无出站流量数分钟后自动休眠、有请求即唤醒（静态站不休眠）。免费层规格：1 项目 3 服务、每服务 1 vCPU / 0.5 GB RAM、0.5 GB 卷存储、1 副本、无自定义域名，含一键 Postgres / Redis / MySQL / MongoDB。另有一次性 Trial：$5 额度 30 天有效，同样无需信用卡；升级 Hobby/Pro 才需绑卡，余额结转。
+- 链接：https://railway.com/pricing
+- 状态：已验证（核验时间 2026-12-20T03:30:00Z）
+
+## Anthropic｜subscription_bonus
+- 内容：Claude Duet 12 月促销额度：每周 $500 宣传额度（活动期 2026-12-10 至 2027-01-08）
+- 规则：官方原文：合格用户「get $500 USD in promotional credit each week to use in Claude Duet」，活动期为 2026-12-10 至 2027-01-08 23:59（太平洋时间）。反滥用：账户可能限「$75 USD on this credit in each 24-hour period」，满额通常需七个 24 小时周期。资格：付费计划（Pro / Max / Ultra 或 Team 付费席位）且计费国支持 Duet；打开 Duet 自动发放，Settings > Usage 可查。额度仅限 Duet 内使用（语音通话、编码等标准费率内工作，先于计划限额消耗）；Cowork 会话、Duet 发起的 Code 会话、fast mode、长上下文等不在覆盖范围。每周重置、未用完不结转，最后一周期限同 1/8；每人仅限一份（多号也算）。排除：Enterprise、发票/经销结算或无计费国的 Team、Team 试用、公共部门、被禁账户、持有 2026-11-23 额度者。取消订阅、转免费计划、失去 Duet 访问或离开 Team 即提前终止。额度不可转让、无现金价值、始终以 USD 计。
+- 链接：https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer
+- 状态：已验证（核验时间 2026-12-20T03:30:00Z）
+
+## OpenAI｜学生通道
+- 内容：OpenAI Codex 学生优惠：SheerID 验证送 $100 Codex 额度（2500 credits），发放后 12 个月有效
+- 规则：官方页原文：限「current students enrolled at degree-granting universities in the United States or Canada」，申领时须身处美加；需 ChatGPT Free / Go / Plus / Pro 计划（免费计划即可），用大学邮箱走 SheerID 验证；「Only one credit offer per student」。额度为 2500 credits（官方口径等值 $100），属 ChatGPT credits 而非 API credits，用于超出计划限额后继续使用 Codex；「expire 12 months after the grant date」。验证通过自动到账，多工作区账户计入个人工作区，余额在 Codex usage 页查看。页面未给出活动截止日。
+- 链接：https://chatgpt.com/codex/students/
+- 状态：已验证（核验时间 2026-12-20T03:30:00Z）
+
+## AxForge｜长期免费
+- 内容：AxForge：新账户每 30 天 300 万免费 serverless tokens，绑卡校验但不扣费
+- 规则：官方首页原文「Every new account includes 3M free serverless tokens every 30 days, after a card check (nothing charged)」（页面两处出现）。免费额度限 serverless 模型，部署在 EU 区：eu-se-1（斯德哥尔摩）与 eu-es-1（马拉加），区域随 API key 固定、越区请求直接失败。OpenAI 兼容客户端发 key 即用。页面未公布免费层限速。付费充值有加赠（€25→+€10、€50→+€20、€100→+€40、€250→+€80），加赠余额最后消耗、不过期。
+- 链接：https://axforge.ai
+- 状态：已验证（核验时间 2026-12-20T03:30:00Z）
+
+## Gonka Broker｜长期免费
+- 内容：Gonka Broker：每账户每月至少 100 万 tokens 免费额度，无需信用卡
+- 规则：官方首页原文「Every account includes a free tier of at least 1M tokens of any model, renewed every calendar month」，每月 1 日重置；FAQ 原文「No credit card required」。邮箱或 Google 注册即得（官方强调无需钱包/助记词/加密货币）。额度适用目录内任意模型，充值后免费额度仍先消耗。目录含 MiniMax M2、DeepSeek V4 Flash、GLM-5.3-Flash、BGE-M3 等，官方注明目录会持续增长。将 OpenAI 或 Anthropic 客户端指向其代理端点即可。嵌入模型按输入 tokens 计费。免费层具体限速未在首页公布（官方另有 free LLM API 说明页）。
+- 链接：https://gonkabroker.com
+- 状态：已验证（核验时间 2026-12-20T03:30:00Z）
+
+## OVHcloud｜免费模型
+- 内容：OVHcloud AI Endpoints：免注册直接试用的 Free 模型（文本生成、TTS、图像生成等，以目录页实时标注为准）
+- 规则：官方目录页原文「Compare and test open-weight models for text, code, voice and vision, no sign-up required」。目录中部分模型标 Free 定价：文本生成 Olala 系列（Olala-v1.0-summarise / Olala-v1.0-translate / Olala-v1.0-mini-7A1B，Apache 2.0）、TTS nvr-tts 系列（Riva 许可）、图像生成 stable-diffusion-xl-base-v10（官方标注 2027-02-10 退役）。模型清单随目录更新，个数以目录页实时为准。免注册试用的具体限速未在目录页公布；产品页列 Base mode 限流「Flow limit: 400 requests per minute per project」（项目内调用口径），SLA 99.5%。付费模型按 token/小时计价（如 DeepSeek-V4.1-Flash $0.31/Mtoken 输入）。
+- 链接：https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+- 状态：已验证（核验时间 2026-12-20T03:30:00Z）
+
