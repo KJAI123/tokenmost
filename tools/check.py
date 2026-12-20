@@ -254,6 +254,12 @@ try:
     geo_facts.main()
 except Exception as e:
     errors.append(f"geo_facts: {e}")
+# 额度重置监控（whenreset JSON API）：拉最新官方宣布重置，发现更新先写 quota-resets.json
+try:
+    import reset_watch
+    reset_watch.main()
+except Exception as e:
+    errors.append(f"reset_watch: {e}")
 # 额度重置看板（quota-reset.html）：四家最新官方重置 + 下次预计，构建期算天数
 try:
     import build_reset_board
