@@ -2,39 +2,43 @@
   "sources": {
     "openrouter-models": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "hash": "c84daf0f855065ad",
-      "len": 959714
+      "last_ok": "2026-12-20T01:13:14Z",
+      "hash": "bf1277bb2de66879",
+      "len": 960063
     },
     "modelscope-models": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "hash": "6ebeec5fd27eb5a3",
       "len": 3930
     },
     "deepseek-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 27066,
       "hash": "cb7173356df232b3",
       "changed_at": "2026-12-15T16:06:31Z"
     },
     "zhipu-promotion": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 156171,
       "hash": "cb660f8fa8999691",
-      "changed_at": "2026-12-19T15:32:04Z"
+      "changed_at": "2026-12-19T15:32:04Z",
+      "pending": {
+        "hash": "6dd9e34f6b5d20a2",
+        "seen": 1
+      }
     },
     "bailian-quota": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 96847,
       "hash": "bce5422b94254b13",
       "changed_at": "2026-12-13T17:49:58Z"
     },
     "ark-freequota": {
-      "fail_streak": 0,
+      "fail_streak": 1,
       "last_ok": "2026-12-19T15:32:04Z",
       "len": 502781,
       "hash": "80f76c75072137f5",
@@ -42,1056 +46,1019 @@
       "pending": {
         "hash": "79aa4c780b438d46",
         "seen": 1
-      }
+      },
+      "last_error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     "kimi-trial": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 476430,
       "hash": "a101da0d332f65be",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "kimi-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 208042,
       "hash": "89c543a485b9f463",
-      "changed_at": "2026-12-19T15:32:04Z"
+      "changed_at": "2026-12-19T15:32:04Z",
+      "pending": {
+        "hash": "f3fdf48f3f87c1bf",
+        "seen": 1
+      }
     },
     "qianfan-quota": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 275264,
       "hash": "cf8c9c3bbe2133e3",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "tokenhub-newuser": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 54313,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 54378,
       "hash": "74a969f7fea8907b",
       "pending": {
-        "hash": "7abe7f253f8b65ab",
+        "hash": "3db657262b3cca0c",
         "seen": 1
       }
     },
     "coze-edition": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 122120,
       "hash": "335e0315ff359917",
       "changed_at": "2026-12-15T07:50:50Z"
     },
     "siliconflow-billing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 145870,
       "hash": "6cc62048053f52f8",
-      "changed_at": "2026-12-19T15:32:04Z"
+      "changed_at": "2026-12-19T15:32:04Z",
+      "pending": {
+        "hash": "fb6486aa5a2d9c56",
+        "seen": 1
+      }
     },
     "siliconflow-referral": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 149835,
       "hash": "fe5cc94e4757fd42",
       "changed_at": "2026-12-16T19:59:23Z"
     },
     "minimax-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 16923,
       "hash": "25c6c8cddd29d550",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "groq-limits": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 321065,
       "hash": "cddd78985adba346",
       "changed_at": "2026-12-18T16:25:19Z"
     },
     "gemini-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 195911,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 195916,
       "hash": "41ae33b48bd30f0f",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "gemini-students": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 194165,
-      "hash": "2803f6ca2daea29b",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "3eedcff3d5f4337a",
-        "seen": 1
-      }
+      "hash": "3eedcff3d5f4337a",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "github-pack": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 271816,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 271838,
       "hash": "9ef519cec6fd8ba7",
       "pending": {
-        "hash": "64f5ecdc7a001209",
+        "hash": "167110adfe9cd239",
         "seen": 1
       }
     },
     "azure-students": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 394095,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 394087,
       "hash": "668d0f95c9661905",
       "pending": {
-        "hash": "ab8d996090399793",
+        "hash": "d37f022d0a0f4662",
         "seen": 1
       }
     },
     "sambanova-limits": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 194508,
       "hash": "d05c304ed1844a59",
-      "changed_at": "2026-12-19T15:32:04Z"
+      "changed_at": "2026-12-19T15:32:04Z",
+      "pending": {
+        "hash": "ac77c93c739f60c0",
+        "seen": 1
+      }
     },
     "together-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 585855,
       "hash": "104591c25b4713c9",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "anthropic-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 900205,
-      "hash": "d2cf88e7b6679105",
-      "changed_at": "2026-12-14T02:04:30Z",
-      "pending": {
-        "hash": "ae7daaafb95d6104",
-        "seen": 1
-      }
+      "hash": "ae7daaafb95d6104",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "aihubmix-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 760624,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 760620,
       "hash": "6e384c653aeec67b",
       "pending": {
         "hash": "47f02fed3e520c06",
-        "seen": 1
+        "seen": 2
       }
     },
     "ohmygpt-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 4618033,
-      "hash": "8472cadfa885e068",
-      "changed_at": "2026-12-18T01:36:10Z",
-      "pending": {
-        "hash": "83f81e21a7c09a60",
-        "seen": 1
-      }
+      "hash": "83f81e21a7c09a60",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "dmxapi-home": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 28745,
       "hash": "ed6ec647fea3ae13"
     },
     "nvidia-build": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 139476,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 139207,
       "hash": "20e3949e7ffa3d06",
       "changed_at": "2026-12-18T16:25:19Z"
     },
     "autodl-coupon": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 42371,
       "hash": "ae18de188a9adc61"
     },
     "gpushare-coupon": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 34705,
       "hash": "59d88d9b89997711",
       "changed_at": "2026-12-15T16:06:31Z"
     },
     "xfyun-spark-docs": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 120207,
       "hash": "2e32377af5879220",
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "dify-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 149822,
       "hash": "f473ba812ce5ff5b",
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "scnet-activity": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 148770,
       "hash": "b2527993499b910c",
       "changed_at": "2026-12-15T16:06:31Z"
     },
     "linuxdo-rss": {
-      "fail_streak": 109,
+      "fail_streak": 110,
       "last_error": "HTTPError: HTTP Error 403: Forbidden"
     },
     "zcode-changelog": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 132603,
       "hash": "b2867babd28b3688",
       "changed_at": "2026-12-15T16:06:31Z"
     },
     "bigmodel-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 7615,
       "hash": "75fcd61782cb38ee"
     },
     "bigmodel-activity": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 5749,
       "hash": "90d973c7b47b8bbc",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "xfyun-coding-plan": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 105101,
       "hash": "fc9eb4685df5881d",
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "volc-ai618": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 1404101,
       "hash": "ca2b306279753f84",
       "changed_at": "2026-12-16T19:59:23Z"
     },
     "ark-collab": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 550716,
-      "hash": "76c0d8e5422281c1",
-      "changed_at": "2026-12-17T02:36:44Z",
-      "pending": {
-        "hash": "bcfd256e475bd64d",
-        "seen": 1
-      }
+      "hash": "bcfd256e475bd64d",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "copilot-plans": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 1093923,
       "hash": "6e4e0d26744bccf8",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "stepfun-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 156401,
       "hash": "efc263d649f2c65c",
-      "changed_at": "2026-12-19T15:32:04Z"
-    },
-    "opendesign-go-referral": {
-      "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 923075,
-      "hash": "2dccfa39913897a5",
-      "changed_at": "2026-12-19T01:27:29Z",
+      "changed_at": "2026-12-19T15:32:04Z",
       "pending": {
-        "hash": "46481c1c8e618037",
+        "hash": "db34fbf4a75f5326",
         "seen": 1
       }
     },
+    "opendesign-go-referral": {
+      "fail_streak": 0,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 923075,
+      "hash": "46481c1c8e618037",
+      "changed_at": "2026-12-20T01:13:14Z"
+    },
     "kilo-gateway-free-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 70818,
       "hash": "602451d74a0e45c0",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "llm7-free-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 116481,
       "hash": "d388198dfd6ec309",
-      "changed_at": "2026-12-19T15:32:04Z"
+      "changed_at": "2026-12-19T15:32:04Z",
+      "pending": {
+        "hash": "b9e38baf227b4b82",
+        "seen": 1
+      }
     },
     "cloudflare-ai-free-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 131214,
       "hash": "524a29beafc1ec2f",
       "changed_at": "2026-12-15T16:06:31Z"
     },
     "hf-inference-credit-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 145521,
       "hash": "74bba021cda5eced",
       "changed_at": "2026-12-17T02:36:44Z"
     },
     "vercel-gateway-free-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 1021106,
-      "hash": "e6da6de150d347ec",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "40da76d1b856c66c",
-        "seen": 1
-      }
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 1021235,
+      "hash": "40da76d1b856c66c",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "rovo-dev-credit-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 316876,
       "hash": "0272b4ca6c183735",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "lightning-studio-free-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 17603,
       "hash": "ed7fd5557793cb42"
     },
     "copilot-free-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 662041,
       "hash": "2a824e5ce7f5ba22",
       "changed_at": "2026-12-17T02:36:44Z"
     },
     "rime-credit-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 162209,
       "hash": "aa62bd15353e07b9"
     },
     "livekit-inference-credit-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 391636,
       "hash": "e2a50e065c83c414",
       "changed_at": "2026-12-18T16:25:19Z"
     },
     "elevenlabs-free-credit-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 689870,
-      "hash": "170853423d3996a8",
-      "changed_at": "2026-12-14T02:04:30Z",
-      "pending": {
-        "hash": "59816d5530128aa7",
-        "seen": 1
-      }
+      "hash": "59816d5530128aa7",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "zed-student-credit-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 1468756,
       "hash": "2ae303ed8a858f8d",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "qiniu-conatus-rule": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 67395,
       "hash": "0734ace764704805",
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "qiniu-kimi-free-faq": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 37036,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 167082,
       "hash": "257582f4002ec131",
-      "changed_at": "2026-12-19T15:32:04Z"
-    },
-    "antigravity-cli-plans": {
-      "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 148751,
-      "hash": "548de38aeeb34608",
-      "changed_at": "2026-12-17T16:46:17Z",
+      "changed_at": "2026-12-19T15:32:04Z",
       "pending": {
-        "hash": "e281ae04e689bddf",
+        "hash": "72d0ba46e587267f",
         "seen": 1
       }
     },
+    "antigravity-cli-plans": {
+      "fail_streak": 0,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 148751,
+      "hash": "e281ae04e689bddf",
+      "changed_at": "2026-12-20T01:13:14Z"
+    },
     "microsoft-startups-milestones": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 52839,
       "hash": "922ede214dcd5d44",
-      "changed_at": "2026-12-16T09:54:40Z"
+      "changed_at": "2026-12-16T09:54:40Z",
+      "pending": {
+        "hash": "6aa7532872d17dec",
+        "seen": 1
+      }
     },
     "zhipu-coding-overview": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 154853,
       "hash": "3dfa054e4e0ab808",
-      "changed_at": "2026-12-19T15:32:04Z"
+      "changed_at": "2026-12-19T15:32:04Z",
+      "pending": {
+        "hash": "b448d89f733790af",
+        "seen": 1
+      }
     },
     "zcode-trial-configuration": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 320469,
       "hash": "3bc3be3ccc1b7889",
       "changed_at": "2026-12-15T16:06:31Z"
     },
     "autoclaw-m11w3-official": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 45009,
       "hash": "3cbad94e50c5958e"
     },
     "qoder-international-credit-estimates": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 301121,
-      "hash": "f8598100fa32845e",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "491b5f07d30064cb",
-        "seen": 1
-      }
+      "hash": "491b5f07d30064cb",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "workbuddy-cn-credit-estimates": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 49747,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 49786,
       "hash": "1e32f3a7454357f3",
       "pending": {
-        "hash": "346b730bab5f6cff",
+        "hash": "1083ee7708cb536c",
         "seen": 1
       }
     },
     "workbuddy-global-credit-estimates": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 31176,
       "hash": "b5f7b1048e9250e1",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "minimax-credit-pack-estimates": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 108956,
       "hash": "a2cb9a1c0e5ee0cd",
       "changed_at": "2026-12-17T02:36:44Z"
     },
     "longcat-current-changelog": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 61787,
-      "hash": "cb20edde15b0aa2d",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "29d3e5cf34da270d",
-        "seen": 1
-      }
+      "hash": "29d3e5cf34da270d",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "monkeycode-nov11-quota": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 154549,
       "hash": "a033f55c2a2d4508",
       "changed_at": "2026-12-14T02:04:30Z"
     },
     "codearts-current-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 256845,
       "hash": "45e315a5c442161d",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "opencode-go-limits": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 195852,
       "hash": "272f39c83a41d104",
       "pending": {
-        "hash": "ee7aad790a7436bc",
+        "hash": "69e5725a51a43527",
         "seen": 1
       }
     },
     "opencode-go-terms": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 88783,
       "hash": "faabf038f00a3eb6",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "opencode-free-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 130573,
-      "hash": "820ec7e1183ce4c2",
-      "changed_at": "2026-12-16T19:59:23Z",
-      "pending": {
-        "hash": "bd6710acda8e41ed",
-        "seen": 1
-      }
+      "hash": "bd6710acda8e41ed",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "intern-inkstone-models": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 772,
       "hash": "7d703a786a46a18f",
       "changed_at": "2026-12-15T07:50:50Z"
     },
     "intern-inkstone-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 772,
       "hash": "7d703a786a46a18f",
       "changed_at": "2026-12-15T07:50:50Z"
     },
     "doubao-current-campaign": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 56493,
       "hash": "b37a76868a1fe986",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "doubao-campaign-terms": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 8296,
       "hash": "91c7b53811dc2970"
     },
     "doubao-original-trial": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 59916,
       "hash": "c89160a1734ab737",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "serv00-free-hosting-offer": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 56197,
       "hash": "f64b7cff374af307",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "serv00-registration-review": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 51805,
       "hash": "40f108cc0ca85806"
     },
     "serv00-hosting-terms": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 47019,
       "hash": "06e1ccc9f168e341"
     },
     "qoder-daily-eligibility": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 298828,
-      "hash": "a0de13aef6a14c23",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "81446364c4252b81",
-        "seen": 1
-      }
+      "hash": "81446364c4252b81",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "qoder-offpeak-discounts": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 296670,
-      "hash": "c302d37839cbc125",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "4fd29fe0f7304c89",
-        "seen": 1
-      }
+      "hash": "4fd29fe0f7304c89",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "qoder-efficient-zero-credits": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 274138,
-      "hash": "0ff039e8dea7b47e",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "86b16cc0210bb8cd",
-        "seen": 1
-      }
+      "hash": "86b16cc0210bb8cd",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "ctyun-free-model-packs": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 325306,
       "hash": "8499104ab0bab37e",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "ctyun-tokenhub-changelog": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 490222,
       "hash": "1e2eb3bee832bb84",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "tencenthub-deepseek-search-fees": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 52297,
       "hash": "08f2764dae9cd3ce",
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "electronhub-free-policy": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 11166,
       "hash": "8b4cbb2e0fc99356"
     },
     "quota-review-e7d6f7b366": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 87862,
       "hash": "76f9514fa396228c",
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "quota-review-fdc5b81806": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 82735,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 82737,
       "hash": "f9317b020242d35f",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "quota-review-8c83a2fdbd": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 38433,
       "hash": "d1a9488072a65f5a",
-      "changed_at": "2026-12-19T01:27:29Z"
+      "changed_at": "2026-12-19T01:27:29Z",
+      "pending": {
+        "hash": "9974a842387196d3",
+        "seen": 1
+      }
     },
     "quota-review-9ee8e8cdb5": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 108956,
       "hash": "a2cb9a1c0e5ee0cd",
       "changed_at": "2026-12-17T02:36:44Z"
     },
     "quota-review-773bf623cf": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 28957,
       "hash": "69be5260c744ac01",
       "changed_at": "2026-12-14T02:04:30Z"
     },
     "quota-review-fc936a6181": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 143885,
       "hash": "ae8b13a03ee66293",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "quota-review-99b6e53c88": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 177278,
-      "hash": "f7f9e709352efff0",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "07ff79934628c653",
-        "seen": 1
-      }
+      "hash": "07ff79934628c653",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "quota-review-01a1cbcb87": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 4415,
       "hash": "eb5653c8e3000f44"
     },
     "quota-review-1d8ff6c5b9": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 24808,
       "hash": "3d57443a6a87aaef"
     },
     "quota-review-992d4df445": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 296341,
       "hash": "572027ebea8b5654",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "quota-review-a03104fba0": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 178635,
       "hash": "92223303e42e5b4b",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "quota-review-ad5c4917e9": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 365127,
-      "hash": "52c651bbbedbfaf9",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "be851c3eda252fe7",
-        "seen": 1
-      }
+      "hash": "be851c3eda252fe7",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "meoo-official-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 143181,
-      "hash": "d4360718b1f1d656",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "5cef9ea8ff82ca49",
-        "seen": 1
-      }
+      "hash": "5cef9ea8ff82ca49",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "nace-drex-official-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 313038,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 311575,
       "hash": "4a5129417f62e35c",
       "changed_at": "2026-12-18T16:25:19Z",
       "pending": {
-        "hash": "e422ba7bd8cd4d6f",
+        "hash": "de0cb7d14aecfd96",
         "seen": 1
       }
     },
     "fastgpt-official-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 94051,
-      "hash": "607b890b48fbae7f",
-      "changed_at": "2026-12-18T16:25:19Z",
-      "pending": {
-        "hash": "ad927bc45aa00df8",
-        "seen": 1
-      }
+      "hash": "ad927bc45aa00df8",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "devin-official-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 379856,
       "hash": "cde21351f7da92ac",
       "changed_at": "2026-12-17T16:46:17Z"
     },
     "sensenova-free-beta": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 19103,
       "hash": "405388cb092e890d",
       "changed_at": "2026-12-16T09:54:40Z"
     },
     "adp-new-plan-pu-value": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 96972,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 96949,
       "hash": "711fb80882f28e14",
       "pending": {
-        "hash": "f6ab2cf5f4688a32",
+        "hash": "0dfd9ee1ea9d4c54",
         "seen": 1
       }
     },
     "freellmapi-readme-review": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 76673,
       "hash": "a7dcddfa44d58133",
       "changed_at": "2026-12-16T19:59:23Z"
     },
     "cline-pass-official": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 59797,
       "hash": "82ae9538d43326d1",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "autoclaw-m11w4-login-terms": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 46488,
       "hash": "f3bd47ec29daa485"
     },
     "zhipu-hangzhou-personal-discount-terms": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 223284,
       "hash": "730decaba87ec086",
-      "changed_at": "2026-12-19T15:32:04Z"
-    },
-    "workbuddy-free-terms": {
-      "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 52745,
-      "hash": "b744fb141bfcdd28",
-      "changed_at": "2026-12-19T01:27:29Z",
+      "changed_at": "2026-12-19T15:32:04Z",
       "pending": {
-        "hash": "c2f8165af1b2fb91",
+        "hash": "9bbf395adf945fee",
         "seen": 1
       }
     },
+    "workbuddy-free-terms": {
+      "fail_streak": 0,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 52745,
+      "hash": "c2f8165af1b2fb91",
+      "changed_at": "2026-12-20T01:13:14Z"
+    },
     "edgeone-makers-free-quotas": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 332964,
       "hash": "121912b6c5d54db0"
     },
     "scaleway-generative-new-customer": {
-      "fail_streak": 6,
-      "last_ok": "2026-12-16T19:59:23Z",
-      "len": 17595668,
+      "fail_streak": 0,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 17597928,
       "hash": "94bdf3abfa10050f",
       "pending": {
-        "hash": "7d1d0114a84ee44a",
+        "hash": "68fa7405b8afd98d",
         "seen": 1
-      },
-      "last_error": "HTTPError: HTTP Error 403: Forbidden"
+      }
     },
     "openrouter-free-rate-policy": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "7858399b91dd897d",
       "len": 566298,
-      "changed_at": "2026-12-19T15:32:04Z"
+      "changed_at": "2026-12-19T15:32:04Z",
+      "pending": {
+        "hash": "1f37c881ecdc24b0",
+        "seen": 1
+      }
     },
     "vikasit-nova-free-policy": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "88fe9101cdcf1e8d",
       "len": 121675
     },
     "terms-243b294eb5e1": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "08768b1efbe2ec78",
       "len": 57358
     },
     "terms-d04d024154b8": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "a0205c8e4b79841f",
       "len": 163360
     },
     "terms-b8b3332e58ef": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "7d3b1fc59206c9c7",
       "len": 312962,
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "terms-76fbe324d496": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "0d6bc7a67d677cab",
-      "len": 1072896,
+      "len": 1071631,
       "pending": {
-        "hash": "b1f7998539c5142a",
+        "hash": "ba2d882950b0c382",
         "seen": 1
       }
     },
     "terms-6b43c566b2b6": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "4c217edefd2f5bc3",
       "len": 1570390,
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "terms-e3fe6a2f00be": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "4e709cb761ea0327",
       "len": 68743,
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "terms-1a386ba36183": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
-      "hash": "1a886e7d3236fa6c",
+      "hash": "baf845348d5f4d23",
       "len": 235593,
-      "changed_at": "2026-12-18T16:25:19Z",
-      "pending": {
-        "hash": "baf845348d5f4d23",
-        "seen": 1
-      }
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "terms-91a87cbc733f": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "56ff760b79b19c2f",
-      "len": 350494,
+      "len": 350507,
       "changed_at": "2026-12-17T16:46:17Z",
       "pending": {
-        "hash": "8f27753220ea07db",
+        "hash": "755d44b1c66ebd58",
         "seen": 1
       }
     },
     "terms-34ab7e03b2e1": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "8e4111b801cfb5dd",
       "len": 78292
     },
     "terms-7614ee811dba": {
-      "last_ok": "2026-12-18T01:36:10Z",
-      "fail_streak": 3,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "fail_streak": 0,
       "hash": "882767f4d1e0dcae",
-      "len": 597270,
+      "len": 593898,
       "changed_at": "2026-12-14T10:03:48Z",
       "pending": {
-        "hash": "ac1ca9b4b0e0481f",
+        "hash": "23a8fdb409c27d47",
         "seen": 1
-      },
-      "last_error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+      }
     },
     "terms-b01ee3d5fe45": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "cc6f78c0dfc3d96e",
       "len": 100994,
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "terms-c1e212e4d26b": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "0246aec97db53e0d",
       "len": 132380,
-      "changed_at": "2026-12-19T15:32:04Z"
+      "changed_at": "2026-12-19T15:32:04Z",
+      "pending": {
+        "hash": "60617c1c44b7a2df",
+        "seen": 1
+      }
     },
     "terms-96612fe5b9e2": {
       "last_ok": "2026-11-23T11:32:22Z",
-      "fail_streak": 47,
+      "fail_streak": 48,
       "hash": "b83e0aa9a37bcff3",
       "len": 128311,
       "last_error": "HTTPError: HTTP Error 403: Forbidden"
     },
     "terms-8f53c2809275": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "4ae0776d4e733b73",
       "len": 72458,
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "terms-0042922bca76": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "a5435706beeb7285",
       "len": 86186,
       "pending": {
-        "hash": "46e8669e053514e6",
+        "hash": "34790866ffa370c2",
         "seen": 1
       }
     },
     "terms-66da71cbf7b8": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "a3eaca1ddc4e4a37",
       "len": 20433
     },
     "terms-b23f724e0ad5": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "7e871ee41a1526ed",
       "len": 17639
     },
     "terms-30a2f70dbd33": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "7315df5a11b88d8d",
       "len": 217052,
       "changed_at": "2026-12-18T16:25:19Z"
     },
     "terms-f61234c4ee64": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "6959f76ada0cd980",
-      "len": 245396,
-      "changed_at": "2026-12-19T15:32:04Z"
-    },
-    "terms-4159ec1ffae5": {
-      "last_ok": "2026-12-19T15:32:04Z",
-      "fail_streak": 0,
-      "hash": "371dc601eac6ae54",
-      "len": 530955,
-      "changed_at": "2026-12-14T02:04:30Z",
+      "len": 245404,
+      "changed_at": "2026-12-19T15:32:04Z",
       "pending": {
-        "hash": "f700c7685e53f00b",
+        "hash": "2cbaaf031a4e2544",
         "seen": 1
       }
     },
+    "terms-4159ec1ffae5": {
+      "last_ok": "2026-12-20T01:13:14Z",
+      "fail_streak": 0,
+      "hash": "f700c7685e53f00b",
+      "len": 531031,
+      "changed_at": "2026-12-20T01:13:14Z"
+    },
     "terms-d38148a9e35d": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "9f4463bbe7077635",
       "len": 207191,
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "terms-698d61a536ce": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "82ae9538d43326d1",
       "len": 59797,
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "terms-781d2cbaf910": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "a19376e18096abc8",
       "len": 9242,
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "terms-3723305051e2": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "0d7af87c35f9ea33",
       "len": 140452,
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "terms-636c922deff1": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "8262e2add052be31",
       "len": 405319,
       "changed_at": "2026-12-18T16:25:19Z"
     },
     "terms-c661f469c0a8": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
-      "hash": "12080f7346356c51",
-      "len": 580474,
-      "changed_at": "2026-12-16T19:59:23Z",
-      "pending": {
-        "hash": "702ef37d41dbe4e2",
-        "seen": 1
-      }
+      "hash": "702ef37d41dbe4e2",
+      "len": 580472,
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "terms-d960ef54a8b5": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "f4a4e97c92651285",
       "len": 131057,
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "terms-df3a4348f9a8": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "5a82cf9fe8fa3233",
       "len": 48893
     },
     "terms-995624e07852": {
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "fail_streak": 0,
       "hash": "08f1e4f4c62f8496",
       "len": 110905,
@@ -1099,100 +1066,98 @@
     },
     "terms-d97a4d3ab98a": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 495268,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 495313,
       "hash": "a759d650798e9209"
     },
     "terms-05d714583bb6": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 18864,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 18909,
       "hash": "d48c2ecdcfaf975c"
     },
     "terms-84b7197e9afe": {
-      "fail_streak": 0,
+      "fail_streak": 1,
       "last_ok": "2026-12-19T15:32:04Z",
       "len": 151232,
       "hash": "28077b08fbb21d6f",
       "pending": {
         "hash": "ddc9a8b72b005a2f",
         "seen": 1
-      }
+      },
+      "last_error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
     },
     "terms-dbd4189b5f3e": {
-      "fail_streak": 0,
+      "fail_streak": 1,
       "last_ok": "2026-12-19T15:32:04Z",
       "len": 125431,
       "hash": "c56ca4229e1f7109",
       "pending": {
         "hash": "f51289a2a90af97d",
         "seen": 1
-      }
+      },
+      "last_error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
     },
     "terms-a43eab397933": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 53754,
       "hash": "87b7497d1fa6ef3b",
       "changed_at": "2026-12-17T02:36:44Z"
     },
     "terms-2e4ddb13448d": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 196468,
       "hash": "a944dd1b37086cb6",
       "pending": {
-        "hash": "f2b0c3a461ff8eb0",
+        "hash": "0926afed0615adcb",
         "seen": 1
       }
     },
     "terms-0955fe129523": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 71555,
       "hash": "76ae4bdb0ef435ff",
       "pending": {
-        "hash": "a72a3625357a96c2",
+        "hash": "eba449a2b979f148",
         "seen": 1
       }
     },
     "terms-f36b673693af": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 180536,
       "hash": "f47893835ea1fb31",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "xfyun-spark-nov17": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 330946,
       "hash": "730518e8d8af1c08",
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "openai-sharing-token-groups": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
-      "len": 137582,
+      "last_ok": "2026-12-20T01:13:14Z",
+      "len": 137585,
       "hash": "e04bd115d72a0706",
       "pending": {
-        "hash": "5991f317caf711d1",
+        "hash": "a8e427f42c3f300d",
         "seen": 1
       }
     },
     "qoder-cn-task-rewards": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 285307,
-      "hash": "9804987c138dce80",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "26ed6963c7cd2859",
-        "seen": 1
-      }
+      "hash": "26ed6963c7cd2859",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "tokenrouter-ds41free-model": {
-      "fail_streak": 1,
+      "fail_streak": 2,
       "last_ok": "2026-12-19T01:27:29Z",
       "len": 18809,
       "hash": "a25e3d06dbd4f3a8",
@@ -1200,204 +1165,188 @@
     },
     "teleai-xing41-coupon-official": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 194119,
       "hash": "d333b21a3a709b35",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "100milionseek-free-api-rules": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 24557,
-      "hash": "02d07b5454d581b0",
-      "changed_at": "2026-12-18T01:36:10Z",
-      "pending": {
-        "hash": "70fcd1eb22d5efad",
-        "seen": 1
-      }
+      "hash": "70fcd1eb22d5efad",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "quota-review-dec05-codearts-skill-1000": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 83366,
       "hash": "2b56004623777e63",
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "quota-review-dec05-astudio-daily-100": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 18459,
       "hash": "06831a86d8096edc",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "quota-review-dec05-deep-sensenova-xiaohuanxiong": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 45040,
       "hash": "9e2d80818c563575"
     },
     "quota-review-dec05-qoder-cn-daily-credits": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 273854,
-      "hash": "8d2968bbfdd21743",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "154fb4bf06b43023",
-        "seen": 1
-      }
+      "hash": "154fb4bf06b43023",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "quota-review-dec05-officeace-daily-100": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 81292,
       "hash": "09924ddceef366d6",
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "quota-review-dec05-aliyun-yungongkaiwu-student": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 59189,
       "hash": "3b4603ce6361f612",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "quota-review-dec05-telnyx-25usd": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 13168,
       "hash": "4bcc4b44264fc605"
     },
     "quota-review-dec05-wx-miniprogram-growth-1b": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 35570,
       "hash": "e3bb21b2a2b56936",
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "quota-review-dec05-scnet-double11-100m": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 197662,
       "hash": "3fac35d71ec5b035",
       "changed_at": "2026-12-15T16:06:31Z"
     },
     "quota-review-dec05-qianfan-new-20cny": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 387765,
       "hash": "4f55fe1b30c390bf",
       "changed_at": "2026-12-18T01:36:10Z"
     },
     "quota-review-dec05-zed-pro-trial-5usd": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 517933,
       "hash": "a222fac9cd470281",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "quota-review-dec05-runway-free-125": {
-      "fail_streak": 27,
+      "fail_streak": 28,
       "last_error": "HTTPError: HTTP Error 403: Forbidden"
     },
     "quota-review-dec05-vmodel-new-10usd": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 14836,
       "hash": "316e49dfdea01e16"
     },
     "quota-review-dec05-reducto-free-150usd": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 220697,
       "hash": "a601669772230071",
       "changed_at": "2026-12-19T15:32:04Z"
     },
     "quota-review-dec05-somark-oxr-free-api": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 1696,
       "hash": "1b06066595e1b316"
     },
     "quota-review-dec05-nous-portal-free-models": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 901563,
       "hash": "615a3b596cf7bba6",
       "pending": {
-        "hash": "1aa86ffc47ebe3e6",
+        "hash": "47459956f9e785fc",
         "seen": 1
       }
     },
     "quota-review-dec05-qiniu-nemotron-ultra-free": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 167082,
       "hash": "72d0ba46e587267f",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "siliconflow-zero-pricing": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 440521,
       "hash": "eb3a6524edc1c589",
       "changed_at": "2026-12-17T02:36:44Z"
     },
     "siliconflow-zero-retirement": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 317315,
       "hash": "52b23960ac9bc761",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "ark-free-trial-only-mode": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 417801,
       "hash": "938896ea9d535520",
       "changed_at": "2026-12-19T01:27:29Z"
     },
     "quota-review-dec05-minimax-code-daily-400": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 146562,
       "hash": "4f2ace7b65dc3a12",
-      "changed_at": "2026-12-19T15:32:04Z"
+      "changed_at": "2026-12-19T15:32:04Z",
+      "pending": {
+        "hash": "990bcc705906d639",
+        "seen": 1
+      }
     },
     "moss-api-quickstart-zh": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 274211,
-      "hash": "c65d05de012034cc",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "d0331d33acee3055",
-        "seen": 1
-      }
+      "hash": "d0331d33acee3055",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "moss-api-quickstart-en": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 303690,
-      "hash": "cf0231af8dd7aba8",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "bc4f9ad9b03ceabd",
-        "seen": 1
-      }
+      "hash": "bc4f9ad9b03ceabd",
+      "changed_at": "2026-12-20T01:13:14Z"
     },
     "moss-api-model-catalogue": {
       "fail_streak": 0,
-      "last_ok": "2026-12-19T15:32:04Z",
+      "last_ok": "2026-12-20T01:13:14Z",
       "len": 257007,
-      "hash": "0c97d8d5adb19948",
-      "changed_at": "2026-12-19T01:27:29Z",
-      "pending": {
-        "hash": "4b8b072bfc0f1586",
-        "seen": 1
-      }
+      "hash": "4b8b072bfc0f1586",
+      "changed_at": "2026-12-20T01:13:14Z"
     }
   },
-  "generated_at": "2026-12-19T15:32:04Z",
+  "generated_at": "2026-12-20T01:13:14Z",
   "entry_links": {
     "a9f1316273dba23d": {
       "deals": [
@@ -1462,6 +1411,15 @@
       "http": 200,
       "fail_streak": 0
     },
+    "d7e32f2e76d1e7fe": {
+      "deals": [
+        "axforge-free-3m-tokens"
+      ],
+      "checked_at": "2026-12-20T01:13:14Z",
+      "status": "reachable",
+      "http": 200,
+      "fail_streak": 0
+    },
     "7e4cc1bb6b8e4e15": {
       "deals": [
         "azure-free-trial"
@@ -1503,6 +1461,15 @@
         "qwen-app-5h-limit"
       ],
       "checked_at": "2026-12-15T07:50:50Z",
+      "status": "reachable",
+      "http": 200,
+      "fail_streak": 0
+    },
+    "4795200b2553d8c5": {
+      "deals": [
+        "codex-student-100usd"
+      ],
+      "checked_at": "2026-12-20T01:13:14Z",
       "status": "reachable",
       "http": 200,
       "fail_streak": 0
@@ -1649,6 +1616,15 @@
         "github-codespaces-free"
       ],
       "checked_at": "2026-12-15T07:50:50Z",
+      "status": "reachable",
+      "http": 200,
+      "fail_streak": 0
+    },
+    "795b483e9f71ba41": {
+      "deals": [
+        "gonka-broker-free-1m"
+      ],
+      "checked_at": "2026-12-20T01:13:14Z",
       "status": "reachable",
       "http": 200,
       "fail_streak": 0
@@ -1833,6 +1809,15 @@
       "http": 200,
       "fail_streak": 0
     },
+    "b7c8a8048d6260b0": {
+      "deals": [
+        "railway-free-5usd"
+      ],
+      "checked_at": "2026-12-20T01:13:14Z",
+      "status": "reachable",
+      "http": 200,
+      "fail_streak": 0
+    },
     "d66542f783c61197": {
       "deals": [
         "replit-free-mode"
@@ -1865,6 +1850,15 @@
         "suno-free-daily"
       ],
       "checked_at": "2026-12-13T17:49:58Z",
+      "status": "reachable",
+      "http": 200,
+      "fail_streak": 0
+    },
+    "7f2d25b7127e54d4": {
+      "deals": [
+        "claude-duet-promo"
+      ],
+      "checked_at": "2026-12-20T01:13:14Z",
       "status": "reachable",
       "http": 200,
       "fail_streak": 0
@@ -1931,6 +1925,15 @@
       "status": "access_limited",
       "http": 403,
       "fail_streak": 19
+    },
+    "aca22e3452d11307": {
+      "deals": [
+        "ovh-ai-endpoints-free-models"
+      ],
+      "checked_at": "2026-12-20T01:13:14Z",
+      "status": "reachable",
+      "http": 200,
+      "fail_streak": 0
     },
     "df3dc96d9e27b824": {
       "deals": [
@@ -2007,22 +2010,22 @@
   },
   "deal_checks": {
     "moss-api-quickstart": {
-      "at": "2026-12-15T16:06:31Z",
-      "verdict": "fail",
-      "how": "quote",
-      "url": "https://platform.moss.cn/en/docs/models",
-      "detail": "原文证据句未在源页出现：「Input (cache miss) CNY 0.48 / 1M tokens 9.60 credits / 1M to」",
-      "fail_streak": 2,
-      "last_pass": "2026-12-13T17:49:58Z"
-    },
-    "moss-api-vision-beta": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://platform.moss.cn/en/docs/models",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
+    },
+    "moss-api-vision-beta": {
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
+      "how": "quote",
+      "url": "https://platform.moss.cn/en/docs/models",
+      "detail": "原文证据句 1 句均在",
+      "fail_streak": 0,
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "moss-live-11-launch": {
       "at": "2026-12-15T16:06:31Z",
@@ -2034,34 +2037,34 @@
       "last_pass": "2026-12-15T16:06:31Z"
     },
     "scnet-double11-100m": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://www.scnet.cn/home/subject/double11/index.html",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "qianfan-new-20cny": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://cloud.baidu.com/doc/qianfan/index.html",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "zed-pro-trial-5usd": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://zed.dev/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "runway-free-125": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details",
@@ -2069,25 +2072,25 @@
       "fail_streak": 0
     },
     "vmodel-new-10usd": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://vmodel.ai/docs/api/pricing.html",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "reducto-free-150usd": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://reducto.ai/pricing",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "somark-oxr-free-api": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://somark.cn/oxr",
@@ -2095,22 +2098,22 @@
       "fail_streak": 0
     },
     "nous-portal-free-models": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://portal.nousresearch.com/",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "qiniu-nemotron-ultra-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://developer.qiniu.com/aitokenapi/kb/13462/aitoken-use-faq?category=kb",
       "detail": "原文证据句 2 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "100milionseek-free-daily": {
       "at": "2026-12-15T16:06:31Z",
@@ -2131,43 +2134,43 @@
       "last_pass": "2026-12-15T07:50:50Z"
     },
     "deepseek-speech-discount": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/#speech-pricing",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "cheapllm-beta-free": {
-      "at": "2026-12-15T16:06:31Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "fail",
       "how": "quote",
       "url": "https://cheapllm.shop/docs",
-      "detail": "原文证据句未在源页出现：「Free accounts get 25000 input and 2000 output tokens per hou」",
-      "fail_streak": 2,
+      "detail": "原文证据句未在源页出现：「qwen4-35b-a3b is free with no hourly limit and does not coun」",
+      "fail_streak": 3,
       "last_pass": "2026-12-13T17:49:58Z"
     },
     "ccode-free-monthly": {
-      "at": "2026-12-16T19:59:23Z",
-      "verdict": "fail",
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
       "how": "quote",
       "url": "https://ccode.si/docs/plans/free-plan",
-      "detail": "原文证据句未在源页出现：「Seven open models, no card.」",
-      "fail_streak": 2,
-      "last_pass": "2026-12-15T07:50:50Z"
+      "detail": "原文证据句 1 句均在",
+      "fail_streak": 0,
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "blockrun-free-models": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://blockrun.ai/free",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "quwork-free-points": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://qurwork.com/",
@@ -2175,25 +2178,25 @@
       "fail_streak": 0
     },
     "zhipu-signup": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.bigmodel.cn/cn/update/promotion",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deepseek-price": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "detail": "锚点 1/1 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deepseek-offpeak": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "anchors",
       "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
@@ -2201,25 +2204,25 @@
       "fail_streak": 0
     },
     "kimi-voucher": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "fail",
       "how": "quote",
       "url": "https://www.kimi.com/help/kimi-api/api-free-trial",
       "detail": "原文证据句未在源页出现：「注册即赠送 15 元代金券」",
-      "fail_streak": 1,
+      "fail_streak": 2,
       "last_pass": "2026-12-17T16:46:17Z"
     },
     "qianfan-signup": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "tencenthub-signup": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://cloud.tencent.com/document/product/1823/130053",
@@ -2227,79 +2230,79 @@
       "fail_streak": 0
     },
     "minimax-m3-half": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://platform.minimax.cn/docs/pricing/overview.md",
       "detail": "锚点 3/3 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "dify-selfhost": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "fail",
       "how": "quote",
-      "url": "https://dify.ai/pricing",
-      "detail": "原文证据句未在源页出现：「Free Start for Free 200 message credits」",
-      "fail_streak": 2,
+      "url": "https://dify.ai/zh/pricing",
+      "detail": "原文证据句未在源页出现：「Sandbox 免费体验核心功能。 免费 免费试用 每月 500 次应用运行 共 200 AI 额度（基础模型）」",
+      "fail_streak": 3,
       "last_pass": "2026-12-16T19:59:23Z"
     },
     "modelscope-free-infer": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.modelscope.cn/docs/model-service/API-Inference/limits.md",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "autodl-student": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.autodl.com/docs/coupon",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "gpushare-invite": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://gpushare.com/docs/free_ride/coupon",
       "detail": "锚点 3/3 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "gongji-subsidy": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://www.gongjiyun.com/activities/rfiuwpe9liory1kc25jcoxv2ntg",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "siliconflow-signup": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "siliconflow-referral": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "openrouter-free": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "anchors",
       "url": "https://openrouter.ai/api/v1/models",
@@ -2308,193 +2311,193 @@
       "last_pass": "2026-12-13T17:49:58Z"
     },
     "nvidia-nim": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://build.nvidia.com",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "ohmygpt-referral": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.ohmygpt.com/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "aihubmix-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://aihubmix.com/models/free",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "dmxapi-discount": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://dmxapi.com/shouye.html",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "github-student-pack": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://education.github.com/pack",
       "detail": "锚点 4/4 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "azure-student": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://azure.microsoft.com/en-us/free/students",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "groq-free": {
-      "at": "2026-12-15T16:06:31Z",
-      "verdict": "fail",
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
       "how": "quote",
       "url": "https://console.groq.com/docs/rate-limits",
-      "detail": "原文证据句未在源页出现：「openai/gpt-oss-120b 30 1K 8K 200K」",
-      "fail_streak": 2,
-      "last_pass": "2026-12-13T17:49:58Z"
+      "detail": "原文证据句 1 句均在",
+      "fail_streak": 0,
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "sambanova-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.sambanova.ai/docs/en/models/rate-limits",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "zhipu-flash-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deepseek-cache": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "kimi-filefree": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://platform.kimi.com/docs/api/files-upload",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "siliconflow-freemodels": {
-      "at": "2026-12-17T16:46:17Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "fail",
       "how": "quote",
       "url": "https://www.siliconflow.cn/pricing",
-      "detail": "原文证据句未在源页出现：「Hunyuan-MT-7B tencent/Hunyuan-MT-7B 免费 免费 - 百度 PaddleOCR-VL-」",
-      "fail_streak": 2,
+      "detail": "原文证据句未在源页出现：「腾讯混元 Hunyuan-MT-7B 免费 免费 - 天翼 AI Xing4.1-Preview ¥ 0.30 ¥ 1.」",
+      "fail_streak": 3,
       "last_pass": "2026-12-15T16:06:31Z"
     },
     "gpushare-nov": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://gpushare.com/docs/free_ride/coupon",
       "detail": "锚点 3/3 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "fastgpt-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://fastgpt.cn/price",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "github-copilot-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "302ai-payg": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.302.ai/docs/chang-jian-wen-ti",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "ohmygpt-glmfree": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://www.ohmygpt.com/pricing",
       "detail": "锚点 4/4 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "mistral-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "cohere-trial": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.cohere.com/docs/rate-limits",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "kimi-cache": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://platform.kimi.com",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "openrouter-boost": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://openrouter.ai/collections/free-models",
       "detail": "锚点 4/4 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "sensenova-lite": {
       "at": "2026-12-16T19:59:23Z",
@@ -2506,160 +2509,160 @@
       "last_pass": "2026-12-15T07:50:50Z"
     },
     "xfyun-offpeak": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.xfyun.cn/doc/spark/CodingPlan.html",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-bailian-newuser-quota": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-bailian-limited-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-bailian-pricing": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-kimi-membership": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.kimi.com/code/docs/kimi-code/membership",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-claude-pro-max": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-copilot-ai-credits": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.github.com/en/copilot/get-started/plans",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-cerebras-free-trial": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.cerebras.ai/inference",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-scnet-token-plan": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
       "detail": "锚点 3/3 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-scnet-deepseek-price": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.scnet.cn/ac/openapi/doc/2.0/moduleapi/plans/token-plan.html",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-volc-collab-reward": {
-      "at": "2026-12-19T01:27:29Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.volcengine.com/docs/ark/collaboration-reward-program",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-19T01:27:29Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-volc-free-quota": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/free-tokens-only-mode",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-volc-coding-plan": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-19T15:32:04Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-xunfei-token-plan": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.xfyun.cn/doc/spark/TokenPlan.html",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-xunfei-coding-plan": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.xfyun.cn/doc/spark/CodingPlan.html",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-xunfei-claude-code": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.xfyun.cn/doc/spark/CodingPlan.html",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-zhipu-coding-plan-points": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.bigmodel.cn/cn/coding-plan/overview.md",
       "detail": "原文证据句 4 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-trae-cn-pricing": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "anchors",
       "url": "https://www.trae.cn/pricing",
@@ -2667,69 +2670,69 @@
       "fail_streak": 0
     },
     "deep-trae-intl-pricing": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://www.trae.ai/pricing",
-      "detail": "证据句要浏览器渲染才看得到（静态抓取对不上）",
+      "detail": "证据页正文仅 0 字（JS 壳页）",
       "fail_streak": 0
     },
     "deep-qoder-cn-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.aliyun.com/zh/lingma/account-and-subscription",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-qoder-cn-paid": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.aliyun.com/zh/lingma/account-and-subscription",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-codebuddy-free-kimi": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://www.codebuddy.cn/docs/ide/Account/pricing",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-codegeex-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://marketplace.visualstudio.com/items?itemName=aminer.codegeex",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-luchentech-welfare": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://cloud.luchentech.com/doc/docs/welfare/invitation-bonus",
       "detail": "锚点 3/3 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-luchentech-opensource": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://colossalai.org/zh-Hans/docs/get_started/bonus",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-comate-autofree-r2": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://comate.baidu.com/zh/pricing",
@@ -2737,7 +2740,7 @@
       "fail_streak": 0
     },
     "deep-comate-signup": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://comate.baidu.com/zh/pricing",
@@ -2745,187 +2748,187 @@
       "fail_streak": 0
     },
     "deep-laozhang-pricing": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.laozhang.ai/models.md",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-cursor-x-subscription": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://cursor.com/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-windsurf-devin": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://devin.ai/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-xai-grok-code-status-r3": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://x.ai/news/x-subscription",
       "detail": "原文证据句 4 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-anthropic-code-limits-r4": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-anthropic-sub-credits-r4": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "qoder-cn-daily-credits": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://docs.qoder.cn/zh/events/100credits",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "qoder-cn-new-user-task-rewards": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.qoder.cn/events/task-rewards",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-qoder-daily-credits": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.qoder.com/zh/events/100credits",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-xfyun-spark-freepack-r6": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.xfyun.cn/activities/discount",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-zhipu-trialplan-r7": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://zcode.z.ai/cn/docs/configuration",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-zhipu-flash-correction-r7": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.bigmodel.cn/cn/guide/start/pricing.md",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-lingma-qoder-merge-r7": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.aliyun.com/zh/lingma/qoder-cn-update-log",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "cline-pass-deepseek": {
-      "at": "2026-12-17T16:46:17Z",
-      "verdict": "fail",
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
       "how": "quote",
-      "url": "https://cline.bot/cline-pass",
-      "detail": "原文证据句未在源页出现：「ClinePass costs $9.99/month. Additional processing fees may 」",
-      "fail_streak": 2,
-      "last_pass": "2026-12-15T16:06:31Z"
+      "url": "https://cline.bot/",
+      "detail": "原文证据句 1 句均在",
+      "fail_streak": 0,
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "cline-free-tier": {
-      "at": "2026-12-17T16:46:17Z",
-      "verdict": "fail",
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
       "how": "quote",
-      "url": "https://cline.bot/pricing",
-      "detail": "原文证据句未在源页出现：「Cline is free for individual developers. Pay only for AI inf」",
-      "fail_streak": 2,
-      "last_pass": "2026-12-15T16:06:31Z"
+      "url": "https://cline.bot/",
+      "detail": "原文证据句 1 句均在",
+      "fail_streak": 0,
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "opencode-go-deepseek": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://opencode.ai/console/go",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "opencode-zen-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://opencode.ai/docs/console/models/",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "doubao-daily-quota": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/incentive-campaign-rules/f7f2c423-c770-44e7-9be4-bd67a28f074e.html",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "zhipu-pinhaomo": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.bigmodel.cn/cn/update/promotion",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "workbuddy-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.workbuddy.cn/docs/workbuddy/Pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "monkeycode-daily": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://monkeycode-ai.com",
@@ -2933,7 +2936,7 @@
       "fail_streak": 0
     },
     "monkeycode-referral": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://monkeycode-ai.com",
@@ -2941,52 +2944,52 @@
       "fail_streak": 0
     },
     "novita-freetostart": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://novita.ai",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "fireworks-payg": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://fireworks.ai/pricing",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deepinfra-payg": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://deepinfra.com/pricing",
       "detail": "原文证据句 2 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "codex-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://openai.com/codex",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "trae-free-tier": {
-      "at": "2026-12-15T16:06:31Z",
-      "verdict": "fail",
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
       "how": "quote",
       "url": "https://docs.trae.cn/ide_plans-and-billing",
-      "detail": "原文证据句未在源页出现：「新用户注册福利 一次性赠送 1500 积分」",
-      "fail_streak": 2,
-      "last_pass": "2026-12-13T17:49:58Z"
+      "detail": "原文证据句 1 句均在",
+      "fail_streak": 0,
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "xiaomi-mimo-free5": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://mimo.mi.com/docs/zh-CN/quick-start/promotions/new%20user",
@@ -2994,124 +2997,124 @@
       "fail_streak": 0
     },
     "xiaomi-mimo-refer": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://mimo.mi.com/docs/zh-CN/quick-start/promotions/refer",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "ecloud-tianyi-25m": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.ctyun.cn/document/11061839/00000000",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "aws-activate": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://aws.amazon.com/startups/credits/",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "google-startups": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://cloud.google.com/startup/ai",
       "detail": "原文证据句 2 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "qiniu-conatus-1e8": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.qiniu.com/ai/free-models/conatus-2026",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "baseten-starter-30": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.baseten.co/talk-to-us/startup-program/",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deep-sensenova-xiaohuanxiong": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://doc.xiaohuanxiong.com/zh-hans/saas-user/user_manual/office_app/points_rules.html",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "xiaomi-mimo-code": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://github.com/XiaomiMiMo/MiMo-Code",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "xiaomi-mimo-tokenplan": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://mimo.mi.com/docs/zh-CN/price/token-plan",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "workbuddy-intl-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://www.workbuddy.ai/docs/workbuddy/pricing",
       "detail": "锚点 4/4 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "workbuddy-intl-pro": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.workbuddy.ai/docs/workbuddy/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "huawei-codearts-daily": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://codearts.huaweicloud.com/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "aliyun-yungongkaiwu-student": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.aliyun.com/zh/model-studio/introduction-to-yungongkaiwu",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "catpaw-meituan": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://catpaw.meituan.com/",
@@ -3119,34 +3122,34 @@
       "fail_streak": 0
     },
     "claude-for-oss": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://claude.com/contact-sales/claude-for-oss",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "azure-startups-5k": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://learn.microsoft.com/en-us/startups/microsoft-for-startups/program-faqs",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "openai-pro-api-credits": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
       "detail": "原文证据句 5 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "modelscope-gpu-free": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://www.modelscope.cn/posts/1409",
@@ -3154,124 +3157,124 @@
       "fail_streak": 0
     },
     "serv00-free-hosting": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://www.serv00.com/",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "instabox-free-agent-vm": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://instabox.sh/pricing",
       "detail": "原文证据句 2 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "oracle-cloud-always-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
       "detail": "原文证据句 2 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "aws-freetier-ec2": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-free-tier-usage.html",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "gcp-freetier-vm": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "github-codespaces-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://github.com/features/codespaces",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "hf-spaces-free-cpu": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://huggingface.co/docs/hub/spaces-overview",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "modal-free-credits": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://modal.com/pricing",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "e2b-hobby-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://e2b.dev/pricing",
       "detail": "原文证据句 6 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "daytona-startup-50k": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://daytona.io/pricing",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "replit-free-mode": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://replit.com/pricing",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "today-ai-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://todayai.cn",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "cf-workers-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://workers.cloudflare.com",
       "detail": "原文证据句 2 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "workbuddy-invite-reward": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://www.workbuddy.cn/events/invite?inviteCode=rks938c6qw3ctwn",
@@ -3279,61 +3282,61 @@
       "fail_streak": 0
     },
     "command-code-goat": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "fail",
       "how": "quote",
-      "url": "https://commandcode.ai/pricing",
-      "detail": "原文证据句未在源页出现：「Up to $100 in credits included」",
-      "fail_streak": 2,
+      "url": "https://commandcode.ai/zh/pricing",
+      "detail": "原文证据句未在源页出现：「按模型限额 $100 可用于 DeepSeek V4.1 Flash $100 可用于 GLM-5.3 Flash $1」",
+      "fail_streak": 3,
       "last_pass": "2026-12-16T19:59:23Z"
     },
     "amd-token-factory": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://marketplace.dify.ai/plugins/amdtokenfactory/amdtokenfactory",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "qiniu-invite-3m": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.qiniu.com/ai/promotion/invited",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "opendesign-reset-card-invite": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://go.open-design.ai/",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "opendesign-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://open-design.ai/zh",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "azure-free-trial": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://azure.microsoft.com/en-us/free/",
       "detail": "原文证据句 4 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "agentscope-qwenpaw-free": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://platform.agentscope.io/",
@@ -3341,7 +3344,7 @@
       "fail_streak": 0
     },
     "autoclaw-invite-fission": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://autoglm.zhipuai.cn/misc/autoclaw-invite?activity_id=autoclaw_fission&channel=fission&source_location=credits_page&target_app=autoclaw&target_app_version=2.5.3&os=mac&IC=7WHSTDYA",
@@ -3349,49 +3352,49 @@
       "fail_streak": 0
     },
     "simular-box-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://box.simular.ai/",
       "detail": "原文证据句 6 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "northwest-first-com-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.northwestregisteredagent.com/domains",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "dnshe-free-domains": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.dnshe.com/",
       "detail": "原文证据句 5 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "digitalplat-dpdns-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://raw.githubusercontent.com/DigitalPlatDev/FreeDomain/main/README.md",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "wx-miniprogram-growth-1b": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.cloudbase.net/ai/ai-inspire-plan",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "commandcode-go-plan": {
       "at": "2026-12-18T16:25:19Z",
@@ -3403,232 +3406,232 @@
       "last_pass": "2026-12-16T19:59:23Z"
     },
     "commandcode-glyph-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://commandcode.ai/pricing",
       "detail": "原文证据句 2 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "clixad-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://clixad.io/docs/models/",
       "detail": "原文证据句 3 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "freepi-terminal-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://freepi.ai/credits",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "astudio-daily-100": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://agent.xfyun.cn/studio-guide/pricing",
       "detail": "锚点 4/4 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "miao-wu-daily-2000": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.meoo.com/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "officeace-daily-100": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://activity.huaweicloud.com/officeace.html",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "rime-monthly-50usd": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://www.rime.ai/pricing",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "drex-monthly-5usd": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://console.nace.ai/docs/drex/reference/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "livekit-monthly-2.5usd": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://docs.livekit.io/deploy/admin/quotas-and-limits/",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "ant-bailing-monthly-10": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/billing-upgrade",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "edgeone-makers-50w": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://pages.edgeone.ai/document/limits-and-quotas",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "tencent-adp-15k": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://adp.tencent.com/pricing/home",
       "detail": "锚点 3/3 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "elevenlabs-free-10k": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://elevenlabs.io/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "zed-student-10usd": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://zed.dev/education",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "telnyx-25usd": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://support-v2.telnyx.com/en/articles/14327893-telnyx-pretrial-accounts",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "ant-bailing-new-20": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/billing-upgrade",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "kilo-gateway-auto-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://kilo.ai/docs/getting-started/using-kilo-for-free",
       "detail": "原文证据句 2 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "llm7-free-token": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.llm7.io/guides/models-api.md",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "cloudflare-workers-ai-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "vercel-ai-gateway-free-credits": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://vercel.com/docs/ai-gateway/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "atlassian-rovo-dev-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://support.atlassian.com/rovo/docs/view-your-rovo-dev-credit-usage/",
       "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "lightning-ai-studio-free-cpu": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://lightning.ai/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "qiniu-kimi-k3-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://developer.qiniu.com/aitokenapi/kb/13462/aitoken-use-faq?category=kb",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "google-antigravity-cli-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://antigravity.google/docs/plans",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "zcode-idle-tasks": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://zcode.z.ai/cn/docs/idle-time-tasks",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "deepseek-server-search-billing": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "anchors",
       "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
@@ -3636,34 +3639,34 @@
       "fail_streak": 0
     },
     "qoder-qwen-offpeak-discount": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.qoder.com/events/offpeakrate",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "qoder-efficient-zero-credits": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://docs.qoder.com/events/efficientunlimited",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "tencenthub-deepseek-search-billing": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://cloud.tencent.com/announce/detail/2538",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "electronhub-free-weekly": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://www.electronhub.ai/",
@@ -3671,61 +3674,61 @@
       "fail_streak": 0
     },
     "freellmapi-router": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://raw.githubusercontent.com/tashfeenahmed/freellmapi/main/README.md",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "minimax-h3-image-4k-half-price": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://platform.minimax.cn/docs/pricing/overview.md",
       "detail": "锚点 1/1 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "vikasit-nova-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://vikasit.ai/inference",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "scaleway-generative-welcome": {
-      "at": "2026-12-19T15:32:04Z",
-      "verdict": "unknown",
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
       "how": "anchors",
       "url": "https://www.scaleway.com/en/generative-apis/",
-      "detail": "源页都抓不到（HTTPError: HTTP Error 403: Forbidden）",
+      "detail": "锚点 2/2 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-16T19:59:23Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "ibm-watsonx-lite": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.ibm.com/docs/en/watsonx/saas?topic=cloud-watsonxai-runtime-plans",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "freeai-selfhosted-chat": {
-      "at": "2026-12-18T16:25:19Z",
-      "verdict": "pass",
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "unknown",
       "how": "anchors",
       "url": "https://free.ai/developer/",
-      "detail": "锚点 1/1 命中",
+      "detail": "源页都抓不到（URLError: <urlopen error [Errno 101] Network is unreachable>）",
       "fail_streak": 0,
       "last_pass": "2026-12-18T16:25:19Z"
     },
     "cleanapis-free-chat": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://www.cleanapis.com/pricing",
@@ -3733,79 +3736,79 @@
       "fail_streak": 0
     },
     "experiential-core-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.experientiallabs.ai/pricing",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "dreamprompting-free": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "anchors",
       "url": "https://dreamprompting.com/api-docs?lang=en",
       "detail": "锚点 3/3 命中",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "regolo-core-trial": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://regolo.ai/pricing/",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "xfyun-spark-x26-nov17": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://www.xfyun.cn/activities/promotion",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "openai-api-data-sharing-tokens": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "suno-free-daily": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.suno.com/en/articles/2524993",
       "detail": "原文证据句 2 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "kiro-free-monthly": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://kiro.dev/pricing/",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "kiro-pro-first-upgrade": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://kiro.dev/docs/billing/upgrading/",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "tokenrouter-free-ds41flash": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://www.tokenrouter.com/models/deepseek/deepseek-v4.1-flash-1017-free",
@@ -3813,22 +3816,22 @@
       "fail_streak": 0
     },
     "manus-free-credits": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "autoclaw-signup-200m": {
-      "at": "2026-12-18T16:25:19Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "pass",
       "how": "quote",
       "url": "https://autoclaw.zhipuai.cn/",
       "detail": "原文证据句 1 句均在",
       "fail_streak": 0,
-      "last_pass": "2026-12-18T16:25:19Z"
+      "last_pass": "2026-12-20T01:13:14Z"
     },
     "ccode-usage-credits-discount": {
       "at": "2026-12-16T19:59:23Z",
@@ -3840,12 +3843,89 @@
       "last_pass": "2026-12-15T07:50:50Z"
     },
     "huawei-deveco-code": {
-      "at": "2026-12-19T15:32:04Z",
+      "at": "2026-12-20T01:13:14Z",
       "verdict": "unknown",
       "how": "quote",
       "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-deveco-studio/ide-deveco-code-model",
       "detail": "证据页正文仅 4 字（JS 壳页）",
       "fail_streak": 0
+    },
+    "google-ai-studio": {
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "unknown",
+      "how": "quote",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "detail": "证据页正文仅 60 字（JS 壳页）",
+      "fail_streak": 0
+    },
+    "google-student": {
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
+      "how": "quote",
+      "url": "https://gemini.google/us/students/?hl=en",
+      "detail": "原文证据句 1 句均在",
+      "fail_streak": 0,
+      "last_pass": "2026-12-20T01:13:14Z"
+    },
+    "doubao-pro-invite": {
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "unknown",
+      "how": "quote",
+      "url": "https://www.doubao.com/pc/desktop-fission/pro-trial/invited?inviteCode=72Se9znu18",
+      "detail": "证据页正文仅 2 字（JS 壳页）",
+      "fail_streak": 0
+    },
+    "railway-free-5usd": {
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "fail",
+      "how": "quote",
+      "url": "https://railway.com/pricing",
+      "detail": "原文证据句未在源页出现：「Free Trial — $5 in credits for 30 days to try Railway. No cr」",
+      "fail_streak": 1
+    },
+    "claude-duet-promo": {
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
+      "how": "quote",
+      "url": "https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer",
+      "detail": "原文证据句 2 句均在",
+      "fail_streak": 0,
+      "last_pass": "2026-12-20T01:13:14Z"
+    },
+    "codex-student-100usd": {
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
+      "how": "quote",
+      "url": "https://chatgpt.com/codex/students/",
+      "detail": "原文证据句 3 句均在",
+      "fail_streak": 0,
+      "last_pass": "2026-12-20T01:13:14Z"
+    },
+    "axforge-free-3m-tokens": {
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "fail",
+      "how": "quote",
+      "url": "https://axforge.ai",
+      "detail": "原文证据句未在源页出现：「Served from Stockholm and Málaga, behind one key.」",
+      "fail_streak": 1
+    },
+    "gonka-broker-free-1m": {
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
+      "how": "quote",
+      "url": "https://gonkabroker.com",
+      "detail": "原文证据句 2 句均在",
+      "fail_streak": 0,
+      "last_pass": "2026-12-20T01:13:14Z"
+    },
+    "ovh-ai-endpoints-free-models": {
+      "at": "2026-12-20T01:13:14Z",
+      "verdict": "pass",
+      "how": "quote",
+      "url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+      "detail": "原文证据句 1 句均在",
+      "fail_streak": 0,
+      "last_pass": "2026-12-20T01:13:14Z"
     }
   }
 }
