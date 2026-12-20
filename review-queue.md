@@ -28,26 +28,26 @@
 - **待复核** `ccode-usage-credits-discount`（CCode）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free $ 0 per month $10 of usage a month Seven open models No」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **疑似已变** `railway-free-5usd`：原文证据句未在源页出现：「Free Trial — $5 in credits for 30 days to try Railway. No cr」 → 复看官方页；下次核验仍对不上会自动降为待复核
 - **疑似已变** `axforge-free-3m-tokens`：原文证据句未在源页出现：「Served from Stockholm and Málaga, behind one key.」 → 复看官方页；下次核验仍对不上会自动降为待复核
-- **源失联** `linuxdo-rss`：连续 110 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-runway-free-125`：连续 28 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `terms-96612fe5b9e2`：连续 48 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **领取入口需检查** ace-music-daily-20：连续 19 次未确认可达（http_error）；权益保持原核验状态
-- **领取入口需检查** digitalplat-dpdns-free：连续 19 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** oracle-cloud-always-free：连续 19 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** comet-free：连续 19 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** perplexity-education-pro：连续 19 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** vultr-trial-250：连续 19 次未确认可达（access_limited）；权益保持原核验状态
-- **即将超期** `deepseek-offpeak`：11 天没被核验通过（https://api-docs.deepseek.com/zh-cn/quick_start/pricing：条目没有可用数字锚点）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-trae-cn-pricing`：11 天没被核验通过（源页都抓不到（HTTPError: HTTP Error 403: Forbidden））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-xai-grok-code-status`：11 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-gemini-cli-retired-r4`：11 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-together-nofree-r5`：11 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-kimi-k25-offline-r6`：11 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-grok-codefast-r6`：11 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `api-relay-distill-warning`：11 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `gemini-code-assist-individuals-sunsets`：11 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deepseek-server-search-billing`：11 天没被核验通过（https://api-docs.deepseek.com/zh-cn/quick_start/pricing：条目没有可用数字锚点）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **源失联** `linuxdo-rss`：连续 111 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-runway-free-125`：连续 29 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-96612fe5b9e2`：连续 49 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `tokenrouter-ds41free-model`：连续 3 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **领取入口需检查** ace-music-daily-20：连续 20 次未确认可达（http_error）；权益保持原核验状态
+- **领取入口需检查** digitalplat-dpdns-free：连续 20 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** oracle-cloud-always-free：连续 20 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** comet-free：连续 20 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** perplexity-education-pro：连续 20 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** vultr-trial-250：连续 20 次未确认可达（access_limited）；权益保持原核验状态
+- **即将超期** `deepseek-offpeak`：12 天没被核验通过（https://api-docs.deepseek.com/zh-cn/quick_start/pricing：条目没有可用数字锚点）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-trae-cn-pricing`：12 天没被核验通过（源页都抓不到（HTTPError: HTTP Error 403: Forbidden））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-xai-grok-code-status`：12 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-gemini-cli-retired-r4`：12 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-together-nofree-r5`：12 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-kimi-k25-offline-r6`：12 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-grok-codefast-r6`：12 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `api-relay-distill-warning`：12 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `gemini-code-assist-individuals-sunsets`：12 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deepseek-server-search-billing`：12 天没被核验通过（https://api-docs.deepseek.com/zh-cn/quick_start/pricing：条目没有可用数字锚点）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **待补证据** `deepseek-offpeak`：https://api-docs.deepseek.com/zh-cn/quick_start/pricing：条目没有可用数字锚点 → 打开官方页核对，把原文句写进 `evidence: [{"url","quote"}]`；不实就改值或归档
 - **待补证据** `deep-trae-cn-pricing`：源页都抓不到（HTTPError: HTTP Error 403: Forbidden） → 打开官方页核对，把原文句写进 `evidence: [{"url","quote"}]`；不实就改值或归档
 - **待补证据** `deepseek-server-search-billing`：https://api-docs.deepseek.com/zh-cn/quick_start/pricing：条目没有可用数字锚点 → 打开官方页核对，把原文句写进 `evidence: [{"url","quote"}]`；不实就改值或归档
-- **待补证据** `freeai-selfhosted-chat`：源页都抓不到（URLError: <urlopen error [Errno 101] Network is unreachable>） → 打开官方页核对，把原文句写进 `evidence: [{"url","quote"}]`；不实就改值或归档
