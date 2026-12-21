@@ -37,7 +37,6 @@
 
 | 权益 | 额度 | 核验日期 |
 | --- | --- | --- |
-| [CCode](https://tokenmost.com/platform/ccode.html#deal-ccode-free-monthly) | $10/月 | 2026-12-20 |
 | [GitHub Copilot](https://tokenmost.com/platform/github.html#deal-github-copilot-free) | 2,000 次请求/月 | 2026-12-12 |
 | [Cohere](https://tokenmost.com/platform/cohere.html#deal-cohere-trial) | 1,000 次请求/月 | 2026-12-12 |
 | [CodeBuddy（腾讯）](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF.html#deal-deep-codebuddy-free-kimi) | 500 积分/月 | 2026-12-08 |
@@ -84,7 +83,6 @@
 | [Qoder CN（阿里）](https://tokenmost.com/platform/qoder%E9%98%BF%E9%87%8C.html#deal-deep-qoder-cn-free) | 300 积分 | 2026-12-12 |
 | [潞晨云](https://tokenmost.com/platform/%E6%BD%9E%E6%99%A8%E4%BA%91.html#deal-deep-luchentech-welfare) | 潞晨云首充满 ¥10 送 ¥10 券，体验分享认证可领 ¥50 券 | 2026-12-07 |
 | [文心快码 Comate](https://tokenmost.com/platform/%E7%99%BE%E5%BA%A6.html#deal-deep-comate-signup) | 5,000 积分 | 2026-12-12 |
-| [Qoder CN（阿里）](https://tokenmost.com/platform/qoder%E9%98%BF%E9%87%8C.html#deal-qoder-cn-new-user-task-rewards) | 个人版新用户 · 桌面端权益中心 · 两项达标可叠加，每日限量 | 2026-12-12 |
 | [讯飞开放平台](https://tokenmost.com/platform/%E8%AE%AF%E9%A3%9E.html#deal-deep-xfyun-spark-freepack-r6) | 200 万 Token | 2026-12-12 |
 | [ZCode](https://tokenmost.com/platform/zcode.html#deal-deep-zhipu-trialplan-r7) | 300 万 Token/日 · 500 万 Token/日 | 2026-12-12 |
 | [MonkeyCode](https://tokenmost.com/platform/monkeycode.html#deal-monkeycode-referral) | 5,000 积分 | 2026-12-12 |
