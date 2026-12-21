@@ -57,7 +57,6 @@
 | [IBM watsonx.ai](https://tokenmost.com/platform/ibm-watsonx.ai.html#deal-ibm-watsonx-lite) | 30 万 Token/月 | 2026-12-12 |
 | [Clean APIs](https://tokenmost.com/platform/clean-apis.html#deal-cleanapis-free-chat) | 500 万 Token/月 | 2026-12-12 |
 | [Kiro](https://tokenmost.com/platform/kiro.html#deal-kiro-free-monthly) | 50 积分/月 | 2026-12-12 |
-| [AxForge](https://tokenmost.com/platform/axforge.html#deal-axforge-free-3m-tokens) | 300 万 Token/月 | 2026-12-20 |
 | [Gonka Broker](https://tokenmost.com/platform/gonka-broker.html#deal-gonka-broker-free-1m) | 100 万 Token/月 | 2026-12-20 |
 
 ## 新人一次性 / 限时试用

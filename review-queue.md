@@ -5,6 +5,7 @@
 
 - **待复核** `100milionseek-free-daily`（100milionseek）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Each account gets 100000000 tokens per UTC day」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `cheapllm-beta-free`（cheapllm.shop）：每日核验未通过（连续 3 次）：原文证据句未在源页出现：「qwen4-35b-a3b is free with no hourly limit and does not coun」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
+- **疑似已变** `ccode-free-monthly`：原文证据句未在源页出现：「Eight open models, no card. Price $0 / month Credits $10 / m」 → 复看官方页；下次核验仍对不上会自动降为待复核
 - **待复核** `kimi-voucher`（Kimi 开放平台）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「注册即赠送 15 元代金券」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `xinghuo-signup`（讯飞星火）：源 xfyun-spark-docs 页面于 2026-12-10 变更（连续 2 次观测一致） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `dify-selfhost`（Dify 自部署）：每日核验未通过（连续 3 次）：原文证据句未在源页出现：「Sandbox 免费体验核心功能。 免费 免费试用 每月 500 次应用运行 共 200 AI 额度（基础模型）」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
@@ -12,6 +13,7 @@
 - **待复核** `sensenova-lite`（商汤日日新）：每日核验未通过（连续 2 次）：https://www.sensenova.cn/token-plan：锚点未命中 1/2（6.8） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `deep-minimax-mplan`（MiniMax）：源 quota-review-9ee8e8cdb5 页面于 2026-12-05 变更（连续 2 次观测一致） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `deep-xunfei-39-crash`（讯飞星辰 MaaS）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
+- **疑似已变** `deep-laozhang-pricing`：原文证据句未在源页出现：「`deepseek-v4-flash`复制**输入 \$0.44 · 输出 \$1.32**/1M tokens缓存读 」 → 复看官方页；下次核验仍对不上会自动降为待复核
 - **待复核** `deep-intern-inkpoint`（书生·端砚（上海AI实验室））：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `anti-charge-checklist`（防扣费四条（全网通用））：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `comet-free`（Perplexity Comet）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
@@ -26,12 +28,12 @@
 - **待复核** `wps-lingxi-daily`（WPS 灵犀）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `ace-music-daily-20`（ACE Music）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `ccode-usage-credits-discount`（CCode）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free $ 0 per month $10 of usage a month Seven open models No」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **疑似已变** `railway-free-5usd`：原文证据句未在源页出现：「Free Trial — $5 in credits for 30 days to try Railway. No cr」 → 复看官方页；下次核验仍对不上会自动降为待复核
-- **疑似已变** `axforge-free-3m-tokens`：原文证据句未在源页出现：「Served from Stockholm and Málaga, behind one key.」 → 复看官方页；下次核验仍对不上会自动降为待复核
-- **源失联** `linuxdo-rss`：连续 111 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-runway-free-125`：连续 29 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `terms-96612fe5b9e2`：连续 49 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `tokenrouter-ds41free-model`：连续 3 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **待复核** `railway-free-5usd`（Railway）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free Trial — $5 in credits for 30 days to try Railway. No cr」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
+- **待复核** `axforge-free-3m-tokens`（AxForge）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Served from Stockholm and Málaga, behind one key.」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
+- **源失联** `linuxdo-rss`：连续 112 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-runway-free-125`：连续 30 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-96612fe5b9e2`：连续 50 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `tokenrouter-ds41free-model`：连续 4 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
 - **领取入口需检查** ace-music-daily-20：连续 20 次未确认可达（http_error）；权益保持原核验状态
 - **领取入口需检查** digitalplat-dpdns-free：连续 20 次未确认可达（access_limited）；权益保持原核验状态
 - **领取入口需检查** oracle-cloud-always-free：连续 20 次未确认可达（access_limited）；权益保持原核验状态
