@@ -33,11 +33,11 @@
 - **待复核** `ccode-usage-credits-discount`（CCode）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free $ 0 per month $10 of usage a month Seven open models No」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `railway-free-5usd`（Railway）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free Trial — $5 in credits for 30 days to try Railway. No cr」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `axforge-free-3m-tokens`（AxForge）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Served from Stockholm and Málaga, behind one key.」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **源失联** `ark-collab`：连续 3 次失败（URLError: <urlopen error _ssl.c:994: The handshake operation timed out>）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `linuxdo-rss`：连续 113 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-runway-free-125`：连续 31 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `terms-96612fe5b9e2`：连续 51 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `tokenrouter-ds41free-model`：连续 5 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `ark-collab`：连续 4 次失败（URLError: <urlopen error _ssl.c:994: The handshake operation timed out>）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `linuxdo-rss`：连续 114 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-runway-free-125`：连续 32 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-96612fe5b9e2`：连续 52 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `tokenrouter-ds41free-model`：连续 6 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
 - **领取入口需检查** ace-music-daily-20：连续 21 次未确认可达（http_error）；权益保持原核验状态
 - **领取入口需检查** digitalplat-dpdns-free：连续 21 次未确认可达（access_limited）；权益保持原核验状态
 - **领取入口需检查** oracle-cloud-always-free：连续 21 次未确认可达（access_limited）；权益保持原核验状态
