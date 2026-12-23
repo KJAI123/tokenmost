@@ -485,13 +485,6 @@ document.addEventListener('input',e=>{
       <p>免费 API、模型额度与折扣</p>
       <button type="button" class="hero-feishu" onclick="openWx('feishu')"><svg class="ui-icon" aria-hidden="true"><use href="#tm-chat"/></svg>飞书交流群<span aria-hidden="true">↗</span></button>
     </div>
-    <button type="button" class="global-banner" id="globalBanner" onclick="openSum(this)">
-      <span class="gb-label">未来 30 天 · 免费 Flash 等效用量</span>
-      <b id="gbNum">—</b>
-      <span class="gb-breakdown" id="gbBreakdown"></span>
-      <span class="gb-unit" id="gbEstimate"></span>
-      <span class="gb-link">查看总账 <span aria-hidden="true">↗</span></span>
-    </button>
     <button type="button" class="hero-qr" data-wechat-entry onclick="openWx('wechat')" aria-label="放大微信群二维码">
       <img id="heroQrImage" data-src="assets/wechat-qr-20261224.png" width="112" height="112" alt="" fetchpriority="high">
       <span class="hero-qr-copy">
@@ -499,6 +492,13 @@ document.addEventListener('input',e=>{
         <span>点击放大</span>
         <time id="wechatInviteExpiry" datetime="2026-12-31">12 月 31 日前有效</time>
       </span>
+    </button>
+    <button type="button" class="global-banner" id="globalBanner" onclick="openSum(this)">
+      <span class="gb-label">未来 30 天 · 免费 Flash 等效用量</span>
+      <b id="gbNum">—</b>
+      <span class="gb-breakdown" id="gbBreakdown"></span>
+      <span class="gb-unit" id="gbEstimate"></span>
+      <span class="gb-link">查看总账 <span aria-hidden="true">↗</span></span>
     </button>
   </div>
   <div class="stats" aria-label="情报库概况">

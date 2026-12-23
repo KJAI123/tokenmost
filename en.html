@@ -489,13 +489,6 @@ document.addEventListener('input',e=>{
       <p>Free APIs, model credits and deals</p>
       <button type="button" class="hero-feishu" onclick="openWx('feishu')"><svg class="ui-icon" aria-hidden="true"><use href="#tm-chat"/></svg>Feishu group<span aria-hidden="true">↗</span></button>
     </div>
-    <button type="button" class="global-banner" id="globalBanner" onclick="openSum(this)">
-      <span class="gb-label">Next 30 days · free Flash-equivalent usage</span>
-      <b id="gbNum">—</b>
-      <span class="gb-breakdown" id="gbBreakdown"></span>
-      <span class="gb-unit" id="gbEstimate"></span>
-      <span class="gb-link">Credit breakdown <span aria-hidden="true">↗</span></span>
-    </button>
     <button type="button" class="hero-qr" data-wechat-entry onclick="openWx('wechat')" aria-label="Enlarge WeChat group QR code">
       <img id="heroQrImage" data-src="assets/wechat-qr-20261224.png" width="112" height="112" alt="" fetchpriority="high">
       <span class="hero-qr-copy">
@@ -503,6 +496,13 @@ document.addEventListener('input',e=>{
         <span>Tap to enlarge</span>
         <time id="wechatInviteExpiry" datetime="2026-12-31">Valid before Dec 31</time>
       </span>
+    </button>
+    <button type="button" class="global-banner" id="globalBanner" onclick="openSum(this)">
+      <span class="gb-label">Next 30 days · free Flash-equivalent usage</span>
+      <b id="gbNum">—</b>
+      <span class="gb-breakdown" id="gbBreakdown"></span>
+      <span class="gb-unit" id="gbEstimate"></span>
+      <span class="gb-link">Credit breakdown <span aria-hidden="true">↗</span></span>
     </button>
   </div>
   <div class="stats" aria-label="Directory statistics">
