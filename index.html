@@ -874,7 +874,7 @@ function renderFreecloud(){
   const list=DEALS.filter(d=>d.published!==false&&d.category==='freecloud'&&TokenMath.phase(d)!=='expired');
   if(!list.length){box.innerHTML='';return}
   const f=w=>w>=10000?(w/10000).toFixed(2)+' 亿':Math.round(w)+' 万';
-  box.innerHTML='<div class="fc-head"><b>🖥️ 云服务器羊毛</b><span>AI Agent 云工位 · 常设免费档 · 非 token 折算单独展示</span></div>'
+  box.innerHTML='<div class="fc-head"><b>🖥️ 云服务器羊毛</b><span>AI Agent 云工位 · 常设免费档 · 非 token 折算单独展示 · <b>公网 IP</b>：🌐 独立 / 🔌 端口发布 / 💸 另付 / 🚫 无入口</span></div>'
     +'<div class="fcbox">'+list.map(d=>rowHtml(d)).join('')+'</div>';
 }
 /* 免费模型/权益目录：泛化组件（v2.22 老板令「workbuddy 也做类似 opencode 的展开」）——free_models=FREE 徽章，freebies=免费徽章 */
@@ -894,6 +894,7 @@ const rowHtml=(d,ov)=>{
       <span class="chip${d.type==='limited_promo'?' gold':''}">${TYPE[d.type]||d.type}</span>
       ${d.region==='cn'?'':'<span class="chip">🌍</span>'}
       ${d.gate?`<span class="chip gate-chip">${esc(Workbench.gateLabel(d))}</span>`:''}
+      ${Workbench.netChip(d)}
       ${claimedSet.has(d.id)?'<span class="badge b-claimed">⭐ 已领</span>':''}
       ${(d.free_models&&d.free_models.length)||(d.freebies&&d.freebies.length)?fmBlock(fmMeta(d)).flag:''}
       ${Workbench.sourceLinks(d)}

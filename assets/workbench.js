@@ -219,6 +219,23 @@ const Workbench = (() => {
       }).join('')+'</div></section>';
   }
 
+  /* 公网 IP 标注（v2.34 老板令，与聚合页 build_seo 六态口径一致） */
+  function netChip(deal) {
+    if (deal.category !== 'freecloud' || !deal.net) return '';
+    const map = {
+      'yes': ['🌐', msg('独立公网 IP', 'Public IP')],
+      'port_forward': ['🔌', msg('端口/域名发布', 'Port/domain published')],
+      'api': ['🔗', msg('平台 API（无主机）', 'API only, no host')],
+      'domain': ['🏷️', msg('域名服务（无主机）', 'Domain only')],
+      'none': ['🚫', msg('无公网入口', 'No public entry')],
+      'no': ['💸', msg('公网 IP 另付', 'Public IP billed extra')]
+    };
+    const v = map[deal.net];
+    if (!v) return '';
+    const tone = deal.net === 'yes' ? ' style="color:var(--accent);border-color:var(--accent)"'
+      : (deal.net === 'no' || deal.net === 'none') ? ' style="color:var(--muted)"' : '';
+    return `<span class="chip net-chip"${tone}>${v[0]} ${v[1]}</span>`;
+  }
   function featuredHeading(count) {
     return '<div class="layer-head featured-heading">'+icon('bookmark')+'<h3>'
       +msg('补贴推荐 · 付费', 'Featured subsidy · paid')+'</h3><p>'
@@ -240,7 +257,9 @@ const Workbench = (() => {
     if (TokenMath.phase(deal, now) !== 'active') return false;
     if (!/^https:\/\//i.test(deal.url || '')) return false;
     if (deal.gate || ['student','limited_promo','signup_bonus','invite_bonus'].includes(deal.type)) return false;
-    if (deal.api_via !== 'api' && deal.type !== 'free_model') return false;
+    // 国内官方/MaaS/Agent 的积分类权益（无 API 但积分量大）按老板令 12-24 进好领池
+    const cnCredits = deal.region === 'cn' && ['official_cn','maas','agent'].includes(deal.category);
+    if (deal.api_via !== 'api' && deal.type !== 'free_model' && !cnCredits) return false;
     const t = (deal.value||'')+' '+(deal.value_en||'')+' '+(deal.rule||'');
     if (/生图|文生图|图像生成|视频|语音|TTS|绘画|音乐|配音|image generation|video model|speech|voice clone/i.test(t)) return false;
     if (/云服务器|云主机|主机|部署|serverless|GPU|算力|沙盒|sandbox|dedicated/i.test(t)) return false;
@@ -257,6 +276,7 @@ const Workbench = (() => {
     if (!deal.gate) s += 6; else s -= 4;
     if (deal.cadence === 'daily') s += 3; else if (deal.cadence === 'monthly') s += 2;
     if (!deal.deadline || String(deal.deadline).startsWith('长期')) s += 2;
+    if (deal.region === 'cn' && ['official_cn','maas','agent'].includes(deal.category)) s += 8; // 国内大额积分类前移（老板令 12-24）
     let v = 0;
     try { v = TokenMath.quota(deal, now).total || 0; } catch (_) {}
     s += Math.min(6, Math.log10(1 + v));
@@ -545,5 +565,5 @@ const Workbench = (() => {
     el('search').focus();
   });
 
-  return {msg, locale, quickTest, groupRows, providerLogo, offerLogo, couponLink, sourceLinks, offerNotes, offerValue, headline, summary, groupSummary, gateLabel, requiresApplication, isFeatured, featuredDeals, pinnedInvites, featuredHeading, bestEase, easyClaimHeading, isEasyClaim, easeScore, subscriptionCell, timing, freshness, claimLabel, claimNotice, matches, expanded, groupLabel, toggleGroup, updateFilters, refreshNews};
+  return {msg, locale, quickTest, groupRows, providerLogo, offerLogo, couponLink, sourceLinks, offerNotes, offerValue, headline, summary, groupSummary, gateLabel, requiresApplication, isFeatured, featuredDeals, pinnedInvites, featuredHeading, bestEase, netChip, easyClaimHeading, isEasyClaim, easeScore, subscriptionCell, timing, freshness, claimLabel, claimNotice, matches, expanded, groupLabel, toggleGroup, updateFilters, refreshNews};
 })();
