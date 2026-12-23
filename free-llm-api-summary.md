@@ -86,7 +86,6 @@
 | [讯飞开放平台](https://tokenmost.com/platform/%E8%AE%AF%E9%A3%9E.html#deal-deep-xfyun-spark-freepack-r6) | 200 万 Token | 2026-12-12 |
 | [ZCode](https://tokenmost.com/platform/zcode.html#deal-deep-zhipu-trialplan-r7) | 300 万 Token/日 · 500 万 Token/日 | 2026-12-12 |
 | [MonkeyCode](https://tokenmost.com/platform/monkeycode.html#deal-monkeycode-referral) | 5,000 积分 | 2026-12-12 |
-| [Novita](https://tokenmost.com/platform/novita.html#deal-novita-freetostart) | Novita AI 云 free-to-start：200+ 模型（含 DeepSeek 系）注册即用，官方页标「Free to start, scales as you grow」 | 2026-12-12 |
 | [Trae](https://tokenmost.com/platform/trae-%E5%9B%BD%E5%86%85%E7%89%88.html#deal-trae-free-tier) | 1,500 积分 | 2026-12-20 |
 | [小米 MiMo](https://tokenmost.com/platform/%E5%B0%8F%E7%B1%B3-mimo.html#deal-xiaomi-mimo-free5) | ¥5 | 2026-12-12 |
 | [小米 MiMo](https://tokenmost.com/platform/%E5%B0%8F%E7%B1%B3-mimo.html#deal-xiaomi-mimo-refer) | ¥10 | 2026-12-12 |
