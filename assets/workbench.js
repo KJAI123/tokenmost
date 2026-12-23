@@ -233,12 +233,13 @@ const Workbench = (() => {
   function isEasyClaim(deal, now = new Date()) {
     if (deal.published === false || deal.verify_status !== 'verified') return false;
     if (['paid_discount','pricing_plan','coupon','warning','subscription_bonus','info','tool_integration'].includes(deal.type)) return false;
-    const trusted = EASY_DIRECT.has(deal.id); // 独立复核过的官方直领入口豁免类目性排除（如免 Key 直连目录）
-    if (!trusted && ['reseller','intel_source','freecloud','compute'].includes(deal.category)) return false;
+    if (['intel_source','freecloud','compute'].includes(deal.category)) return false;
+    if (deal.category==='reseller' && !['blockrun-free-models','openrouter-free'].includes(deal.id)) return false;
     if (['card','subscription','startup','audit','oss'].includes(deal.gate)) return false;
     if (deal.via === 'invite' || deal.quota_paid || deal.quota_conditional || deal.pinned_invite_rank) return false;
     if (TokenMath.phase(deal, now) !== 'active') return false;
     if (!/^https:\/\//i.test(deal.url || '')) return false;
+    if (deal.gate || ['student','limited_promo','signup_bonus','invite_bonus'].includes(deal.type)) return false;
     if (deal.api_via !== 'api' && deal.type !== 'free_model') return false;
     const t = (deal.value||'')+' '+(deal.value_en||'')+' '+(deal.rule||'');
     if (/生图|文生图|图像生成|视频|语音|TTS|绘画|音乐|配音|image generation|video model|speech|voice clone/i.test(t)) return false;
@@ -247,7 +248,12 @@ const Workbench = (() => {
   }
   function easeScore(deal, now = new Date()) {
     let s = 0;
-    if (EASY_DIRECT.has(deal.id)) s += 24; // 独立复核过的官方直领入口固定加权
+    if (EASY_DIRECT.has(deal.id)) s += 24;
+    if(deal.id==='blockrun-free-models' && deal.url==='https://blockrun.ai/free') s+=30;
+    if(deal.id==='vikasit-nova-free') s+=18;
+    if(deal.id==='groq-free') s+=12;
+    if(deal.id==='openrouter-free') s+=8;
+    if(deal.id==='sambanova-free') s+=7;
     if (!deal.gate) s += 6; else s -= 4;
     if (deal.cadence === 'daily') s += 3; else if (deal.cadence === 'monthly') s += 2;
     if (!deal.deadline || String(deal.deadline).startsWith('长期')) s += 2;
@@ -262,11 +268,55 @@ const Workbench = (() => {
   function bestEase(ds, now = new Date()) {
     return Math.max(...ds.map(d => (isEasyClaim(d, now) ? 100 : 0) + easeScore(d, now)), 0);
   }
+  function quickTest(deals, show) {
+    const deal = deals.find(d => d.id==='blockrun-free-models' && d.url==='https://blockrun.ai/free');
+    const host = document.querySelector('.market-hero .stats');
+    let bar = el('tm-quick-test');
+    if (!host || !show || !deal || !isEasyClaim(deal)) {
+      if (bar) bar.remove();
+      return;
+    }
+    if (bar) return;
+    bar = document.createElement('div');
+    bar.id='tm-quick-test';
+    bar.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:7px 12px;background:#ecfdf5;color:#124433;font-size:13px;text-align:left';
+    const link = document.createElement('a');
+    link.href=deal.url;link.target='_blank';link.rel='noopener noreferrer';
+    link.style.cssText='display:grid;align-content:center;min-height:44px;color:#065f46;font-weight:700;line-height:1.45';
+    link.textContent=msg('BlockRun 免费示例 ↗','BlockRun free API ↗');
+    const tag=document.createElement('small');
+    tag.style.cssText='font-weight:500;color:#164a3c;font-size:12px';
+    tag.textContent=msg('免注册 · 免密钥 · 有速率限制','No key or signup · Rate limited');
+    link.append(tag);
+    const button=document.createElement('button');
+    button.type='button';button.style.cssText='border:0;background:#08604d;color:#fff;min-height:44px;padding:0 13px;border-radius:9px;font:inherit;font-weight:650;cursor:pointer';
+    button.textContent=msg('复制 cURL','Copy cURL');
+    const note=document.createElement('div');
+    note.style.cssText='flex-basis:100%;min-width:0;line-height:1.5'; note.hidden=true;
+    const status=document.createElement('span');status.setAttribute('role','status');
+    const code=document.createElement('textarea');code.readOnly=true;code.rows=4;
+    code.style.cssText='width:100%;margin-top:6px;color:#152d34;background:#fff;border:1px solid #bedad0;border-radius:7px;display:block;font:12px/1.4 monospace;padding:6px;overflow-wrap:anywhere';
+    code.setAttribute('aria-label',msg('免密钥试用指令','Sample command'));
+    const payload={model:'nvidia/nemotron-3.5-lightning',messages:[{role:'user',content:'Only output the integer result of 7 + 5.'}]};
+    code.value="curl -q -sS --max-time 30 https://blockrun.ai/api/v1/chat/completions -H 'Content-Type: application/json' -d '"+JSON.stringify(payload)+"'";
+    note.append(status,code);bar.append(link,button,note);host.before(bar);
+    button.addEventListener('click',async()=>{
+      note.hidden=false;
+      try{
+        await navigator.clipboard.writeText(code.value);
+        status.textContent=msg('已复制。在 macOS 或 Linux 终端运行，查看回答是否为 12。','Copied. Run in a macOS or Linux terminal and look for 12 in the reply.');
+      }catch(_){
+        status.textContent=msg('请手动复制到 macOS 或 Linux 终端，查看回答是否为 12。','Copy manually into a macOS or Linux terminal and look for 12 in the reply.');
+        code.focus();code.select();
+      }
+    });
+  }
+
   function easyClaimHeading(count) {
     return '<div class="layer-head easy-claim">'+icon('check')+'<h3>'
-      +msg('好领优先 · 注册即领', 'Easy claim first · sign up and go')+'</h3><p>'
-      +msg('近期核验通过、常规注册就能开 Key 的免费大模型 API；门槛与限制逐条标注，领取按钮直达官方入口。',
-           'Recently verified free LLM APIs that start with a normal sign-up; requirements and limits labeled per row, claim buttons go straight to the official page.')
+      +msg('好领优先 · 免费 API', 'Free APIs · Quick start')+'</h3><p>'
+      +msg('先看免注册示例和免费 API。按模型、限速和刷新周期选。',
+           'Start with no-key examples and free APIs. Check the model, rate limits and renewal terms.')
       +'</p><span class="layer-count">'+esc(count)+msg(' 个平台',' platforms')+'</span></div>';
   }
 
@@ -495,5 +545,5 @@ const Workbench = (() => {
     el('search').focus();
   });
 
-  return {msg, locale, groupRows, providerLogo, offerLogo, couponLink, sourceLinks, offerNotes, offerValue, headline, summary, groupSummary, gateLabel, requiresApplication, isFeatured, featuredDeals, pinnedInvites, featuredHeading, bestEase, easyClaimHeading, isEasyClaim, easeScore, subscriptionCell, timing, freshness, claimLabel, claimNotice, matches, expanded, groupLabel, toggleGroup, updateFilters, refreshNews};
+  return {msg, locale, quickTest, groupRows, providerLogo, offerLogo, couponLink, sourceLinks, offerNotes, offerValue, headline, summary, groupSummary, gateLabel, requiresApplication, isFeatured, featuredDeals, pinnedInvites, featuredHeading, bestEase, easyClaimHeading, isEasyClaim, easeScore, subscriptionCell, timing, freshness, claimLabel, claimNotice, matches, expanded, groupLabel, toggleGroup, updateFilters, refreshNews};
 })();

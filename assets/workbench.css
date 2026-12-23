@@ -493,29 +493,57 @@ html[lang="en"] .quota-strip .qs-head{flex-wrap:wrap;gap:4px}
   .toolbar{padding:3px 8px}
   .toolbar .tabs .tab{padding:3px 8px}
   .lhead{min-height:30px}
-  .daily-estimates-open{position:absolute;left:auto;right:6px;top:2px;font-size:10px;padding:2px 6px;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .daily-estimates-open{font-size:10px;padding:2px 6px;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .toolbar .filter-controls{gap:4px}
   .hero-feishu{display:none}
-  #newsTicker{display:none}
-  #api-guides{display:none}
 }
 
-/* v2.34 小屏（≤360）首屏直达：好领首卡的领取按钮须落在 320×568 视口内 */
-@media(max-width:360px){
-  .market-hero .stats{display:none}
-  .quota-strip{padding:4px 6px;font-size:11px}
-  .market-hero .global-banner{display:none}
-  .hero-copy p{display:none}
-  .market-hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .market-hero .stat:nth-child(n+5){display:none}
-  .filter-controls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .filter-controls::-webkit-scrollbar{display:none}
-  .en-hero-sub,.hero-copy .en-sub{display:none}
-  .lhead .lbl{display:none}
-  .daily-estimates-open{position:static;font-size:9px;padding:2px 4px}
-  .lhead{display:flex;gap:5px;align-items:center;overflow-x:auto;scrollbar-width:none}
-  .lhead::-webkit-scrollbar{display:none}
-  .lhead .sortbtn{flex:none}
-  .lhead #daily-estimates-open,.lhead button{flex:none}
-  .quota-strip a[data-tm-from]{display:none}
+/* The amount estimator must not cover the sort buttons. */
+#listhead.lhead{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+#listhead.lhead .sortbtn{min-height:32px}
+#listhead .daily-estimates-open{position:static;flex-shrink:1;margin-inline-start:auto;white-space:normal}
+#listhead.lhead .lbl:nth-last-child(2){display:none}
+@media(max-width:640px){
+  #listhead.lhead{gap:4px 10px;justify-content:space-between}
+  .market-hero .stats:has(.stat-link){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .market-hero .stats .stat-link{display:none}
+  .market-hero .stats .stat{min-width:0;overflow-wrap:anywhere}
+  .market-hero .stat b{white-space:normal;min-width:0}
+  #listhead .daily-estimates-open{font-size:10px}
+}
+@media(max-width:370px){
+  #listhead.lhead{gap:3px 7px;padding-inline:6px}
+  #listhead .sortbtn{font-size:10px}
+  #listhead .daily-estimates-open{margin-inline-start:0}
+}
+/* Keep the quota ledger and guide links accessible alongside the claim paths. */
+@media(min-width:1150px){
+ .market-hero .hero-main{grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:6px 12px}
+ .market-hero .hero-copy h1{font-size:29px}
+ .market-hero .hero-copy p{display:inline-block;margin:4px 10px 0 0}
+ .market-hero .global-banner{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto auto;column-gap:18px;row-gap:2px;align-items:center;max-width:none;padding:6px 10px}
+ .market-hero .global-banner .gb-label{grid-column:1;grid-row:1; font-size:10px}
+ .market-hero .global-banner #gbNum{grid-column:1;grid-row:2;font-size:24px}
+ .market-hero .global-banner .gb-breakdown{grid-column:2;grid-row:1/4}
+ .market-hero .global-banner .gb-unit{grid-column:1;grid-row:3;font-size:10px}
+ .market-hero .global-banner .gb-link{grid-column:2;grid-row:4}
+ .market-hero #tm-quick-test{padding-block:2px!important}
+ #tm-quick-test a{display:flex!important;gap:12px;align-items:center}
+ #tm-quick-test button{min-height:36px!important}
+ .market-hero .quota-strip{margin-block:3px!important;padding-block:4px!important}
+ #api-guides{margin:4px 0;padding:4px 8px;display:flex;gap:16px;align-items:center;}
+ #api-guides h2{font-size:12px;line-height:1.4;margin:0}
+ #api-guides ul{margin:0;font-size:12px;gap:4px 12px}
+ #api-guides li a{font-size:12px}
+ #feed .feed-heading{padding-block:3px;margin-block:0}
+ #listhead.lhead{padding-block:0}
+ #cards .row{padding-block:5px}
+ #cards .row .r-content{line-height:1.3}
+}
+@media(min-width:1150px){
+ #tm-quick-test button{min-height:44px!important}
+ #cards .row{padding-block:3px}
+ #cards .row .r-content{line-height:1.25}
+ #cards .row .r-content p{margin-block:0}
+ #cards .layer-head{padding-block:2px;min-height:26px}
 }
