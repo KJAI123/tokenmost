@@ -6,6 +6,7 @@
 
 | 权益 | 额度 | 核验日期 |
 | --- | --- | --- |
+| [100milionseek](https://tokenmost.com/platform/100milionseek.html#deal-100milionseek-free-daily) | 1 亿 Token/日 | 2026-12-24 |
 | [QuWork](https://tokenmost.com/platform/quwork.html#deal-quwork-free-points) | 100 积分/日 | 2026-12-12 |
 | [OpenRouter](https://tokenmost.com/platform/openrouter.html#deal-openrouter-free) | 50 次请求/日 | 2026-12-07 |
 | [Groq](https://tokenmost.com/platform/groq.html#deal-groq-free) | 20 万 Token/日 | 2026-12-20 |
@@ -37,6 +38,7 @@
 
 | 权益 | 额度 | 核验日期 |
 | --- | --- | --- |
+| [CCode](https://tokenmost.com/platform/ccode.html#deal-ccode-free-monthly) | $10/月 | 2026-12-24 |
 | [GitHub Copilot](https://tokenmost.com/platform/github.html#deal-github-copilot-free) | 2,000 次请求/月 | 2026-12-12 |
 | [Cohere](https://tokenmost.com/platform/cohere.html#deal-cohere-trial) | 1,000 次请求/月 | 2026-12-12 |
 | [CodeBuddy（腾讯）](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF.html#deal-deep-codebuddy-free-kimi) | 500 积分/月 | 2026-12-08 |
@@ -56,9 +58,11 @@
 | [IBM watsonx.ai](https://tokenmost.com/platform/ibm-watsonx.ai.html#deal-ibm-watsonx-lite) | 30 万 Token/月 | 2026-12-12 |
 | [Clean APIs](https://tokenmost.com/platform/clean-apis.html#deal-cleanapis-free-chat) | 500 万 Token/月 | 2026-12-12 |
 | [Kiro](https://tokenmost.com/platform/kiro.html#deal-kiro-free-monthly) | 50 积分/月 | 2026-12-12 |
+| [AxForge](https://tokenmost.com/platform/axforge.html#deal-axforge-free-3m-tokens) | 300 万 Token/月 | 2026-12-24 |
 | [Gonka Broker](https://tokenmost.com/platform/gonka-broker.html#deal-gonka-broker-free-1m) | 100 万 Token/月 | 2026-12-20 |
 | [OCR.space](https://tokenmost.com/platform/ocr.space.html#deal-ocrspace-free-monthly) | 25,000 次请求/月 | 2026-12-24 |
 | [Tavily](https://tokenmost.com/platform/tavily.html#deal-tavily-researcher-monthly) | 1,000 积分/月 | 2026-12-24 |
+| [PhanthyWork](https://tokenmost.com/platform/phanthywork.html#deal-phanthywork-free-monthly) | 3,000 积分/月 | 2026-12-24 |
 
 ## 新人一次性 / 限时试用
 
@@ -71,8 +75,10 @@
 | [VModel](https://tokenmost.com/platform/vmodel.html#deal-vmodel-new-10usd) | $10 | 2026-12-05 |
 | [Reducto](https://tokenmost.com/platform/reducto.html#deal-reducto-free-150usd) | $150 | 2026-12-07 |
 | [QuWork](https://tokenmost.com/platform/quwork.html#deal-quwork-free-points) | 1,000 积分 | 2026-12-12 |
+| [Kimi 开放平台](https://tokenmost.com/platform/kimi%E6%9C%88%E4%B9%8B%E6%9A%97%E9%9D%A2.html#deal-kimi-voucher) | ¥15 | 2026-12-24 |
 | [文心千帆](https://tokenmost.com/platform/%E7%99%BE%E5%BA%A6.html#deal-qianfan-signup) | 1700 万 Token | 2026-12-12 |
 | [腾讯云 TokenHub](https://tokenmost.com/platform/%E8%85%BE%E8%AE%AF.html#deal-tencenthub-signup) | 100 万 Token | 2026-12-12 |
+| [Dify 自部署](https://tokenmost.com/platform/dify-%E8%87%AA%E9%83%A8%E7%BD%B2.html#deal-dify-selfhost) | 200 积分 | 2026-12-24 |
 | [恒源云](https://tokenmost.com/platform/%E6%81%92%E6%BA%90%E4%BA%91.html#deal-gpushare-invite) | ¥10 | 2026-12-07 |
 | [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-signup) | ¥16 | 2026-12-12 |
 | [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-referral) | 活动至 2026-12-31 · 邀请券到账后 180 天有效 | 2026-12-12 |
@@ -117,10 +123,13 @@
 | [MOSS API](https://tokenmost.com/platform/moss-api.html#deal-moss-api-vision-beta) | MOSS 视觉 API：两款模型 Beta 限时零积分 | 2026-12-12 |
 | [SoMark OXR](https://tokenmost.com/platform/somark-oxr.html#deal-somark-oxr-free-api) | SoMark OXR：免费文档解析 API | 2026-12-12 |
 | [Nous Portal](https://tokenmost.com/platform/nous-portal.html#deal-nous-portal-free-models) | Nous Portal：Solar Mini 4.5 与 Step 3.7 Flash 标示 FREE | 2026-12-05 |
+| [七牛云](https://tokenmost.com/platform/%E4%B8%83%E7%89%9B%E4%BA%91.html#deal-qiniu-nemotron-ultra-free) | 七牛云：Nemotron 3 Ultra 550B Free 模型体验 | 2026-12-24 |
 | [BlockRun](https://tokenmost.com/platform/blockrun.html#deal-blockrun-free-models) | BlockRun 实时目录 9 款免费模型 · 无需 Key 或钱包 | 2026-12-12 |
 | [OhMyGPT](https://tokenmost.com/platform/ohmygpt.html#deal-ohmygpt-referral) | OhMyGPT 价目表零价行：GLM-4.7-Flash、GLM-4.6V-Flash 输入输出均免费（128K 上下文）；Gemini Decision 1、Jev 为输入付费、输出免费 | 2026-12-12 |
+| [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-freemodels) | 硅基流动零价模型：BGE 向量/重排、Hunyuan-MT-7B、PaddleOCR-VL-1.5、Kolors、SenseVoiceSmall 等 | 2026-12-24 |
 | [阿里云百炼](https://tokenmost.com/platform/%E9%98%BF%E9%87%8C%E4%BA%91.html#deal-deep-bailian-limited-free) | 百炼限时免费模型：deepseek-r1-distill-qwen-1.5b、facechain-facedetect（北京），decision-model-preview 北京/新加坡限时免费、2026-12-14 下线；另有多款模型目前仅供免费体验，免费额度用完后不可调用（qwen-audio-turbo、wanx-x-painting、deepseek-r1-distill-llama-70b 等） | 2026-12-12 |
 | [OpenCode](https://tokenmost.com/platform/opencode.html#deal-opencode-zen-free) | 限时免费型号随官方目录滚动 · 免费对话限 OpenCode | 2026-12-12 |
+| [七牛云](https://tokenmost.com/platform/%E4%B8%83%E7%89%9B%E4%BA%91.html#deal-qiniu-kimi-k3-free) | 七牛云免费体验模型换防：Kimi-K3 Free 已转付费（输出 0.1 元/K，12-08 核）；现挂免费体验为 Nemotron 3 Ultra Free 与 Conatus Free | 2026-12-24 |
 | [OVHcloud](https://tokenmost.com/platform/ovhcloud.html#deal-ovh-ai-endpoints-free-models) | 免注册调用 Free 模型 · OpenAI 兼容 API · 文本/TTS/图像 · 模型列表随目录更新 | 2026-12-20 |
 
 ## 申请制权益
