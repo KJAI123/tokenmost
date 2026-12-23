@@ -20,6 +20,36 @@ def deal(**kw):
     return base
 
 
+class EvidenceContinuityTests(unittest.TestCase):
+    def test_two_observations_must_cover_same_terms(self):
+        d = deal(verify_by="manual", verified_at="2026-12-20T16:30:00+08:00")
+        a, b = {"url": "https://example.org", "quote": "10 credits"}, {"url": "https://example.org", "quote": "20 credits"}
+        first = sync.check_basis(d, [a, b])
+        check = {"fail_basis": first, "fail_streak": 1}
+        self.assertEqual(sync.next_failure_count(check, d, sync.check_basis(d, [b, a])), 2)
+        for changed in (dict(b, quote="21 credits"), dict(b, via="browser"), dict(b, url=b["url"] + "/update")):
+            self.assertEqual(sync.next_failure_count(check, d, sync.check_basis(d, [a, changed])), 1)
+        newer = dict(d, verified_at="2026-12-21T16:30:00+08:00")
+        self.assertEqual(sync.next_failure_count(check, newer, sync.check_basis(newer, [a, b])), 1)
+        auto = dict(d, verify_by="auto")
+        self.assertEqual(sync.check_basis(auto, [b]), sync.check_basis(dict(auto, verified_at="later"), [b]))
+
+    def test_legacy_streak_requires_new_manual_review(self):
+        old = {"fail_streak": 2, "at": "2026-12-15T16:06:31Z"}
+        d = deal(verify_by="manual", verified_at="2026-12-20T16:30:00+08:00")
+        self.assertEqual(sync.next_failure_count(old, d, "new"), 1)
+        self.assertEqual(sync.next_failure_count(dict(old, fail_streak=1), d, "new"), 2)
+        for other in (dict(d, verify_by="auto"), dict(d, verified_at="2026-12-15T17:00:00+08:00"), dict(d, verified_at="")):
+            self.assertEqual(sync.next_failure_count(old, other, "new"), 3)
+
+    def test_missing_static_quote_is_the_reported_failure(self):
+        browser = {"quote":"rendered", "via":"browser"}
+        verdict, detail = vr.check_quote([browser, {"quote":"static quote"}], FILLER)
+        self.assertEqual(verdict, "fail")
+        self.assertIn("static quote", detail)
+        self.assertEqual(vr.check_quote([browser], FILLER)[0], "unknown")
+
+
 class NormTests(unittest.TestCase):
     def test_digit_groups_quotes_and_whitespace(self):
         self.assertEqual(vr.norm("1,000 元  \n 2 000 “免费”"), "1000 元 2000 \"免费\"")

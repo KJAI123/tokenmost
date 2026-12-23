@@ -57,6 +57,8 @@
 | [Clean APIs](https://tokenmost.com/platform/clean-apis.html#deal-cleanapis-free-chat) | 500 万 Token/月 | 2026-12-12 |
 | [Kiro](https://tokenmost.com/platform/kiro.html#deal-kiro-free-monthly) | 50 积分/月 | 2026-12-12 |
 | [Gonka Broker](https://tokenmost.com/platform/gonka-broker.html#deal-gonka-broker-free-1m) | 100 万 Token/月 | 2026-12-20 |
+| [OCR.space](https://tokenmost.com/platform/ocr.space.html#deal-ocrspace-free-monthly) | 25,000 次请求/月 | 2026-12-24 |
+| [Tavily](https://tokenmost.com/platform/tavily.html#deal-tavily-researcher-monthly) | 1,000 积分/月 | 2026-12-24 |
 
 ## 新人一次性 / 限时试用
 

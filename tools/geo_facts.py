@@ -221,10 +221,12 @@ def render(rows, zh=True):
     else:
         try:
             all_deals = json.load(open(ROOT / "deals.json", encoding="utf-8"))
-            n_all = len(all_deals)
-            n_ok = sum(1 for d in all_deals if d.get("verify_status") == "verified")
-            dataset = (f" Per TokenMost's own daily verification pass on {t}: {n_all} offers tracked, "
-                       f"{n_ok} currently verified active; each carries its official source URL and a dated verification record.")
+            listed = [d for d in all_deals
+                      if d.get("published", True) and d.get("verify_status") != "expired"
+                      and d.get("category") != "intel_source" and d.get("type") != "warning"]
+            n_ok = sum(d.get("verify_status") == "verified" for d in listed)
+            dataset = (f" The public catalog lists {len(listed)} offers as of {t}. "
+                       f"Of these, {n_ok} are marked verified. See each offer for its terms and review date.")
         except Exception:
             dataset = ""
         block = (f'<section id="geo-facts" aria-label="Verified free quota summary" {BOX}><div {CARD}>{fold_css}'

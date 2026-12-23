@@ -374,7 +374,7 @@ footer .disclaim{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.85}
   .r-value{-webkit-line-clamp:3}
 }
 </style>
-<link rel="stylesheet" href="assets/workbench.css?v=20261215-bay">
+<link rel="stylesheet" href="assets/workbench.css?v=0603c6506c75">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"tokenmost","alternateName":"TokenMost 免费 AI token 羊毛情报站","url":"https://tokenmost.com/","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://tokenmost.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 </head>
 <body>
@@ -455,6 +455,29 @@ footer .disclaim{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.85}
     <button type="button" id="installBtn">安装</button>
   </div>
 </div>
+<script>
+/* Keep existing search links across languages. Never put newly typed search text in a URL. */
+const landingParams=new URLSearchParams(location.search);
+const _q=landingParams.get('q');
+const languageLink=document.querySelector('a.lang-switch');
+const languagePath=languageLink.getAttribute('href');
+let searchEdited=false, categoryChosen=false, interacted=false;
+for(const event of ['input','change','click','keydown']){
+  document.addEventListener(event,()=>{interacted=true;},{once:true,capture:true});
+}
+function refreshLanguageTarget(){
+  const params=new URLSearchParams();
+  if(_q&&!searchEdited)params.set('q',_q);
+  if(landingParams.has('__qa'))params.set('__qa','1');
+  const suffix=params.toString();
+  languageLink.setAttribute('href',languagePath+(suffix?'?'+suffix:''));
+}
+function discardLandingSearch(){searchEdited=true;refreshLanguageTarget();}
+refreshLanguageTarget();
+document.addEventListener('input',e=>{
+  if(e.target.id==='search'&&!searchEdited)discardLandingSearch();
+},true);
+</script>
 <header class="market-hero">
   <div class="hero-main">
     <div class="hero-copy">
@@ -785,16 +808,18 @@ footer .disclaim{max-width:640px;margin:8px auto 0;font-size:.75rem;opacity:.85}
   if(!/^(tokenmost\.com|www\.tokenmost\.com|kjai123\.github\.io)$/.test(location.hostname))return;
   if(location.pathname.includes('en.html')){localStorage.setItem(KEY,'en');return;}
   const nav=(navigator.language||'zh').toLowerCase();
-  function go(en){localStorage.setItem(KEY,en?'en':'zh');if(en)location.href='en.html';}
+  function go(en){
+    if(interacted||localStorage.getItem(KEY))return;
+    localStorage.setItem(KEY,en?'en':'zh');
+    if(en)location.href=languageLink.href;
+  }
   (async()=>{
     try{
       const ctl=new AbortController();setTimeout(function(){ctl.abort()},2500);
       const r=await fetch('https://ipwho.is/',{signal:ctl.signal});
       const j=await r.json();
       const cc=(j.country_code||'').toUpperCase();
-      if(cc==='CN'){localStorage.setItem(KEY,'zh');return;}
-      if(cc&&!nav.startsWith('zh')){go(true);return;}
-      localStorage.setItem(KEY,'zh');return;
+      go(!!cc&&cc!=='CN'&&!nav.startsWith('zh'));return;
     }catch(_){}
     go(false);
   })();
@@ -940,8 +965,7 @@ function tokCell(d,ov){
   return TokenMath.cell(d,ov);
 }
 function tokSort(d){return TokenMath.rank(d)}
-const _q=new URLSearchParams(location.search).get('q');
-if(_q)curQ=_q;
+curQ=searchEdited?document.getElementById('search').value.trim():(_q||'');
 function dealLayer(d){
   if(Workbench.requiresApplication(d))return 'L4';
   var dl=d.deadline&&!String(d.deadline).startsWith('长期');
@@ -1092,6 +1116,7 @@ function handleOfferClick(e){
   const ag=e.target.closest('.aggToggle');
   if(ag){Workbench.toggleGroup(ag);return}
   if(e.target.closest('[data-reset-filters]')){
+    discardLandingSearch(); categoryChosen=false;
     curCat='all';curQ='';curType='';
     document.getElementById('search').value='';
     document.getElementById('typeFilter').value='';
@@ -1506,7 +1531,7 @@ document.getElementById('sumBtnSide').addEventListener('click',()=>openSum(docum
 document.getElementById('calcBtnSide').addEventListener('click',()=>{calcRestore();calcRender();openPanel('#calcOverlay','#calcPanel')});
 document.getElementById('doubleBtnSide').addEventListener('click',()=>{
   document.querySelectorAll('#tabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.cat==='double'));
-  curCat='double';render();window.scrollTo({top:0,behavior:'smooth'});
+  categoryChosen=true;curCat='double';render();window.scrollTo({top:0,behavior:'smooth'});
 });
 /* 表头排序 */
 document.getElementById('listhead').addEventListener('click',e=>{
@@ -1547,10 +1572,13 @@ document.getElementById('bottomNav').addEventListener('click',e=>{
 document.getElementById('tabs').addEventListener('click',e=>{
   if(e.target.matches('button[data-cat]')){
     document.querySelectorAll('#tabs .tab').forEach(t=>t.classList.remove('active'));
-    e.target.classList.add('active');curCat=e.target.dataset.cat;render();
+    e.target.classList.add('active');categoryChosen=true;curCat=e.target.dataset.cat;render();
   }
 });
-document.getElementById('search').addEventListener('input',e=>{curQ=e.target.value.trim();render()});
+document.getElementById('search').addEventListener('input',e=>{
+  if(!categoryChosen&&curCat==='paid')curCat='all';
+  curQ=e.target.value.trim();render();
+});
 document.getElementById('typeFilter').addEventListener('change',e=>{curType=e.target.value;render()});
 /* ============ 一键接入（代码生成器） ============ */
 const API_TABS={curl:'cURL',python:'Python',node:'Node.js',client:'客户端配置'};
@@ -1934,10 +1962,10 @@ Promise.all([
   window.LOGOS=lg||{};
   SITES=sites;DEALS=deals;lastSyncSig=syncSig(deals);
   renderNav();vInit();
-  if(_q){
+  if(_q&&!searchEdited){
     curQ=_q;
     document.getElementById('search').value=_q;
-    if(DEALS.some(d=>d.id===_q&&d.published!==false&&PAID.has(d.type)&&TokenMath.estimate(d)))curCat='paid';
+    if(!categoryChosen&&DEALS.some(d=>d.id===_q&&d.published!==false&&PAID.has(d.type)&&TokenMath.estimate(d)))curCat='paid';
   }
   render();vRender();calcGlobalBanner();refreshWorkbenchNews();
   // 防护：数据渲染完成后，后续可选功能（登录态/共享码）抛错不得清空主板块

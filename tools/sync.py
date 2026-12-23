@@ -116,6 +116,30 @@ def verified_on(deal, day, tz=BJ):
     return bool(stamp) and stamp.astimezone(tz).date() == day
 
 
+def check_basis(deal, evidence):
+    """按原文和复核批次区分两次观测。自动刷新戳不改变证据，顺序也不影响。"""
+    if evidence:
+        terms = sorted({(e["url"], e["quote"].strip(), e.get("via") == "browser") for e in evidence})
+    else:
+        terms = [deal.get("url"), deal.get("value"), deal.get("token_quota")]
+    manual = deal.get("verified_at") if deal.get("verify_by") == "manual" else None
+    return hashlib.sha256(json.dumps([terms, manual], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def next_failure_count(check, deal, basis):
+    """已降级后经人工复核重新上架，旧失败不能直接触发再次降级。"""
+    prior = check.get("fail_streak", 0)
+    previous_basis = check.get("fail_basis")
+    if previous_basis:
+        return prior + 1 if previous_basis == basis else 1
+    # 无指纹的旧记录只在有明确的人工复核、且旧轮已经达到降级线时起新轮。
+    if prior >= 2 and deal.get("verify_by") == "manual":
+        at, verified = parse_stamp(check.get("at")), parse_stamp(deal.get("verified_at"))
+        if at and verified and at.tzinfo and verified.tzinfo and verified > at:
+            return 1
+    return prior + 1
+
+
 def judged_today(check, day, tz=BJ):
     """这一条今天（默认北京时间）是否已经判出「通过 / 不通过」。判出的当天不再重复抓；
     判不了的、没排上的不算，留给当天下一轮补抓。"""
@@ -455,6 +479,12 @@ def main() -> int:
             r["verdict"], r["detail"] = "unknown", f"{r['detail']}；只有数字锚点且未开 auto_verify，不自动续期"
         if r["verdict"] == "fail" and not evidence and not opted_in:
             r["verdict"], r["detail"] = "unknown", f"锚点对不上（未开 auto_verify，不降级）：{r['detail']}"
+        if r["verdict"] == "fail":
+            basis = check_basis(d, evidence)
+            c["fail_streak"] = next_failure_count(c, d, basis)
+            c["fail_basis"] = basis
+        else:
+            c.pop("fail_basis", None)
         c.update(at=NOW_ISO, verdict=r["verdict"], how=r["how"], url=r["url"], detail=r["detail"][:200])
         tally[r["verdict"]] += 1
         if r["verdict"] == "pass":
@@ -463,7 +493,6 @@ def main() -> int:
                 bump([d["id"]])
                 passed.append(d["id"])
         elif r["verdict"] == "fail":
-            c["fail_streak"] = c.get("fail_streak", 0) + 1
             if c["fail_streak"] >= 2:
                 d["verify_status"] = "stale"
                 d["stale_reason"] = f"每日核验未通过（连续 {c['fail_streak']} 次）：{r['detail']}"

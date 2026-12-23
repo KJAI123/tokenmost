@@ -75,7 +75,7 @@ def inline_strip(data, today, zh=True):
     if zh:
         title, board = "额度重置 · 上次与下次", "看板 →"
     else:
-        title, board = "Quota resets · last & next", "Board →"
+        title, board = "Quota resets · last & next", "Board (ZH) →"
     key = "next_short" if zh else "next_short_en"
     cells = []
     for p in data["platforms"]:
@@ -88,14 +88,24 @@ def inline_strip(data, today, zh=True):
             days_text = "昨天" if zh else "1d ago"
         else:
             days_text = "%d 天前" % days if zh else "%dd ago" % days
-        type_text = ev["type"] if zh else TYPE_EN.get(ev["type"], ev["type"])
+        type_text = ev["type"]
+        chip = p["chip"]
+        if not zh:
+            if p["id"] == "gemini-antigravity":
+                chip = "G"
+            for text in (ev.get("type_en"), TYPE_EN.get(type_text), type_text):
+                if isinstance(text, str) and re.fullmatch(r"(?=.*[A-Za-z])[\x20-\x7eÀ-ÖØ-öø-ÿĀ-ɏ·–—’“”‑…]+", text):
+                    type_text = text.strip()
+                    break
+            else:
+                type_text = "Reset (unverified type)"
         name_text = p["name"] if zh else NAME_EN.get(p["name"], p["name"])
         cells.append(
             '<div class="qscell"><div class="qstop"><span class="chip" style="background:%s">%s</span>'
             '<b>%s</b><span class="qsdays">%s</span></div>'
             '<div class="qsmeta">%s · %s</div>'
             '<div class="qsnext">%s</div></div>'
-            % (html.escape(p["color"]), html.escape(p["chip"]), html.escape(name_text),
+            % (html.escape(p["color"]), html.escape(chip), html.escape(name_text),
                html.escape(days_text), html.escape(type_text),
                html.escape(ev["date"][5:].replace("-", "/")), html.escape(p[key])))
     return ('<div class="quota-strip"><div class="qs-head"><span class="qs-title">%s</span>'

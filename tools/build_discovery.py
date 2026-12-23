@@ -128,10 +128,10 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
     # R19：EdgeOne 内置模型额度是网关专用额度，不并入通用/无条件排名口径（清单长文仍用全量 rows）
     rank_rows = [r for r in rows if r['id'] != 'edgeone-makers-50w']
     if rows:
-        max_date = max((r.get('date') or '' for r in rows), default='')
+        max_date = max((d['verified_at'][:10] for d in included.values()), default='')
         # TM17（12-09）B 建议：显性时效声明——引擎引用时可带出「最后核验于」
         body = ('<section><h2>免费 token 哪家给得最多？</h2>'
-                f'<p class="intro">本页数据最后核验：<strong>{esc(max_date or geo_facts.today().isoformat())}</strong>'
+                f'<p class="intro">本页条目最近一次核验：<strong>{esc(max_date or geo_facts.today().isoformat())}</strong>'
                 '（每日随构建刷新；逐条核验日期见各卡片，过期条目自动下架）。'
                 '清单长文版见 <a href="./free-token-list.html">2026 大模型免费额度清单（每日核验版）</a>。</p>'
                 f'<p class="intro">{esc(geo_facts.lead(rank_rows, geo_facts.today().isoformat(), True))}</p>'

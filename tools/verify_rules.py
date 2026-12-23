@@ -100,8 +100,9 @@ def check_quote(evidence, text: str):
     if len(text) < MIN_TEXT:
         return "unknown", "正文仅 %d 字（JS 壳页）" % len(text)
     missing = [e for e in items if norm(e["quote"]) not in text]
-    if [e for e in missing if e.get("via") != "browser"]:
-        return "fail", "原文证据句未在源页出现：「%s」" % missing[0]["quote"][:60]
+    static_missing = [e for e in missing if e.get("via") != "browser"]
+    if static_missing:
+        return "fail", "原文证据句未在源页出现：「%s」" % static_missing[0]["quote"][:60]
     if missing:
         return "unknown", "证据句要浏览器渲染才看得到（静态抓取对不上）"
     for e in items:
