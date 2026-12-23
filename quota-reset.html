@@ -1,53 +1,68 @@
-<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AI 额度重置看板：Codex / Claude / Gemini / Grok 最新重置与下次预计</title>
-<meta name="description" content="Codex、Claude、Gemini 反重力、Grok Bot 四家最新官方额度重置时间、类型与下次预计，北京时间口径，构建期自动计算天数。">
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>额度重置与个人用量查询 · TokenMost</title><meta name="description" content="查 Codex、Claude、Google Antigravity 和 Grok 的个人额度恢复时间、重置入口与官方活动条件。">
 <link rel="canonical" href="https://tokenmost.com/quota-reset.html">
-<meta property="og:title" content="AI 额度重置看板：Codex / Claude / Gemini / Grok 最新重置与下次预计">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://tokenmost.com/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<style>
-:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#00e5a0;--amber:#d29922}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:0 auto;padding:28px 18px 60px}
-a{color:#58a6ff}
-h1{font-size:1.35rem;color:var(--accent);margin-bottom:2px}
-.today{color:var(--muted);font-size:.86rem;margin-bottom:18px}
-.today b{color:var(--text);font-size:1.05rem}
-.today .zero{color:var(--accent)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:620px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
-.head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.chip{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;color:#0d1117;flex:none}
-.name{font-weight:700;font-size:1.02rem}
-.vendor{color:var(--muted);font-size:.78rem}
-.badge{margin-left:auto;font-size:.72rem;border:1px solid var(--border);color:var(--muted);border-radius:99px;padding:2px 9px;white-space:nowrap}
-.badge.reset{border-color:var(--accent);color:var(--accent)}
-.line{font-size:.88rem;margin:3px 0}
-.line .k{color:var(--muted)}
-.days{font-size:.78rem;color:var(--amber)}
-.next{font-size:.82rem;color:var(--muted);margin-top:6px;border-top:1px dashed var(--border);padding-top:6px}
-.foot{color:var(--muted);font-size:.78rem;margin-top:20px;border-top:1px solid var(--border);padding-top:12px}
-.foot p{margin:4px 0}
-.back{color:var(--muted);font-size:.85rem;display:inline-block;margin-bottom:14px}
-.src{color:var(--muted);font-size:.75rem}
-</style></head><body>
-<a class="back" href="/">← 回 tokenmost 情报流</a>
-<h1>额度重置看板</h1>
-<p class="today">今天是 2026-12-24（北京时间）。<b>0 家</b>有官方重置记录落在今天；四家最新一次重置如下。</p>
-<div class="grid">
-<div class="card"><div class="head"><span class="chip" style="background:#10a37f">C</span><span><span class="name">Codex</span><br><span class="vendor">OpenAI</span></span><span class="badge">无重置</span></div><div class="line"><span class="k">上次：</span>全局重置（2026-12-12）</div><div class="line days">12 天前 · 官方重置（社区雷达逐轮记录）</div><div class="line"><span class="k">机制：</span>12 月起与 ChatGPT 共享 token 池</div><div class="next"><span class="k">下次预计：</span>社区统计近 30 天约每 8.9 天一次（非官方承诺）</div></div>
-<div class="card"><div class="head"><span class="chip" style="background:#d97757">A</span><span><span class="name">Claude</span><br><span class="vendor">Anthropic</span></span><span class="badge">无重置</span></div><div class="line"><span class="k">上次：</span>重置卡（2026-11-11）</div><div class="line days">43 天前 · 社区跟踪口径（官方未公告）</div><div class="line"><span class="k">机制：</span>常规机制：5 小时会话 + 每周窗口</div><div class="next"><span class="k">下次预计：</span>固定周期：5 小时会话 + 每周窗口，按账号滚动</div></div>
-<div class="card"><div class="head"><span class="chip" style="background:#4285f4">反</span><span><span class="name">Gemini · 反重力</span><br><span class="vendor">Google</span></span><span class="badge">无重置</span></div><div class="line"><span class="k">上次：</span>全员重置（2026-12-06）</div><div class="line days">18 天前 · 官方宣布（负责人 X 帖，周活破 500 万里程碑）</div><div class="line"><span class="k">机制：</span>Antigravity 全员重置不定期</div><div class="next"><span class="k">下次预计：</span>不定期：官方无时刻表，通常伴随新模型发布或里程碑</div></div>
-<div class="card"><div class="head"><span class="chip" style="background:#8b949e">G</span><span><span class="name">Grok Bot</span><br><span class="vendor">xAI</span></span><span class="badge">无重置</span></div><div class="line"><span class="k">上次：</span>每周额度重置（2026-11-10）</div><div class="line days">44 天前 · 官方宣布（11-09 官方 X 帐号宣布全量重置，一次性）</div><div class="line"><span class="k">机制：</span>与 Cursor 共享同一个周池</div><div class="next"><span class="k">下次预计：</span>每周滚动：按账号 Settings → Usage 周期刷新</div></div>
-</div>
-<div class="foot">
-<p><b>口径</b>：只记录官方宣布的全员重置/官方重置卡，以及社区跟踪站逐轮记录的官方重置；部分用户反馈的重置不记为官方重置；日期一律北京时间；无法核实的条目标注口径，不强行标「无重置」</p>
-<p><b>时区</b>：日期一律北京时间（UTC+8）；「N 天前」按页面生成日计算。</p>
-<p><b>下次预计</b>：社区统计中位数或固定周期，均不是官方承诺；不定期型无时刻表。</p>
-<p class="src">来源：<a href="https://vgot.ai/codex-reset" rel="nofollow noopener" target="_blank">vgot.ai/codex-reset</a>、<a href="https://limittracker.com/zh" rel="nofollow noopener" target="_blank">limittracker.com/zh</a>；<a href="https://geminiresets.net/zh-CN/resets/2026-12-05-antigravity-resets-gemini-quota-for-everyone-after-reaching" rel="nofollow noopener" target="_blank">geminiresets.net/zh-CN/resets/2026-12-</a>、<a href="https://geminireset.com/zh/history" rel="nofollow noopener" target="_blank">geminireset.com/zh/history</a>；<a href="https://didreset.com/zh/grok" rel="nofollow noopener" target="_blank">didreset.com/zh/grok</a>、<a href="https://xiaohu.ai/article/grok-bot-usage-rereading" rel="nofollow noopener" target="_blank">xiaohu.ai/article/grok-bot-usage-rerea</a></p>
-<p class="src">数据截至 2026-12-18 · 核对与维护流程见 <a href="https://tokenmost.com/platform/">平台目录</a></p>
-</div>
-</body></html>
+<meta property="og:title" content="额度重置与个人用量查询 · TokenMost"><meta property="og:type" content="website"><meta property="og:image" content="https://tokenmost.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#122640;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:920px;margin:auto;padding:22px 20px 52px}
+nav,.links{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between;color:#516177;font-size:13px}nav a{font-weight:750}
+h1{font-size:clamp(24px,4.6vw,32px);line-height:1.3;margin:24px 0 4px;letter-spacing:-.03em}h2{font-size:19px;line-height:1.4;margin:2px 0 5px}
+a{color:#114fa8;text-decoration:underline;text-underline-offset:3px}a:focus-visible{outline:3px solid #c47800;outline-offset:3px}p{margin:5px 0;color:#3b526f}
+article,section,aside,details{background:#fff;border:1px solid #dce4ef;border-radius:14px;padding:18px 20px}
+article{background:#fff9e8;border-color:#f4d689;margin:18px 0 8px}section{display:flex;flex-direction:column}
+section p{flex:0 0 auto}.links{margin-top:auto;padding-top:12px;font-size:14px}.links a,.shortcut{display:inline-flex;align-items:center;min-height:44px}
+.cta{background:#155ac1;color:#fff;border-radius:8px;padding:0 16px;text-decoration:none;font-weight:650}
+.tag,.deadline{color:#99410b;font-weight:700}.tag{font-size:12px;letter-spacing:.06em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+aside,details{margin-top:10px;font-size:14px;color:#435670}summary{cursor:pointer;font-weight:650}ul{margin-bottom:0;padding-left:18px}li{line-height:2}
+[hidden]{display:none!important}@media(max-width:620px){main{padding:14px 12px 32px}.grid{grid-template-columns:1fr}article,section,aside,details{padding:14px}.links{gap:6px 12px}}
+</style></head>
+<body><main>
+<nav><a href="./">← TokenMost</a><span>规则核对于 2026-12-24</span></nav>
+<h1>我的额度什么时候恢复？</h1>
+<p>查看个人用量、临时重置和官方活动。具体时间以登录后的账户提示为准。</p>
+<div><article id="claude-offer" data-tm-from="2026-12-21T11:00:00-08:00" data-tm-until="2026-12-25T00:00:00-08:00">
+  <div class="tag">限时 · 需手动操作</div>
+  <h2>Claude 可用一次重置</h2>
+  <p class="deadline">截至 2026-12-25 15:59（UTC+8）</p>
+  <p>仅限 2026-12-22 02:00 前已生效的合资格付费套餐或已加入的合资格席位。免费版、API 和额外用量余额均不适用。</p>
+  <p>进入设置 → 用量，确认有重置卡后再使用。可恢复适用的会话和周额度，原刷新时间保持不变。未用到期失效。</p>
+  <div class="links"><a href="https://claude.ai/settings/usage" class="cta" rel="noopener noreferrer" target="_blank">查我的重置卡 ↗</a><a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion" class="" rel="noopener noreferrer" target="_blank">官方活动规则 ↗</a></div>
+</article><aside data-tm-from="2026-12-21T11:00:00-08:00" data-tm-until="2027-01-03T16:00:00-08:00"><b>Claude 节日用量优惠</b> · 至 2027-01-04 08:00（UTC+8）<br>符合活动条件的付费用户，适用额度的消耗减半，已用量不会自动清零。API 不参与。<a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion" class="" rel="noopener noreferrer" target="_blank">查看适用套餐 ↗</a></aside></div><script>(function(){
+const box=document.currentScript.previousElementSibling;
+let timer;
+function update(){
+ clearTimeout(timer);
+ const t=Date.now();
+ let next=Infinity;
+ for(const row of box.querySelectorAll('[data-tm-until]')){
+   const a=Date.parse(row.dataset.tmFrom), b=Date.parse(row.dataset.tmUntil);
+   row.hidden=!(a<=t&&t<b);
+   if(a>t)next=Math.min(next,a);
+   if(b>t)next=Math.min(next,b);
+ }
+ if(isFinite(next))timer=setTimeout(update,Math.min(86400000,next-t+30));
+}
+update();window.addEventListener('pageshow',update);
+document.addEventListener('visibilitychange',update);
+})();</script>
+<div class="grid"><section id="codex">
+      <h2>Codex</h2>
+      <p>先看账户里的恢复时间。储备重置要自己兑换，平台自动恢复无需操作。</p><p>在 Codex 输入 /usage，或在用量页查可用重置。确认覆盖的额度和到期时间后再兑换。</p>
+      <div class="links"><a href="https://chatgpt.com/codex/settings/usage" class="cta" rel="noopener noreferrer" target="_blank">查用量 ↗</a><a href="https://help.openai.com/en/articles/20001498-how-resets-work-in-codex" class="" rel="noopener noreferrer" target="_blank">官方规则 ↗</a></div>
+    </section><section id="claude">
+      <h2>Claude</h2>
+      <p>看用量页的会话和周限额。重置卡有适用范围，部分仅恢复特定额度。</p><p>在设置 → 用量查看剩余量和截止时间。有可用重置时再选择是否使用。</p>
+      <div class="links"><a href="https://claude.ai/settings/usage" class="cta" rel="noopener noreferrer" target="_blank">查是否有重置 ↗</a><a href="https://support.claude.com/en/articles/17007452-what-is-a-limit-reset" class="" rel="noopener noreferrer" target="_blank">官方规则 ↗</a></div>
+    </section><section id="gemini-antigravity">
+      <h2>Antigravity</h2>
+      <p>按模型组查看剩余额度，具体限制与套餐有关。</p><p>在 Antigravity CLI 输入 /usage 或 /quota。切换模型前先确认是否共用额度。</p>
+      <div class="links"><a href="https://antigravity.google/docs/cli/commands/usage/" class="cta" rel="noopener noreferrer" target="_blank">查看命令 ↗</a><a href="https://antigravity.google/docs/plans" class="" rel="noopener noreferrer" target="_blank">官方规则 ↗</a></div>
+    </section><section id="grok-bot">
+      <h2>Grok</h2>
+      <p>SuperGrok 的每周恢复日和时间按账户显示。</p><p>在网页或手机端打开设置 → 用量。先看周额度和恢复日期，再决定是否等下一轮。</p>
+      <div class="links"><a href="https://grok.com/help/usage-and-limits/how-do-i-check-my-usage" class="cta" rel="noopener noreferrer" target="_blank">查用量说明 ↗</a><a href="https://grok.com/help/usage-and-limits/how-do-supergroks-weekly-usage-limits-work" class="" rel="noopener noreferrer" target="_blank">官方规则 ↗</a></div>
+    </section></div>
+<aside><b>现在就需要文本 API？</b><br>可先试免注册的 BlockRun 公开示例，或用 GitHub 登录 Vikasit 领取 Nova 免费额度。不要在试用服务中提交敏感数据。
+<div class="links"><a href="https://blockrun.ai/free" class="cta" rel="noopener noreferrer" target="_blank">看免密钥示例 ↗</a><a href="https://vikasit.ai/inference" class="" rel="noopener noreferrer" target="_blank">查 Nova 日额度 ↗</a><a href="./#listhead">更多免费入口 →</a></div></aside>
+<details><summary>历史记录与核对方法</summary><p>以下日期来自社区，按 UTC+8 列出。不能据此确定你的额度是否恢复，或推算下次统一恢复时间。只收录能打开来源的旧记录，尚待确认的快讯不列入官方活动。</p><ul><li>2026-12-12 · Codex · <a href="https://vgot.ai/codex-reset" class="" rel="noopener noreferrer" target="_blank">社区记录 ↗</a></li><li>2026-12-06 · Antigravity · <a href="https://geminiresets.net/zh-CN/resets/2026-12-05-antigravity-resets-gemini-quota-for-everyone-after-reaching" class="" rel="noopener noreferrer" target="_blank">社区记录 ↗</a></li><li>2026-11-10 · Grok · <a href="https://didreset.com/zh/grok" class="" rel="noopener noreferrer" target="_blank">社区记录 ↗</a></li></ul></details>
+</main></body></html>

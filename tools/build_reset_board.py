@@ -1,187 +1,165 @@
 #!/usr/bin/env python3
-"""额度重置看板（quota-reset.html）：Codex / Claude / Gemini 反重力 / Grok Bot 四家，
-每家一行紧凑卡——上次官方重置（类型+日期+天数）与下次预计。数据源
-data-research/quota-resets.json（人工核验口径，含来源链接），构建期计算「N 天前」
-与「今天 N 家有重置」，纯静态零 JS。纯标准库。"""
+"""Build personal quota shortcuts and dated official notices from reviewed data."""
 import json
 import re
-import html
-import sys
-from datetime import date, datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data-research" / "quota-resets.json"
-OUT = ROOT / "quota-reset.html"
+DATA = ROOT / 'data-research/quota-resets.json'
+OUT = ROOT / 'quota-reset.html'
 BJ = timezone(timedelta(hours=8))
 
-TPL = """<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>{title}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="https://tokenmost.com/quota-reset.html">
-<meta property="og:title" content="{title}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://tokenmost.com/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<style>
-:root{{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#00e5a0;--amber:#d29922}}
-*{{box-sizing:border-box;margin:0;padding:0}}
-body{{background:var(--bg);color:var(--text);font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:0 auto;padding:28px 18px 60px}}
-a{{color:#58a6ff}}
-h1{{font-size:1.35rem;color:var(--accent);margin-bottom:2px}}
-.today{{color:var(--muted);font-size:.86rem;margin-bottom:18px}}
-.today b{{color:var(--text);font-size:1.05rem}}
-.today .zero{{color:var(--accent)}}
-.grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
-@media (max-width:620px){{.grid{{grid-template-columns:1fr}}}}
-.card{{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px}}
-.head{{display:flex;align-items:center;gap:10px;margin-bottom:8px}}
-.chip{{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;color:#0d1117;flex:none}}
-.name{{font-weight:700;font-size:1.02rem}}
-.vendor{{color:var(--muted);font-size:.78rem}}
-.badge{{margin-left:auto;font-size:.72rem;border:1px solid var(--border);color:var(--muted);border-radius:99px;padding:2px 9px;white-space:nowrap}}
-.badge.reset{{border-color:var(--accent);color:var(--accent)}}
-.line{{font-size:.88rem;margin:3px 0}}
-.line .k{{color:var(--muted)}}
-.days{{font-size:.78rem;color:var(--amber)}}
-.next{{font-size:.82rem;color:var(--muted);margin-top:6px;border-top:1px dashed var(--border);padding-top:6px}}
-.foot{{color:var(--muted);font-size:.78rem;margin-top:20px;border-top:1px solid var(--border);padding-top:12px}}
-.foot p{{margin:4px 0}}
-.back{{color:var(--muted);font-size:.85rem;display:inline-block;margin-bottom:14px}}
-.src{{color:var(--muted);font-size:.75rem}}
-</style></head><body>
-<a class="back" href="/">← 回 tokenmost 情报流</a>
-<h1>额度重置看板</h1>
-<p class="today">{today_line}</p>
-<div class="grid">
-{cards}
-</div>
-<div class="foot">
-<p><b>口径</b>：{caliber}</p>
-<p><b>时区</b>：日期一律北京时间（UTC+8）；「N 天前」按页面生成日计算。</p>
-<p><b>下次预计</b>：社区统计中位数或固定周期，均{not_official}官方承诺；不定期型无时刻表。</p>
-<p class="src">来源：{sources}</p>
-<p class="src">数据截至 {updated} · 核对与维护流程见 <a href="https://tokenmost.com/platform/">平台目录</a></p>
-</div>
-</body></html>"""
+def stamp(value, fmt='%Y-%m-%d %H:%M'):
+    return datetime.fromisoformat(value).astimezone(BJ).strftime(fmt)
 
 
-def inline_strip(data, today, zh=True):
-    """首页浅色清爽版内联看板：白卡一行四格，每格三短行。构建期算天数。"""
-    TYPE_EN = {"额度重置": "quota reset", "储备重置": "credit bank reset", "全局重置": "global reset",
-               "重置卡": "reset card", "全员重置": "all-user reset", "每周额度重置": "weekly quota reset"}
-    NAME_EN = {"Gemini · 反重力": "Gemini · Antigravity"}
-    if zh:
-        title, board = "额度重置 · 上次与下次", "看板 →"
-    else:
-        title, board = "Quota resets · last & next", "Board (ZH) →"
-    key = "next_short" if zh else "next_short_en"
-    cells = []
-    for p in data["platforms"]:
-        ev = p["last_reset"]
-        d = date.fromisoformat(ev["date"])
-        days = (today - d).days
-        if days == 0:
-            days_text = "今天" if zh else "today"
-        elif days == 1:
-            days_text = "昨天" if zh else "1d ago"
-        else:
-            days_text = "%d 天前" % days if zh else "%dd ago" % days
-        type_text = ev["type"]
-        chip = p["chip"]
-        if not zh:
-            if p["id"] == "gemini-antigravity":
-                chip = "G"
-            for text in (ev.get("type_en"), TYPE_EN.get(type_text), type_text):
-                if isinstance(text, str) and re.fullmatch(r"(?=.*[A-Za-z])[\x20-\x7eÀ-ÖØ-öø-ÿĀ-ɏ·–—’“”‑…]+", text):
-                    type_text = text.strip()
-                    break
-            else:
-                type_text = "Reset (unverified type)"
-        name_text = p["name"] if zh else NAME_EN.get(p["name"], p["name"])
-        cells.append(
-            '<div class="qscell"><div class="qstop"><span class="chip" style="background:%s">%s</span>'
-            '<b>%s</b><span class="qsdays">%s</span></div>'
-            '<div class="qsmeta">%s · %s</div>'
-            '<div class="qsnext">%s</div></div>'
-            % (html.escape(p["color"]), html.escape(chip), html.escape(name_text),
-               html.escape(days_text), html.escape(type_text),
-               html.escape(ev["date"][5:].replace("-", "/")), html.escape(p[key])))
-    return ('<div class="quota-strip"><div class="qs-head"><span class="qs-title">%s</span>'
-            '<a href="quota-reset.html">%s</a></div>'
-            '<div class="qs-grid">%s</div></div>'
-            % (html.escape(title), html.escape(board), "".join(cells)))
+def safe_url(value):
+    if not re.fullmatch(r'https://[a-zA-Z0-9.-]+/[^"<>\\\s]*',value):
+        raise ValueError("bad reset source")
+    return escape(value,quote=True)
+
+
+def anchor(url, text, style=''):
+    return f'<a href="{safe_url(url)}" class="{style}" rel="noopener noreferrer" target="_blank">{escape(text)}</a>'
+
+
+# Absolute times remain useful without JS. Re-evaluate on bfcache return and open tabs.
+SWITCH = """<script>(function(){
+const box=document.currentScript.previousElementSibling;
+let timer;
+function update(){
+ clearTimeout(timer);
+ const t=Date.now();
+ let next=Infinity;
+ for(const row of box.querySelectorAll('[data-tm-until]')){
+   const a=Date.parse(row.dataset.tmFrom), b=Date.parse(row.dataset.tmUntil);
+   row.hidden=!(a<=t&&t<b);
+   if(a>t)next=Math.min(next,a);
+   if(b>t)next=Math.min(next,b);
+ }
+ if(isFinite(next))timer=setTimeout(update,Math.min(86400000,next-t+30));
+}
+update();window.addEventListener('pageshow',update);
+document.addEventListener('visibilitychange',update);
+})();</script>"""
+
+
+def event_attrs(e, end):
+    return 'data-tm-from="{}" data-tm-until="{}"'.format(escape(e['start']),escape(e[end]))
+
+
+def visible(e, key, now):
+    return datetime.fromisoformat(e['start']) <= now < datetime.fromisoformat(e[key])
+
+
+def inline_strip(data, today=None, zh=True):
+    now = datetime.now(BJ) if today is None or not isinstance(today, datetime) else today
+    e = next(x for x in data['promotions'] if x['id']=='claude-holiday-2026')
+    notice = ''
+    if visible(e,'end',now) and not zh:  # 付费订阅专属促销仅在英文版展示（可用度低、门槛高，中文页不放）
+        until = stamp(e['deadline'],'%m/%d %H:%M')
+        text = (f'Claude · 符合条件的付费用户可手动重置 1 次，{until} 前使用（UTC+8）' if zh
+                else f'Claude · Eligible paid plans · 1 manual reset by {until} UTC+8')
+        notice = f'<a {event_attrs(e,"end")} href="quota-reset.html#claude-offer" style="font-size:12px;color:#9a4107;font-weight:650;line-height:1.5">{escape(text)}</a>'
+    title = "额度重置" if zh else "Quota resets"
+    label = "查个人用量与恢复时间 →" if zh else "Check usage & resets (中文) →"
+    return (f'<div class="quota-strip" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:8px 12px;margin-block:6px">'
+            f'<strong class="qs-title">{title}</strong>{notice}'
+            f'<a href="quota-reset.html" style="font-size:12px;font-weight:650;color:#155ac1">{label}</a></div>'
+            + (SWITCH.replace('\n',' ') if notice else ''))
 
 
 def inject_inline(path, block):
-    """标记间回填（同 geo_facts 模式）；无标记则 SKIP。"""
-    p = Path(path)
-    s = p.read_text(encoding="utf-8")
-    if "<!--RESET-BOARD-->" not in s:
-        return "SKIP（无标记）"
-    new = re.sub(r"<!--RESET-BOARD-->[\s\S]*?<!--/RESET-BOARD-->",
-                 lambda m: "<!--RESET-BOARD-->" + block + "<!--/RESET-BOARD-->", s, count=1)
-    if new == s:
-        return "unchanged"
-    if ".." in str(path).replace("\\", "/").split("/"):
-        raise ValueError("路径包含 .. 已拦截: %s" % path)
-    p.write_text(new, encoding="utf-8")
-    return "updated"
+    raw = path.read_text(encoding='utf-8')
+    out, count = re.subn(r'<!--RESET-BOARD-->[\s\S]*?<!--/RESET-BOARD-->',
+                      lambda m:'<!--RESET-BOARD-->'+block+'<!--/RESET-BOARD-->', raw)
+    if count != 1:
+        raise ValueError(f'{path.name} needs one slot, found {count}')
+    out=out.replace('最新额度重置与下次预计','个人用量与额度重置').replace('quota resets and next estimates','usage and quota resets')
+    if out != raw:
+        path.write_text(out, encoding='utf-8')
 
 
-def main() -> int:
-    data = json.loads(DATA.read_text(encoding="utf-8"))
-    today = datetime.now(BJ).date()
-    cards, today_count, all_sources = [], 0, []
-    for p in data["platforms"]:
-        ev = p["last_reset"]
-        d = date.fromisoformat(ev["date"])
-        days = (today - d).days
-        if days == 0:
-            today_count += 1
-        badge = '无重置' if days else '今日重置'
-        badge_cls = '' if days else ' reset'
-        days_text = "今天" if days == 0 else ("%d 天前" % days)
-        chip = html.escape(p["chip"])
-        name = html.escape(p["name"])
-        typ = html.escape(ev["type"])
-        srcs = "、".join('<a href="%s" rel="nofollow noopener" target="_blank">%s</a>' % (html.escape(u), html.escape(re.sub(r"^https?://", "", u)[:38])) for u in ev.get("sources", []))
-        if srcs:
-            all_sources.append(srcs)
-        scope = html.escape(ev.get("scope", ""))
-        note = html.escape(p.get("note_short") or "")
-        note_line = ('<div class="line"><span class="k">机制：</span>%s</div>' % note) if note else ""
-        cards.append(
-            '<div class="card"><div class="head">'
-            '<span class="chip" style="background:%s">%s</span>'
-            '<span><span class="name">%s</span><br><span class="vendor">%s</span></span>'
-            '<span class="badge%s">%s</span></div>'
-            '<div class="line"><span class="k">上次：</span>%s（%s）</div>'
-            '<div class="line days">%s · %s</div>'
-            '%s'
-            '<div class="next"><span class="k">下次预计：</span>%s</div>'
-            '</div>'
-            % (html.escape(p["color"]), chip, name, html.escape(p["vendor"]),
-               badge_cls, html.escape(badge), typ, d.isoformat(),
-               days_text, scope, note_line, html.escape(p["next_hint"]["text"])))
-    today_line = ('今天是 %s（北京时间）。<b>%d 家</b>有官方重置记录落在今天；四家最新一次重置如下。'
-                  % (today.isoformat(), today_count))
-    caliber = html.escape(data.get("caliber_note", ""))
-    sources_html = "；".join(all_sources) if all_sources else "—"
-    title = "AI 额度重置看板：Codex / Claude / Gemini / Grok 最新重置与下次预计"
-    desc = ("Codex、Claude、Gemini 反重力、Grok Bot 四家最新官方额度重置时间、类型与下次预计，"
-            "北京时间口径，构建期自动计算天数。")
-    out = TPL.format(title=html.escape(title), desc=html.escape(desc), today_line=today_line,
-                     cards="\n".join(cards), caliber=caliber,
-                     not_official="不是", sources=sources_html, updated=html.escape(data.get("updated", "")))
-    OUT.write_text(out, encoding="utf-8")
-    today = datetime.now(BJ).date()
-    print("额度重置看板: quota-reset.html（今天 %d 家有重置，%d 卡）" % (today_count, len(cards)))
-    print("index.html:", inject_inline(ROOT / "index.html", inline_strip(data, today, zh=True)))
-    print("en.html:", inject_inline(ROOT / "en.html", inline_strip(data, today, zh=False)))
+def event_html(e, now):
+    reset = rate = ''
+    if visible(e,'end',now):
+        reset = f"""<article id="claude-offer" {event_attrs(e,'end')}>
+  <div class="tag">限时 · 需手动操作</div>
+  <h2>Claude 可用一次重置</h2>
+  <p class="deadline">截至 {stamp(e['deadline'])}（UTC+8）</p>
+  <p>仅限 {stamp(e['cutoff'])} 前已生效的合资格付费套餐或已加入的合资格席位。免费版、API 和额外用量余额均不适用。</p>
+  <p>进入设置 → 用量，确认有重置卡后再使用。可恢复适用的会话和周额度，原刷新时间保持不变。未用到期失效。</p>
+  <div class="links">{anchor("https://claude.ai/settings/usage","查我的重置卡 ↗","cta")}{anchor(e['url'],"官方活动规则 ↗")}</div>
+</article>"""
+    if visible(e,'rate_end',now):
+        rate = f"""<aside {event_attrs(e,'rate_end')}><b>Claude 节日用量优惠</b> · 至 {stamp(e['rate_end'])}（UTC+8）<br>符合活动条件的付费用户，适用额度的消耗减半，已用量不会自动清零。API 不参与。{anchor(e['url'],'查看适用套餐 ↗')}</aside>"""
+    return reset + rate
+
+
+def card(p):
+    return f"""<section id="{escape(p['id'])}">
+      <h2>{escape(p['public_name'])}</h2>
+      <p>{escape(p['summary'])}</p><p>{escape(p['instruction'])}</p>
+      <div class="links">{anchor(p['usage'],p['cta']+' ↗','cta')}{anchor(p['policy'],'官方规则 ↗')}</div>
+    </section>"""
+
+
+def history(p,now):
+    ev=p.get('last_reset') or {}
+    src=ev.get('sources') or []
+    stamp_day=ev.get('date','')
+    if not src or ev.get('pending_review') or not re.fullmatch(r'\d{4}-\d\d-\d\d',stamp_day) or stamp_day>now.date().isoformat():
+        return ''
+    return '<li>'+escape(stamp_day+' · '+p['public_name']+' · ')+anchor(src[0],'社区记录 ↗')+'</li>'
+
+
+CSS="""
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#122640;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:920px;margin:auto;padding:22px 20px 52px}
+nav,.links{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between;color:#516177;font-size:13px}nav a{font-weight:750}
+h1{font-size:clamp(24px,4.6vw,32px);line-height:1.3;margin:24px 0 4px;letter-spacing:-.03em}h2{font-size:19px;line-height:1.4;margin:2px 0 5px}
+a{color:#114fa8;text-decoration:underline;text-underline-offset:3px}a:focus-visible{outline:3px solid #c47800;outline-offset:3px}p{margin:5px 0;color:#3b526f}
+article,section,aside,details{background:#fff;border:1px solid #dce4ef;border-radius:14px;padding:18px 20px}
+article{background:#fff9e8;border-color:#f4d689;margin:18px 0 8px}section{display:flex;flex-direction:column}
+section p{flex:0 0 auto}.links{margin-top:auto;padding-top:12px;font-size:14px}.links a,.shortcut{display:inline-flex;align-items:center;min-height:44px}
+.cta{background:#155ac1;color:#fff;border-radius:8px;padding:0 16px;text-decoration:none;font-weight:650}
+.tag,.deadline{color:#99410b;font-weight:700}.tag{font-size:12px;letter-spacing:.06em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+aside,details{margin-top:10px;font-size:14px;color:#435670}summary{cursor:pointer;font-weight:650}ul{margin-bottom:0;padding-left:18px}li{line-height:2}
+[hidden]{display:none!important}@media(max-width:620px){main{padding:14px 12px 32px}.grid{grid-template-columns:1fr}article,section,aside,details{padding:14px}.links{gap:6px 12px}}
+"""
+
+
+def main():
+    data=json.loads(DATA.read_text(encoding='utf-8'))
+    now=datetime.now(BJ)
+    offers=''.join(event_html(e, now) for e in data['promotions'])
+    cards=''.join(card(p) for p in data['platforms'])
+    archive=''.join(history(p, now) for p in data['platforms'])
+    title='额度重置与个人用量查询 · TokenMost'
+    out=f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="查 Codex、Claude、Google Antigravity 和 Grok 的个人额度恢复时间、重置入口与官方活动条件。">
+<link rel="canonical" href="https://tokenmost.com/quota-reset.html">
+<meta property="og:title" content="{title}"><meta property="og:type" content="website"><meta property="og:image" content="https://tokenmost.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><style>{CSS}</style></head>
+<body><main>
+<nav><a href="./">← TokenMost</a><span>规则核对于 {escape(data['updated'])}</span></nav>
+<h1>我的额度什么时候恢复？</h1>
+<p>查看个人用量、临时重置和官方活动。具体时间以登录后的账户提示为准。</p>
+<div>{offers}</div>{SWITCH if offers else ''}
+<div class="grid">{cards}</div>
+<aside><b>现在就需要文本 API？</b><br>可先试免注册的 BlockRun 公开示例，或用 GitHub 登录 Vikasit 领取 Nova 免费额度。不要在试用服务中提交敏感数据。
+<div class="links">{anchor('https://blockrun.ai/free','看免密钥示例 ↗','cta')}{anchor('https://vikasit.ai/inference','查 Nova 日额度 ↗')}<a href="./#listhead">更多免费入口 →</a></div></aside>
+<details><summary>历史记录与核对方法</summary><p>以下日期来自社区，按 UTC+8 列出。不能据此确定你的额度是否恢复，或推算下次统一恢复时间。只收录能打开来源的旧记录，尚待确认的快讯不列入官方活动。</p><ul>{archive}</ul></details>
+</main></body></html>
+"""
+    for name in ('index.html','en.html'):
+        inject_inline(ROOT/name,inline_strip(data,now,zh=name=='index.html'))
+    OUT.write_text(out,encoding='utf-8')
     return 0
 
 
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__ == '__main__':
+    raise SystemExit(main())
+

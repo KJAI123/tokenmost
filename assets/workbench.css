@@ -193,6 +193,9 @@ html[lang="en"] .quota-strip .qs-head{flex-wrap:wrap;gap:4px}
 .layer-head.L4 .ui-icon{color:var(--amber)}
 .layer-head.featured-heading{background:var(--yellow-soft)}
 .layer-head.featured-heading .ui-icon{color:var(--amber)}
+.layer-head.easy-claim{background:var(--green-soft,var(--hover));border-bottom-color:var(--accent)}
+.layer-head.easy-claim .ui-icon{color:var(--accent)}
+.layer-head.easy-claim h3{color:var(--accent)}
 .pinned-invite-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .pinned-invite{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-bottom:1px solid var(--border);background:var(--card)}
 .pinned-invite:nth-child(odd){border-inline-end:1px solid var(--border)}
@@ -481,4 +484,38 @@ html[lang="en"] .quota-strip .qs-head{flex-wrap:wrap;gap:4px}
 }
 @media(max-width:354px){
   .mobile-brand span{display:none}
+}
+
+/* v2.34 移动端首屏精简：首条好领入口的操作按钮要落进 320/390 视口 */
+@media(max-width:600px){
+  .layer-head.easy-claim p{display:none}
+  .feed-heading{display:none}
+  .toolbar{padding:3px 8px}
+  .toolbar .tabs .tab{padding:3px 8px}
+  .lhead{min-height:30px}
+  .daily-estimates-open{position:absolute;left:auto;right:6px;top:2px;font-size:10px;padding:2px 6px;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .toolbar .filter-controls{gap:4px}
+  .hero-feishu{display:none}
+  #newsTicker{display:none}
+  #api-guides{display:none}
+}
+
+/* v2.34 小屏（≤360）首屏直达：好领首卡的领取按钮须落在 320×568 视口内 */
+@media(max-width:360px){
+  .market-hero .stats{display:none}
+  .quota-strip{padding:4px 6px;font-size:11px}
+  .market-hero .global-banner{display:none}
+  .hero-copy p{display:none}
+  .market-hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .market-hero .stat:nth-child(n+5){display:none}
+  .filter-controls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .filter-controls::-webkit-scrollbar{display:none}
+  .en-hero-sub,.hero-copy .en-sub{display:none}
+  .lhead .lbl{display:none}
+  .daily-estimates-open{position:static;font-size:9px;padding:2px 4px}
+  .lhead{display:flex;gap:5px;align-items:center;overflow-x:auto;scrollbar-width:none}
+  .lhead::-webkit-scrollbar{display:none}
+  .lhead .sortbtn{flex:none}
+  .lhead #daily-estimates-open,.lhead button{flex:none}
+  .quota-strip a[data-tm-from]{display:none}
 }

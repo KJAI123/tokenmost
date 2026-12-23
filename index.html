@@ -506,9 +506,9 @@ document.addEventListener('input',e=>{
     <div class="stat"><span>24 小时核验</span><b id="n-fresh">—</b></div>
     <div class="stat"><span>导航站点</span><b id="n-sites">—</b></div>
     <div class="stat"><span>最近核验</span><b id="updated">—</b></div>
-    <a class="stat stat-link" href="quota-reset.html" title="Codex / Claude / Gemini / Grok 最新额度重置与下次预计"><span>额度重置</span><b>看板 →</b></a>
+    <a class="stat stat-link" href="quota-reset.html" title="Codex / Claude / Gemini / Grok 个人用量与额度重置"><span>额度重置</span><b>看板 →</b></a>
   </div>
-  <!--RESET-BOARD--><div class="quota-strip"><div class="qs-head"><span class="qs-title">额度重置 · 上次与下次</span><a href="quota-reset.html">看板 →</a></div><div class="qs-grid"><div class="qscell"><div class="qstop"><span class="chip" style="background:#10a37f">C</span><b>Codex</b><span class="qsdays">12 天前</span></div><div class="qsmeta">全局重置 · 12/12</div><div class="qsnext">下次 ≈8.9 天/次 · 社区口径</div></div><div class="qscell"><div class="qstop"><span class="chip" style="background:#d97757">A</span><b>Claude</b><span class="qsdays">43 天前</span></div><div class="qsmeta">重置卡 · 11/11</div><div class="qsnext">下次：5 小时 + 每周滚动</div></div><div class="qscell"><div class="qstop"><span class="chip" style="background:#4285f4">反</span><b>Gemini · 反重力</b><span class="qsdays">18 天前</span></div><div class="qsmeta">全员重置 · 12/06</div><div class="qsnext">下次：不定期（无官方时刻表）</div></div><div class="qscell"><div class="qstop"><span class="chip" style="background:#8b949e">G</span><b>Grok Bot</b><span class="qsdays">44 天前</span></div><div class="qsmeta">每周额度重置 · 11/10</div><div class="qsnext">下次：每周滚动</div></div></div></div><!--/RESET-BOARD-->
+  <!--RESET-BOARD--><div class="quota-strip" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:8px 12px;margin-block:6px"><strong class="qs-title">额度重置</strong><a href="quota-reset.html" style="font-size:12px;font-weight:650;color:#155ac1">查个人用量与恢复时间 →</a></div><!--/RESET-BOARD-->
 </header>
 <div id="newsTicker" aria-label="最新动态">
   <span class="ntk-label"><span class="signal-dot"></span>最新动态</span>
@@ -555,8 +555,9 @@ document.addEventListener('input',e=>{
   </div>
   <div class="lhead" id="listhead">
     <span class="lbl">平台 / 福利内容</span>
+    <button class="sortbtn on" data-sort="easy">好领</button>
     <button class="sortbtn" data-sort="tokens">额度</button>
-    <button class="sortbtn on" data-sort="fresh">核验</button>
+    <button class="sortbtn" data-sort="fresh">核验</button>
     <span class="lbl">操作</span>
     <button type="button" class="daily-estimates-open" data-open-daily-estimates>额度估计</button>
   </div>
@@ -974,7 +975,7 @@ function dealLayer(d){
   if(d.type==='free_tier'||d.type==='free_model'||d.type==='recurring_promo'||d.type==='subscription_bonus'||d.type==='signup_bonus')return 'L2';
   return 'L3';
 }
-let sortKey='tokens';
+let sortKey='easy';  // v2.34 默认好领序
 /* 🪙 加倍领取：用折扣码/邀请链接在平台基础赠送之上额外加成的条目（v2.18，老板令「通过折扣加倍领取」） */
 function isDouble(d){return (d.coupon&&!d.placeholder)||d.type==='coupon'||d.type==='invite_bonus'||d.via==='invite'}
 const DOUBLE_NOTE='<div class="double-note">🪙 <b>加倍领取</b>：以下平台的福利可经<b>折扣码 / 邀请链接</b>加成领取——点「领取 / 券领」复制码，注册或订阅时填入（或直接经邀请链接进入），到账额度 = 平台基础赠送 + 额外加成（返赠 / 折扣 / 翻倍）。链接即码的条目点领取就自动带上邀请关系，无需手动填。</div>';
@@ -1023,6 +1024,7 @@ function render(){
       return {ds,once,daily,quota,best,applicationOnly,p:best.group||best.provider};
     }).sort((a,b)=>{
       if(a.applicationOnly!==b.applicationOnly)return Number(a.applicationOnly)-Number(b.applicationOnly);
+      if(sortKey==='easy')return Workbench.bestEase(b.ds)-Workbench.bestEase(a.ds);
       if(sortKey==='tokens')return (b.quota.total+b.quota.estimates.month.typical)-(a.quota.total+a.quota.estimates.month.typical);
       const ca=a.ds.some(d=>d.type==='coupon')?0:1;
       const cb=b.ds.some(d=>d.type==='coupon')?0:1;
@@ -1068,7 +1070,13 @@ function render(){
   </article>
   <div class="agg-detail${open?' open':''}" id="${detailId}" data-detail="${esc(g.p)}" data-layer="${dealLayer(g.best)}">${g.ds.map(d=>rowHtml(d)).join('')}</div>`:rowHtml(g.best);
     }).join('');
-    if(curCat==='all'&&!curQ&&!curType){
+    if(curCat==='all'&&!curQ&&!curType&&sortKey==='easy'){  // 好领默认序：平铺聚合行按好领分排，置顶邀请/付费补贴尾置不抢位（v2.34）
+      const easyN=groups.filter(g=>g.ds.some(d=>Workbench.isEasyClaim(d))).length;
+      box.innerHTML=Workbench.easyClaimHeading(easyN)+box.innerHTML;
+      box.insertAdjacentHTML('beforeend',Workbench.pinnedInvites(DEALS));
+      const featured=Workbench.featuredDeals(DEALS);
+      if(featured.length)box.insertAdjacentHTML('beforeend',Workbench.featuredHeading(featured.length)+featured.map(d=>rowHtml(d)).join(''));
+    }else if(curCat==='all'&&!curQ&&!curType){
       Workbench.groupRows(box);
       const featured=Workbench.featuredDeals(DEALS);
       if(featured.length)box.insertAdjacentHTML('afterbegin',Workbench.featuredHeading(featured.length)+featured.map(d=>rowHtml(d)).join(''));

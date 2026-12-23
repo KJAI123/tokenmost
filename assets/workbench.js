@@ -226,6 +226,49 @@ const Workbench = (() => {
       +'<span class="layer-count">'+esc(count)+msg(' 个推荐',' picks')+'</span></div>';
   }
 
+  /* 好领优先（v2.34）：最快领到真正免费、易用的 Token——已核验在效 + 常规注册即可开 Key 的免费文本大模型 API。
+     硬排除：付费/订阅/券码/避雷/信息类、中转与算力/云主机、申请制与邀请与有条件领取、非文本工具、内部信源。
+     软分：无门槛>实名、可持续刷新、无紧迫截止、近核验、额度参考；官方直领样例（每日复核过的入口）单独加权。 */
+  const EASY_DIRECT = new Set(['blockrun-free-models','vikasit-nova-free','groq-free','openrouter-free','sambanova-free','cloudflare-workers-ai-free','google-ai-studio']);
+  function isEasyClaim(deal, now = new Date()) {
+    if (deal.published === false || deal.verify_status !== 'verified') return false;
+    if (['paid_discount','pricing_plan','coupon','warning','subscription_bonus','info','tool_integration'].includes(deal.type)) return false;
+    if (['reseller','intel_source','freecloud','compute'].includes(deal.category)) return false;
+    if (['card','subscription','startup','audit','oss'].includes(deal.gate)) return false;
+    if (deal.via === 'invite' || deal.quota_paid || deal.quota_conditional || deal.pinned_invite_rank) return false;
+    if (TokenMath.phase(deal, now) !== 'active') return false;
+    if (!/^https:\/\//i.test(deal.url || '')) return false;
+    if (deal.api_via !== 'api' && deal.type !== 'free_model') return false;
+    const t = (deal.value||'')+' '+(deal.value_en||'')+' '+(deal.rule||'');
+    if (/生图|文生图|图像生成|视频|语音|TTS|绘画|音乐|配音|image generation|video model|speech|voice clone/i.test(t)) return false;
+    if (/云服务器|云主机|主机|部署|serverless|GPU|算力|沙盒|sandbox|dedicated/i.test(t)) return false;
+    return true;
+  }
+  function easeScore(deal, now = new Date()) {
+    let s = 0;
+    if (EASY_DIRECT.has(deal.id)) s += 24; // 独立复核过的官方直领入口固定加权
+    if (!deal.gate) s += 6; else s -= 4;
+    if (deal.cadence === 'daily') s += 3; else if (deal.cadence === 'monthly') s += 2;
+    if (!deal.deadline || String(deal.deadline).startsWith('长期')) s += 2;
+    let v = 0;
+    try { v = TokenMath.quota(deal, now).total || 0; } catch (_) {}
+    s += Math.min(6, Math.log10(1 + v));
+    const days = (Date.now() - Date.parse(deal.verified_at)) / 864e5;
+    if (Number.isFinite(days)) s += Math.max(0, 4 - Math.floor(days / 7));
+    if (deal.difficulty === 1) s += 1;
+    return s;
+  }
+  function bestEase(ds, now = new Date()) {
+    return Math.max(...ds.map(d => (isEasyClaim(d, now) ? 100 : 0) + easeScore(d, now)), 0);
+  }
+  function easyClaimHeading(count) {
+    return '<div class="layer-head easy-claim">'+icon('check')+'<h3>'
+      +msg('好领优先 · 注册即领', 'Easy claim first · sign up and go')+'</h3><p>'
+      +msg('近期核验通过、常规注册就能开 Key 的免费大模型 API；门槛与限制逐条标注，领取按钮直达官方入口。',
+           'Recently verified free LLM APIs that start with a normal sign-up; requirements and limits labeled per row, claim buttons go straight to the official page.')
+      +'</p><span class="layer-count">'+esc(count)+msg(' 个平台',' platforms')+'</span></div>';
+  }
+
   function subscriptionCell(deal) {
     if (!isFeatured(deal)) return '';
     const offer = deal.subscription_offer;
@@ -338,7 +381,7 @@ const Workbench = (() => {
     });
     el('listhead').querySelectorAll('button[data-sort]').forEach(button => {
       const active = button.dataset.sort === sort;
-      const label = button.dataset.sort === 'tokens' ? msg('额度/估算', 'Credits/est.') : msg('核验', 'Verification');
+      const label = button.dataset.sort === 'tokens' ? msg('额度/估算', 'Credits/est.') : button.dataset.sort === 'easy' ? msg('好领', 'Easy claim') : msg('核验', 'Verification');
       button.classList.toggle('on', active);
       button.setAttribute('aria-pressed', String(active));
       button.textContent = label + (active ? ' ↓' : ' ↕');
@@ -451,5 +494,5 @@ const Workbench = (() => {
     el('search').focus();
   });
 
-  return {msg, locale, groupRows, providerLogo, offerLogo, couponLink, sourceLinks, offerNotes, offerValue, headline, summary, groupSummary, gateLabel, requiresApplication, isFeatured, featuredDeals, pinnedInvites, featuredHeading, subscriptionCell, timing, freshness, claimLabel, claimNotice, matches, expanded, groupLabel, toggleGroup, updateFilters, refreshNews};
+  return {msg, locale, groupRows, providerLogo, offerLogo, couponLink, sourceLinks, offerNotes, offerValue, headline, summary, groupSummary, gateLabel, requiresApplication, isFeatured, featuredDeals, pinnedInvites, featuredHeading, bestEase, easyClaimHeading, isEasyClaim, easeScore, subscriptionCell, timing, freshness, claimLabel, claimNotice, matches, expanded, groupLabel, toggleGroup, updateFilters, refreshNews};
 })();
