@@ -234,3 +234,43 @@ tokenmost.com 主站 HTTP 200（12-04 08:32 核）。
 - **口径**：全部沿用「每条附官方来源与核验日期」保守句式；数字口径取 deals.json 2026-12-20 实抓（262 published / 200 verified / 最新核验批 2026-12-19）；未写「每日核验/过期自动下架」等未证表述。站内页统一 en.html（任务页序约束；卡 3 patrol 建议根域、卡 5 建议 free-cloud-servers.html，均按投令收敛）。
 - **材料与回执**：`work/backlinks-1000/tokenmost/2026-12-20/`（batch.md 逐仓回执 + receipt-pr-r1..r5.json + 提交脚本）。
 - **边界**：未催审、未动旧 PR、未新号、未付费、未发邮件；NoCost 本地跑其官方 search.js（名称+URL 双查零命中）与 validate.js（Errors: 0 / Warnings: 0）后才提交。
+
+## 12-23 第七轮轮查：第五批 5 发——双合并（2026-12-23 执行，外链智能体只读轮查）
+
+### 一、逐仓状态（REST API 实测：2 merged / 3 open / 0 closed；0 评论 0 review 0 CI 拒绝）
+
+| 仓 | 编号 | 状态 | 关键证据 |
+|---|---|---|---|
+| Darkmintis/NoCost | #56 | 🎉 **merged** 2026-12-20 03:40:36 UTC（Darkmintis 本人；投放后 ~3.4h，历批次最快收录） | raw main tools.json **L11751** `"name": "TokenMost"` / **L11753** en.html 直链，332 字符描述逐字在位；其后 #57/#58 合并未触碰；head CI semgrep=success |
+| DMS-Menula/developer-starter-pack-2027 | #64 | 🎉 **merged** 2026-12-20 04:30:57 UTC（DMS-Menula 本人；~4.4h） | raw main README **L204** 原文行在位（en.html 直链+核验日期/三态一行式）；维护者 12-22 仍连并 4 PR，流转持续快 |
+| taishi-i/awesome-ChatGPT-repositories | #451 | 🔄 open（base=develop，mergeable=clean） | 12-21 周度再生成提交 26603b01 同落 main+develop，regen 后 develop JSON/README 均 0 命中我方条目（无重复），PR 在 regen 之后仍 clean——**双落点防御按设计生效** |
+| WangRongsheng/awesome-LLM-resources | #450 | 🔄 open（clean） | 仓最后 push 12-12（11 天无动静），慢队列符合 1-3 个月预期，不催审 |
+| pnnnhan99/awesome-free-dev-tools | #99 | 🔄 open（mergeable 复查 true/clean；首查 null/unknown 系 GitHub 未算完暂时态） | 每日「chore: auto update tool status」auto commit（12-16~12-23 每天一发）实证只改 README.md + docs/index.html、不碰 data/tools/*.json——与 ai-ml.json-only PR 无冲突 |
+
+### 二、合并后存活核实（live_verified +2，累计 6 处收录位）
+
+| 收录位 | 结果 |
+|---|---|
+| NoCost #56（新） | ✅ raw tools.json L11751-11753 条目完整（name/url/description 全量） |
+| starterpack #64（新） | ✅ raw README L204 行逐字一致 |
+| ai-megalist #81 / awesome-ai-coding #171 / cssmagic #80 / wool-gathering #1 | 前轮已核，本轮未变（12-23 未复抓） |
+
+- **merged 累计 5 发** + closed=收录 1 发（wool-gathering #1）= **live_verified 6 处**；closed 不收录 5 发维持不重投。
+- **在途 open：18 发**（12-20 投放口径 20 − 本轮 2 合并退出）。
+
+### 三、仓动态与新规则（本轮巡查发现）
+
+1. **NoCost 规则变更**（aac50a6e，12-20 03:51 UTC，我方合并后 11 分钟）：删除 `.github/ISSUE_TEMPLATE/tool_request.md`、新增 ISSUE_TEMPLATE config.yml、改 CONTRIBUTING/README——**投稿一律走 PR，issue 提单通道取消**。已收录条目不受影响；教训=投稿前后规则可能漂移，合并后不等于一劳永逸，收录位存活要靠轮查 raw 文件。
+2. **taishi-i 再生成节奏确证**：12-03 / 12-10 / 12-21 三次「add repositories」提交，约每周一发，main+develop 同落——#451 合并后的下轮 regen 是 #370 教训的最终验收点（JSON 真源行应在，README 行应被自动重建）。
+3. starterpack / awesome-LLM-resources / awesome-free-dev-tools：无规则变化。
+
+### 四、下轮待办
+
+1. #451 若合并：①develop/main raw JSON grep `free-ai-tokens` ②等下轮周度 regen（约周日/周一）后 raw README grep `tokenmost` 验证重建保留——通过后该收录位才计 live_verified。
+2. #450/#99 只查 state；#99 若 30 天（至 1-19）无人工合并信号，按纪律列入等待池（同 #63）。
+3. 三个新收录位（NoCost/starterpack/cssmagic）下轮做一次 raw 存活例行抽查。
+4. 未催审、未动旧 PR、未新投稿（本轮回执零提交动作）。
+
+### 五、回执与原始数据
+
+`work/backlinks-1000/tokenmost/2026-12-23/`：patrol.md（逐仓判定+下一步）、summary.json（API 汇总）、api/ 38 个原始 JSON/raw 文件、patrol_api.py + verify_live.py（可复跑脚本，凭据 git credential fill 进程内使用）。

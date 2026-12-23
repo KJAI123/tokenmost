@@ -36,7 +36,7 @@
   - ✅ wool-gathering **Issue #1**（19⭐，2026-11-14）：https://github.com/jiuyuan233/wool-gathering/issues/1 ——其 README 由 Actions 每日重写，故走 Issue 申请进「社区整理的免费资源」表；**已收录**（README 两行在，12-07 核）
   - 🆕 2026-12-07 第五轮新增 5 发（详见 github-backlinks-log.md 12-07 节）：cssmagic/Awesome-AI **PR #80**、ai-for-developers/awesome-ai-coding-tools **PR #1594**、阮一峰周刊 **Issue #14427**（工具自荐）、howardpen9/awesome-ai-api-proxy **PR #312**（comparison_tools 一条，YAML-only）、DobroslavRadosavljevic/awesome-startup-deals **PR #17**（Deal Aggregators 一行）
   - 跳过记录：liuda30201/AI-Coding（608⭐）=全自动化仓（每 3h workflow 重生成 README，PR 必被覆盖）；YD4223/aihub=App 项目非清单；QAInsights/awesome-ai-tools=34⭐ 拉伸匹配，宁缺毋滥；agentdeals=MCP 插件仓非清单
-  - 🆕 2026-12-20 第六轮新增 5 发（详见 github-backlinks-log.md 12-20 节，回执 work/backlinks-1000/tokenmost/2026-12-20/batch.md）：DMS-Menula/developer-starter-pack-2027 **PR #64**（AI Tools for Developers 节末）、taishi-i/awesome-ChatGPT-repositories **PR #451**（JSON+README 双落点，base=develop，条目=free-ai-tokens 数据集仓）、WangRongsheng/awesome-LLM-resources **PR #450**（推理 Inference 节末 58 号）、pnnnhan99/awesome-free-dev-tools **PR #99**（ai-ml.json JSON-only）、Darkmintis/NoCost **PR #56**（tools.json AI & Machine Learning，validate.js 通过）
+  - 🆕 2026-12-20 第六轮新增 5 发（详见 github-backlinks-log.md 12-20 节，回执 work/backlinks-1000/tokenmost/2026-12-20/batch.md）：DMS-Menula/developer-starter-pack-2027 **PR #64**——**已合并（12-20 当天，README L204 存活，12-23 核）**、taishi-i/awesome-ChatGPT-repositories **PR #451**（JSON+README 双落点，base=develop，条目=free-ai-tokens 数据集仓，open 干净在途）、WangRongsheng/awesome-LLM-resources **PR #450**（推理 Inference 节末 58 号，慢队列 open）、pnnnhan99/awesome-free-dev-tools **PR #99**（ai-ml.json JSON-only，open 与每日 auto workflow 无冲突）、Darkmintis/NoCost **PR #56**——**已合并（12-20 当天 ~3.4h，tools.json L11751 存活，12-23 核；该仓 12-20 起投稿改 PR-only）**
 - ✅ **B12. tokenmost 仓库自身可发现性**（新增完成）：description+homepage+14 个 topics（ai-tools/free-tokens/llm/price-comparison 等）已设——GitHub topic 搜索与生成引擎引用面扩大
 - ✅ **B3. 知乎相关问题回答**：已完成——问题「有哪些网站，一旦知道，你就离不开了？」（关注者 14.2 万/被浏览 8562 万，3,546 答）
   - 回答 URL：https://www.zhihu.com/question/398193048/answer/2104731980583678667
@@ -1299,3 +1299,21 @@
 - **free-ai-api.html**：顶部加显性「本页数据最后核验：YYYY-MM-DD」时间戳 + 清单长文交叉链接（TM17 B 建议）。
 - **英文 no-card 攻略升级**（3→5 条目）：+Rime $50/月（12-09 直核官方定价页翻绿，条目 stale→verified）+Telnyx $25 Pretrial（库内 12-05 verified）；新增对比表（Provider/Free shape/Card/Key/Verified）与 FAQPage JSON-LD 4 问（可见 FAQ 同源）；cheapllm 段沿用 R12 生效价口径。构建器新增 guides 首行 `faq:` 注释 → FAQPage JSON-LD 能力。
 - **AutoClaw 权限发现**：full_access 当天被翻回 request_approval，改 approve_risky 后含一次应用重启仍稳定（观察窗 15 分钟，长时监视器继续盯；full_access 昨天是 8 小时内被翻回）——初步指向应用对 full_access 有强制降级策略；TM22 12:30 为执行器恢复后首跑考验。
+
+## 📋 12-18~19（本节第三次补录：12-18 13:1x 原录被 12-18 15:11 reset 盖丢、12-19 13:4x 补录又被 12-20 reset 盖丢，本版自双写副本 workspace/ledger-backup-20261218-19.md 恢复）
+
+- **知乎**：冻结期内（12-15 06:39 → 12-22 06:39），全线写操作跳过（GG1-1216-SOC 冻结块）。
+- **掘金**：GG1-1217-SOC 只读令持续，J9 未发布。匿名核对：原文 7719781979562065935=200 ✅、事故副本 404 ✅。
+- **CSDN**：c10《写个脚本监控 API 免费额度》过闸备稿（content_lint 0 FAIL、零提及干净、主题轮换合规）；卡登录态——9223 无 UserName/UserToken、9222 离线。
+- **简书**：js2 备稿待登录；js1 已发（12-05）。
+- **环境**：9223 LaunchAgent 坏（launchd I/O error），12-18 起手动 nohup 拉起（无 KeepAlive）。
+
+## 📋 12-23：v3 续跑——全部发布渠道登录态仍空，外链线第五批 5 发已投出并双合并（在途收至 18，live_verified 6 处）
+
+- **登录态全查（Storage.getCookies 实测）**：9223 里 csdn 16 只 cookie 无 UserName/UserToken、zhihu/jianshu/baijiahao 均 0 cookie；**9222 老板 Chrome 连续第 5 天离线**。发布线（c10/js2/J9/知乎解禁动作）继续全锁。
+- **知乎冻结到期未复核**：12-22 06:39 已过，但账号页复核需要登录态（9223 无知乎 cookie、9222 离线、匿名实读 403）——按冻结块「未人工复核解除前持续有效」，写操作继续跳过，不做自动恢复。待老板 Chrome 在线后第一步做只读复核。
+- **c10 发布副本迁持久位**：/tmp 反复被清（第三次丢），重造并落 workspace 根 `c10-publish.md`（剥注释头 2,995 字符），登录后一键可发。
+- **✅ 外链线第五批 5 发全部投出（12-20，crawler-assistant）**：DMS-Menula #64 / taishi-i #451（base=develop+JSON 双落点）/ WangRongsheng #450 / pnnnhan99 #99 / Darkmintis NoCost #56——在途 PR 15→20 发；taishi-i 仓「README 再生成」教训入册（README-only 投稿不可持续，先查真源再双落点）。材料回执 `work/backlinks-1000/tokenmost/2026-12-20/`。
+- **git**：本节写入后立即 add 暂存（防再次被 reset 盖丢；commit 仍被 Mimosa 38 项存量误报拦）。
+- **✅ 百家号弹药入库 b8**（12-23 产稿）：《12 月国际平台免费额度盘点》——只用 4 条 verified（Claude Duet $500/周至 1-8、Codex 美加学生 $100、Gonka 每月 ≥1M tokens、OVH 免注册 Free），Railway/AxForge 因 stale 不入正文仅如实说明「状态有变化待核清再写」；content_lint 0 FAIL（纯文本文豁免配图）、零提及 grep 干净；已 git add 暂存。发布待 9222 登录态（百家号在老板 Chrome）。
+- **🎉 外链轮查 12-23（第五批 5 发：2 合并 / 3 open，在途 20→18）**：NoCost **#56 merged**（12-20 03:40 UTC，~3.4h）+ starterpack **#64 merged**（12-20 04:30 UTC，~4.4h）——双双当天合并，raw 主分支条目存活核实（tools.json L11751 / README L204），**live_verified 收录位 4→6 处**；#451 open clean（12-21 周度再生成已落 develop 且无冲突，合并后核下轮 regen 保留性）、#450 open（仓 12-12 后无动静，慢队列符合预期）、#99 open（每日 auto commit 只碰 README/docs/index.html，与 ai-ml.json PR 无冲突）。仓动态：NoCost 12-20 起 issue 提单通道取消改 PR-only（不影响已收录条目）；0 评论 0 review 0 CI 拒绝，不催审。回执 work/backlinks-1000/tokenmost/2026-12-23/patrol.md。
