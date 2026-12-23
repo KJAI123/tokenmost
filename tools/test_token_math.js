@@ -333,7 +333,7 @@ const highDeals = [baseTier,wallet,alongside,budgetExample,flashGrant,pendingFix
 const high = math.maximumLedger(highDeals,highDate);
 assert.equal(high.walletRows.length,1);
 near(high.walletRows[0].value,1e4); // 50.62 / .5062 = 100M tokens.
-near(high.direct.find(row=>row.deal.id===budgetExample.id).month.high,Math.floor(10/.000432)*51220/10000);
+near(high.direct.find(row=>row.deal.id===budgetExample.id).month.high,Math.floor(5/.000432)*51220/10000); // ccode 月额度 12-23 起减半 $10→$5，断言随官方口径更新
 near(high.direct.find(row=>row.deal.id===flashGrant.id).month.high,100*1000/(2*.9+8*.1)/10000);
 near(high.optional[0].increment,240);
 near(high.conditionalTotal-high.total,240);
