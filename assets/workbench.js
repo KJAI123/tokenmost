@@ -233,7 +233,8 @@ const Workbench = (() => {
   function isEasyClaim(deal, now = new Date()) {
     if (deal.published === false || deal.verify_status !== 'verified') return false;
     if (['paid_discount','pricing_plan','coupon','warning','subscription_bonus','info','tool_integration'].includes(deal.type)) return false;
-    if (['reseller','intel_source','freecloud','compute'].includes(deal.category)) return false;
+    const trusted = EASY_DIRECT.has(deal.id); // 独立复核过的官方直领入口豁免类目性排除（如免 Key 直连目录）
+    if (!trusted && ['reseller','intel_source','freecloud','compute'].includes(deal.category)) return false;
     if (['card','subscription','startup','audit','oss'].includes(deal.gate)) return false;
     if (deal.via === 'invite' || deal.quota_paid || deal.quota_conditional || deal.pinned_invite_rank) return false;
     if (TokenMath.phase(deal, now) !== 'active') return false;
