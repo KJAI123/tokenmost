@@ -2,7 +2,8 @@
 """Build personal quota shortcuts and dated official notices from reviewed data."""
 import json
 import re
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
+import html
 from html import escape
 from pathlib import Path
 
@@ -55,20 +56,46 @@ def visible(e, key, now):
 
 
 def inline_strip(data, today=None, zh=True):
+    """首页四卡白卡条（12-20 版式，12-24 老板令恢复）：一行四格每格三短行+标题行。"""
     now = datetime.now(BJ) if today is None or not isinstance(today, datetime) else today
-    e = next(x for x in data['promotions'] if x['id']=='claude-holiday-2026')
+    TYPE_EN = {"额度重置": "quota reset", "储备重置": "credit bank reset", "全局重置": "global reset",
+               "重置卡": "reset card", "全员重置": "all-user reset", "每周额度重置": "weekly quota reset"}
+    NAME_EN = {"Gemini · 反重力": "Gemini · Antigravity"}
+    title = "额度重置 · 上次与下次" if zh else "Quota resets · last & next"
+    label = "看板 →" if zh else "Board (ZH) →"
+    key = "next_short" if zh else "next_short_en"
+    e = next((x for x in data.get('promotions', []) if x['id'] == 'claude-holiday-2026'), None)
     notice = ''
-    if visible(e,'end',now) and not zh:  # 付费订阅专属促销仅在英文版展示（可用度低、门槛高，中文页不放）
-        until = stamp(e['deadline'],'%m/%d %H:%M')
-        text = (f'Claude · 符合条件的付费用户可手动重置 1 次，{until} 前使用（UTC+8）' if zh
-                else f'Claude · Eligible paid plans · 1 manual reset by {until} UTC+8')
-        notice = f'<a {event_attrs(e,"end")} href="quota-reset.html#claude-offer" style="font-size:12px;color:#9a4107;font-weight:650;line-height:1.5">{escape(text)}</a>'
-    title = "额度重置" if zh else "Quota resets"
-    label = "查个人用量与恢复时间 →" if zh else "Check usage & resets (中文) →"
-    return (f'<div class="quota-strip" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:8px 12px;margin-block:6px">'
-            f'<strong class="qs-title">{title}</strong>{notice}'
-            f'<a href="quota-reset.html" style="font-size:12px;font-weight:650;color:#155ac1">{label}</a></div>'
-            + (SWITCH.replace('\n',' ') if notice else ''))
+    if e and visible(e, 'end', now) and not zh:  # 付费订阅专属促销仅英文版提示
+        until = stamp(e['deadline'], '%m/%d %H:%M')
+        notice = (f'<a {event_attrs(e,"end")} href="quota-reset.html#claude-offer" '
+                  f'style="font-size:12px;color:#9a4107;font-weight:650;line-height:1.5">'
+                  f'{escape("Claude · Eligible paid plans · 1 manual reset by " + until + " UTC+8")}</a>')
+    cells = []
+    for p_ in data["platforms"]:
+        ev = p_["last_reset"]
+        d_ = date.fromisoformat(ev["date"])
+        days = (now.date() - d_).days
+        if days == 0:
+            days_text = "今天" if zh else "today"
+        elif days == 1:
+            days_text = "昨天" if zh else "1d ago"
+        else:
+            days_text = "%d 天前" % days if zh else "%dd ago" % days
+        type_text = ev["type"] if zh else TYPE_EN.get(ev["type"], ev["type"])
+        name_text = p_["name"] if zh else NAME_EN.get(p_["name"], p_["name"])
+        cells.append(
+            '<div class="qscell"><div class="qstop"><span class="chip" style="background:%s">%s</span>'
+            '<b>%s</b><span class="qsdays">%s</span></div>'
+            '<div class="qsmeta">%s · %s</div>'
+            '<div class="qsnext">%s</div></div>'
+            % (html.escape(p_["color"]), html.escape(p_["chip"]), html.escape(name_text),
+               html.escape(days_text), html.escape(type_text),
+               html.escape(ev["date"][5:].replace("-", "/")), html.escape(p_[key])))
+    head = (f'<div class="qs-head"><span class="qs-title">{escape(title)}</span>{notice}'
+            f'<a href="quota-reset.html" style="font-size:12px;font-weight:650;color:#155ac1">{escape(label)}</a></div>')
+    return (f'<div class="quota-strip">{head}<div class="qs-grid">{"".join(cells)}</div></div>'
+            + (SWITCH.replace('\n', ' ') if notice else ''))
 
 
 def inject_inline(path, block):

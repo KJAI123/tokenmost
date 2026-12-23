@@ -1,111 +1,119 @@
 {
-  "updated": "2026-12-24",
-  "tz": "UTC+8",
-  "caliber_note": "按官方规则和适用范围列出可操作的额度恢复方式。个人恢复时间看自己的用量页。社区消息单独待核，仅作历史线索。",
-  "platforms": [
-    {
-      "id": "codex",
-      "name": "Codex",
-      "vendor": "OpenAI",
-      "chip": "C",
-      "color": "#10a37f",
-      "last_reset": {
-        "date": "2026-12-12",
-        "type": "全局重置",
-        "scope": "历史社区记录，未独立证实",
-        "sources": [
-          "https://vgot.ai/codex-reset",
-          "https://limittracker.com/zh"
-        ]
-      },
-      "public_name": "Codex",
-      "cta": "查用量",
-      "usage": "https://chatgpt.com/codex/settings/usage",
-      "policy": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
-      "summary": "先看账户里的恢复时间。储备重置要自己兑换，平台自动恢复无需操作。",
-      "instruction": "在 Codex 输入 /usage，或在用量页查可用重置。确认覆盖的额度和到期时间后再兑换。",
-      "shortcut": "查个人窗口",
-      "shortcut_en": "View usage"
-    },
-    {
-      "id": "claude",
-      "name": "Claude",
-      "vendor": "Anthropic",
-      "chip": "A",
-      "color": "#d97757",
-      "last_reset": {
-        "date": "2026-11-11",
-        "type": "重置卡",
-        "scope": "历史社区记录，未独立证实",
-        "sources": []
-      },
-      "public_name": "Claude",
-      "cta": "查是否有重置",
-      "usage": "https://claude.ai/settings/usage",
-      "policy": "https://support.claude.com/en/articles/17007452-what-is-a-limit-reset",
-      "summary": "看用量页的会话和周限额。重置卡有适用范围，部分仅恢复特定额度。",
-      "instruction": "在设置 → 用量查看剩余量和截止时间。有可用重置时再选择是否使用。",
-      "shortcut": "查重置卡",
-      "shortcut_en": "View resets"
-    },
-    {
-      "id": "gemini-antigravity",
-      "name": "Gemini · 反重力",
-      "vendor": "Google",
-      "chip": "反",
-      "color": "#4285f4",
-      "last_reset": {
-        "date": "2026-12-06",
-        "type": "全员重置",
-        "scope": "历史社区记录，未独立证实",
-        "sources": [
-          "https://geminiresets.net/zh-CN/resets/2026-12-05-antigravity-resets-gemini-quota-for-everyone-after-reaching",
-          "https://geminireset.com/zh/history"
-        ]
-      },
-      "public_name": "Antigravity",
-      "cta": "查看命令",
-      "usage": "https://antigravity.google/docs/cli/commands/usage/",
-      "policy": "https://antigravity.google/docs/plans",
-      "summary": "按模型组查看剩余额度，具体限制与套餐有关。",
-      "instruction": "在 Antigravity CLI 输入 /usage 或 /quota。切换模型前先确认是否共用额度。",
-      "shortcut": "查模型额度",
-      "shortcut_en": "View quotas"
-    },
-    {
-      "id": "grok-bot",
-      "name": "Grok Bot",
-      "vendor": "xAI",
-      "chip": "G",
-      "color": "#8b949e",
-      "last_reset": {
-        "date": "2026-11-10",
-        "type": "每周额度重置",
-        "scope": "历史社区记录，未独立证实",
-        "sources": [
-          "https://didreset.com/zh/grok",
-          "https://xiaohu.ai/article/grok-bot-usage-rereading"
-        ]
-      },
-      "public_name": "Grok",
-      "cta": "查用量说明",
-      "usage": "https://grok.com/help/usage-and-limits/how-do-i-check-my-usage",
-      "policy": "https://grok.com/help/usage-and-limits/how-do-supergroks-weekly-usage-limits-work",
-      "summary": "SuperGrok 的每周恢复日和时间按账户显示。",
-      "instruction": "在网页或手机端打开设置 → 用量。先看周额度和恢复日期，再决定是否等下一轮。",
-      "shortcut": "查周限额",
-      "shortcut_en": "Weekly limits"
-    }
-  ],
-  "promotions": [
-    {
-      "id": "claude-holiday-2026",
-      "deadline": "2026-12-24T23:59:00-08:00",
-      "end": "2026-12-25T00:00:00-08:00",
-      "start": "2026-12-21T11:00:00-08:00",
-      "rate_end": "2027-01-03T16:00:00-08:00",
-      "cutoff": "2026-12-21T10:00:00-08:00",
-      "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
-    }
-  ]
+ "updated": "2026-12-24",
+ "tz": "UTC+8",
+ "caliber_note": "按官方规则和适用范围列出可操作的额度恢复方式。个人恢复时间看自己的用量页。社区消息单独待核，仅作历史线索。",
+ "platforms": [
+  {
+   "id": "codex",
+   "name": "Codex",
+   "vendor": "OpenAI",
+   "chip": "C",
+   "color": "#10a37f",
+   "last_reset": {
+    "date": "2026-12-12",
+    "type": "全局重置",
+    "scope": "历史社区记录，未独立证实",
+    "sources": [
+     "https://vgot.ai/codex-reset",
+     "https://limittracker.com/zh"
+    ]
+   },
+   "public_name": "Codex",
+   "cta": "查用量",
+   "usage": "https://chatgpt.com/codex/settings/usage",
+   "policy": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+   "summary": "先看账户里的恢复时间。储备重置要自己兑换，平台自动恢复无需操作。",
+   "instruction": "在 Codex 输入 /usage，或在用量页查可用重置。确认覆盖的额度和到期时间后再兑换。",
+   "shortcut": "查个人窗口",
+   "shortcut_en": "View usage",
+   "next_short": "下次 ≈8.9 天/次 · 社区口径",
+   "next_short_en": "Next ≈8.9d · community median"
+  },
+  {
+   "id": "claude",
+   "name": "Claude",
+   "vendor": "Anthropic",
+   "chip": "A",
+   "color": "#d97757",
+   "last_reset": {
+    "date": "2026-11-11",
+    "type": "重置卡",
+    "scope": "历史社区记录，未独立证实",
+    "sources": []
+   },
+   "public_name": "Claude",
+   "cta": "查是否有重置",
+   "usage": "https://claude.ai/settings/usage",
+   "policy": "https://support.claude.com/en/articles/17007452-what-is-a-limit-reset",
+   "summary": "看用量页的会话和周限额。重置卡有适用范围，部分仅恢复特定额度。",
+   "instruction": "在设置 → 用量查看剩余量和截止时间。有可用重置时再选择是否使用。",
+   "shortcut": "查重置卡",
+   "shortcut_en": "View resets",
+   "next_short": "下次：5 小时 + 每周滚动",
+   "next_short_en": "Next: 5h session + weekly"
+  },
+  {
+   "id": "gemini-antigravity",
+   "name": "Gemini · 反重力",
+   "vendor": "Google",
+   "chip": "反",
+   "color": "#4285f4",
+   "last_reset": {
+    "date": "2026-12-06",
+    "type": "全员重置",
+    "scope": "历史社区记录，未独立证实",
+    "sources": [
+     "https://geminiresets.net/zh-CN/resets/2026-12-05-antigravity-resets-gemini-quota-for-everyone-after-reaching",
+     "https://geminireset.com/zh/history"
+    ]
+   },
+   "public_name": "Antigravity",
+   "cta": "查看命令",
+   "usage": "https://antigravity.google/docs/cli/commands/usage/",
+   "policy": "https://antigravity.google/docs/plans",
+   "summary": "按模型组查看剩余额度，具体限制与套餐有关。",
+   "instruction": "在 Antigravity CLI 输入 /usage 或 /quota。切换模型前先确认是否共用额度。",
+   "shortcut": "查模型额度",
+   "shortcut_en": "View quotas",
+   "next_short": "下次：不定期（无官方时刻表）",
+   "next_short_en": "Next: irregular, no schedule"
+  },
+  {
+   "id": "grok-bot",
+   "name": "Grok Bot",
+   "vendor": "xAI",
+   "chip": "G",
+   "color": "#8b949e",
+   "last_reset": {
+    "date": "2026-11-10",
+    "type": "每周额度重置",
+    "scope": "历史社区记录，未独立证实",
+    "sources": [
+     "https://didreset.com/zh/grok",
+     "https://xiaohu.ai/article/grok-bot-usage-rereading"
+    ]
+   },
+   "public_name": "Grok",
+   "cta": "查用量说明",
+   "usage": "https://grok.com/help/usage-and-limits/how-do-i-check-my-usage",
+   "policy": "https://grok.com/help/usage-and-limits/how-do-supergroks-weekly-usage-limits-work",
+   "summary": "SuperGrok 的每周恢复日和时间按账户显示。",
+   "instruction": "在网页或手机端打开设置 → 用量。先看周额度和恢复日期，再决定是否等下一轮。",
+   "shortcut": "查周限额",
+   "shortcut_en": "Weekly limits",
+   "next_short": "下次：每周滚动",
+   "next_short_en": "Next: weekly, per-account"
+  }
+ ],
+ "promotions": [
+  {
+   "id": "claude-holiday-2026",
+   "deadline": "2026-12-24T23:59:00-08:00",
+   "end": "2026-12-25T00:00:00-08:00",
+   "start": "2026-12-21T11:00:00-08:00",
+   "rate_end": "2027-01-03T16:00:00-08:00",
+   "cutoff": "2026-12-21T10:00:00-08:00",
+   "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+  }
+ ]
 }
