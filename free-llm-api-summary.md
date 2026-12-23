@@ -62,6 +62,7 @@
 | [OCR.space](https://tokenmost.com/platform/ocr.space.html#deal-ocrspace-free-monthly) | 25,000 次请求/月 | 2026-12-24 |
 | [Tavily](https://tokenmost.com/platform/tavily.html#deal-tavily-researcher-monthly) | 1,000 积分/月 | 2026-12-24 |
 | [PhanthyWork](https://tokenmost.com/platform/phanthywork.html#deal-phanthywork-free-monthly) | 3,000 积分/月 | 2026-12-24 |
+| [千问办公](https://tokenmost.com/platform/%E5%8D%83%E9%97%AE%E5%8A%9E%E5%85%AC.html#deal-qwenwork-invite-28cny) | ¥28/月 | 2026-12-24 |
 
 ## 新人一次性 / 限时试用
 
