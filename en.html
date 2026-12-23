@@ -512,7 +512,6 @@ document.addEventListener('input',e=>{
     <div class="stat"><span>Last verified</span><b id="updated">—</b></div>
     <a class="stat stat-link" href="quota-reset.html" title="Latest Codex / Claude / Gemini / Grok usage and quota resets"><span>Quota resets</span><b>Board (ZH) →</b></a>
   </div>
-  <!--RESET-BOARD--><div class="quota-strip"><div class="qs-head"><span class="qs-title">Quota resets · last &amp; next</span><a data-tm-from="2026-12-21T11:00:00-08:00" data-tm-until="2026-12-25T00:00:00-08:00" href="quota-reset.html#claude-offer" style="font-size:12px;color:#9a4107;font-weight:650;line-height:1.5">Claude · Eligible paid plans · 1 manual reset by 12/25 15:59 UTC+8</a><a href="quota-reset.html" style="font-size:12px;font-weight:650;color:#155ac1">Board (ZH) →</a></div><div class="qs-grid"><div class="qscell"><div class="qstop"><span class="chip" style="background:#10a37f">C</span><b>Codex</b><span class="qsdays">12d ago</span></div><div class="qsmeta">global reset · 12/12</div><div class="qsnext">Next ≈8.9d · community median</div></div><div class="qscell"><div class="qstop"><span class="chip" style="background:#d97757">A</span><b>Claude</b><span class="qsdays">43d ago</span></div><div class="qsmeta">reset card · 11/11</div><div class="qsnext">Next: 5h session + weekly</div></div><div class="qscell"><div class="qstop"><span class="chip" style="background:#4285f4">反</span><b>Gemini · Antigravity</b><span class="qsdays">18d ago</span></div><div class="qsmeta">all-user reset · 12/06</div><div class="qsnext">Next: irregular, no schedule</div></div><div class="qscell"><div class="qstop"><span class="chip" style="background:#8b949e">G</span><b>Grok Bot</b><span class="qsdays">44d ago</span></div><div class="qsmeta">weekly quota reset · 11/10</div><div class="qsnext">Next: weekly, per-account</div></div></div></div><script>(function(){ const box=document.currentScript.previousElementSibling; let timer; function update(){  clearTimeout(timer);  const t=Date.now();  let next=Infinity;  for(const row of box.querySelectorAll('[data-tm-until]')){    const a=Date.parse(row.dataset.tmFrom), b=Date.parse(row.dataset.tmUntil);    row.hidden=!(a<=t&&t<b);    if(a>t)next=Math.min(next,a);    if(b>t)next=Math.min(next,b);  }  if(isFinite(next))timer=setTimeout(update,Math.min(86400000,next-t+30)); } update();window.addEventListener('pageshow',update); document.addEventListener('visibilitychange',update); })();</script><!--/RESET-BOARD-->
 </header>
 <div id="newsTicker" aria-label="Latest updates">
   <span class="ntk-label"><span class="signal-dot"></span>Latest updates</span>
@@ -537,6 +536,7 @@ document.addEventListener('input',e=>{
   </ul>
 </nav>
 <section id="feed" aria-labelledby="feedTitle">
+  <!--RESET-BOARD--><div class="reset-alerts"><a class="reset-alert" data-tm-from="2026-12-21T11:00:00-08:00" data-tm-until="2026-12-25T00:00:00-08:00" href="quota-reset.html#claude-offer"><b>⚡ 官方 重置消息</b><span>Claude · Eligible paid plans · 1 manual reset by 12/25 15:59 UTC+8</span><i>Details →</i></a></div><!--/RESET-BOARD-->
   <div class="feed-heading">
     <div>
       <h2 id="feedTitle">Free offer directory</h2>

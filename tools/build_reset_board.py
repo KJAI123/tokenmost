@@ -56,46 +56,48 @@ def visible(e, key, now):
 
 
 def inline_strip(data, today=None, zh=True):
-    """首页四卡白卡条（12-20 版式，12-24 老板令恢复）：一行四格每格三短行+标题行。"""
+    """重置消息事件置顶条（12-24 老板令：砍常驻四卡条）——检索到任何家的重置消息时
+    临时置顶到主板块顶部，事件有效期内展示，无消息则不注入任何内容。"""
     now = datetime.now(BJ) if today is None or not isinstance(today, datetime) else today
-    TYPE_EN = {"额度重置": "quota reset", "储备重置": "credit bank reset", "全局重置": "global reset",
-               "重置卡": "reset card", "全员重置": "all-user reset", "每周额度重置": "weekly quota reset"}
+    TYPE_EN = {"全局重置": "global reset", "重置卡": "reset card", "全员重置": "all-user reset",
+               "每周额度重置": "weekly quota reset", "额度重置": "quota reset", "储备重置": "credit bank reset"}
     NAME_EN = {"Gemini · 反重力": "Gemini · Antigravity"}
-    title = "额度重置 · 上次与下次" if zh else "Quota resets · last & next"
-    label = "看板 →" if zh else "Board (ZH) →"
-    key = "next_short" if zh else "next_short_en"
-    e = next((x for x in data.get('promotions', []) if x['id'] == 'claude-holiday-2026'), None)
-    notice = ''
-    if e and visible(e, 'end', now) and not zh:  # 付费订阅专属促销仅英文版提示
-        until = stamp(e['deadline'], '%m/%d %H:%M')
-        notice = (f'<a {event_attrs(e,"end")} href="quota-reset.html#claude-offer" '
-                  f'style="font-size:12px;color:#9a4107;font-weight:650;line-height:1.5">'
-                  f'{escape("Claude · Eligible paid plans · 1 manual reset by " + until + " UTC+8")}</a>')
-    cells = []
-    for p_ in data["platforms"]:
-        ev = p_["last_reset"]
-        d_ = date.fromisoformat(ev["date"])
+    alerts = []
+    # ① 官方宣布的消息/活动（promotions，各家均可录入，start/end 控制生命周期）
+    for e in data.get('promotions', []):
+        if not visible(e, 'end', now):
+            continue
+        label = e.get('alert') or (f"Claude 付费用户可手动重置 1 次，{stamp(e['deadline'],'%m/%d %H:%M')} 前使用"
+                                   if not zh else f"Claude · 符合条件的付费用户可手动重置 1 次（截至 {stamp(e['deadline'],'%m/%d %H:%M')}）")
+        en_label = e.get('alert_en') or f"Claude · Eligible paid plans · 1 manual reset by {stamp(e['deadline'],'%m/%d %H:%M')} UTC+8"
+        text = (label if zh else en_label)
+        alerts.append(f'<a class="reset-alert" {event_attrs(e,"end")} href="quota-reset.html#{e.get("anchor","claude-offer")}">'
+                      f'<b>⚡ {escape(e.get("provider","官方"))} 重置消息</b><span>{escape(text)}</span>'
+                      f'<i>{escape("查看详情 →" if zh else "Details →")}</i></a>')
+    # ② 近 7 天内完成的官方重置（各家的 last_reset 事件）
+    for p_ in data.get('platforms', []):
+        ev = p_.get('last_reset') or {}
+        src = ev.get('sources') or []
+        if ev.get('pending_review') or not src:
+            continue
+        try:
+            d_ = date.fromisoformat(ev['date'])
+        except ValueError:
+            continue
         days = (now.date() - d_).days
-        if days == 0:
-            days_text = "今天" if zh else "today"
-        elif days == 1:
-            days_text = "昨天" if zh else "1d ago"
-        else:
-            days_text = "%d 天前" % days if zh else "%dd ago" % days
-        type_text = ev["type"] if zh else TYPE_EN.get(ev["type"], ev["type"])
-        name_text = p_["name"] if zh else NAME_EN.get(p_["name"], p_["name"])
-        cells.append(
-            '<div class="qscell"><div class="qstop"><span class="chip" style="background:%s">%s</span>'
-            '<b>%s</b><span class="qsdays">%s</span></div>'
-            '<div class="qsmeta">%s · %s</div>'
-            '<div class="qsnext">%s</div></div>'
-            % (html.escape(p_["color"]), html.escape(p_["chip"]), html.escape(name_text),
-               html.escape(days_text), html.escape(type_text),
-               html.escape(ev["date"][5:].replace("-", "/")), html.escape(p_[key])))
-    head = (f'<div class="qs-head"><span class="qs-title">{escape(title)}</span>{notice}'
-            f'<a href="quota-reset.html" style="font-size:12px;font-weight:650;color:#155ac1">{escape(label)}</a></div>')
-    return (f'<div class="quota-strip">{head}<div class="qs-grid">{"".join(cells)}</div></div>'
-            + (SWITCH.replace('\n', ' ') if notice else ''))
+        if not 0 <= days <= 7:
+            continue
+        name = p_['name'] if zh else NAME_EN.get(p_['name'], p_['name'])
+        type_text = ev['type'] if zh else TYPE_EN.get(ev['type'], ev['type'])
+        when = "今天" if days == 0 else ("昨天" if days == 1 else f"{days} 天前" if zh else ("today" if days == 0 else "1d ago" if days == 1 else f"{days}d ago"))
+        text = (f"{type_text} · {ev['date'][5:].replace('-','/')} 完成（{when}）" if zh
+                else f"{type_text} · {ev['date'][5:].replace('-','/')} ({when})")
+        alerts.append(f'<a class="reset-alert" href="quota-reset.html#{p_["id"]}" data-reset-recent="{p_["id"]}">'
+                      f'<b>⚡ {escape(name)} 重置消息</b><span>{escape(text)}</span>'
+                      f'<i>{escape("查恢复时间 →" if zh else "Usage & resets →")}</i></a>')
+    if not alerts:
+        return ''
+    return '<div class="reset-alerts">' + ''.join(alerts) + '</div>'
 
 
 def inject_inline(path, block):

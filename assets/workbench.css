@@ -547,3 +547,10 @@ html[lang="en"] .quota-strip .qs-head{flex-wrap:wrap;gap:4px}
  #cards .row .r-content p{margin-block:0}
  #cards .layer-head{padding-block:2px;min-height:26px}
 }
+
+/* v2.34 重置消息事件置顶条：检索到任何家的重置消息时临时置顶到主板块顶部 */
+#feed .reset-alerts{display:grid;gap:6px;margin:0 0 8px}
+#feed .reset-alert{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:#fff9e8;border:1px solid #f4d689;border-left:3px solid var(--amber);border-radius:10px;font-size:13px;color:var(--text)}
+#feed .reset-alert b{color:#99410b;white-space:nowrap}
+#feed .reset-alert span{flex:1;min-width:0;color:#765500}
+#feed .reset-alert i{font-style:normal;color:#155ac1;font-weight:650;white-space:nowrap}
