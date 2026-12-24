@@ -796,7 +796,7 @@ def main():
               "- [学生免费 AI 额度 / 学生白嫖 token](https://tokenmost.com/guides/free-student-ai-credits.html)",
               "- [free embedding api for RAG](https://tokenmost.com/guides/free-embedding-api.html)",
               "- [free TTS / speech api](https://tokenmost.com/guides/free-tts-speech-api.html)",
-              "- [2026 大模型免费额度清单（每日核验版）](https://tokenmost.com/free-token-list.html)",
+              "- [2026 大模型免费额度清单（附核验日期）](https://tokenmost.com/free-token-list.html)",
               "- [English version](https://tokenmost.com/en.html)", ""]
     lines += ["## 平台免费额度页", ""]
     for p in sorted(pages, key=lambda x: -x["n"]):

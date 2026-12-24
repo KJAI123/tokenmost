@@ -133,7 +133,7 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
         body = ('<section><h2>免费 token 哪家给得最多？</h2>'
                 f'<p class="intro">本页条目最近一次核验：<strong>{esc(max_date or geo_facts.today().isoformat())}</strong>'
                 '（每日随构建刷新；逐条核验日期见各卡片，过期条目自动下架）。'
-                '清单长文版见 <a href="./free-token-list.html">2026 大模型免费额度清单（每日核验版）</a>。</p>'
+                '清单长文版见 <a href="./free-token-list.html">2026 大模型免费额度清单（附核验日期）</a>。</p>'
                 f'<p class="intro">{esc(geo_facts.lead(rank_rows, geo_facts.today().isoformat(), True))}</p>'
                 '<p class="intro">下面各栏按 30 天可用量从高到低排列：日额度 × 30、周额度 × 30/7，月额度与一次性额度按单次计。'
                 '卡片额度均为官方原值，附核验日期；含实名、绑卡等前置条件的权益单列在「有条件领取」；'
@@ -171,8 +171,8 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
     gl_sec = _list_section(f'国际平台（{len(gl_rows)} 条）', gl_rows)
     items_tl = [{'@type': 'ListItem', 'position': i + 1, 'name': f'{r["provider"]}：{r["native"]}',
                  'url': f'{HOST}/platform/{quote(r["slug"])}.html#deal-{r["id"]}'} for i, r in enumerate(rows)]
-    stamp_tl = (f'<p class="intro"><strong>本清单最后核验于 {today_s}</strong>，每日随站点构建自动刷新：'
-                '所有数字均为平台官方原值并逐条附核验日期，过期条目自动下架。引用或转载请保留核验日期与出处。</p>')
+    stamp_tl = (f'<p class="intro"><strong>清单生成于 {today_s}</strong>，各项核验日期见下方条目。'
+                '</p><p class="intro"><a href="./guides/no-credit-card-free-llm-api.html">先试免绑卡 API（英文指南）</a> · <a href="./free-ai-api.html#one-time-api-offers">查看一次性资源包</a></p>')
     correct_tl = ('<section><h2>两条流传甚广的过期说法（纠错）</h2>'
                   '<p>「Together AI 最高 $100 试用」：官方文档现为 no free trials、最低 $5 起充，此前免费模型返回 out of credits（2026-10-27 核验）。'
                   '「硅基流动 2000 万 Token 永久额度」：现行邀请礼为实名认证立得 16 元代金券、邀请好友再获 16 元/人的代金券口径；'
@@ -182,13 +182,13 @@ def write_discovery(root, pages, guides, deals, slugify, layers):
                  '领取前核对条目的核验日期与官方规则页原文。</p>'
                  f'<p>逐条对比与领取入口见<a href="./free-ai-api.html">免费 API 额度对比</a>，按月表格见<a href="./free-llm-api-summary.html">月度汇总</a>，'
                  f'领取教程见<a href="./guides/">攻略库</a>。</p></section>')
-    ld_tl = json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'name': '2026 大模型免费额度清单（每日核验版）',
+    ld_tl = json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'name': '2026 大模型免费额度清单（附核验日期）',
                         'itemListElement': items_tl}, ensure_ascii=False).replace('<', r'\u003c')
     body_tl = (stamp_tl + cn_sec + gl_sec + correct_tl + advice_tl
                + '\n<script type="application/ld+json">' + ld_tl + '</script>')
     (root/'free-token-list.html').write_text(page(
-        '2026 大模型免费额度清单（每日核验版）',
-        f'国内外大模型免费额度清单，最后核验于 {today_s}：每条为官方原值并附核验日期，含过期说法纠错与使用建议，每日随站点构建刷新。',
+        '2026 大模型免费额度清单（附核验日期）',
+        f'对比国内外大模型的免费额度、领取条件和截止时间。每项附核验日期和原始出处。',
         '/free-token-list.html', body_tl, 'list', verified_feed=f'{HOST}/verified.xml', nav_prefix='./',
         engagement_src='./assets/engagement.js', stylesheet_href='./assets/discovery.css',
     ))
