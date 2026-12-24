@@ -37,8 +37,15 @@ function update(){
  for(const row of box.querySelectorAll('[data-tm-until]')){
    const a=Date.parse(row.dataset.tmFrom), b=Date.parse(row.dataset.tmUntil);
    row.hidden=!(a<=t&&t<b);
+   // The feed declares display:flex; hidden alone does not override it.
+   if(row.hidden)row.style.setProperty('display','none','important');
+   else row.style.removeProperty('display');
    if(a>t)next=Math.min(next,a);
    if(b>t)next=Math.min(next,b);
+ }
+ if(box.classList.contains('reset-alerts')){
+   if(box.querySelector('[data-tm-until]:not([hidden])'))box.style.removeProperty('display');
+   else box.style.setProperty('display','none','important');
  }
  if(isFinite(next))timer=setTimeout(update,Math.min(86400000,next-t+30));
 }
@@ -55,6 +62,15 @@ def visible(e, key, now):
     return datetime.fromisoformat(e['start']) <= now < datetime.fromisoformat(e[key])
 
 
+def notice_target(e):
+    # A notice and the provider's permanent usage section must never share an id.
+    if e.get('id') == 'claude-holiday-2026':
+        return 'claude-offer'
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', e.get('id') or ''):
+        raise ValueError('invalid notice id')
+    return 'notice-' + e['id']
+
+
 def inline_strip(data, today=None, zh=True):
     """重置消息事件置顶条（12-24 老板令：砍常驻四卡条）——检索到任何家的重置消息时
     临时置顶到主板块顶部，事件有效期内展示，无消息则不注入任何内容。"""
@@ -66,44 +82,45 @@ def inline_strip(data, today=None, zh=True):
     promo_anchors = set()
     # ① 官方宣布的消息/活动（promotions，各家均可录入，start/end 控制生命周期）
     for e in data.get('promotions', []):
-        if not visible(e, 'end', now):
+        if e.get('pending_review') or not e.get('url') or not visible(e, 'end', now):
             continue
         promo_anchors.add(e.get('anchor') or e.get('id'))
         if e.get('id') == 'claude-holiday-2026':
-            text = (f"Claude · 符合条件的付费用户可手动重置 1 次（截至 {stamp(e['deadline'],'%m/%d %H:%M')}）" if zh
+            text = (f"Claude · 符合条件的付费用户可手动重置 1 次（截至 {stamp(e['deadline'],'%m/%d %H:%M')} UTC+8）" if zh
                     else f"Claude · Eligible paid plans · 1 manual reset by {stamp(e['deadline'],'%m/%d %H:%M')} UTC+8")
         else:
             text = e.get('alert') if zh else (e.get('alert_en') or e.get('alert'))
-        alerts.append(f'<a class="reset-alert" {event_attrs(e,"end")} href="quota-reset.html#{e.get("anchor", e.get("id","claude-offer"))}">'
-                      f'<b>⚡ {escape(e.get("provider","官方"))} 重置消息</b><span>{escape(text)}</span>'
+        alerts.append(f'<a class="reset-alert" {event_attrs(e,"end")} href="quota-reset.html#{notice_target(e)}">'
+                      f'<b>⚡ {escape(e.get("provider") or ("官方" if zh else "Official"))} {"重置消息" if zh else "reset news"}</b><span>{escape(text)}</span>'
                       f'<i>{escape("查看详情 →" if zh else "Details →")}</i></a>')
-    promo_providers = {x.get('provider') for x in data.get('promotions', []) if visible(x, 'end', now)}
+    promo_providers = {x.get('provider') for x in data.get('promotions', []) if x.get('url') and not x.get('pending_review') and visible(x, 'end', now)}
     # ② 近 7 天内完成的官方重置（各家的 last_reset 事件；已有 promotions 消息的 provider 去重不重复展示）
     for p_ in data.get('platforms', []):
         if p_.get('name') in promo_providers or p_.get('id') in promo_anchors:
             continue
         ev = p_.get('last_reset') or {}
         src = ev.get('sources') or []
-        if ev.get('pending_review') or not src:
+        if ev.get('pending_review') or ev.get('official_verified') is not True or not src:
             continue
         try:
             d_ = date.fromisoformat(ev['date'])
-        except ValueError:
+        except (ValueError, KeyError, TypeError):
             continue
         days = (now.date() - d_).days
-        if not 0 <= days <= 7:
+        if not 0 <= days < 7:
             continue
         name = p_['name'] if zh else NAME_EN.get(p_['name'], p_['name'])
         type_text = ev['type'] if zh else TYPE_EN.get(ev['type'], ev['type'])
-        when = "今天" if days == 0 else ("昨天" if days == 1 else f"{days} 天前" if zh else ("today" if days == 0 else "1d ago" if days == 1 else f"{days}d ago"))
-        text = (f"{type_text} · {ev['date'][5:].replace('-','/')} 完成（{when}）" if zh
-                else f"{type_text} · {ev['date'][5:].replace('-','/')} ({when})")
-        alerts.append(f'<a class="reset-alert" href="quota-reset.html#{p_["id"]}" data-reset-recent="{p_["id"]}">'
-                      f'<b>⚡ {escape(name)} 重置消息</b><span>{escape(text)}</span>'
+        # Absolute dates stay correct in tabs left open overnight.
+        stamp0 = datetime.combine(d_, datetime.min.time(), tzinfo=BJ)
+        span = {'start':stamp0.isoformat(), 'end':(stamp0+timedelta(days=7)).isoformat()}
+        text = f"{type_text} · {d_.isoformat()} " + ("已完成" if zh else "completed")
+        alerts.append(f'<a class="reset-alert" {event_attrs(span,"end")} href="quota-reset.html#{escape(p_["id"])}" data-reset-recent="{escape(p_["id"])}">'
+                      f'<b>⚡ {escape(name)} {"重置消息" if zh else "reset news"}</b><span>{escape(text)}</span>'
                       f'<i>{escape("查恢复时间 →" if zh else "Usage & resets →")}</i></a>')
     if not alerts:
         return ''
-    return '<div class="reset-alerts">' + ''.join(alerts) + '</div>'
+    return '<div class="reset-alerts">' + ''.join(alerts) + '</div>' + SWITCH
 
 
 def inject_inline(path, block):
@@ -117,18 +134,21 @@ def inject_inline(path, block):
         path.write_text(out, encoding='utf-8')
 
 
-def event_html(e, now):
+def event_html(e, now, platforms=()):
+    if e.get('pending_review') or not e.get('url'):
+        return ''
     reset = rate = ''
     if e.get('id') != 'claude-holiday-2026':  # 通用事件卡（各家重置消息均可录入）
         if visible(e, 'end', now):
             src = anchor(e.get('url'), '官方来源 ↗') if e.get('url') else ''
-            self_anchor = f'<a href="#{e.get("anchor", e["id"])}" rel="noopener">查个人用量 ↗</a>'
-            return f"""<article id="{e.get('anchor', e['id'])}" {event_attrs(e,'end')}>
+            provider = next((p for p in platforms if p['id'] == e.get('anchor')), None)
+            usage_link = anchor(provider['usage'], '查个人用量 ↗', 'cta') if provider else ''
+            return f"""<article id="{notice_target(e)}" {event_attrs(e,'end')}>
   <div class="tag">限时 · 重置消息</div>
   <h2>{escape(e.get('provider','官方'))} 额度重置</h2>
   <p>{escape(e.get('alert') or '')}</p>
   <p class="deadline">消息展示至 {stamp(e['deadline'])}（UTC+8）</p>
-  <div class="links">{src}{self_anchor}</div>
+  <div class="links">{src}{usage_link}</div>
 </article>"""
         return ''
     if visible(e,'end',now):
@@ -180,7 +200,7 @@ aside,details{margin-top:10px;font-size:14px;color:#435670}summary{cursor:pointe
 def main():
     data=json.loads(DATA.read_text(encoding='utf-8'))
     now=datetime.now(BJ)
-    offers=''.join(event_html(e, now) for e in data['promotions'])
+    offers=''.join(event_html(e, now, data['platforms']) for e in data['promotions'])
     cards=''.join(card(p) for p in data['platforms'])
     archive=''.join(history(p, now) for p in data['platforms'])
     title='额度重置与个人用量查询 · TokenMost'
