@@ -288,50 +288,6 @@ const Workbench = (() => {
   function bestEase(ds, now = new Date()) {
     return Math.max(...ds.map(d => (isEasyClaim(d, now) ? 100 : 0) + easeScore(d, now)), 0);
   }
-  function quickTest(deals, show) {
-    const deal = deals.find(d => d.id==='blockrun-free-models' && d.url==='https://blockrun.ai/free');
-    const host = document.querySelector('.market-hero .stats');
-    let bar = el('tm-quick-test');
-    if (!host || !show || !deal || !isEasyClaim(deal)) {
-      if (bar) bar.remove();
-      return;
-    }
-    if (bar) return;
-    bar = document.createElement('div');
-    bar.id='tm-quick-test';
-    bar.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;padding:7px 12px;background:#ecfdf5;color:#124433;font-size:13px;text-align:left';
-    const link = document.createElement('a');
-    link.href=deal.url;link.target='_blank';link.rel='noopener noreferrer';
-    link.style.cssText='display:grid;align-content:center;min-height:44px;color:#065f46;font-weight:700;line-height:1.45';
-    link.textContent=msg('BlockRun 免费示例 ↗','BlockRun free API ↗');
-    const tag=document.createElement('small');
-    tag.style.cssText='font-weight:500;color:#164a3c;font-size:12px';
-    tag.textContent=msg('免注册 · 免密钥 · 有速率限制','No key or signup · Rate limited');
-    link.append(tag);
-    const button=document.createElement('button');
-    button.type='button';button.style.cssText='border:0;background:#08604d;color:#fff;min-height:44px;padding:0 13px;border-radius:9px;font:inherit;font-weight:650;cursor:pointer';
-    button.textContent=msg('复制 cURL','Copy cURL');
-    const note=document.createElement('div');
-    note.style.cssText='flex-basis:100%;min-width:0;line-height:1.5'; note.hidden=true;
-    const status=document.createElement('span');status.setAttribute('role','status');
-    const code=document.createElement('textarea');code.readOnly=true;code.rows=4;
-    code.style.cssText='width:100%;margin-top:6px;color:#152d34;background:#fff;border:1px solid #bedad0;border-radius:7px;display:block;font:12px/1.4 monospace;padding:6px;overflow-wrap:anywhere';
-    code.setAttribute('aria-label',msg('免密钥试用指令','Sample command'));
-    const payload={model:'nvidia/nemotron-3.5-lightning',messages:[{role:'user',content:'Only output the integer result of 7 + 5.'}]};
-    code.value="curl -q -sS --max-time 30 https://blockrun.ai/api/v1/chat/completions -H 'Content-Type: application/json' -d '"+JSON.stringify(payload)+"'";
-    note.append(status,code);bar.append(link,button,note);host.before(bar);
-    button.addEventListener('click',async()=>{
-      note.hidden=false;
-      try{
-        await navigator.clipboard.writeText(code.value);
-        status.textContent=msg('已复制。在 macOS 或 Linux 终端运行，查看回答是否为 12。','Copied. Run in a macOS or Linux terminal and look for 12 in the reply.');
-      }catch(_){
-        status.textContent=msg('请手动复制到 macOS 或 Linux 终端，查看回答是否为 12。','Copy manually into a macOS or Linux terminal and look for 12 in the reply.');
-        code.focus();code.select();
-      }
-    });
-  }
-
   function easyClaimHeading(count) {
     return '<div class="layer-head easy-claim">'+icon('check')+'<h3>'
       +msg('好领优先 · 免费 API', 'Free APIs · Quick start')+'</h3><p>'
@@ -565,5 +521,5 @@ const Workbench = (() => {
     el('search').focus();
   });
 
-  return {msg, locale, quickTest, groupRows, providerLogo, offerLogo, couponLink, sourceLinks, offerNotes, offerValue, headline, summary, groupSummary, gateLabel, requiresApplication, isFeatured, featuredDeals, pinnedInvites, featuredHeading, bestEase, netChip, easyClaimHeading, isEasyClaim, easeScore, subscriptionCell, timing, freshness, claimLabel, claimNotice, matches, expanded, groupLabel, toggleGroup, updateFilters, refreshNews};
+  return {msg, locale, groupRows, providerLogo, offerLogo, couponLink, sourceLinks, offerNotes, offerValue, headline, summary, groupSummary, gateLabel, requiresApplication, isFeatured, featuredDeals, pinnedInvites, featuredHeading, bestEase, netChip, easyClaimHeading, isEasyClaim, easeScore, subscriptionCell, timing, freshness, claimLabel, claimNotice, matches, expanded, groupLabel, toggleGroup, updateFilters, refreshNews};
 })();
