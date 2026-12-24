@@ -555,6 +555,24 @@ html[lang="en"] .quota-strip .qs-head{flex-wrap:wrap;gap:4px}
 #feed .reset-alert span{flex:1;min-width:0;color:#765500}
 #feed .reset-alert i{font-style:normal;color:#155ac1;font-weight:650;white-space:nowrap}
 
+/* v2.34 飞越大湾区小游戏图片海报（首页醒目位：newsTicker 与 feed 之间）+ 入口高亮 */
+.bay-run-card{display:block;position:relative;width:100%;max-width:920px;min-width:0;box-sizing:border-box;margin:12px auto 6px;
+  border-radius:14px;overflow:hidden;text-decoration:none;border:2px solid #ffe02e88;
+  box-shadow:0 0 0 0 #ffe02e00,0 6px 22px #060c1455;transition:box-shadow .18s,border-color .18s,transform .18s;
+  animation:bayGlow 2.6s ease-in-out infinite}
+.bay-run-card img{display:block;width:100%;height:auto}
+.bay-run-card:hover{border-color:#ffe02e;transform:translateY(-2px);box-shadow:0 0 22px #ffe02e55,0 10px 28px #060c1466}
+.bay-new{position:absolute;top:10px;right:12px;background:#ffe02e;color:#08101a;font-weight:850;font-size:11px;
+  letter-spacing:.08em;border-radius:99px;padding:4px 10px;box-shadow:0 2px 8px #0006}
+@keyframes bayGlow{0%,100%{box-shadow:0 0 0 0 #ffe02e00,0 6px 22px #060c1455}50%{box-shadow:0 0 18px 2px #ffe02e3d,0 6px 22px #060c1455}}
+@media(max-width:640px){.bay-run-card{margin:8px 12px 4px;border-radius:10px}.bay-new{font-size:10px;padding:3px 8px;top:8px;right:8px}}
+/* v2.34 重置消息事件置顶条：检索到任何家的重置消息时临时置顶到主板块顶部 */
+#feed .reset-alerts{display:grid;gap:6px;margin:0 0 8px}
+#feed .reset-alert{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:#fff9e8;border:1px solid #f4d689;border-left:3px solid var(--amber);border-radius:10px;font-size:13px;color:var(--text)}
+#feed .reset-alert b{color:#99410b;white-space:nowrap}
+#feed .reset-alert span{flex:1;min-width:0;color:#765500}
+#feed .reset-alert i{font-style:normal;color:#155ac1;font-weight:650;white-space:nowrap}
+
 /* v2.34 飞越大湾区小游戏入口海报（首页醒目位：newsTicker 与 feed 之间） */
 .bay-run-card{display:flex;align-items:center;gap:12px;width:100%;max-width:920px;min-width:0;box-sizing:border-box;margin:10px auto 4px;padding:10px 14px;
   border:1px solid #ffe02e66;border-radius:12px;text-decoration:none;
