@@ -63,19 +63,25 @@ def inline_strip(data, today=None, zh=True):
                "每周额度重置": "weekly quota reset", "额度重置": "quota reset", "储备重置": "credit bank reset"}
     NAME_EN = {"Gemini · 反重力": "Gemini · Antigravity"}
     alerts = []
+    promo_anchors = set()
     # ① 官方宣布的消息/活动（promotions，各家均可录入，start/end 控制生命周期）
     for e in data.get('promotions', []):
         if not visible(e, 'end', now):
             continue
-        label = e.get('alert') or (f"Claude 付费用户可手动重置 1 次，{stamp(e['deadline'],'%m/%d %H:%M')} 前使用"
-                                   if not zh else f"Claude · 符合条件的付费用户可手动重置 1 次（截至 {stamp(e['deadline'],'%m/%d %H:%M')}）")
-        en_label = e.get('alert_en') or f"Claude · Eligible paid plans · 1 manual reset by {stamp(e['deadline'],'%m/%d %H:%M')} UTC+8"
-        text = (label if zh else en_label)
-        alerts.append(f'<a class="reset-alert" {event_attrs(e,"end")} href="quota-reset.html#{e.get("anchor","claude-offer")}">'
+        promo_anchors.add(e.get('anchor') or e.get('id'))
+        if e.get('id') == 'claude-holiday-2026':
+            text = (f"Claude · 符合条件的付费用户可手动重置 1 次（截至 {stamp(e['deadline'],'%m/%d %H:%M')}）" if zh
+                    else f"Claude · Eligible paid plans · 1 manual reset by {stamp(e['deadline'],'%m/%d %H:%M')} UTC+8")
+        else:
+            text = e.get('alert') if zh else (e.get('alert_en') or e.get('alert'))
+        alerts.append(f'<a class="reset-alert" {event_attrs(e,"end")} href="quota-reset.html#{e.get("anchor", e.get("id","claude-offer"))}">'
                       f'<b>⚡ {escape(e.get("provider","官方"))} 重置消息</b><span>{escape(text)}</span>'
                       f'<i>{escape("查看详情 →" if zh else "Details →")}</i></a>')
-    # ② 近 7 天内完成的官方重置（各家的 last_reset 事件）
+    promo_providers = {x.get('provider') for x in data.get('promotions', []) if visible(x, 'end', now)}
+    # ② 近 7 天内完成的官方重置（各家的 last_reset 事件；已有 promotions 消息的 provider 去重不重复展示）
     for p_ in data.get('platforms', []):
+        if p_.get('name') in promo_providers or p_.get('id') in promo_anchors:
+            continue
         ev = p_.get('last_reset') or {}
         src = ev.get('sources') or []
         if ev.get('pending_review') or not src:
@@ -113,6 +119,18 @@ def inject_inline(path, block):
 
 def event_html(e, now):
     reset = rate = ''
+    if e.get('id') != 'claude-holiday-2026':  # 通用事件卡（各家重置消息均可录入）
+        if visible(e, 'end', now):
+            src = anchor(e.get('url'), '官方来源 ↗') if e.get('url') else ''
+            self_anchor = f'<a href="#{e.get("anchor", e["id"])}" rel="noopener">查个人用量 ↗</a>'
+            return f"""<article id="{e.get('anchor', e['id'])}" {event_attrs(e,'end')}>
+  <div class="tag">限时 · 重置消息</div>
+  <h2>{escape(e.get('provider','官方'))} 额度重置</h2>
+  <p>{escape(e.get('alert') or '')}</p>
+  <p class="deadline">消息展示至 {stamp(e['deadline'])}（UTC+8）</p>
+  <div class="links">{src}{self_anchor}</div>
+</article>"""
+        return ''
     if visible(e,'end',now):
         reset = f"""<article id="claude-offer" {event_attrs(e,'end')}>
   <div class="tag">限时 · 需手动操作</div>
