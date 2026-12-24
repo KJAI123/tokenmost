@@ -554,3 +554,17 @@ html[lang="en"] .quota-strip .qs-head{flex-wrap:wrap;gap:4px}
 #feed .reset-alert b{color:#99410b;white-space:nowrap}
 #feed .reset-alert span{flex:1;min-width:0;color:#765500}
 #feed .reset-alert i{font-style:normal;color:#155ac1;font-weight:650;white-space:nowrap}
+
+/* v2.34 飞越大湾区小游戏入口海报（首页醒目位：newsTicker 与 feed 之间） */
+.bay-run-card{display:flex;align-items:center;gap:12px;width:100%;max-width:920px;min-width:0;box-sizing:border-box;margin:10px auto 4px;padding:10px 14px;
+  border:1px solid #ffe02e66;border-radius:12px;text-decoration:none;
+  background:linear-gradient(100deg,#08101a 55%,#13223a);color:#fff;overflow:hidden;position:relative}
+.bay-run-card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 60%,#ffe02e1f);pointer-events:none}
+.bay-art{font-size:26px;filter:drop-shadow(0 2px 6px #ffe02e55);flex:none}
+.bay-copy{display:grid;gap:2px;min-width:0}
+.bay-copy b{font-size:15px;font-weight:850;color:var(--y,#ffe02e);letter-spacing:.04em}
+.bay-copy span{font-size:12px;color:#a4aebc}
+.bay-go{margin-left:auto;flex:none;font-weight:750;font-size:13px;color:#ffe02e;border:1px solid #ffe02e66;border-radius:8px;padding:7px 12px;background:#0d16245e}
+.bay-run-card:hover{border-color:#ffe02e}
+.bay-run-card:hover .bay-go{background:#ffe02e;color:#08101a}
+@media(max-width:640px){.bay-run-card{margin:8px 12px 2px;padding:8px 10px}.bay-copy b{font-size:13px}.bay-copy span{font-size:11px}.bay-go{padding:6px 9px;font-size:12px}}
