@@ -56,8 +56,6 @@ jobs:
           mkdir -p _site/assets/logos
           cp assets/*.* _site/assets/ 2>/dev/null || true
           cp assets/logos/* _site/assets/logos/ 2>/dev/null || true
-          mkdir -p _site/assets/games
-          cp assets/games/* _site/assets/games/ 2>/dev/null || true
           cp guides/* _site/guides/ 2>/dev/null || true
           cp platform/* _site/platform/ 2>/dev/null || true
       - uses: actions/configure-pages@v5
