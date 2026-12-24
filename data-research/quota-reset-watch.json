@@ -1,22 +1,62 @@
 {
- "checked_at": "2026-12-24T01:34:29+08:00",
+ "checked_at": "2026-12-24T10:54:04+08:00",
  "source": "https://whenreset.app/api/v1/latest.json",
- "changes": [],
+ "changes": [
+  {
+   "id": "codex",
+   "from": {
+    "date": "2026-12-12",
+    "type": "全局重置",
+    "scope": "历史社区记录，未独立证实",
+    "sources": [
+     "https://vgot.ai/codex-reset",
+     "https://limittracker.com/zh"
+    ]
+   },
+   "to": {
+    "date": "2026-12-12",
+    "ts": "2026-12-12T05:00:18+08:00",
+    "type": "reset",
+    "sources": [
+     "https://x.com/thsottiaux/status/2131494304573215049",
+     "https://whenreset.app/api/"
+    ],
+    "pending_review": true
+   }
+  },
+  {
+   "id": "claude",
+   "from": {
+    "date": "2026-11-11",
+    "type": "重置卡",
+    "scope": "历史社区记录，未独立证实",
+    "sources": []
+   },
+   "to": {
+    "date": "2026-11-11",
+    "ts": "2026-11-11T05:59:58+08:00",
+    "type": "reset",
+    "sources": [
+     "https://x.com/ClaudeDevs/status/2120275296637321476",
+     "https://whenreset.app/api/"
+    ],
+    "pending_review": true
+   }
+  }
+ ],
  "manual_watch": [
   {
    "id": "gemini-antigravity",
-   "why": "无机器可读跟踪源",
+   "why": "手查官方说明",
    "sources": [
-    "https://geminiresets.net/zh-CN/resets/2026-12-05-antigravity-resets-gemini-quota-for-everyone-after-reaching",
-    "https://geminireset.com/zh/history"
+    "https://antigravity.google/docs/plans"
    ]
   },
   {
    "id": "grok-bot",
-   "why": "无机器可读跟踪源",
+   "why": "手查官方说明",
    "sources": [
-    "https://didreset.com/zh/grok",
-    "https://xiaohu.ai/article/grok-bot-usage-rereading"
+    "https://grok.com/help/usage-and-limits/how-do-supergroks-weekly-usage-limits-work"
    ]
   }
  ],

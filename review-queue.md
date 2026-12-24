@@ -3,77 +3,67 @@
 机器每天按官方页原文核验一次（有 `evidence` 原文句看句子在不在，没有的看数字锚点）。机器判断不了或判断为「已变」的都在这里：待复核、即将超期、证据不足、到期人工复看、来源失联、RSS 草稿。
 处理方式：打开官方页核对 → 改 deals.json 对应条目（更新 value → 把原文句写进 `evidence: [{"url","quote"}]` → `verify_status:"verified"`；不实 → 归档并保留证据）。
 
-- **待复核** `qiniu-nemotron-ultra-free`（七牛云）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Q37：Conatus Free、Nemotron 3 Ultra 550b a55b Free等免费模型」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `100milionseek-free-daily`（100milionseek）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Each account gets 100000000 tokens per UTC day」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `cheapllm-beta-free`（cheapllm.shop）：每日核验未通过（连续 3 次）：原文证据句未在源页出现：「qwen4-35b-a3b is free with no hourly limit and does not coun」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `ccode-free-monthly`（CCode）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Eight open models, no card. Price $0 / month Credits $10 / m」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `deepseek-offpeak`（DeepSeek）：超过 14 天没有被核验通过（https://api-docs.deepseek.com/zh-cn/quick_start/pricing：条目没有可用数字锚点） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `kimi-voucher`（Kimi 开放平台）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「注册即赠送 15 元代金券」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
+- **疑似已变** `kimi-voucher`：原文证据句未在源页出现：「完成首次充值后可领取 15 元代金券（注册或仅完成认证不会自动发放）」 → 复看官方页；下次核验仍对不上会自动降为待复核
 - **待复核** `xinghuo-signup`（讯飞星火）：源 xfyun-spark-docs 页面于 2026-12-10 变更（连续 2 次观测一致） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `dify-selfhost`（Dify 自部署）：每日核验未通过（连续 3 次）：原文证据句未在源页出现：「Sandbox 免费体验核心功能。 免费 免费试用 每月 500 次应用运行 共 200 AI 额度（基础模型）」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **疑似已变** `google-student`：原文证据句未在源页出现：「And with the free student plan, you can even unlock 4x highe」 → 复看官方页；下次核验仍对不上会自动降为待复核
-- **待复核** `siliconflow-freemodels`（硅基流动）：每日核验未通过（连续 3 次）：原文证据句未在源页出现：「腾讯混元 Hunyuan-MT-7B 免费 免费 - 天翼 AI Xing4.1-Preview ¥ 0.30 ¥ 1.」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `sensenova-lite`（商汤日日新）：每日核验未通过（连续 2 次）：https://www.sensenova.cn/token-plan：锚点未命中 1/2（6.8） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **疑似已变** `deep-kimi-membership`：原文证据句未在源页出现：「仅保留每 5 小时的滚动频率窗口；Go 档无 coding 额度，Plus 及以上档位可使用 Kimi Code」 → 复看官方页；下次核验仍对不上会自动降为待复核
 - **待复核** `deep-minimax-mplan`（MiniMax）：源 quota-review-9ee8e8cdb5 页面于 2026-12-05 变更（连续 2 次观测一致） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `deep-xunfei-39-crash`（讯飞星辰 MaaS）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `deep-trae-cn-pricing`（Trae 国内版）：超过 14 天没有被核验通过（源页都抓不到（HTTPError: HTTP Error 403: Forbidden）） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `deep-laozhang-pricing`（laozhang.ai（老张））：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「`deepseek-v4-flash`复制**输入 \$0.44 · 输出 \$1.32**/1M tokens缓存读 」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `deep-intern-inkpoint`（书生·端砚（上海AI实验室））：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `novita-freetostart`（Novita）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「200+ models and secure agent runtimes — unified under one AP」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
+- **待复核** `novita-freetostart`（Novita）：12-23 browser 复核：页面改版后免费额度主张已下架（checked_at=2026-12-23。novita.ai 首页已改版（The AI-Native Cloud for Builders and Agent） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `anti-charge-checklist`（防扣费四条（全网通用））：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `comet-free`（Perplexity Comet）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `qwen-app-5h-limit`（千问）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `poe-daily-points`（Poe）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **疑似已变** `modal-free-credits`：原文证据句未在源页出现：「$0 + compute / month $30 / month free credits 3 workspace se」 → 复看官方页；下次核验仍对不上会自动降为待复核
 - **待复核** `perplexity-education-pro`（Perplexity）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `command-code-goat`（Command Code）：每日核验未通过（连续 3 次）：原文证据句未在源页出现：「按模型限额 $100 可用于 DeepSeek V4.1 Flash $100 可用于 GLM-5.3 Flash $1」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
+- **疑似已变** `command-code-goat`：原文证据句未在源页出现：「按模型限额 $100 可用于 DeepSeek V4.1 Flash 1214 (latest) $100 可用于 GL」 → 复看官方页；下次核验仍对不上会自动降为待复核
 - **疑似已变** `opendesign-free`：原文证据句未在源页出现：「OpenDesign —— 最佳 Claude Design 开源替代」 → 复看官方页；下次核验仍对不上会自动降为待复核
 - **待复核** `vultr-trial-250`（Vultr）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `simular-box-free`（Simular Box）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「each valid 90 days, on the Free box (4 vCPU / 8 GB).」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `commandcode-go-plan`（Command Code）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Up to $10 in credits included」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
+- **疑似已变** `simular-box-free`：原文证据句未在源页出现：「Free $0 3,000 credits to start 2,000 more after your AI's fi」 → 复看官方页；下次核验仍对不上会自动降为待复核
+- **疑似已变** `commandcode-go-plan`：原文证据句未在源页出现：「Up to $10 credits · ~$15 with deals」 → 复看官方页；下次核验仍对不上会自动降为待复核
 - **待复核** `tencent-ima-daily`（腾讯 ima）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `minimax-code-daily-400`（MiniMax Code）：源 quota-review-dec05-minimax-code-daily-400 页面于 2026-12-11 变更（连续 2 次观测一致） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `wps-lingxi-daily`（WPS 灵犀）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `ace-music-daily-20`（ACE Music）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `qiniu-kimi-k3-free`（七牛云）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Conatus Free、Nemotron 3 Ultra 550b a55b Free等免费模型是否适合用于对稳定性要」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `deepseek-server-search-billing`（DeepSeek）：超过 14 天没有被核验通过（https://api-docs.deepseek.com/zh-cn/quick_start/pricing：条目没有可用数字锚点） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `ccode-usage-credits-discount`（CCode）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free $ 0 per month $10 of usage a month Seven open models No」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `railway-free-5usd`（Railway）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free Trial — $5 in credits for 30 days to try Railway. No cr」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **待复核** `axforge-free-3m-tokens`（AxForge）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Served from Stockholm and Málaga, behind one key.」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **源失联** `linuxdo-rss`：连续 117 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-runway-free-125`：连续 35 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `terms-96612fe5b9e2`：连续 55 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `tokenrouter-ds41free-model`：连续 9 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **领取入口需检查** ace-music-daily-20：连续 22 次未确认可达（http_error）；权益保持原核验状态
-- **领取入口需检查** digitalplat-dpdns-free：连续 22 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** oracle-cloud-always-free：连续 22 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** comet-free：连续 22 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** perplexity-education-pro：连续 22 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** vultr-trial-250：连续 22 次未确认可达（access_limited）；权益保持原核验状态
-- **即将超期** `runway-free-125`：11 天没被核验通过（证据页抓不到（HTTPError: HTTP Error 403: Forbidden））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `somark-oxr-free-api`：11 天没被核验通过（证据页正文仅 26 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `quwork-free-points`：11 天没被核验通过（证据页正文仅 28 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `tencenthub-signup`：11 天没被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `anthropic-credits`：11 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-comate-autofree-r2`：11 天没被核验通过（证据页正文仅 25 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-comate-signup`：11 天没被核验通过（证据页正文仅 25 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **源失联** `linuxdo-rss`：连续 118 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-runway-free-125`：连续 36 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-96612fe5b9e2`：连续 56 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `tokenrouter-ds41free-model`：连续 10 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **领取入口需检查** ace-music-daily-20：连续 23 次未确认可达（http_error）；权益保持原核验状态
+- **领取入口需检查** digitalplat-dpdns-free：连续 23 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** oracle-cloud-always-free：连续 23 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** comet-free：连续 23 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** perplexity-education-pro：连续 23 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** vultr-trial-250：连续 23 次未确认可达（access_limited）；权益保持原核验状态
+- **即将超期** `runway-free-125`：12 天没被核验通过（证据页抓不到（HTTPError: HTTP Error 403: Forbidden））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `somark-oxr-free-api`：12 天没被核验通过（证据页正文仅 26 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `quwork-free-points`：12 天没被核验通过（证据页正文仅 28 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `tencenthub-signup`：12 天没被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `openrouter-free`：11 天没被核验通过（锚点 2/2 命中；只有数字锚点且未开 auto_verify，不自动续期）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `anthropic-credits`：12 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-comate-autofree-r2`：12 天没被核验通过（证据页正文仅 25 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-comate-signup`：12 天没被核验通过（证据页正文仅 25 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-xai-grok-code-status`：15 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-zhipu-taobao-resale-warning`：11 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-zhipu-taobao-resale-warning`：12 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-gemini-cli-retired-r4`：15 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-together-nofree-r5`：15 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-kimi-k25-offline-r6`：15 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-grok-codefast-r6`：15 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `monkeycode-daily`：11 天没被核验通过（证据页正文仅 17 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `monkeycode-referral`：11 天没被核验通过（证据页正文仅 17 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `xiaomi-mimo-free5`：11 天没被核验通过（证据页正文仅 16 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `catpaw-meituan`：11 天没被核验通过（证据页正文仅 24 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `modelscope-gpu-free`：11 天没被核验通过（证据页正文仅 12 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `monkeycode-daily`：12 天没被核验通过（证据页正文仅 17 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `monkeycode-referral`：12 天没被核验通过（证据页正文仅 17 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `xiaomi-mimo-free5`：12 天没被核验通过（证据页正文仅 16 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `catpaw-meituan`：12 天没被核验通过（证据页正文仅 24 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `modelscope-gpu-free`：12 天没被核验通过（证据页正文仅 12 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `api-relay-distill-warning`：15 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `gemini-code-assist-individuals-sunsets`：15 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `workbuddy-invite-reward`：11 天没被核验通过（证据页正文仅 0 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `agentscope-qwenpaw-free`：11 天没被核验通过（证据页正文仅 53 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `autoclaw-invite-fission`：11 天没被核验通过（证据页正文仅 33 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `electronhub-free-weekly`：11 天没被核验通过（证据页正文仅 155 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `cleanapis-free-chat`：11 天没被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `tokenrouter-free-ds41flash`：11 天没被核验通过（证据页抓不到（HTTPError: HTTP Error 404: Not Found））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `workbuddy-invite-reward`：12 天没被核验通过（证据页正文仅 0 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `agentscope-qwenpaw-free`：12 天没被核验通过（证据页正文仅 53 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `autoclaw-invite-fission`：12 天没被核验通过（证据页正文仅 33 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `electronhub-free-weekly`：12 天没被核验通过（证据页正文仅 155 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `cleanapis-free-chat`：12 天没被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `tokenrouter-free-ds41flash`：12 天没被核验通过（证据页抓不到（HTTPError: HTTP Error 404: Not Found））→ 用浏览器复看官方页，把原文句写进 `evidence`
