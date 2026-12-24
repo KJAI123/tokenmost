@@ -116,6 +116,7 @@
 | [Manus](https://tokenmost.com/platform/manus.html#deal-manus-free-credits) | 1,000 积分 · 400 积分 · 2,500 积分 | 2026-12-12 |
 | [智谱 AutoClaw](https://tokenmost.com/platform/%E6%99%BA%E8%B0%B1-autoclaw.html#deal-autoclaw-signup-200m) | 2 亿 Token | 2026-12-12 |
 | [OpenAI](https://tokenmost.com/platform/openai.html#deal-codex-student-100usd) | $100 | 2026-12-20 |
+| [Qoder](https://tokenmost.com/platform/qoder.html#deal-qoder-referral-500credits) | 800 积分 | 2026-12-24 |
 
 ## 零价 API 与限免模型
 
