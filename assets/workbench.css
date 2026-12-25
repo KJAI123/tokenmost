@@ -559,8 +559,13 @@ html[lang="en"] .quota-strip .qs-head{flex-wrap:wrap;gap:4px}
 .bay-run-line b{flex:none;padding:0 4px;font-weight:800;color:var(--text);background:#ffe02e;border-radius:3px}
 .bay-run-line span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .bay-run-line i{flex:none;font-style:normal;font-weight:750;color:var(--accent)}
+.bay-run-line .bay-pill{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:999px;
+  background:#ffe02e;color:#08101a;font-weight:800;font-size:12.5px;white-space:nowrap;box-shadow:0 1px 5px #060c1426;
+  transition:background .15s,transform .15s}
+.bay-run-line .bay-pill i{color:#08101a;font-weight:800;text-decoration:none}
+.bay-run-line:hover .bay-pill{background:#ffd21e;transform:translateY(-1px)}
 .bay-run-line:hover b{background:#ffd21e}
-.bay-run-line:hover i{text-decoration:underline}
+.bay-run-line:hover i{text-decoration:none}
 .bay-run-line:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 @media(max-width:640px){.bay-run-line{margin:0 5px 6px;font-size:12px}.bay-run-line .bay-more{display:none}}
 /* v2.34 重置消息事件置顶条：检索到任何家的重置消息时临时置顶到主板块顶部 */
