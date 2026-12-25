@@ -1,5 +1,5 @@
 {
-  "harvested_at": "2026-12-25T02:50:53Z",
+  "harvested_at": "2026-12-25T17:30:51Z",
   "results": [
     {
       "id": "zhipu-pricing",
@@ -546,8 +546,130 @@
       "id": "volc-ark-collab",
       "name": "火山方舟协作奖励计划",
       "url": "https://docs.volcengine.com/docs/ark/collaboration-reward-program",
-      "status": "error",
-      "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+      "status": "ok",
+      "hits": 30,
+      "findings": [
+        {
+          "match": "免费推理额度",
+          "context": "版、联网pro版下线公告 API 兼容性升级公告 应用实验室及 Bot API 下线公告 上线到生产 模型接入指南（LLM） - 标准流程 模型接入指南（LLM） - 性能评测 模型接入指南（LLM） - 常见问题 热门活动 协作奖励计划 免费推理额度 实践教程 快速入门(新手版) Seedream 4.0-5.0 提示词指南 Seedream-4.0 助力 Seedance 生视频最佳实践 数据回流操作流程 强化学习最佳实践 如何设置控制台登录保持时间 角色扮演场景提示词指南 机密部署"
+        },
+        {
+          "match": "免费资源包，该资源包可用于抵扣按 tokens 后付费用量，奖励额度",
+          "context": "用户可参与本活动，享受企业权益。 ​ 完成个人实名认证的用户可参与本活动并享受个人权益，可在活动页面完成企业认证，并手动确认升级，享受企业权益。 ​ ​ ​ ​ 活动规则说明 ​ 首次授权模型及推理接入点参与本计划，可获得一个该模型的冷启动免费资源包，该资源包可用于抵扣按 tokens 后付费用量，奖励额度以【 产品活动介绍页 】公示为准。 ​ 调用已获授权的推理接入点，每日将采集每个模型不超过 5M tokens 的推理数据，并于次日发放有效期为30天的等量免费资源包；未获授权的接入点数据将不予采集，该部分使用量次日也不会返还资源包。 ​"
+        },
+        {
+          "match": "免费资源包；未获授权的接入点数据将不予采集，该部分使用量次",
+          "context": "个该模型的冷启动免费资源包，该资源包可用于抵扣按 tokens 后付费用量，奖励额度以【 产品活动介绍页 】公示为准。 ​ 调用已获授权的推理接入点，每日将采集每个模型不超过 5M tokens 的推理数据，并于次日发放有效期为30天的等量免费资源包；未获授权的接入点数据将不予采集，该部分使用量次日也不会返还资源包。 ​ 个人实名认证用户可享有个人权益，完成企业认证升级后可享有企业权益，采集量及免费资源包上限将提升至企业权益对应水平，具体详情请参阅活动页面说明。 ​ 本计划所发放的免费资源包，可用于抵扣在线推理过程中推理输入、推理输"
+        },
+        {
+          "match": "免费资源包，可用于抵扣在线推理过程中推理输入、推理输出以及推理缓存命中的按 token",
+          "context": "源包；未获授权的接入点数据将不予采集，该部分使用量次日也不会返还资源包。 ​ 个人实名认证用户可享有个人权益，完成企业认证升级后可享有企业权益，采集量及免费资源包上限将提升至企业权益对应水平，具体详情请参阅活动页面说明。 ​ 本计划所发放的免费资源包，可用于抵扣在线推理过程中推理输入、推理输出以及推理缓存命中的按 token 后付费计费用量。目前，暂不支持抵扣批量推理、按模型单元付费、TPM 保障包以及推理缓存存储等计费项的用量。若后续对上述抵扣规则进行调整，将在相关活动页面或文档中予以说明，请予以关注。 ​ 目前平台仅针对部分模型和调用方式进行数据采集，通过"
+        },
+        {
+          "match": "免费资源额度",
+          "context": "期延长至2026年9月30日 ）内，在您订购/使用火山方舟指定模型时（以【 产品活动介绍页 】公示为准）如选择参与本计划，火山方舟将为您提供一份冷启动资源包，同时为您提供每日奖励包（统称“方舟奖励资源包”或“奖励包”）。 ​ （1）奖励包的免费资源额度和种类等，以您开通本计划时火山方舟指定模型在【 产品活动介绍页 】公示的奖励信息为准； ​ （2）冷启动资源包的奖励机制为：在您首次成功授权某模型的推理接入点后，您将立即获得该模型免费额度资源包奖励，具体奖励额度以活动页面显示为准。 ​ （"
+        },
+        {
+          "match": "免费额度资源包奖励，具体奖励额度",
+          "context": "奖励资源包”或“奖励包”）。 ​ （1）奖励包的免费资源额度和种类等，以您开通本计划时火山方舟指定模型在【 产品活动介绍页 】公示的奖励信息为准； ​ （2）冷启动资源包的奖励机制为：在您首次成功授权某模型的推理接入点后，您将立即获得该模型免费额度资源包奖励，具体奖励额度以活动页面显示为准。 ​ （3）每日奖励包的奖励机制为：在您授权火山方舟指定模型的推理接入点参与协作奖励计划后，将在每日额度内自动按顺序采集授权模型推理接入点对应的调用数据，次日根据每个模型的前一日采集量返还等量的每日奖励包。 ​ （4）奖"
+        },
+        {
+          "match": "免费额度",
+          "context": "声音、图形、图片、图像、视频、软件或任何其他类似信息（以下称“协作奖励数据”）将授权提供给火山引擎用于火山引擎及其关联公司的模型和算法优化 。 ​ 数据授权说明 ​ 本计划项下授权的协作奖励数据为您参与本计划并按奖励规则启动奖励包计算程序及免费额度期间输入模型和模型输出的所有内容。对于采集的数据，火山方舟平台将在匿名化处理后加密存储用于火山引擎及其关联公司的模型算法和服务优化。 特别说明，对于不在以上采集范围内的数据，火山引擎将不会进行采集和存储 。 ​ 您理解并确认，火山引擎可永久"
+        },
+        {
+          "match": "每日将采集每个模型不超过 5M tokens 的推理数据，并于次",
+          "context": "企业权益。 ​ ​ ​ ​ 活动规则说明 ​ 首次授权模型及推理接入点参与本计划，可获得一个该模型的冷启动免费资源包，该资源包可用于抵扣按 tokens 后付费用量，奖励额度以【 产品活动介绍页 】公示为准。 ​ 调用已获授权的推理接入点，每日将采集每个模型不超过 5M tokens 的推理数据，并于次日发放有效期为30天的等量免费资源包；未获授权的接入点数据将不予采集，该部分使用量次日也不会返还资源包。 ​ 个人实名认证用户可享有个人权益，完成企业认证升级后可享有企业权益，采集量及免费资源包上限将提升至企业权益对应水平，具体详情请参阅活"
+        },
+        {
+          "match": "每日额度内自动按顺序采集授权模型推理接入点对应的调用数据，次",
+          "context": "​ （2）冷启动资源包的奖励机制为：在您首次成功授权某模型的推理接入点后，您将立即获得该模型免费额度资源包奖励，具体奖励额度以活动页面显示为准。 ​ （3）每日奖励包的奖励机制为：在您授权火山方舟指定模型的推理接入点参与协作奖励计划后，将在每日额度内自动按顺序采集授权模型推理接入点对应的调用数据，次日根据每个模型的前一日采集量返还等量的每日奖励包。 ​ （4）奖励包仅可用于抵扣按 Token 付费的后付费推理费用； ​ （5）奖励包将在发放到您账号后的 30 个自然日内有效，到期后清零； ​ 您可选择同时使用参与本计划的任意一款或几款"
+        },
+        {
+          "match": "协作奖励",
+          "context": "You need to enable JavaScript to run this app.       协作奖励计划 - 火山方舟 - 火山引擎   文档中心 登录 注册 火山方舟 文档指南 Managed Agents 订阅 [Agent/Coding Plan] API参考 资源 AI 套件 火山方舟 火山方舟 资源 请输入 产品公告 产品更新公"
+        },
+        {
+          "match": "协作奖励",
+          "context": "、联网plus版、联网pro版下线公告 API 兼容性升级公告 应用实验室及 Bot API 下线公告 上线到生产 模型接入指南（LLM） - 标准流程 模型接入指南（LLM） - 性能评测 模型接入指南（LLM） - 常见问题 热门活动 协作奖励计划 免费推理额度 实践教程 快速入门(新手版) Seedream 4.0-5.0 提示词指南 Seedream-4.0 助力 Seedance 生视频最佳实践 数据回流操作流程 强化学习最佳实践 如何设置控制台登录保持时间 角色扮演场景提"
+        },
+        {
+          "match": "协作奖励",
+          "context": "专用条款和数据授权使用协议 平台客户行为准则及违约处理规则 方舟售后支持范围 版权和人像素材使用规则 版权中心相关协议 创作者个人信息处理声明 创作者协议 版权方个人信息处理声明 录音及AI纪要处理授权同意书 文档首页 火山方舟 热门活动 协作奖励计划 热门活动 协作奖励计划 安装 火山引擎技能包 用你的 Agent 查文档、问用法 协作奖励计划 复制全文 下载 pdf 我的收藏 文档反馈 问问助手 活动简介 ​ 开通前提 ​ 请确保已开通模型服务并关闭安心体验模式，未完成实名认证的"
+        },
+        {
+          "match": "协作奖励",
+          "context": "议 平台客户行为准则及违约处理规则 方舟售后支持范围 版权和人像素材使用规则 版权中心相关协议 创作者个人信息处理声明 创作者协议 版权方个人信息处理声明 录音及AI纪要处理授权同意书 文档首页 火山方舟 热门活动 协作奖励计划 热门活动 协作奖励计划 安装 火山引擎技能包 用你的 Agent 查文档、问用法 协作奖励计划 复制全文 下载 pdf 我的收藏 文档反馈 问问助手 活动简介 ​ 开通前提 ​ 请确保已开通模型服务并关闭安心体验模式，未完成实名认证的用户需先完成认证。 ​"
+        },
+        {
+          "match": "协作奖励",
+          "context": "规则 版权中心相关协议 创作者个人信息处理声明 创作者协议 版权方个人信息处理声明 录音及AI纪要处理授权同意书 文档首页 火山方舟 热门活动 协作奖励计划 热门活动 协作奖励计划 安装 火山引擎技能包 用你的 Agent 查文档、问用法 协作奖励计划 复制全文 下载 pdf 我的收藏 文档反馈 问问助手 活动简介 ​ 开通前提 ​ 请确保已开通模型服务并关闭安心体验模式，未完成实名认证的用户需先完成认证。 ​ ​ ​ ​ 活动入口 ​ 活动入口支持以下两个路径进入 协作奖励计划详情"
+        },
+        {
+          "match": "协作奖励",
+          "context": "问用法 协作奖励计划 复制全文 下载 pdf 我的收藏 文档反馈 问问助手 活动简介 ​ 开通前提 ​ 请确保已开通模型服务并关闭安心体验模式，未完成实名认证的用户需先完成认证。 ​ ​ ​ ​ 活动入口 ​ 活动入口支持以下两个路径进入 协作奖励计划详情页 ： ​ 方式一：通过开通管理页面「立即参与」入口 ​ 您可在 火山方舟控制台-开通管理页 ，点击 立即参与 进入产品活动页面。 ​ ​ ​ ​ 方式二：通过模型广场进入模型详情页，在模型卡片进入 ​ 您可登录 火山方舟控制台 ，"
+        },
+        {
+          "match": "协作奖励",
+          "context": "片进入 ​ 您可登录 火山方舟控制台 ，在左侧导航栏选择 模型广场 ，点击目标模型卡片即可进入模型详情页。点击 火山方舟模型奖励计划 进入活动详情页。 ​ 当前入口支持模型 ： Doubao-Seed-Evolving ​ ​ ​ ​ 进入协作奖励详情页后，您可在当前页面完成协作奖励计划的 授权 或 撤回授权 操作。 ​ ​ ​ ​ ​ ​ ​ 活动参与范围 ​ 完成企业认证的用户可参与本活动，享受企业权益。 ​ 完成个人实名认证的用户可参与本活动并享受个人权益，可在活动页面完成企业"
+        },
+        {
+          "match": "协作奖励",
+          "context": "，在左侧导航栏选择 模型广场 ，点击目标模型卡片即可进入模型详情页。点击 火山方舟模型奖励计划 进入活动详情页。 ​ 当前入口支持模型 ： Doubao-Seed-Evolving ​ ​ ​ ​ 进入协作奖励详情页后，您可在当前页面完成协作奖励计划的 授权 或 撤回授权 操作。 ​ ​ ​ ​ ​ ​ ​ 活动参与范围 ​ 完成企业认证的用户可参与本活动，享受企业权益。 ​ 完成个人实名认证的用户可参与本活动并享受个人权益，可在活动页面完成企业认证，并手动确认升级，享受企业权益。"
+        },
+        {
+          "match": "协作奖励",
+          "context": "计划参与人数较多，资源包下发可能存在延迟，请耐心等待。 ​ 数据安全保障 ​ 隐私无忧：您的授权数据会被严格加密和匿名化处理； ​ 无授权不采集：当您从未授权、撤回授权，或者本计划终止时，您的数据不会被采集； ​ 授权自主：您可以随时在数据协作奖励计划活动页面撤回授权。 ​ 部分模型退出协作奖励计划说明 ​ 2026 年 10 月 8 日起退出模型说明 ​ 部分模型的协作奖励计划合作期已于 2026 年 10 月 8 日 到期，相关模型现已退出协作奖励计划，并 停止发放每日奖励包（含"
+        },
+        {
+          "match": "协作奖励",
+          "context": "等待。 ​ 数据安全保障 ​ 隐私无忧：您的授权数据会被严格加密和匿名化处理； ​ 无授权不采集：当您从未授权、撤回授权，或者本计划终止时，您的数据不会被采集； ​ 授权自主：您可以随时在数据协作奖励计划活动页面撤回授权。 ​ 部分模型退出协作奖励计划说明 ​ 2026 年 10 月 8 日起退出模型说明 ​ 部分模型的协作奖励计划合作期已于 2026 年 10 月 8 日 到期，相关模型现已退出协作奖励计划，并 停止发放每日奖励包（含冷启动资源包） 。 ​ 资源包使用范围 ​ 已发"
+        },
+        {
+          "match": "协作奖励",
+          "context": "无授权不采集：当您从未授权、撤回授权，或者本计划终止时，您的数据不会被采集； ​ 授权自主：您可以随时在数据协作奖励计划活动页面撤回授权。 ​ 部分模型退出协作奖励计划说明 ​ 2026 年 10 月 8 日起退出模型说明 ​ 部分模型的协作奖励计划合作期已于 2026 年 10 月 8 日 到期，相关模型现已退出协作奖励计划，并 停止发放每日奖励包（含冷启动资源包） 。 ​ 资源包使用范围 ​ 已发放的奖励包在有效期内仍可正常使用 ，可继续用于对应模型（含本次退出的 9 款模型）"
+        },
+        {
+          "match": "协作奖励",
+          "context": "​ 授权自主：您可以随时在数据协作奖励计划活动页面撤回授权。 ​ 部分模型退出协作奖励计划说明 ​ 2026 年 10 月 8 日起退出模型说明 ​ 部分模型的协作奖励计划合作期已于 2026 年 10 月 8 日 到期，相关模型现已退出协作奖励计划，并 停止发放每日奖励包（含冷启动资源包） 。 ​ 资源包使用范围 ​ 已发放的奖励包在有效期内仍可正常使用 ，可继续用于对应模型（含本次退出的 9 款模型）。 ​ 仍在协作奖励计划中的模型可正常领取与使用奖励包 。 ​ 退出模型清单"
+        },
+        {
+          "match": "协作奖励",
+          "context": "于 2026 年 10 月 8 日 到期，相关模型现已退出协作奖励计划，并 停止发放每日奖励包（含冷启动资源包） 。 ​ 资源包使用范围 ​ 已发放的奖励包在有效期内仍可正常使用 ，可继续用于对应模型（含本次退出的 9 款模型）。 ​ 仍在协作奖励计划中的模型可正常领取与使用奖励包 。 ​ 退出模型清单 ​ 图片生成模型（1 款）： Doubao-Seedream-5.0-Pro ​ 语言模型（8 款）： Doubao-Seed-2.1-pro 、 Doubao-Seed-2.1-t"
+        },
+        {
+          "match": "协作奖励",
+          "context": "er 、 Doubao-smart-router 、 DeepSeek-V4-Pro正式版 、 DeepSeek-V4-Flash正式版 、 GLM-5.2 、 Kimi-K3 ​ 2026 年 9 月 1 日起退出模型说明 ​ 部分模型的协作奖励计划合作期已于 2026 年 9 月 1 日 到期，相关模型现已退出协作奖励计划，并 停止发放每日奖励包（含冷启动资源包） 。 ​ 调整说明 ​ 模型服务本身不受影响 ，退出后您仍可正常调用，按标准价格计费。 ​ 已发放的奖励包在有效期内仍"
+        },
+        {
+          "match": "协作奖励",
+          "context": "-Pro正式版 、 DeepSeek-V4-Flash正式版 、 GLM-5.2 、 Kimi-K3 ​ 2026 年 9 月 1 日起退出模型说明 ​ 部分模型的协作奖励计划合作期已于 2026 年 9 月 1 日 到期，相关模型现已退出协作奖励计划，并 停止发放每日奖励包（含冷启动资源包） 。 ​ 调整说明 ​ 模型服务本身不受影响 ，退出后您仍可正常调用，按标准价格计费。 ​ 已发放的奖励包在有效期内仍可正常使用 ，不会提前清零，到期规则不变（发放后 30 个自然日内有效）。"
+        },
+        {
+          "match": "协作奖励",
+          "context": "ill-Qwen-7B 、 Kimi-K2 、 Kimi-K2.5 ​ 后续安排 ​ 本次退出后，仍在本计划内的模型将继续生效，后续调整信息将通过站内信及本文档另行通知。 ​ 如需查询奖励包余额与有效期，请登录 火山方舟控制台-开通管理页-协作奖励计划活动页 查看。 ​ 火山 方舟协作奖励计划活动规则（第二期） ​ 火山引擎邀请客户（“您”）参与协作奖励计划（“本计划”），本计划旨在与您一起共建更优质的模型服务。 ​ 协作奖励计划权益说明 ​ 本计划合作期（ 原合作期为2024年12"
+        },
+        {
+          "match": "协作奖励",
+          "context": "、 Kimi-K2.5 ​ 后续安排 ​ 本次退出后，仍在本计划内的模型将继续生效，后续调整信息将通过站内信及本文档另行通知。 ​ 如需查询奖励包余额与有效期，请登录 火山方舟控制台-开通管理页-协作奖励计划活动页 查看。 ​ 火山 方舟协作奖励计划活动规则（第二期） ​ 火山引擎邀请客户（“您”）参与协作奖励计划（“本计划”），本计划旨在与您一起共建更优质的模型服务。 ​ 协作奖励计划权益说明 ​ 本计划合作期（ 原合作期为2024年12月1日至2025年5月31日，合作期延长至"
+        },
+        {
+          "match": "协作奖励",
+          "context": "内的模型将继续生效，后续调整信息将通过站内信及本文档另行通知。 ​ 如需查询奖励包余额与有效期，请登录 火山方舟控制台-开通管理页-协作奖励计划活动页 查看。 ​ 火山 方舟协作奖励计划活动规则（第二期） ​ 火山引擎邀请客户（“您”）参与协作奖励计划（“本计划”），本计划旨在与您一起共建更优质的模型服务。 ​ 协作奖励计划权益说明 ​ 本计划合作期（ 原合作期为2024年12月1日至2025年5月31日，合作期延长至2026年9月30日 ）内，在您订购/使用火山方舟指定模型时（以【"
+        },
+        {
+          "match": "协作奖励",
+          "context": "询奖励包余额与有效期，请登录 火山方舟控制台-开通管理页-协作奖励计划活动页 查看。 ​ 火山 方舟协作奖励计划活动规则（第二期） ​ 火山引擎邀请客户（“您”）参与协作奖励计划（“本计划”），本计划旨在与您一起共建更优质的模型服务。 ​ 协作奖励计划权益说明 ​ 本计划合作期（ 原合作期为2024年12月1日至2025年5月31日，合作期延长至2026年9月30日 ）内，在您订购/使用火山方舟指定模型时（以【 产品活动介绍页 】公示为准）如选择参与本计划，火山方舟将为您提供一份冷启"
+        },
+        {
+          "match": "协作奖励",
+          "context": "示的奖励信息为准； ​ （2）冷启动资源包的奖励机制为：在您首次成功授权某模型的推理接入点后，您将立即获得该模型免费额度资源包奖励，具体奖励额度以活动页面显示为准。 ​ （3）每日奖励包的奖励机制为：在您授权火山方舟指定模型的推理接入点参与协作奖励计划后，将在每日额度内自动按顺序采集授权模型推理接入点对应的调用数据，次日根据每个模型的前一日采集量返还等量的每日奖励包。 ​ （4）奖励包仅可用于抵扣按 Token 付费的后付费推理费用； ​ （5）奖励包将在发放到您账号后的 30 个自"
+        },
+        {
+          "match": "协作奖励",
+          "context": "个账户或多个账号，这些账户或账号不可同时申请参与本计划。 ​ 您在合作期内调用火山方舟指定模型服务期间的调用数据，即因调用模型而输入和模型生成的内容，包括但不限于所有输入的文本、声音、图形、图片、图像、视频、软件或任何其他类似信息（以下称“协作奖励数据”）将授权提供给火山引擎用于火山引擎及其关联公司的模型和算法优化 。 ​ 数据授权说明 ​ 本计划项下授权的协作奖励数据为您参与本计划并按奖励规则启动奖励包计算程序及免费额度期间输入模型和模型输出的所有内容。对于采集的数据，火山方舟平台"
+        }
+      ]
     },
     {
       "id": "openrouter-limits",
@@ -2388,7 +2510,7 @@
         },
         {
           "match": "pricing",
-          "context": "ces English Release notes Release notes SiliconFlow platform release notes covering model updates, service adjustments, pricing changes, and new features. 2026.12.24 [Model Service Adjustment] DeepSeek-R1, DeepSeek-V3, and DeepSeek-V3.1-Terminus M"
+          "context": "ces English Release notes Release notes SiliconFlow platform release notes covering model updates, service adjustments, pricing changes, and new features. 2026.12.10 [Account Security] siliconflow.cn Platform API Key Risk Remediation and Key Syste"
         },
         {
           "match": "Pricing",
@@ -2505,16 +2627,16 @@
       "hits": 30,
       "findings": [
         {
+          "match": "$0.30、輸出 $1.20，可看圖片與影片 2026年12月25日 ",
+          "context": "模型對話。 AI 影片生成 探索 AI 影片模型並生成影片。 網路搜尋 API Tavily 相容：search / extract / crawl / map 部落格最新 全部文章 → Kimi K3.2 Flash API 上架：輸入 $0.30、輸出 $1.20，可看圖片與影片 2026年12月25日 騰訊 Hy4.1 Flash API 上架：輸入 $0.07、輸出 $0.281，支援看圖 2026年12月24日 GLM 5.4 無審查版 API 上架：輸入 $1.40、輸出 $2.90 2026年12月24日 文件 市場 搜尋模型.."
+        },
+        {
           "match": "$0.07、輸出 $0.281，支援看圖 2026年12月24日 GL",
-          "context": "模型對話。 AI 影片生成 探索 AI 影片模型並生成影片。 網路搜尋 API Tavily 相容：search / extract / crawl / map 部落格最新 全部文章 → 騰訊 Hy4.1 Flash API 上架：輸入 $0.07、輸出 $0.281，支援看圖 2026年12月24日 GLM 5.4 無審查版 API 上架：輸入 $1.40、輸出 $2.90 2026年12月24日 GLM 5.4 API 上架：輸入 $1.40、輸出 $4.40，754B 開放權重旗艦模型 2026年12月23日 文件 市場 搜尋模型..."
+          "context": "xtract / crawl / map 部落格最新 全部文章 → Kimi K3.2 Flash API 上架：輸入 $0.30、輸出 $1.20，可看圖片與影片 2026年12月25日 騰訊 Hy4.1 Flash API 上架：輸入 $0.07、輸出 $0.281，支援看圖 2026年12月24日 GLM 5.4 無審查版 API 上架：輸入 $1.40、輸出 $2.90 2026年12月24日 文件 市場 搜尋模型... / 🇹🇼 繁體中文 登入 文件 API 參考 SDK 參考 Agent 應用 AI Skills 搜尋文件 章節導覽"
         },
         {
-          "match": "$1.40、輸出 $2.90 2026年12月24日 GLM 5.4 ",
-          "context": "h / extract / crawl / map 部落格最新 全部文章 → 騰訊 Hy4.1 Flash API 上架：輸入 $0.07、輸出 $0.281，支援看圖 2026年12月24日 GLM 5.4 無審查版 API 上架：輸入 $1.40、輸出 $2.90 2026年12月24日 GLM 5.4 API 上架：輸入 $1.40、輸出 $4.40，754B 開放權重旗艦模型 2026年12月23日 文件 市場 搜尋模型... / 🇹🇼 繁體中文 登入 文件 API 參考 SDK 參考 Agent 應用 AI Skills 搜尋文件 章"
-        },
-        {
-          "match": "$1.40、輸出 $4.40，754B 開放權重旗艦模型 2026年1",
-          "context": ".1 Flash API 上架：輸入 $0.07、輸出 $0.281，支援看圖 2026年12月24日 GLM 5.4 無審查版 API 上架：輸入 $1.40、輸出 $2.90 2026年12月24日 GLM 5.4 API 上架：輸入 $1.40、輸出 $4.40，754B 開放權重旗艦模型 2026年12月23日 文件 市場 搜尋模型... / 🇹🇼 繁體中文 登入 文件 API 參考 SDK 參考 Agent 應用 AI Skills 搜尋文件 章節導覽 API 指南 Jev 評估 總覽 串流 嵌入向量 參數 錯誤與除錯 Respons"
+          "match": "$1.40、輸出 $2.90 2026年12月24日 文件 市場 搜尋",
+          "context": "：輸入 $0.30、輸出 $1.20，可看圖片與影片 2026年12月25日 騰訊 Hy4.1 Flash API 上架：輸入 $0.07、輸出 $0.281，支援看圖 2026年12月24日 GLM 5.4 無審查版 API 上架：輸入 $1.40、輸出 $2.90 2026年12月24日 文件 市場 搜尋模型... / 🇹🇼 繁體中文 登入 文件 API 參考 SDK 參考 Agent 應用 AI Skills 搜尋文件 章節導覽 API 指南 Jev 評估 總覽 串流 嵌入向量 參數 錯誤與除錯 Responses API 語音合成（TT"
         },
         {
           "match": "$5",
@@ -2526,7 +2648,7 @@
         },
         {
           "match": "$0.06/$0.18 text->text qwen/qwen3.8",
-          "context": ".00\"   }   ]   } ⌄ 顯示全部 15 行 可用模型 ( 246 ) 以下是目前 BazaarLink 上可用的模型，從資料庫動態載入： Qwen qwen/qwen4-35b-abliterated 1049K ctx · $0.06/$0.18 text->text qwen/qwen3.8-max 1000K ctx · $1.32/$3.96 text+image+video->text qwen/qwen4-35b-a3b 1049K ctx · $0.06/$0.36 text+image+video->text qw"
+          "context": ".00\"   }   ]   } ⌄ 顯示全部 15 行 可用模型 ( 247 ) 以下是目前 BazaarLink 上可用的模型，從資料庫動態載入： Qwen qwen/qwen4-35b-abliterated 1049K ctx · $0.06/$0.18 text->text qwen/qwen3.8-max 1000K ctx · $1.32/$3.96 text+image+video->text qwen/qwen4-35b-a3b 1049K ctx · $0.06/$0.36 text+image+video->text qw"
         },
         {
           "match": "$1.32/$3.96 text+image+video->text ",
@@ -2807,7 +2929,7 @@
         },
         {
           "match": "新用户免费体验额度 100万 Tokens 立即体验 Hy Image3.5 图片生成 参考生成 腾讯混元",
-          "context": "新至的 DeepSeek-V4.1-Flash-1214 版本，该版本重点强化了自主使用电脑执行长程复杂任务的能力。 模型规格 闲时 输入 1 元/百万tokens 输出 4 元/百万tokens 缓存命中 0.02 元/百万tokens 新用户免费体验额度 100万 Tokens 立即体验 Hy Image3.5 图片生成 参考生成 腾讯混元新一代图像生成与编辑模型，理解、表达与控制全面进阶，让复杂创意精准呈现。 模型规格 标准图·1k 每张 15,000 tokens 单价 10 元/百万tokens 立即体验 Kling-Video-v4 视频生成 参考生成 混元 Hy3"
+          "context": "新至的 DeepSeek-V4.1-Flash-1214 版本，该版本重点强化了自主使用电脑执行长程复杂任务的能力。 模型规格 闲时 输入 1 元/百万tokens 输出 4 元/百万tokens 缓存命中 0.02 元/百万tokens 新用户免费体验额度 100万 Tokens 立即体验 Hy Image3.5 图片生成 参考生成 腾讯混元新一代图像生成与编辑模型，理解、表达与控制全面进阶，让复杂创意精准呈现。 模型规格 标准图·1k 每张 15,000 tokens 单价 10 元/百万tokens 立即体验 Kling-Video-v4.5-preview 视频生成 参考"
         },
         {
           "match": "100万 tokens",
@@ -3103,11 +3225,11 @@
         },
         {
           "match": "free",
-          "context": "2024-07-03 3.4K 22分55秒 点击展开 进入专区 腾讯云生态技术赋能专区 帮助腾讯云构建一个更加繁荣、高效的生态系统，促进合作伙伴和客户的共同成长、互利共赢 粉丝 2 内容 3 讨论 0 进入专区 精选文章 银河麒麟操作系统free查看服务器的内存，为什么比实际物理内存少很多？ 银河麒麟操作系统创建成功后，free -m命令查询内存大小，查询结果比实际物理内存小很多。 进入专区 腾讯云轻量应用服务器专区 新一代开箱即用、面向轻量应用场景的云服务器 粉丝 117 内容"
+          "context": "2024-07-03 3.4K 22分55秒 点击展开 进入专区 腾讯云生态技术赋能专区 帮助腾讯云构建一个更加繁荣、高效的生态系统，促进合作伙伴和客户的共同成长、互利共赢 粉丝 2 内容 3 讨论 0 进入专区 精选文章 银河麒麟操作系统free查看服务器的内存，为什么比实际物理内存少很多？ 银河麒麟操作系统创建成功后，free -m命令查询内存大小，查询结果比实际物理内存小很多。 进入专区 腾讯混元-Dit专区 腾讯混元文生图大模型采用了与 Sora 一致的 DiT 架构,不仅支"
         },
         {
           "match": "free",
-          "context": "专区 帮助腾讯云构建一个更加繁荣、高效的生态系统，促进合作伙伴和客户的共同成长、互利共赢 粉丝 2 内容 3 讨论 0 进入专区 精选文章 银河麒麟操作系统free查看服务器的内存，为什么比实际物理内存少很多？ 银河麒麟操作系统创建成功后，free -m命令查询内存大小，查询结果比实际物理内存小很多。 进入专区 腾讯云轻量应用服务器专区 新一代开箱即用、面向轻量应用场景的云服务器 粉丝 117 内容 103 讨论 1 进入专区 精选文章 不写代码，用Lighthouse轻松搭建知识库"
+          "context": "专区 帮助腾讯云构建一个更加繁荣、高效的生态系统，促进合作伙伴和客户的共同成长、互利共赢 粉丝 2 内容 3 讨论 0 进入专区 精选文章 银河麒麟操作系统free查看服务器的内存，为什么比实际物理内存少很多？ 银河麒麟操作系统创建成功后，free -m命令查询内存大小，查询结果比实际物理内存小很多。 进入专区 腾讯混元-Dit专区 腾讯混元文生图大模型采用了与 Sora 一致的 DiT 架构,不仅支持文生图,也可作为视频等多模态视觉生成基础。 粉丝 3 内容 17 讨论 10 进入"
         }
       ]
     },
@@ -4145,23 +4267,23 @@
         },
         {
           "match": "免费模型可匿名直调（官方文档：匿名仅限免费模型、每 IP 每小时 200 次",
-          "context": "on-3-ultra:free 上游函数缺失）、1 款 503（glyph-cluster）、2 款需登录 401（recursive/flint-v1.1、scaledown/toolcall）。 门槛 A 级 · 登录免 key；全零价免费模型可匿名直调（官方文档：匿名仅限免费模型、每 IP 每小时 200 次）；12-24 实测 17 款零价中 12 款 200、1 款 429、1 款 404、1 款 503、2 款需登录 401；Kilo Desktop 免费下载 免费模型 网关 480 个 ID 中真正全 $0 的 17 款编程模型，其中"
+          "context": "tellect-4:free）、1 款 404（nemotron-3-ultra:free）、2 款需登录 401（recursive/flint-v1.1、scaledown/toolcall）。 门槛 A 级 · 登录免 key；全零价免费模型可匿名直调（官方文档：匿名仅限免费模型、每 IP 每小时 200 次）；12-25 实测 17 款零价中 13 款 200、1 款 429、1 款 404、2 款需登录 401 免费模型 网关 479 个 ID 中真正全 $0 的 17 款编程模型（:free 10 款全部 $0）：intellect-4、"
         },
         {
           "match": "免费模型开放匿名调用（按 IP 限 200 次",
-          "context": "04、glyph-cluster 503；kilo-auto/free 与 NVIDIA 免费端点可能记录提示词用于改进服务 获取方式 在 Kilo Code 客户端或 IDE 扩展里登录后选择带 :free 后缀的模型即可；不登录时网关对免费模型开放匿名调用（按 IP 限 200 次/小时），base_url 用 https://ai-gateway.kilo.ai/api/v1，请求需带非空 tools 字段否则部分模型返回 400。 官方 ai-gateway.kilo.ai/api/v1/models 实拉 48"
+          "context": "tra:free 404、2 款 401；kilo-auto/free 与 NVIDIA 免费端点可能记录提示词用于改进服务 获取方式 在 Kilo Code 客户端或 IDE 扩展里登录后选择带 :free 后缀的模型即可；不登录时网关对免费模型开放匿名调用（按 IP 限 200 次/小时），base_url 用 https://ai-gateway.kilo.ai/api/v1，请求需带非空 tools 字段否则部分模型返回 400。 官方 ai-gateway.kilo.ai/api/v1/models 实拉 47"
         },
         {
           "match": "免费模型目录 ↗ 免费 API 额度 免费期限 · 长期 · 每模型 50 万 token",
-          "context": "els 实拉 480 条 + 17 个零价模型匿名 POST 实测 + kilo.ai/docs/gateway 复核 · 2026-12-24（匿名 12 款 200、1 款 429、1 款 404、1 款 503、2 款 401） 查看免费模型目录 ↗ 免费 API 额度 免费期限 · 长期 · 每模型 50 万 token 基础免费额度（活动包装已换为「AI 普惠季」，至 2026-12-31 23:59:59） 火山方舟 · 新用户免费推理额度 ¥ 0 火山方舟免费额度本体页（console.volcengine.com/ark/docs/free-inf"
+          "context": "模型匿名 POST 实测 + kilo.ai/docs/gateway 复核 · 2026-12-25（较 12-24 减 1：移除付费 moonshotai/kimi-k2.7-code-highspeed；匿名 13 款 200） 查看免费模型目录 ↗ 免费 API 额度 免费期限 · 长期 · 每模型 50 万 token 基础免费额度（活动包装已换为「AI 普惠季」，至 2026-12-31 23:59:59） 火山方舟 · 新用户免费推理额度 ¥ 0 火山方舟免费额度本体页（console.volcengine.com/ark/docs/free-inf"
         },
         {
           "match": "免费额度",
-          "context": "/gateway 复核 · 2026-12-24（匿名 12 款 200、1 款 429、1 款 404、1 款 503、2 款 401） 查看免费模型目录 ↗ 免费 API 额度 免费期限 · 长期 · 每模型 50 万 token 基础免费额度（活动包装已换为「AI 普惠季」，至 2026-12-31 23:59:59） 火山方舟 · 新用户免费推理额度 ¥ 0 火山方舟免费额度本体页（console.volcengine.com/ark/docs/free-inference-"
+          "context": "-25（较 12-24 减 1：移除付费 moonshotai/kimi-k2.7-code-highspeed；匿名 13 款 200） 查看免费模型目录 ↗ 免费 API 额度 免费期限 · 长期 · 每模型 50 万 token 基础免费额度（活动包装已换为「AI 普惠季」，至 2026-12-31 23:59:59） 火山方舟 · 新用户免费推理额度 ¥ 0 火山方舟免费额度本体页（console.volcengine.com/ark/docs/free-inference-"
         },
         {
           "match": "免费推理额度 ¥ 0 火山方舟免费额度",
-          "context": "款 503、2 款 401） 查看免费模型目录 ↗ 免费 API 额度 免费期限 · 长期 · 每模型 50 万 token 基础免费额度（活动包装已换为「AI 普惠季」，至 2026-12-31 23:59:59） 火山方舟 · 新用户免费推理额度 ¥ 0 火山方舟免费额度本体页（console.volcengine.com/ark/docs/free-inference-quota）只写「一定额度」、不写截止日，**每模型 50 万 token 的基础免费额度按该页继续执行**，50 万数字来自「安心体验模"
+          "context": "ed；匿名 13 款 200） 查看免费模型目录 ↗ 免费 API 额度 免费期限 · 长期 · 每模型 50 万 token 基础免费额度（活动包装已换为「AI 普惠季」，至 2026-12-31 23:59:59） 火山方舟 · 新用户免费推理额度 ¥ 0 火山方舟免费额度本体页（console.volcengine.com/ark/docs/free-inference-quota）只写「一定额度」、不写截止日，**每模型 50 万 token 的基础免费额度按该页继续执行**，50 万数字来自「安心体验模"
         },
         {
           "match": "免费额度",
@@ -4582,11 +4704,11 @@
         },
         {
           "match": "free",
-          "context": "tification settings Fork 15.4k  ( 15.4k ) Star 96.2k  ( 96.2k ) You must be signed in to star a repository About ~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quo"
+          "context": "tification settings Fork 15.4k  ( 15.4k ) Star 96.4k  ( 96.4k ) You must be signed in to star a repository About ~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quo"
         },
         {
           "match": "free",
-          "context": "ar 96.2k  ( 96.2k ) You must be signed in to star a repository About ~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compressio"
+          "context": "ar 96.4k  ( 96.4k ) You must be signed in to star a repository About ~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compressio"
         },
         {
           "match": "free",
@@ -4764,51 +4886,51 @@
         },
         {
           "match": "免费），上下文 256K；新用户另赠 10 款主力模型共享 100 万 Token",
-          "context": "放 进入专区 腾讯混元（Hunyuan） 长期有效 腾讯混元 Hunyuan-Lite：永久免费（输入输出均 ¥0/M token，256K 上下文） 腾讯云混元 Hunyuan-Lite 在定价页标注输入输出均 ¥0/M token（永久免费），上下文 256K；新用户另赠 10 款主力模型共享 100 万 Token（1 年）+ 100 万 Embedding Token。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-04 51 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZ"
+          "context": "放 进入专区 腾讯混元（Hunyuan） 长期有效 腾讯混元 Hunyuan-Lite：永久免费（输入输出均 ¥0/M token，256K 上下文） 腾讯云混元 Hunyuan-Lite 在定价页标注输入输出均 ¥0/M token（永久免费），上下文 256K；新用户另赠 10 款主力模型共享 100 万 Token（1 年）+ 100 万 Embedding Token。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-04 52 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZ"
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "云混元 Hunyuan-Lite 在定价页标注输入输出均 ¥0/M token（永久免费），上下文 256K；新用户另赠 10 款主力模型共享 100 万 Token（1 年）+ 100 万 Embedding Token。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-04 51 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZUAI IFM（阿布扎比人工智能大学） 进行中 MBZUAI IFM K2-Horizon-375B：官方免费 API，每 key"
+          "context": "云混元 Hunyuan-Lite 在定价页标注输入输出均 ¥0/M token（永久免费），上下文 256K；新用户另赠 10 款主力模型共享 100 万 Token（1 年）+ 100 万 Embedding Token。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-04 52 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZUAI IFM（阿布扎比人工智能大学） 进行中 MBZUAI IFM K2-Horizon-375B：官方免费 API，每 key"
         },
         {
           "match": "免费 API，每 key 每天 1000 万 token",
-          "context": "结束 官方未公布 额度 见官方说明 核实 2026-11-04 51 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZUAI IFM（阿布扎比人工智能大学） 进行中 MBZUAI IFM K2-Horizon-375B：官方免费 API，每 key 每天 1000 万 token（不用绑卡，无截止日） 阿布扎比 MBZUAI 大学 IFM 官方推理接口 api.ifm.ai，OpenAI 兼容，每 API key 每天 1000 万 token、00:00 UTC 重置、超限 429，邮箱注册即开、不用绑卡；目前无"
+          "context": "结束 官方未公布 额度 见官方说明 核实 2026-11-04 52 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZUAI IFM（阿布扎比人工智能大学） 进行中 MBZUAI IFM K2-Horizon-375B：官方免费 API，每 key 每天 1000 万 token（不用绑卡，无截止日） 阿布扎比 MBZUAI 大学 IFM 官方推理接口 api.ifm.ai，OpenAI 兼容，每 API key 每天 1000 万 token、00:00 UTC 重置、超限 429，邮箱注册即开、不用绑卡；目前无"
         },
         {
           "match": "免费额度 厂商页 开始 2026-09-03 结束 官方未公布 额度",
-          "context": "ZUAI 大学 IFM 官方推理接口 api.ifm.ai，OpenAI 兼容，每 API key 每天 1000 万 token、00:00 UTC 重置、超限 429，邮箱注册即开、不用绑卡；目前无付费档、无公布截止日。 模型体验 每日免费额度 厂商页 开始 2026-09-03 结束 官方未公布 额度 见官方说明 核实 2026-11-04 51 天前 点赞 收藏 需注册 查看详情 直接去官方领取 Google 限时 · 无固定截止 Google Cloud Express Mode：新用户免费试用 Gemini 平台 90 天 Goo"
+          "context": "ZUAI 大学 IFM 官方推理接口 api.ifm.ai，OpenAI 兼容，每 API key 每天 1000 万 token、00:00 UTC 重置、超限 429，邮箱注册即开、不用绑卡；目前无付费档、无公布截止日。 模型体验 每日免费额度 厂商页 开始 2026-09-03 结束 官方未公布 额度 见官方说明 核实 2026-11-04 52 天前 点赞 收藏 需注册 查看详情 直接去官方领取 Google 限时 · 无固定截止 Google Cloud Express Mode：新用户免费试用 Gemini 平台 90 天 Goo"
         },
         {
           "match": "免费 厂商页 开始 官方未公布 结束 滚动限时 额度",
-          "context": "方文档：持有 @gmail.com 账号且从未开过 Google Cloud 的新用户，可通过 Express Mode 免费档试用 Gemini 平台最多 90 天（配额内），注册无需提供账单信息；加账单账号即可升级付费。 模型体验 限时免费 厂商页 开始 官方未公布 结束 滚动限时 额度 见官方说明 核实 2026-12-09 15 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免"
+          "context": "方文档：持有 @gmail.com 账号且从未开过 Google Cloud 的新用户，可通过 Express Mode 免费档试用 Gemini 平台最多 90 天（配额内），注册无需提供账单信息；加账单账号即可升级付费。 模型体验 限时免费 厂商页 开始 官方未公布 结束 滚动限时 额度 见官方说明 核实 2026-12-09 16 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免"
         },
         {
           "match": "免费 API Token 专区 注册赠送、每日/每月额度",
-          "context": "最多 90 天（配额内），注册无需提供账单信息；加账单账号即可升级付费。 模型体验 限时免费 厂商页 开始 官方未公布 结束 滚动限时 额度 见官方说明 核实 2026-12-09 15 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免费档 API 每天 1000 次请求（gpt-oss / Qwen3.8 / Whisper） 注册即用的免费档（Free Plan）：gpt-oss-12"
+          "context": "最多 90 天（配额内），注册无需提供账单信息；加账单账号即可升级付费。 模型体验 限时免费 厂商页 开始 官方未公布 结束 滚动限时 额度 见官方说明 核实 2026-12-09 16 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免费档 API 每天 1000 次请求（gpt-oss / Qwen3.8 / Whisper） 注册即用的免费档（Free Plan）：gpt-oss-12"
         },
         {
           "match": "免费档 API 每天 1000 次",
-          "context": "度 见官方说明 核实 2026-12-09 15 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免费档 API 每天 1000 次请求（gpt-oss / Qwen3.8 / Whisper） 注册即用的免费档（Free Plan）：gpt-oss-120b 与 20b、Qwen3.8-27B 等对话模型 30 RPM / 1000 RPD / 8000 TPM /"
+          "context": "度 见官方说明 核实 2026-12-09 16 天前 点赞 收藏 需注册 查看详情 直接去官方领取 免费 API Token 专区 注册赠送、每日/每月额度，标注刷新周期与是否绑卡 进入专区 G Groq 长期有效 Groq Cloud：免费档 API 每天 1000 次请求（gpt-oss / Qwen3.8 / Whisper） 注册即用的免费档（Free Plan）：gpt-oss-120b 与 20b、Qwen3.8-27B 等对话模型 30 RPM / 1000 RPD / 8000 TPM /"
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "wen3.8-27B 等对话模型 30 RPM / 1000 RPD / 8000 TPM / 20 万 TPD；Whisper 语音转写 20 RPM / 2000 RPD。OpenAI 兼容，推理速度是它的招牌。 Token 额度 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 1000 请求/天（免费档速率限额） 核实 2026-10-27 58 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M Meldport 日期未公布 Meldport：每月 300 万免费 Tokens，7 款免费模型共用一池 M"
+          "context": "wen3.8-27B 等对话模型 30 RPM / 1000 RPD / 8000 TPM / 20 万 TPD；Whisper 语音转写 20 RPM / 2000 RPD。OpenAI 兼容，推理速度是它的招牌。 Token 额度 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 1000 请求/天（免费档速率限额） 核实 2026-10-27 59 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M Meldport 日期未公布 Meldport：每月 300 万免费 Tokens，7 款免费模型共用一池 M"
         },
         {
           "match": "免费 Tokens",
-          "context": "商页 开始 官方未公布 结束 官方未公布 额度 1000 请求/天（免费档速率限额） 核实 2026-10-27 58 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M Meldport 日期未公布 Meldport：每月 300 万免费 Tokens，7 款免费模型共用一池 Meldport 给每个账号每月 3,000,000 免费 Tokens，输入输出同一池，跨全部 :free 别名与所有 API Key 共享。每月 1 日 00:00 UTC 重置、不结转；只需邮箱验证，无需手机"
+          "context": "商页 开始 官方未公布 结束 官方未公布 额度 1000 请求/天（免费档速率限额） 核实 2026-10-27 59 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M Meldport 日期未公布 Meldport：每月 300 万免费 Tokens，7 款免费模型共用一池 Meldport 给每个账号每月 3,000,000 免费 Tokens，输入输出同一池，跨全部 :free 别名与所有 API Key 共享。每月 1 日 00:00 UTC 重置、不结转；只需邮箱验证，无需手机"
         },
         {
           "match": "免费模型共用一池 Meldport 给每个账号每月 3,000,000 免费 Tokens",
-          "context": "束 官方未公布 额度 1000 请求/天（免费档速率限额） 核实 2026-10-27 58 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M Meldport 日期未公布 Meldport：每月 300 万免费 Tokens，7 款免费模型共用一池 Meldport 给每个账号每月 3,000,000 免费 Tokens，输入输出同一池，跨全部 :free 别名与所有 API Key 共享。每月 1 日 00:00 UTC 重置、不结转；只需邮箱验证，无需手机、无需绑卡，首条请求不用充值。 Token 额度 每月免费额度 厂商页 开始 官方未公布 结束 官"
+          "context": "束 官方未公布 额度 1000 请求/天（免费档速率限额） 核实 2026-10-27 59 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M Meldport 日期未公布 Meldport：每月 300 万免费 Tokens，7 款免费模型共用一池 Meldport 给每个账号每月 3,000,000 免费 Tokens，输入输出同一池，跨全部 :free 别名与所有 API Key 共享。每月 1 日 00:00 UTC 重置、不结转；只需邮箱验证，无需手机、无需绑卡，首条请求不用充值。 Token 额度 每月免费额度 厂商页 开始 官方未公布 结束 官"
         },
         {
           "match": "免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "每月 3,000,000 免费 Tokens，输入输出同一池，跨全部 :free 别名与所有 API Key 共享。每月 1 日 00:00 UTC 重置、不结转；只需邮箱验证，无需手机、无需绑卡，首条请求不用充值。 Token 额度 每月免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-12-13 11 天前 点赞 收藏 需注册 查看详情 直接去官方领取 MiniMax 日期未公布 MiniMax Code：每日签到送 400 积分，连续第 4 / 7 天各 1000 MiniMax Code"
+          "context": "每月 3,000,000 免费 Tokens，输入输出同一池，跨全部 :free 别名与所有 API Key 共享。每月 1 日 00:00 UTC 重置、不结转；只需邮箱验证，无需手机、无需绑卡，首条请求不用充值。 Token 额度 每月免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-12-13 12 天前 点赞 收藏 需注册 查看详情 直接去官方领取 MiniMax 日期未公布 MiniMax Code：每日签到送 400 积分，连续第 4 / 7 天各 1000 MiniMax Code"
         },
         {
           "match": "免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "1000 MiniMax Code 官方文档「Daily Check-In」：每天签到 400 积分，第 4 天和第 7 天各 1000 积分，完整签到一周合计 4000 积分；积分可累积，自到账日起 30 天有效。 Token 额度 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-07 47 天前 点赞 收藏 需注册 查看详情 直接去官方领取 未来两个月发布预告 2026-10-20 — 2026-12-20 · 更新至 2026-10-24 · 共 10 条 完整时间表 → 10"
+          "context": "1000 MiniMax Code 官方文档「Daily Check-In」：每天签到 400 积分，第 4 天和第 7 天各 1000 积分，完整签到一周合计 4000 积分；积分可累积，自到账日起 30 天有效。 Token 额度 每日免费额度 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-07 48 天前 点赞 收藏 需注册 查看详情 直接去官方领取 未来两个月发布预告 2026-10-20 — 2026-12-20 · 更新至 2026-10-24 · 共 10 条 完整时间表 → 10"
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
@@ -4816,11 +4938,11 @@
         },
         {
           "match": "免费层 厂商页 开始 官方未公布 结束 官方未公布 额度",
-          "context": "Loomy（科大讯飞）桌面 AI 工作搭子：下载送积分 + 内置免费模型 科大讯飞出品的桌面级 AI 工作搭子，下载登录送 5000 积分、每日再送 2000 积分；内置免费模型，日常任务不花积分。邀请码 3KUMN4。 开发者福利 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 5000 积分（下载即送） 核实 2026-10-31 54 天前 点赞 收藏 需注册 含推广链接 查看详情 直接去官方领取 华为云码道（CodeArts） 进行中 华为云码道体验版：每日签到领 50 积分（0 元/月，月合计 1500，"
+          "context": "Loomy（科大讯飞）桌面 AI 工作搭子：下载送积分 + 内置免费模型 科大讯飞出品的桌面级 AI 工作搭子，下载登录送 5000 积分、每日再送 2000 积分；内置免费模型，日常任务不花积分。邀请码 3KUMN4。 开发者福利 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 5000 积分（下载即送） 核实 2026-10-31 55 天前 点赞 收藏 需注册 含推广链接 查看详情 直接去官方领取 华为云码道（CodeArts） 进行中 华为云码道体验版：每日签到领 50 积分（0 元/月，月合计 1500，"
         },
         {
-          "match": "免费额度 厂商页 开始 官方未公布 结束 2026-12-31 剩 7 天 额度",
-          "context": "至 12/31） 华为云码道官方定价页写「体验版 0 元/月、每日赠送 50 积分」，帮助中心写「当日领取当日有效、逾期自动失效」，结束时间 2026-12-31 23:59:59；限客户端/控制台内领取，非公开 API。 开发者福利 每日免费额度 厂商页 开始 官方未公布 结束 2026-12-31 剩 7 天 额度 50 积分/天 核实 2026-12-02 23 天前 点赞 收藏 需注册 查看详情 直接去官方领取 白嫖云 GPU 注册/实名能领多少、主流卡型什么价，谁家算力最值 进入板块 优 优云智算 UCloud 优刻得 重点 实名认证送 5 元"
+          "match": "免费额度 厂商页 开始 官方未公布 结束 2026-12-31 剩 6 天 额度",
+          "context": "至 12/31） 华为云码道官方定价页写「体验版 0 元/月、每日赠送 50 积分」，帮助中心写「当日领取当日有效、逾期自动失效」，结束时间 2026-12-31 23:59:59；限客户端/控制台内领取，非公开 API。 开发者福利 每日免费额度 厂商页 开始 官方未公布 结束 2026-12-31 剩 6 天 额度 50 积分/天 核实 2026-12-02 23 天前 点赞 收藏 需注册 查看详情 直接去官方领取 白嫖云 GPU 注册/实名能领多少、主流卡型什么价，谁家算力最值 进入板块 优 优云智算 UCloud 优刻得 重点 实名认证送 5 元"
         },
         {
           "match": "免费模型池：每日 50 次",
@@ -4832,7 +4954,7 @@
         },
         {
           "match": "免费 Token/API 额度",
-          "context": "经管理员核验关键事实。 推广透明 含推广链接的活动明确披露，参与资格以厂商官方说明为准。 最近核验时间以各活动详情页为准；发现信息有误？ 提交线索 帮助我们纠正（页面最后更新： 2026-12-25 ）。 AI 羊毛情报站 汇总国内外厂商的免费 Token/API 额度、模型体验与开发者福利。 所有活动均标注官方来源与核验时间，AI 辅助采集、人工审核发布。 榜单 最新榜 热门榜 即将结束 模型动态 参与 提交福利线索 广告合作 我的收藏 我的点赞 RSS 订阅 关于 核验原则 隐私政策 用户协议 访问统"
+          "context": "经管理员核验关键事实。 推广透明 含推广链接的活动明确披露，参与资格以厂商官方说明为准。 最近核验时间以各活动详情页为准；发现信息有误？ 提交线索 帮助我们纠正（页面最后更新： 2026-12-26 ）。 AI 羊毛情报站 汇总国内外厂商的免费 Token/API 额度、模型体验与开发者福利。 所有活动均标注官方来源与核验时间，AI 辅助采集、人工审核发布。 榜单 最新榜 热门榜 即将结束 模型动态 参与 提交福利线索 广告合作 我的收藏 我的点赞 RSS 订阅 关于 核验原则 隐私政策 用户协议 访问统"
         },
         {
           "match": "赠送 2000 万 Tokens 5 硅基流动 · Token 额度 20000000 Tokens 6",
@@ -4840,11 +4962,11 @@
         },
         {
           "match": "新用户另赠 10 款主力模型共享 100 万 Token（1 年）+ 100 万 Embedding To",
-          "context": "unyuan） 长期有效 腾讯混元 Hunyuan-Lite：永久免费（输入输出均 ¥0/M token，256K 上下文） 腾讯云混元 Hunyuan-Lite 在定价页标注输入输出均 ¥0/M token（永久免费），上下文 256K；新用户另赠 10 款主力模型共享 100 万 Token（1 年）+ 100 万 Embedding Token。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-04 51 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZUAI IFM（阿布扎比人工智能大学） 进行中 M"
+          "context": "unyuan） 长期有效 腾讯混元 Hunyuan-Lite：永久免费（输入输出均 ¥0/M token，256K 上下文） 腾讯云混元 Hunyuan-Lite 在定价页标注输入输出均 ¥0/M token（永久免费），上下文 256K；新用户另赠 10 款主力模型共享 100 万 Token（1 年）+ 100 万 Embedding Token。 模型体验 永久免费层 厂商页 开始 官方未公布 结束 官方未公布 额度 见官方说明 核实 2026-11-04 52 天前 点赞 收藏 需注册 查看详情 直接去官方领取 M MBZUAI IFM（阿布扎比人工智能大学） 进行中 M"
         },
         {
           "match": "新用户免费试用 Gemini 平台 90 天 Google Cloud 官方文档：持有 @gmail.co",
-          "context": "开始 2026-09-03 结束 官方未公布 额度 见官方说明 核实 2026-11-04 51 天前 点赞 收藏 需注册 查看详情 直接去官方领取 Google 限时 · 无固定截止 Google Cloud Express Mode：新用户免费试用 Gemini 平台 90 天 Google Cloud 官方文档：持有 @gmail.com 账号且从未开过 Google Cloud 的新用户，可通过 Express Mode 免费档试用 Gemini 平台最多 90 天（配额内），注册无需提供账单信息；加账单账号即可升级付费。 模型体验 限时免费 厂商页 开始 官方未公布"
+          "context": "开始 2026-09-03 结束 官方未公布 额度 见官方说明 核实 2026-11-04 52 天前 点赞 收藏 需注册 查看详情 直接去官方领取 Google 限时 · 无固定截止 Google Cloud Express Mode：新用户免费试用 Gemini 平台 90 天 Google Cloud 官方文档：持有 @gmail.com 账号且从未开过 Google Cloud 的新用户，可通过 Express Mode 免费档试用 Gemini 平台最多 90 天（配额内），注册无需提供账单信息；加账单账号即可升级付费。 模型体验 限时免费 厂商页 开始 官方未公布"
         }
       ]
     },
@@ -6555,43 +6677,43 @@
       "findings": [
         {
           "match": "$0.0081 gpt-6.1-sol $0.0215 claude-op",
-          "context": "is available. LEARN MORE TOP MODELS ▸ # Session Cost . Average cost per session. Share COST / SESSION TOKENS / SESSION $0.0081 gpt-6.1-sol $0.0215 claude-opus-5-5 Cost/Session $0.0215 Tokens/Session 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.28"
+          "context": "is available. LEARN MORE TOP MODELS ▸ # Session Cost . Average cost per session. Share COST / SESSION TOKENS / SESSION $0.0081 gpt-6.1-sol $0.0215 claude-opus-5-5 Cost/Session $0.0215 Tokens/Session 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.26"
         },
         {
           "match": "$0.0215 Tokens/Session 45K LEARN MORE",
-          "context": "verage cost per session. Share COST / SESSION TOKENS / SESSION $0.0081 gpt-6.1-sol $0.0215 claude-opus-5-5 Cost/Session $0.0215 Tokens/Session 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.28 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol"
+          "context": "verage cost per session. Share COST / SESSION TOKENS / SESSION $0.0081 gpt-6.1-sol $0.0215 claude-opus-5-5 Cost/Session $0.0215 Tokens/Session 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.26 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol"
         },
         {
-          "match": "$0.28 deepseek-v4-flash $0.42 glm-5",
-          "context": "de-opus-5-5 Cost/Session $0.0215 Tokens/Session 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.28 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol $20.00 claude-opus-5-5 Input $2.00 Output $10.00 Cached $0.10 LEARN MORE TOKEN COST ▸ # Cach"
+          "match": "$0.26 deepseek-v4-flash $0.42 glm-5",
+          "context": "de-opus-5-5 Cost/Session $0.0215 Tokens/Session 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.26 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol $20.00 claude-opus-5-5 Input $2.00 Output $10.00 Cached $0.10 LEARN MORE TOKEN COST ▸ # Cach"
         },
         {
           "match": "$10.00 gpt-6.1-sol $20.00 claude-opu",
-          "context": "ion 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.28 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol $20.00 claude-opus-5-5 Input $2.00 Output $10.00 Cached $0.10 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tokens served from c"
+          "context": "ion 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.26 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol $20.00 claude-opus-5-5 Input $2.00 Output $10.00 Cached $0.10 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tokens served from c"
         },
         {
           "match": "$2.00 Output $10.00 Cached $0.10 LE",
-          "context": "Price per 1M tokens. Share $0.28 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol $20.00 claude-opus-5-5 Input $2.00 Output $10.00 Cached $0.10 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 100% claude-opus"
+          "context": "Price per 1M tokens. Share $0.26 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol $20.00 claude-opus-5-5 Input $2.00 Output $10.00 Cached $0.10 LEARN MORE TOKEN COST ▸ # Cache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 100% claude-opus"
         },
         {
           "match": "$20/1M 03 Gemini 4 Argon 77.9 % $",
-          "context": "Diamond BrowseComp Share Rank Model Score (0–100%) Score Output $/1M 01 Muse Wonder Full 79.0 % – 02 Muse Wonder 78.8 % $20/1M 03 Gemini 4 Argon 77.9 % $20/1M 04 DeepSeek V4.1 Flash 1017 77.0 % $1.50/1M 05 Qwen4 Max 75.7 % $4.24/1M 06 Kimi K3.1 Pro 75.5 % $9.50/1M 07 Muse"
+          "context": "Diamond BrowseComp Share Rank Model Score (0–100%) Score Output $/1M 01 Muse Wonder Full 79.0 % – 02 Muse Wonder 78.8 % $20/1M 03 Gemini 4 Argon 77.9 % $20/1M 04 DeepSeek V4.1 Flash 1017 77.0 % $1.20/1M 05 Qwen4 Max 75.7 % $4.50/1M 06 Kimi K3.1 Pro 75.5 % $10/1M 07 Muse Sp"
         },
         {
-          "match": "$1.50/1M 05 Qwen4 Max 75.7 % $4.24/",
-          "context": "se Wonder Full 79.0 % – 02 Muse Wonder 78.8 % $20/1M 03 Gemini 4 Argon 77.9 % $20/1M 04 DeepSeek V4.1 Flash 1017 77.0 % $1.50/1M 05 Qwen4 Max 75.7 % $4.24/1M 06 Kimi K3.1 Pro 75.5 % $9.50/1M 07 Muse Spark 1.3 75.4 % $4.25/1M 08 Ember-1 75.2 % $15/1M 09 Hy4 74.9 % $2.50/1M 10"
+          "match": "$1.20/1M 05 Qwen4 Max 75.7 % $4.50/",
+          "context": "se Wonder Full 79.0 % – 02 Muse Wonder 78.8 % $20/1M 03 Gemini 4 Argon 77.9 % $20/1M 04 DeepSeek V4.1 Flash 1017 77.0 % $1.20/1M 05 Qwen4 Max 75.7 % $4.50/1M 06 Kimi K3.1 Pro 75.5 % $10/1M 07 Muse Spark 1.3 75.4 % $4.25/1M 08 Ember-1 75.2 % $15/1M 09 Hy4 74.9 % $2.50/1M 10 C"
         },
         {
-          "match": "$9.50/1M 07 Muse Spark 1.3 75.4 % $",
-          "context": "4 Argon 77.9 % $20/1M 04 DeepSeek V4.1 Flash 1017 77.0 % $1.50/1M 05 Qwen4 Max 75.7 % $4.24/1M 06 Kimi K3.1 Pro 75.5 % $9.50/1M 07 Muse Spark 1.3 75.4 % $4.25/1M 08 Ember-1 75.2 % $15/1M 09 Hy4 74.9 % $2.50/1M 10 Claude Fable 5.2 74.3 % $40/1M All Open Closed Show all 82 #"
+          "match": "$10/1M 07 Muse Spark 1.3 75.4 % $",
+          "context": "4 Argon 77.9 % $20/1M 04 DeepSeek V4.1 Flash 1017 77.0 % $1.20/1M 05 Qwen4 Max 75.7 % $4.50/1M 06 Kimi K3.1 Pro 75.5 % $10/1M 07 Muse Spark 1.3 75.4 % $4.25/1M 08 Ember-1 75.2 % $15/1M 09 Hy4 74.9 % $2.50/1M 10 Claude Fable 5.2 74.3 % $40/1M All Open Closed Show all 82 #"
         },
         {
           "match": "$15/1M 09 Hy4 74.9 % $2.50/1M 10 ",
-          "context": "50/1M 05 Qwen4 Max 75.7 % $4.24/1M 06 Kimi K3.1 Pro 75.5 % $9.50/1M 07 Muse Spark 1.3 75.4 % $4.25/1M 08 Ember-1 75.2 % $15/1M 09 Hy4 74.9 % $2.50/1M 10 Claude Fable 5.2 74.3 % $40/1M All Open Closed Show all 82 # Model Speed . Output speed and latency by model. TOK/S TTFT"
+          "context": "1.20/1M 05 Qwen4 Max 75.7 % $4.50/1M 06 Kimi K3.1 Pro 75.5 % $10/1M 07 Muse Spark 1.3 75.4 % $4.25/1M 08 Ember-1 75.2 % $15/1M 09 Hy4 74.9 % $2.50/1M 10 Claude Fable 5.2 74.3 % $40/1M All Open Closed Show all 82 # Model Speed . Output speed and latency by model. TOK/S TTFT"
         },
         {
           "match": "$40/1M All Open Closed Show all 8",
-          "context": "% $9.50/1M 07 Muse Spark 1.3 75.4 % $4.25/1M 08 Ember-1 75.2 % $15/1M 09 Hy4 74.9 % $2.50/1M 10 Claude Fable 5.2 74.3 % $40/1M All Open Closed Show all 82 # Model Speed . Output speed and latency by model. TOK/S TTFT Share Rank Model Output speed (higher is faster) Tok/s T"
+          "context": "5 % $10/1M 07 Muse Spark 1.3 75.4 % $4.25/1M 08 Ember-1 75.2 % $15/1M 09 Hy4 74.9 % $2.50/1M 10 Claude Fable 5.2 74.3 % $40/1M All Open Closed Show all 82 # Model Speed . Output speed and latency by model. TOK/S TTFT Share Rank Model Output speed (higher is faster) Tok/s T"
         },
         {
           "match": "deepseek",
@@ -6599,19 +6721,19 @@
         },
         {
           "match": "deepseek",
-          "context": "C 20 0B 0B 0B DEC 21 5B 0B 5B DEC 22 6B 0B 6B DEC 23 3B 0B 3B DEC 24 4B 0B 4B DEC 25 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 18B tokens DeepSeek New 01 deepseek-v4-flash 18B tokens DeepSeek New LEARN MORE TOP MODELS ▸ # Unique Users ."
+          "context": "C 20 0B 0B 0B DEC 21 5B 0B 5B DEC 22 6B 0B 6B DEC 23 3B 0B 3B DEC 24 4B 0B 4B DEC 25 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 19B tokens DeepSeek New 01 deepseek-v4-flash 19B tokens DeepSeek New LEARN MORE TOP MODELS ▸ # Unique Users ."
         },
         {
           "match": "DeepSeek",
-          "context": "DEC 22 6B 0B 6B DEC 23 3B 0B 3B DEC 24 4B 0B 4B DEC 25 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 18B tokens DeepSeek New 01 deepseek-v4-flash 18B tokens DeepSeek New LEARN MORE TOP MODELS ▸ # Unique Users . OpenCode users by model. Dail"
+          "context": "DEC 22 6B 0B 6B DEC 23 3B 0B 3B DEC 24 4B 0B 4B DEC 25 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 19B tokens DeepSeek New 01 deepseek-v4-flash 19B tokens DeepSeek New LEARN MORE TOP MODELS ▸ # Unique Users . OpenCode users by model. Dail"
         },
         {
           "match": "deepseek",
-          "context": "DEC 23 3B 0B 3B DEC 24 4B 0B 4B DEC 25 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 18B tokens DeepSeek New 01 deepseek-v4-flash 18B tokens DeepSeek New LEARN MORE TOP MODELS ▸ # Unique Users . OpenCode users by model. Daily Weekly Share 0"
+          "context": "DEC 23 3B 0B 3B DEC 24 4B 0B 4B DEC 25 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 19B tokens DeepSeek New 01 deepseek-v4-flash 19B tokens DeepSeek New LEARN MORE TOP MODELS ▸ # Unique Users . OpenCode users by model. Daily Weekly Share 0"
         },
         {
           "match": "DeepSeek",
-          "context": "4B DEC 25 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 18B tokens DeepSeek New 01 deepseek-v4-flash 18B tokens DeepSeek New LEARN MORE TOP MODELS ▸ # Unique Users . OpenCode users by model. Daily Weekly Share 0 OCT 31 OCT 31 0 NOV 1 NOV 1"
+          "context": "4B DEC 25 0B 0B 0B 7 Days Yesterday Share 01 deepseek-v4-flash 19B tokens DeepSeek New 01 deepseek-v4-flash 19B tokens DeepSeek New LEARN MORE TOP MODELS ▸ # Unique Users . OpenCode users by model. Daily Weekly Share 0 OCT 31 OCT 31 0 NOV 1 NOV 1"
         },
         {
           "match": "deepseek",
@@ -6619,27 +6741,27 @@
         },
         {
           "match": "deepseek",
-          "context": "s-5-5 Cost/Session $0.0215 Tokens/Session 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.28 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol $20.00 claude-opus-5-5 Input $2.00 Output $10.00 Cached $0.10 LEARN MOR"
+          "context": "s-5-5 Cost/Session $0.0215 Tokens/Session 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.26 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol $20.00 claude-opus-5-5 Input $2.00 Output $10.00 Cached $0.10 LEARN MOR"
         },
         {
           "match": "deepseek",
-          "context": "ache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 100% claude-opus-5-5 100% gpt-6.1-sol 0% deepseek-v4-flash 0% glm-5.3-flash Cache Ratio 0% Cached 0B Uncached 18B LEARN MORE CACHE RATIO ▸ # Market Share . Compare token"
+          "context": "ache Ratio . Share of input tokens served from cache. Share Ratio Model 0-100% 100% claude-opus-5-5 100% gpt-6.1-sol 0% deepseek-v4-flash 0% glm-5.3-flash Cache Ratio 0% Cached 0B Uncached 18.2B LEARN MORE CACHE RATIO ▸ # Market Share . Compare tok"
         },
         {
           "match": "DeepSeek",
-          "context": "21 DEC 21 6.1B DEC 22 DEC 22 3.3B DEC 23 DEC 23 4.1B DEC 24 DEC 24 84M DEC 25 DEC 25 Market share by model author Date DeepSeek Meta Other OCT 31 58.2% 41.8% 0.0% NOV 1 88.8% 11.2% 0.0% NOV 2 34.8% 65.2% 0.0% NOV 3 86.6% 13.4% 0.0% NOV 4 1.6% 98.4"
+          "context": "21 DEC 21 6.1B DEC 22 DEC 22 3.3B DEC 23 DEC 23 4.1B DEC 24 DEC 24 272M DEC 25 DEC 25 Market share by model author Date DeepSeek Meta Other OCT 31 58.2% 41.8% 0.0% NOV 1 88.8% 11.2% 0.0% NOV 2 34.8% 65.2% 0.0% NOV 3 86.6% 13.4% 0.0% NOV 4 1.6% 98.4"
         },
         {
           "match": "DeepSeek",
-          "context": "21 100.0% 0.0% 0.0% DEC 22 100.0% 0.0% 0.0% DEC 23 100.0% 0.0% 0.0% DEC 24 100.0% 0.0% 0.0% DEC 25 100.0% 0.0% 0.0% 01 DeepSeek 84M tokens 100.0 % [*] Dec 25, 2026 LEARN MORE MARKET SHARE ▸ # Geographic Breakdown Share 01 T1 18B tokens 86% 02 Unit"
+          "context": "21 100.0% 0.0% 0.0% DEC 22 100.0% 0.0% 0.0% DEC 23 100.0% 0.0% 0.0% DEC 24 100.0% 0.0% 0.0% DEC 25 100.0% 0.0% 0.0% 01 DeepSeek 272M tokens 100.0 % [*] Dec 25, 2026 LEARN MORE MARKET SHARE ▸ # Geographic Breakdown Share 01 T1 18B tokens 86% 02 Uni"
         },
         {
           "match": "DeepSeek",
-          "context": "(0–100%) Score Output $/1M 01 Muse Wonder Full 79.0 % – 02 Muse Wonder 78.8 % $20/1M 03 Gemini 4 Argon 77.9 % $20/1M 04 DeepSeek V4.1 Flash 1017 77.0 % $1.50/1M 05 Qwen4 Max 75.7 % $4.24/1M 06 Kimi K3.1 Pro 75.5 % $9.50/1M 07 Muse Spark 1.3 75.4 %"
+          "context": "(0–100%) Score Output $/1M 01 Muse Wonder Full 79.0 % – 02 Muse Wonder 78.8 % $20/1M 03 Gemini 4 Argon 77.9 % $20/1M 04 DeepSeek V4.1 Flash 1017 77.0 % $1.20/1M 05 Qwen4 Max 75.7 % $4.50/1M 06 Kimi K3.1 Pro 75.5 % $10/1M 07 Muse Spark 1.3 75.4 % $4"
         },
         {
           "match": "DeepSeek",
-          "context": "el Speed . Output speed and latency by model. TOK/S TTFT Share Rank Model Output speed (higher is faster) Tok/s TTFT 01 DeepSeek V4 Flash 303/s 1.14s 02 Claude Opus 5.5 151/s 1.92s 03 GPT-6.1 Sol 136/s 1.80s All Open Closed LEARN MORE MODEL SPEED ▸"
+          "context": "el Speed . Output speed and latency by model. TOK/S TTFT Share Rank Model Output speed (higher is faster) Tok/s TTFT 01 DeepSeek V4 Flash 303/s 1.14s 02 Claude Opus 5.5 151/s 1.92s 03 GPT-6.1 Sol 134/s 1.77s All Open Closed LEARN MORE MODEL SPEED ▸"
         },
         {
           "match": "deepseek",
@@ -6659,7 +6781,7 @@
         },
         {
           "match": "Price",
-          "context": "81 gpt-6.1-sol $0.0215 claude-opus-5-5 Cost/Session $0.0215 Tokens/Session 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.28 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol $20.00 claude-opus-5-5 Input $2.00"
+          "context": "81 gpt-6.1-sol $0.0215 claude-opus-5-5 Cost/Session $0.0215 Tokens/Session 45K LEARN MORE SESSION COST ▸ # Token Cost . Price per 1M tokens. Share $0.26 deepseek-v4-flash $0.42 glm-5.3-flash $10.00 gpt-6.1-sol $20.00 claude-opus-5-5 Input $2.00"
         },
         {
           "match": "price",
@@ -6918,6 +7040,10 @@
         },
         {
           "match": "pricing",
+          "context": "xt\",\"input_modalities\":[\"text\",\"image\",\"video\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Other\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.0000003\",\"completion\":\"0.0000012\",\"input_cache_read\":\"0.000000006\"},\"top_provider\":{\"context_length\":1048"
+        },
+        {
+          "match": "pricing",
           "context": "mage->text\",\"input_modalities\":[\"text\",\"image\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Other\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.000000035\",\"completion\":\"0.0000001405\",\"input_cache_read\":\"0.0000000015\"},\"top_provider\":{\"context_length"
         },
         {
@@ -6938,10 +7064,6 @@
         },
         {
           "match": "pricing",
-          "context": "xt\",\"input_modalities\":[\"text\",\"image\",\"video\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Other\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.0000003\",\"completion\":\"0.0000012\",\"input_cache_read\":\"0.00000004\"},\"top_provider\":{\"context_length\":10485"
-        },
-        {
-          "match": "pricing",
           "context": "ities\":[\"audio\",\"file\",\"image\",\"text\",\"video\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"Router\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.0000015\",\"completion\":\"0.0000075\",\"image\":\"0.0000015\",\"audio\":\"0.0000015\",\"input_audio_cache\":\"0.00000007"
         },
         {
@@ -6954,7 +7076,7 @@
         },
         {
           "match": "pricing",
-          "context": "e->text\",\"input_modalities\":[\"text\",\"image\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"DeepSeek\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.00000001\",\"completion\":\"0.00000012\",\"input_cache_read\":\"0.00000009\"},\"top_provider\":{\"context_length\":104"
+          "context": "e->text\",\"input_modalities\":[\"text\",\"image\"],\"output_modalities\":[\"text\"],\"tokenizer\":\"DeepSeek\",\"instruct_type\":null},\"pricing\":{\"prompt\":\"0.000000013\",\"completion\":\"0.00000021\",\"input_cache_read\":\"0.000000006\"},\"top_provider\":{\"context_length\":1"
         },
         {
           "match": "pricing",
@@ -8594,8 +8716,46 @@
       "id": "docs-developersgrok",
       "name": "Grok 4.7 Developer Guide",
       "url": "https://docs.x.ai/developers/grok-4-7",
-      "status": "error",
-      "error": "TimeoutError: The read operation timed out"
+      "status": "ok",
+      "hits": 9,
+      "findings": [
+        {
+          "match": "$2.00 / 1M tokens Output price $6.0",
+          "context": "ns Knowledge cutoff May 2026 Modalities Text and image input; text output Output limit No text output limit Input price $2.00 / 1M tokens Output price $6.00 / 1M tokens Reasoning Low, medium, high (default), or xhigh APIs Responses API Tools Function calling , web search , X"
+        },
+        {
+          "match": "free",
+          "context": "It&#x27;s available only in Grok Build , and is billed through your plan there. It is not included in Grok Build&#x27;s free tier. It is not available on the public Grok API. Rates are on the Pricing page. Where it runs   Grok API : get a key f"
+        },
+        {
+          "match": "Pricing",
+          "context": "uild Grok Bot Grok Search docs ⌘K API Console API Console Guides Get started Overview Quickstart Models Grok 4.7 Latest Pricing Release notes Text and reasoning Images and video Voice Tools Files and collections Run in production SDKs and integrat"
+        },
+        {
+          "match": "pricing",
+          "context": "ault), or xhigh APIs Responses API Tools Function calling , web search , X search , code execution Rate limits and live pricing for your team are on the model detail page and Pricing . Important details   We highly recommend setting a prompt_ cach"
+        },
+        {
+          "match": "Pricing",
+          "context": "ng , web search , X search , code execution Rate limits and live pricing for your team are on the model detail page and Pricing . Important details   We highly recommend setting a prompt_ cache_ key (Responses API; x-grok-conv-id header on Chat Co"
+        },
+        {
+          "match": "Pricing",
+          "context": "there. It is not included in Grok Build&#x27;s free tier. It is not available on the public Grok API. Rates are on the Pricing page. Where it runs   Grok API : get a key from the console   US regional endpoint : also served at https:/ / us. api."
+        },
+        {
+          "match": "Pricing",
+          "context": "cement - launch post with demos and full benchmark figures   Models - compare available models and their capabilities   Pricing - token pricing for all models   Previous Models Next Pricing Was this page helpful? Yes No Last updated December 17, 2"
+        },
+        {
+          "match": "pricing",
+          "context": "post with demos and full benchmark figures   Models - compare available models and their capabilities   Pricing - token pricing for all models   Previous Models Next Pricing Was this page helpful? Yes No Last updated December 17, 2026 Copy for LLM"
+        },
+        {
+          "match": "Pricing",
+          "context": "odels - compare available models and their capabilities   Pricing - token pricing for all models   Previous Models Next Pricing Was this page helpful? Yes No Last updated December 17, 2026 Copy for LLM View as Markdown Was this page helpful? Yes N"
+        }
+      ]
     },
     {
       "id": "electronhub-pricing",
@@ -11236,8 +11396,130 @@
       "id": "aihot-free-tokens",
       "name": "AIHOT Token 羊毛聚合页",
       "url": "https://aihot.news/free-tokens",
-      "status": "error",
-      "error": "TimeoutError: The read operation timed out"
+      "status": "ok",
+      "hits": 30,
+      "findings": [
+        {
+          "match": "免费额度与免费 API：Token",
+          "context": "大模型免费额度与免费 API：Token 羊毛 · AIHOT 跳到正文 精选 全部 热点 日报 模型榜 我的 内容 精选 全部 AI 动态 热点榜 AI 日报 主题 收藏 模型 模型榜 重置监控 Token 羊毛 Prompt 合集 Agent 接入 关于 更新日志 反馈 更多"
+        },
+        {
+          "match": "免费领的大模型额度",
+          "context": "收藏 模型 模型榜 重置监控 Token 羊毛 Prompt 合集 Agent 接入 关于 更新日志 反馈 更多 京公网安备11010502063419号 京ICP备2026012723号-5 我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥808 本月已领到 ¥0 下次刷新 北京时间 08:00 我的卡册 57 张，还没收 · 登录后换设备不丢卡 ¥2.5 ◆ TRAE ¥1.7 ◆ 小 小浣熊 100积分 ◆ 海"
+        },
+        {
+          "match": "免费版 部分模型 · 零余额可用 · 每分钟 10 次 · 每小时 250 次",
+          "context": "kling 2 Small 部分模型 · 免费计划超额即停 · 12月25日核实 1 万 Neurons 去领 Fortytwo 免费调用 DeepSeek V4.1 Flash 1017 DeepSeek V4.1 Flash 1017 免费版 部分模型 · 零余额可用 · 每分钟 10 次 · 每小时 250 次 · 12月16日核实 免费 去领 PhanthyWork 每日签到领 300 积分 用于 PhanthyWork 的模型调用，包括 GLM-5.4、Kimi K3 和 DeepSeek V4.1 Flash 1017。 所有模型 · 限产"
+        },
+        {
+          "match": "免费领 1 亿 Token",
+          "context": "6日核实 500 积分 去领 其他福利 硅基流动实名认证送 16 元代金券 还剩 5 天 平台上的所有模型，含 Pro 模型和高速模型；API、批量推理、微调都能用 所有模型 · 要实名 · 12月26日核实 ¥16 去领 超算互联网新用户免费领 1 亿 Token 还剩 5 天 首期 GLM-5.3-Flash，实际发放模型以到账为准 部分模型 · 新用户 · 每日限量 · 12月26日核实 1 亿 Token 去领 华为云码道新用户送 300 积分 还剩 4 天 码道内置模型，如 Kimi K3."
+        },
+        {
+          "match": "免费 去领 微信小程序送 10 亿 Token",
+          "context": "ormat、Motion、Retopology、Rigging、Texture（含 3.6）、UV 和 Polygen Image／Mesh（含 3.0 和 Flash 3.0）。 部分模型 · 要实名 · 限新用户 · 12月26日核实 免费 去领 微信小程序送 10 亿 Token 与 10 万张生图 还剩 5 天 生文：hy4-flash、hy4、DeepSeek V4.1 Flash／1017；生图：hy-image-v3.5-preview（文生图、图生图） 部分模型 · 要实名 · 限产品内使用 · 需微信小"
+        },
+        {
+          "match": "免费用 1 亿 Token",
+          "context": "mage-v3.5-preview（文生图、图生图） 部分模型 · 要实名 · 限产品内使用 · 需微信小程序账号 · 仅限云开发内使用 · 文生图 · 图生图 · 12月23日核实 10 亿 Token 去领 七牛云 Conatus 每天免费用 1 亿 Token 还剩 5 天 七牛云 Conatus Free（qiniu/conatus-free） 部分模型 · 要实名 · 无需充值 · 每日零点重置 · 用尽停用 · 12月26日核实 免费 去用 ScaleDown 12 月限免五款专用模型 还"
+        },
+        {
+          "match": "免费 还剩 5 天 WorkBuddy 内的 Hy4 flash；其他模型及腾讯云 Token",
+          "context": "月限免五款专用模型 还剩 5 天 Classify、Extract、Toolcall、Summarize、Compress 五款专用模型 所有模型 · 无需绑卡 · 12月26日核实 免费 去用 WorkBuddy Hy4 flash 限时免费 还剩 5 天 WorkBuddy 内的 Hy4 flash；其他模型及腾讯云 TokenHub 接口不包含在本次限免中 部分模型 · 限产品内使用 · 仅电脑端 · 每日限额 · 用完后扣积分 · 图片和视频扣积分 · 12月3日核实 免费 去用 LandingAI 新用户领 1000 文档识别积分 LandingAI 文档识"
+        },
+        {
+          "match": "免费领 1 亿 Token",
+          "context": "天体验卡 GLM Coding Plan 支持的模型，包括 GLM-5.4、GLM-5.3、GLM-5.3-Flash 所有模型 · 限产品内使用 · 从未订阅用户 · 每人限领一次 · 12月5日核实 2000 积分 去领 中国电信星辰免费领 1 亿 Token TeleChat3-438B-A24B 部分模型 · 要实名 · 12月25日核实 1 亿 Token 去领 Agenta 免费版注册赠 500 积分 Agenta 内置的 Gemini 3.7 Flash、Gemini 3.8 Flas"
+        },
+        {
+          "match": "新用户免费领 1 亿 Token 还剩 5 天 首期 GLM-5.3-Flash，实际发放模型以到账为准 ",
+          "context": "2月26日核实 500 积分 去领 其他福利 硅基流动实名认证送 16 元代金券 还剩 5 天 平台上的所有模型，含 Pro 模型和高速模型；API、批量推理、微调都能用 所有模型 · 要实名 · 12月26日核实 ¥16 去领 超算互联网新用户免费领 1 亿 Token 还剩 5 天 首期 GLM-5.3-Flash，实际发放模型以到账为准 部分模型 · 新用户 · 每日限量 · 12月26日核实 1 亿 Token 去领 华为云码道新用户送 300 积分 还剩 4 天 码道内置模型，如 Kimi K3.1 Pro、GLM-5.3-Flash、DeepSeek V4.1 Fla"
+        },
+        {
+          "match": "新用户 · 每日限量 · 12月26日核实 1 亿 Token 去领 华为云码道新用户送 300 积分 还",
+          "context": "ro 模型和高速模型；API、批量推理、微调都能用 所有模型 · 要实名 · 12月26日核实 ¥16 去领 超算互联网新用户免费领 1 亿 Token 还剩 5 天 首期 GLM-5.3-Flash，实际发放模型以到账为准 部分模型 · 新用户 · 每日限量 · 12月26日核实 1 亿 Token 去领 华为云码道新用户送 300 积分 还剩 4 天 码道内置模型，如 Kimi K3.1 Pro、GLM-5.3-Flash、DeepSeek V4.1 Flash 所有模型 · 限产品内使用 · 12月26日核实 300 积分 去领 腾讯云 TokenHub 语言与多模态各送"
+        },
+        {
+          "match": "新用户 · 12月26日核实 免费 去领 微信小程序送 10 亿 Token 与 10 万张生图 还剩 5",
+          "context": "ess、Component、Format、Motion、Retopology、Rigging、Texture（含 3.6）、UV 和 Polygen Image／Mesh（含 3.0 和 Flash 3.0）。 部分模型 · 要实名 · 限新用户 · 12月26日核实 免费 去领 微信小程序送 10 亿 Token 与 10 万张生图 还剩 5 天 生文：hy4-flash、hy4、DeepSeek V4.1 Flash／1017；生图：hy-image-v3.5-preview（文生图、图生图） 部分模型 · 要实名 · 限产品内使用 · 需微信小程序账号 · 仅限云开发内使用"
+        },
+        {
+          "match": "新用户领 1000 文档识别积分 LandingAI 文档识别额度，可用于 DPT-3 Pro、DPT-3",
+          "context": "dy 内的 Hy4 flash；其他模型及腾讯云 TokenHub 接口不包含在本次限免中 部分模型 · 限产品内使用 · 仅电脑端 · 每日限额 · 用完后扣积分 · 图片和视频扣积分 · 12月3日核实 免费 去用 LandingAI 新用户领 1000 文档识别积分 LandingAI 文档识别额度，可用于 DPT-3 Pro、DPT-3 Verity 等文档解析与提取模型 部分模型 · 新用户 · 无需绑卡 · 12月26日核实 ≈¥67 去领 VLM Run 新用户送 10 美元 Starter 内调用 VLM Run 自研 Orion 2，如 Fast、Auto 和"
+        },
+        {
+          "match": "新用户 · 无需绑卡 · 12月26日核实 ≈¥67 去领 VLM Run 新用户送 10 美元 Star",
+          "context": "扣积分 · 图片和视频扣积分 · 12月3日核实 免费 去用 LandingAI 新用户领 1000 文档识别积分 LandingAI 文档识别额度，可用于 DPT-3 Pro、DPT-3 Verity 等文档解析与提取模型 部分模型 · 新用户 · 无需绑卡 · 12月26日核实 ≈¥67 去领 VLM Run 新用户送 10 美元 Starter 内调用 VLM Run 自研 Orion 2，如 Fast、Auto 和 Pro 模式。 部分模型 · 免绑卡 · 每分钟10次 · 12月26日核实 ≈¥67 去领 VModel 新用户送 10 美元模型调用额度 所有模型，包括"
+        },
+        {
+          "match": "新用户送 10 美元模型调用额度 所有模型，包括 VModel 的 Talking Photo Turbo",
+          "context": "领 VLM Run 新用户送 10 美元 Starter 内调用 VLM Run 自研 Orion 2，如 Fast、Auto 和 Pro 模式。 部分模型 · 免绑卡 · 每分钟10次 · 12月26日核实 ≈¥67 去领 VModel 新用户送 10 美元模型调用额度 所有模型，包括 VModel 的 Talking Photo Turbo 视频生成模型，以及平台的图像、视频和文本模型 所有模型 · 免绑卡 · 余额不足即停 · 12月26日核实 ≈¥67 去领 商汤小浣熊新用户免费领最高 9,000 积分 小浣熊内可用的日日新 SenseNova 模型及 AI 办公任务，按"
+        },
+        {
+          "match": "新用户免费领最高 9,000 积分 小浣熊内可用的日日新 SenseNova 模型及 AI 办公任务，按实",
+          "context": "用户送 10 美元模型调用额度 所有模型，包括 VModel 的 Talking Photo Turbo 视频生成模型，以及平台的图像、视频和文本模型 所有模型 · 免绑卡 · 余额不足即停 · 12月26日核实 ≈¥67 去领 商汤小浣熊新用户免费领最高 9,000 积分 小浣熊内可用的日日新 SenseNova 模型及 AI 办公任务，按实际用量扣积分 部分模型 · 限新用户 · 最高额度需两端登录 · 12月25日核实 ≈¥51 去领 TRAE 国内版新用户注册送 1000 积分 适用于免费账号可调用的内置模型，如 GLM-5.3、DeepSeek-V4-Pro 所有模型"
+        },
+        {
+          "match": "新用户 · 最高额度需两端登录 · 12月25日核实 ≈¥51 去领 TRAE 国内版新用户注册送 100",
+          "context": "视频和文本模型 所有模型 · 免绑卡 · 余额不足即停 · 12月26日核实 ≈¥67 去领 商汤小浣熊新用户免费领最高 9,000 积分 小浣熊内可用的日日新 SenseNova 模型及 AI 办公任务，按实际用量扣积分 部分模型 · 限新用户 · 最高额度需两端登录 · 12月25日核实 ≈¥51 去领 TRAE 国内版新用户注册送 1000 积分 适用于免费账号可调用的内置模型，如 GLM-5.3、DeepSeek-V4-Pro 所有模型 · 限产品内使用 · 仅电脑端 · 12月25日核实 ≈¥50 去领 Drex 新人 5 美元模型调用额度 适用 Drex Max v2"
+        },
+        {
+          "match": "新用户 · 实名认证 · 名额有限 · 12月25日核实 ¥25 去领 阿里云百炼新人部分模型各送 100",
+          "context": "· 12月26日核实 ≈¥33 去领 优刻得星图新客领 25 元算力金 星图模型服务。活动页列出 DeepSeek、通义千问、Kimi、智谱 GLM、MiniMax 等系列，具体可抵扣型号以星力卡适用范围为准。 部分模型 · 要实名 · 限新用户 · 实名认证 · 名额有限 · 12月25日核实 ¥25 去领 阿里云百炼新人部分模型各送 100 万 Token 北京地域的部分模型，例如 qwen4-max、qwen3.8-max、qwen3.8-flash、kimi-k3.1-pro、kimi-k2.7-code、deepseek-v4.1-flash 和 deepseek-v4"
+        },
+        {
+          "match": "新用户首月 5000 积分 所有模型，如 Qwen4-Max、DeepSeek V4.1 Flash、Ki",
+          "context": "的 Qwen3.8 Max、无后缀的 DeepSeek V4 Pro 和 Kimi K3 无新手额度。 部分模型 · 要实名 · 只限北京地域 · 需通用 API Key · 用完自动转付费 · 12月11日核实 ≈¥0.6 起 去领 秒悟新用户首月 5000 积分 所有模型，如 Qwen4-Max、DeepSeek V4.1 Flash、Kimi K3.1 Pro、MiniMax M3.1 Flash、GLM-5.3-Flash，以及图像、视频等模型 所有模型 · 限产品内使用 · 12月26日核实 5000 积分 去领 千问办公首次激活桌面端送 30 天基础版 千问办公个人基"
+        },
+        {
+          "match": "新用户 · 无需绑卡 · 12月25日核实 500 积分 去领 Qoder 新人 300 Credits ",
+          "context": ".7 Flash、Gemini 3.8 Flash、Gemini 4 Hydrogen、Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Neon，积分也用于智能体运行时间。 部分模型 · 限产品内使用 · 限新用户 · 无需绑卡 · 12月25日核实 500 积分 去领 Qoder 新人 300 Credits 加两周 Pro Qoder CN 试用期可用 Qwen4-Max、GLM-5.3、MiniMax-M3.1-Flash、Qwen3.8-Max、Qwen3.8-Flash 等模型，按账号权益开放 部分模型 · 限产品内使用 · 12月25日"
+        },
+        {
+          "match": "新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM",
+          "context": "wen4-Max、GLM-5.3、MiniMax-M3.1-Flash、Qwen3.8-Max、Qwen3.8-Flash 等模型，按账号权益开放 部分模型 · 限产品内使用 · 12月25日核实 300 Credits 去领 ZCode 新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token） 部分模型 · 限产品内使用 · 仅电脑端 · 两款模型各有独立额度 · 12月26日核实 免费 去领 阿里云在读学生领 300 元模型抵扣金 百炼后付费推理、训练、部署、知识库；可抵高校"
+        },
+        {
+          "match": "赠送 Token 按模型榜官方价（一般用量，缓存命中 : 输入 : 输出 = 7 : 2 : 1，无单独",
+          "context": "请求排队 · 不建议生产使用 · 12月25日核实 免费 去用 怎么折算、怎么核实？ 规则 折成人民币。 赠金和代金券按面值计算（1 美元约合 6.68 元）。积分按适用于这类用户的官方单独售价折算，不含限时加赠，暂无适用单价的暂不折价。赠送 Token 按模型榜官方价（一般用量，缓存命中 : 输入 : 输出 = 7 : 2 : 1，无单独缓存价的按输入价计）折算，多个模型各送一份的只计一个模型；仅限产品内使用的 Token、按次赠送和长期免费模型暂不折价。 只算核实过的。 「今天还能领」只统计在官方页面或客户端核实过的额度。仅见于社区消息的会标「待官方确认」，不计入总数；仅"
+        },
+        {
+          "match": "赠送和长期免费模型暂不折价",
+          "context": "折算，不含限时加赠，暂无适用单价的暂不折价。赠送 Token 按模型榜官方价（一般用量，缓存命中 : 输入 : 输出 = 7 : 2 : 1，无单独缓存价的按输入价计）折算，多个模型各送一份的只计一个模型；仅限产品内使用的 Token、按次赠送和长期免费模型暂不折价。 只算核实过的。 「今天还能领」只统计在官方页面或客户端核实过的额度。仅见于社区消息的会标「待官方确认」，不计入总数；仅限学生或到期自动扣费的活动也不计入总数。活动到期后自动下架，关键规则不明确时会暂停展示。核实日期为最近一次核对规则的时"
+        },
+        {
+          "match": "100 万 Token",
+          "context": "剩 4 天 码道内置模型，如 Kimi K3.1 Pro、GLM-5.3-Flash、DeepSeek V4.1 Flash 所有模型 · 限产品内使用 · 12月26日核实 300 积分 去领 腾讯云 TokenHub 语言与多模态各送 100 万 Token 还剩 5 天 TokenHub 全部语言模型与多模态理解模型（含 Hy4、Hy4 flash、DeepSeek V4 Pro／V4.1 Flash、GLM-5.4／5.3、Kimi K3.1 Pro／K3、MiniMax-M4 等），视觉"
+        },
+        {
+          "match": "100 万 Token",
+          "context": "eepSeek、通义千问、Kimi、智谱 GLM、MiniMax 等系列，具体可抵扣型号以星力卡适用范围为准。 部分模型 · 要实名 · 限新用户 · 实名认证 · 名额有限 · 12月25日核实 ¥25 去领 阿里云百炼新人部分模型各送 100 万 Token 北京地域的部分模型，例如 qwen4-max、qwen3.8-max、qwen3.8-flash、kimi-k3.1-pro、kimi-k2.7-code、deepseek-v4.1-flash 和 deepseek-v4-pro-081"
+        },
+        {
+          "match": "800 万 Token",
+          "context": "5.3、MiniMax-M3.1-Flash、Qwen3.8-Max、Qwen3.8-Flash 等模型，按账号权益开放 部分模型 · 限产品内使用 · 12月25日核实 300 Credits 去领 ZCode 新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token） 部分模型 · 限产品内使用 · 仅电脑端 · 两款模型各有独立额度 · 12月26日核实 免费 去领 阿里云在读学生领 300"
+        },
+        {
+          "match": "300 万 Token",
+          "context": "Qwen3.8-Max、Qwen3.8-Flash 等模型，按账号权益开放 部分模型 · 限产品内使用 · 12月25日核实 300 Credits 去领 ZCode 新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token） 部分模型 · 限产品内使用 · 仅电脑端 · 两款模型各有独立额度 · 12月26日核实 免费 去领 阿里云在读学生领 300 元模型抵扣金 百炼后付费推理、训练、部署、知识"
+        },
+        {
+          "match": "500 万 Token",
+          "context": "账号权益开放 部分模型 · 限产品内使用 · 12月25日核实 300 Credits 去领 ZCode 新用户 5 天体验，每天 800 万 Token GLM-5.4（每天 300 万 Token）和 GLM-5.3-Flash（每天 500 万 Token） 部分模型 · 限产品内使用 · 仅电脑端 · 两款模型各有独立额度 · 12月26日核实 免费 去领 阿里云在读学生领 300 元模型抵扣金 百炼后付费推理、训练、部署、知识库；可抵高校 AI 通行证和 Qoder CN 专业版首月各一"
+        },
+        {
+          "match": "¥808 本月已领到 ¥0 下次刷新 北京时间 08:00 我的卡册",
+          "context": "t 接入 关于 更新日志 反馈 更多 京公网安备11010502063419号 京ICP备2026012723号-5 我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥808 本月已领到 ¥0 下次刷新 北京时间 08:00 我的卡册 57 张，还没收 · 登录后换设备不丢卡 ¥2.5 ◆ TRAE ¥1.7 ◆ 小 小浣熊 100积分 ◆ 海 海绵音乐 50积分 ◆ 华 华为云码道 500积分 ◆ M Meoo 200魔粒 ◆ 魔搭社区 4首歌 ◆ M Music 1"
+        },
+        {
+          "match": "¥2.5 ◆ TRAE ¥1.7 ◆ 小 小浣熊 100积分 ◆ 海",
+          "context": "-5 我的 Token 羊毛 Token 羊毛 能免费领的大模型额度，按官方价折成人民币。 提报一条羊毛 怎么折算 今天还能领 ¥808 本月已领到 ¥0 下次刷新 北京时间 08:00 我的卡册 57 张，还没收 · 登录后换设备不丢卡 ¥2.5 ◆ TRAE ¥1.7 ◆ 小 小浣熊 100积分 ◆ 海 海绵音乐 50积分 ◆ 华 华为云码道 500积分 ◆ M Meoo 200魔粒 ◆ 魔搭社区 4首歌 ◆ M Music 1万Neurons ◆ C Cloudflare 免费 ◆ F Fortytwo 300积分 ◆ P Phanth"
+        },
+        {
+          "match": "¥334 ◆ R Rime ¥33 ◆ A Nace AI ¥17 ",
+          "context": "魔粒 ◆ 魔搭社区 4首歌 ◆ M Music 1万Neurons ◆ C Cloudflare 免费 ◆ F Fortytwo 300积分 ◆ P PhanthyWork 100积分 ◆ A AStudio 2500积分 ◆ 云 云知声 ¥334 ◆ R Rime ¥33 ◆ A Nace AI ¥17 ◆ L LiveKit ¥10 ◆ 蚂 蚂蚁百灵 能当 API 用 每天都能领 TRAE 每天签到领 50 积分 适用于免费账号可调用的内置模型，如 GLM-5.3、DeepSeek-V4-Pro 所有模型 · 限产品内使用 · 仅电脑端"
+        }
+      ]
     },
     {
       "id": "hf-inference-credit-policy",
