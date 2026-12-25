@@ -98,6 +98,13 @@
       <description>长期免费 · 规则：用可收信的邮箱注册并完成人机验证，每人只允许一个账号。按输入和输出合计扣减，失败的请求不计。额度注册时一次性发放，用完即止，不重置不补充；每账号最多 5 个并发请求。（优惠以官方页面为准）</description>
     </item>
     <item>
+      <title>MegaSeek：MegaSeek 免费档：每日 1 亿（100M）Token 调 deepseek-v4.1-flash（OpenAI </title>
+      <link>https://megaseek.dev/</link>
+      <guid isPermaLink="false">megaseek-free-daily</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>长期免费 · 规则：官网首页原文「100M tokens a day. Free.」「deepseek-v4.1-flash, reset every day at 00:00 UTC」；pricing 页 Free 档：$0/day、Rate limit 10 RPM、Concurrent requests 3、Context 200K、Daily tokens 100M，无需绑卡；docs 页「100M tokens per UTC day on deepseek-v4.1-flash. The allowance resets at 00:00 UTC」。限速超额返回 429 rate_limit_error（带 Retry-After）；当日 Token 用尽返回 429 insufficient_quota，至 00:00 UTC 重置（x-quota-reset 给出重置时刻，四个响应头随附每日余量）。Base URL 改为 https://api.megaseek.dev/v1 并填官网获取的 API Key，仅 deepseek-v4.1-flash 一个模型。（优惠以官方页面为准）</description>
+    </item>
+    <item>
       <title>天翼 AI 开放平台：天翼 AI：Xing4.1-Preview 10 亿 Token 资源包券，领券后 10 日内 0 元核销</title>
       <link>https://console.teleai.com.cn/model-service-web/coupon</link>
       <guid isPermaLink="false">teleai-xing41-preview-1b</guid>
@@ -1923,6 +1930,20 @@
       <guid isPermaLink="false">qoder-referral-500credits</guid>
       <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
       <description>注册赠送 · 规则：官方活动页原文：「恭喜您，获得好友分享专属福利 500 Credits——立即注册并完成付费订阅后即可领取」；标准注册礼「注册即送 300 Credits，首月订阅 Pro/Pro+ Credits 翻倍」+「2 周免费试用」；限时特价自 2026-12-01：「Lite 月付首购 4.9 美金，Pro 月付首购 9.9 美金，Pro+ 月付首购 Credits 翻倍」，数量有限先到先得；订阅用户「每天可领取 100 Credits，每笔自领取起 30 天内有效」。邀请三档（好友注册 50/活跃 100/首购 1,000 Credits，好友得 500）。页面为 JS 渲染，证据经浏览器快照核验。（优惠以官方页面为准）</description>
+    </item>
+    <item>
+      <title>Capy：Capy 免费档：完整桌面端（macOS/Win/Linux）+ 4 个无限量免费模型（Particle-1 全球可用无</title>
+      <link>https://capy.ai/free</link>
+      <guid isPermaLink="false">capy-free-models</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>长期免费 · 规则：官网 free 页原文「Get the full Capy app, 4 unlimited models and 100 free review credits a month. No card required.」；「All four have unlimited use, with Particle-1 free everywhere and three available in 4 countries on web and desktop」——Particle-1 全球可用且无广告（low/medium/high 推理档），DeepSeek V4.1 Flash 1214（默认免费模型，支持视觉与可选推理）、DeepSeek V4.1 Flash 1017 与 GLM-5.3-Flash 仅在美国、加拿大、英国、澳大利亚的 Capy web/desktop 线程内免费，由 composer 上方小广告卡支持（广告不进代码与 pull request）；免费档 agent 与 Captain 只在本机桌面端运行（每个本地线程独立 git worktree），云端机器需付费档或 Capy 积分（付费自 Lite $20/月起）；Review 计分 Low=1、Medium=5、High=10 积分/次。（优惠以官方页面为准）</description>
+    </item>
+    <item>
+      <title>dots Studio：小红系 dots Studio 开源 dots3-note Preview（280B 总参/16B 激活、512K 上下</title>
+      <link>https://studio.dots.ai/dots/dots3-zh.html</link>
+      <guid isPermaLink="false">dots-studio-note-preview</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>免费模型 · 规则：发布页原文「今天，我们开源 dots3-note Preview。作为目前 dots3 系列中最轻量的模型，note 的总参数为 280B、激活参数为 16B，支持 512K 上下文，具备文本、视觉和语音的多模态理解能力」「如需使用模型 API，可访问这里申请」；模型按 Apache 2.0 发布于 Hugging Face 与 GitHub（dots-studio/dots3-note-prev）；API 开放平台 dots.ai/platform 登录页实测需 +86 手机号验证码或小红书扫码（新用户可直接登录）；免费期与调用配额以登录后平台显示为准，本条不折算 Token；dots3 完整系列将含 note/jazz/aria。（优惠以官方页面为准）</description>
     </item>
   </channel>
 </rss>

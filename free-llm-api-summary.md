@@ -6,6 +6,7 @@
 
 | 权益 | 额度 | 核验日期 |
 | --- | --- | --- |
+| [MegaSeek](https://tokenmost.com/platform/megaseek.html#deal-megaseek-free-daily) | 1 亿 Token/日 | 2026-12-25 |
 | [QuWork](https://tokenmost.com/platform/quwork.html#deal-quwork-free-points) | 100 积分/日 | 2026-12-12 |
 | [OpenRouter](https://tokenmost.com/platform/openrouter.html#deal-openrouter-free) | 50 次请求/日 | 2026-12-07 |
 | [Groq](https://tokenmost.com/platform/groq.html#deal-groq-free) | 20 万 Token/日 | 2026-12-20 |
@@ -63,6 +64,7 @@
 | [Tavily](https://tokenmost.com/platform/tavily.html#deal-tavily-researcher-monthly) | 1,000 积分/月 | 2026-12-24 |
 | [PhanthyWork](https://tokenmost.com/platform/phanthywork.html#deal-phanthywork-free-monthly) | 3,000 积分/月 | 2026-12-24 |
 | [千问办公](https://tokenmost.com/platform/%E5%8D%83%E9%97%AE%E5%8A%9E%E5%85%AC.html#deal-qwenwork-invite-28cny) | ¥28/月 | 2026-12-24 |
+| [Capy](https://tokenmost.com/platform/capy.html#deal-capy-free-models) | 100 积分/月 | 2026-12-25 |
 
 ## 新人一次性 / 限时试用
 
@@ -133,6 +135,7 @@
 | [OpenCode](https://tokenmost.com/platform/opencode.html#deal-opencode-zen-free) | 限时免费型号随官方目录滚动 · 免费对话限 OpenCode | 2026-12-12 |
 | [七牛云](https://tokenmost.com/platform/%E4%B8%83%E7%89%9B%E4%BA%91.html#deal-qiniu-kimi-k3-free) | 七牛云免费体验模型换防：Kimi-K3 Free 已转付费（输出 0.1 元/K，12-08 核）；现挂免费体验为 Nemotron 3 Ultra Free 与 Conatus Free | 2026-12-24 |
 | [OVHcloud](https://tokenmost.com/platform/ovhcloud.html#deal-ovh-ai-endpoints-free-models) | 免注册调用 Free 模型 · OpenAI 兼容 API · 文本/TTS/图像 · 模型列表随目录更新 | 2026-12-20 |
+| [dots Studio](https://tokenmost.com/platform/dots-studio.html#deal-dots-studio-note-preview) | 小红系 dots Studio 开源 dots3-note Preview（280B 总参/16B 激活、512K 上下文、文本视觉语音多模态，Apache 2.0），官方 API 开放平台可申请（+86 手机号或小红书扫码登录） | 2026-12-25 |
 
 ## 申请制权益
 
