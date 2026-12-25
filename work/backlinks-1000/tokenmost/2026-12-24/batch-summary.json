@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-24",
+  "batch": "backlinks-1000 第六批",
+  "deals_snapshot": {"published": 273, "verified": 222, "source": "deals.json", "captured_at": "2026-12-24"},
+  "patrol": {
+    "in_flight_open_before": 16,
+    "state_changes": [
+      {"repo": "DobroslavRadosavljevic/awesome-startup-deals", "num": 17, "from": "open", "to": "closed_unmerged",
+       "closed_at": "2026-12-18T23:11:08Z", "reason": "maintainer: ledger is general API quotas, wants startup-credit-programs-with-founder-eligibility directory"}
+    ],
+    "live_positions_verified": 6,
+    "live_notes": [
+      "dalisoft/awesome-ai-coding default branch is master (not main); entry verified on master README",
+      "wool-gathering rows survived daily auto-update",
+      "taishi-i #451 still open, clean; develop JSON 0 hits (not merged); next weekly regen ~12-28 is acceptance point",
+      "howardpen9 #312 mergeable_state=behind (base moved), CI Validate PR still not enabled"
+    ]
+  },
+  "submissions": [
+    {"repo": "eudk/awesome-ai-tools", "stars": 628, "kind": "pr", "num": 1240,
+     "url": "https://github.com/eudk/awesome-ai-tools/pull/1240",
+     "landing": "Foundation Models & APIs › Model comparison & pricing, after Price Per Token (alphabetical last)",
+     "site_page": "https://tokenmost.com/en.html", "diff": "README.md +1/-0", "commit": "8ce863b3",
+     "mergeable": "clean", "template": "filled fully (relationship=creator, independent evidence=cssmagic#80/dalisoft#171/free-ai-tokens)"},
+    {"repo": "dukeluo/awesome-awesome-ai", "stars": 140, "kind": "pr", "num": 26,
+     "url": "https://github.com/dukeluo/awesome-awesome-ai/pull/26",
+     "landing": "AI Directories table last row (descending star order, 5 stars disclosed)",
+     "entry": "KJAI123/tokenmost with stars/last-commit badges", "diff": "README.md +1/-0", "commit": "55749750",
+     "mergeable": "unstable (CodeRabbit CI in progress)", "template": "6-item checklist ticked, early-stage clause cited"},
+    {"repo": "dr-mushtaq/Awesome-AI-Tools-Resources", "stars": 10, "kind": "pr", "num": 207,
+     "url": "https://github.com/dr-mushtaq/Awesome-AI-Tools-Resources/pull/207",
+     "landing": "Important Github Repo table, after Awesome AI Startups (#202 precedent)",
+     "entry": "KJAI123/tokenmost with en.html URL in description", "diff": "README.md +1/-0", "commit": "2ceb6b6",
+     "mergeable": "clean", "template": "none in repo"}
+  ],
+  "dropped": [
+    {"repo": "steven2358/awesome-generative-ai", "stars": 12920, "reason": "all channels closed: PRs restricted to collaborators (CONTRIBUTING note 2026-11-20); POST /issues returns 404 (last external issue 2026-11-20); discussions disabled; no workaround attempted per white-hat rules"}
+  ],
+  "eliminated": [
+    {"repo": "xioanchin/awesome-launch-platforms", "reason": "requires entries to have a clear product-submission channel; tokenmost.com has none (no submit page/email/issues) - honest drop"},
+    {"repo": "Sagargupta16/awesome-mcp-servers", "reason": "MCP-server-only scope, no resources landing"},
+    {"repo": "Zijian-Ni/awesome-ai-agents-2026", "reason": "self-merges only, generated site repo, agents scope"},
+    {"repo": "Kashan-2912/awesome-free-ai-credits", "reason": "perfect topic but 0 merges - deferred per zero-merge rule"},
+    {"repo": "RomeroYang/free-llm-api-deals", "reason": "0 PRs - deferred"},
+    {"repo": "alexxcastle/awesome-free-ai-deals", "reason": "0 merges - deferred"},
+    {"repo": "yanstu/awesome-free-ai-cloud-deals", "reason": "0 PRs, entries point to own blog"},
+    {"repo": "gaohuazi/awesome-ai-free-deals", "reason": "auto-generated daily"},
+    {"repo": "289847729/free-ai-tokens", "reason": "name-colliding third-party tracker - avoid"},
+    {"repo": "haiying-ai/ai-freebie-radar / qunqin24/Pulse / others", "reason": "product trackers, not submission lists"}
+  ],
+  "discipline": {
+    "no_new_accounts": true, "no_payment": true, "no_email": true, "no_nudging": true,
+    "old_prs_untouched": true, "forks_reused": true, "token": "git credential fill in-process only"
+  }
+}

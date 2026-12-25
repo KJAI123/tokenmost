@@ -1317,3 +1317,17 @@
 - **git**：本节写入后立即 add 暂存（防再次被 reset 盖丢；commit 仍被 Mimosa 38 项存量误报拦）。
 - **✅ 百家号弹药入库 b8**（12-23 产稿）：《12 月国际平台免费额度盘点》——只用 4 条 verified（Claude Duet $500/周至 1-8、Codex 美加学生 $100、Gonka 每月 ≥1M tokens、OVH 免注册 Free），Railway/AxForge 因 stale 不入正文仅如实说明「状态有变化待核清再写」；content_lint 0 FAIL（纯文本文豁免配图）、零提及 grep 干净；已 git add 暂存。发布待 9222 登录态（百家号在老板 Chrome）。
 - **🎉 外链轮查 12-23（第五批 5 发：2 合并 / 3 open，在途 20→18）**：NoCost **#56 merged**（12-20 03:40 UTC，~3.4h）+ starterpack **#64 merged**（12-20 04:30 UTC，~4.4h）——双双当天合并，raw 主分支条目存活核实（tools.json L11751 / README L204），**live_verified 收录位 4→6 处**；#451 open clean（12-21 周度再生成已落 develop 且无冲突，合并后核下轮 regen 保留性）、#450 open（仓 12-12 后无动静，慢队列符合预期）、#99 open（每日 auto commit 只碰 README/docs/index.html，与 ai-ml.json PR 无冲突）。仓动态：NoCost 12-20 起 issue 提单通道取消改 PR-only（不影响已收录条目）；0 评论 0 review 0 CI 拒绝，不催审。回执 work/backlinks-1000/tokenmost/2026-12-23/patrol.md。
+
+## 📋 12-24：v3 续跑——发布线第 6 天全锁，外链第六批侦察+投放已启动
+
+- **登录态实测（Storage.getCookies）**：9223 里 csdn 16 cookie 无登录、zhihu/jianshu 零 cookie；**9222 连续第 6 天离线**。知乎解禁复核（12-22 06:39 已过期 2 天）、c10/js2/b8 发布全部继续锁。
+- **Google 收录矩阵查证（应老板 12-20 问「分发了多少渠道」）**：站内✅（首页/英文页+8 攻略收录、品牌词有 SERP 摘要）、知乎✅（专栏+3 回答全出词——**最有效分发渠道**）、掘金❌（J7/J8 发布一周未收录）、CSDN❌（c1 标题【无标题】+零提及=品牌词结构性隐形）、简书❌、头条❌（同题材竞品占位）。结论：带站名内容 Google 全收，零提及渠道只走主题词长尾。
+- **外链第六批启动**：crawler-assistant 后台执行（轮查在途 18 + 侦察投放新候选 ≤5 仓，三查规则+保守句式，材料落 work/backlinks-1000/tokenmost/2026-12-24/）。今日先期抽查：taishi-i #451 / WangRongsheng #450 / mahseema #2827 均 Open 无变化。
+- **✅ 外链第六批完成（12-24，crawler-assistant）——轮查+新投 3 PR**：①轮查 17 发全量：唯一状态变化 = awesome-startup-deals **#17 于 12-18 被婉拒关闭**（维护者口径：要 founder-eligibility 创业信用专目录，通用额度账本不合；closed 不收录累计 6 发）；**在途口径修正为 16 发**（12-23 的「18」混入了 #17/#80 计数）；已收录 6 处 live 全存活复核（陷阱：dalisoft/awesome-ai-coding 默认分支是 master 非 main，轮查 raw 路径要按 API default_branch）；#451 仍 open/clean（develop JSON 0 命中=未合并，12-28 前后周度再生成为 #370 教训验收点）。②新投 3 发（在途 16→19）：eudk/awesome-ai-tools **#1240**（628★，Model comparison & pricing 节字母序末位，该仓 12-24 当日仍人工合并）、dukeluo/awesome-awesome-ai **#26**（140★，AI Directories 节星数降序末位+早期仓 5★ 如实披露走例外条款）、dr-mushtaq/Awesome-AI-Tools-Resources **#207**（10★ 但 30 天 35 合并快队列，Important Github Repo 节 #202 目录引用先例）。③淘汰：steven2358/awesome-generative-ai（12.9k★）三通道实测全关（PR 限协作者+issue POST 404+discussions 关）不绕行；xioanchin（当日 9 合并高优仓）因「clear way to submit products」硬门槛不满足诚实弃投。条目行四版独立改写，正文数字只带日期口径「270+ published as of 2026-12-24」。详见 `data-research/seo/github-backlinks-log.md` 12-24 节；回执 `work/backlinks-1000/tokenmost/2026-12-24/batch.md`。
+- **弹药盘点**：c10（CSDN，持久副本 workspace 根）/ js2（简书）/ b8（百家号 12-23 产）/ J9（掘金，待授权）——四发过闸备稿，登录态/授权一到位即发。
+
+## 📋 12-25：v3 续跑——发布线第 7 天全锁，第六批 3 发首轮回访均 Open
+
+- **登录态**：9222 连续第 7 天离线；9223 csdn 16 cookie 无登录、zhihu/jianshu/baijiahao 全零。知乎解禁复核（过期 3 天）与 c10/js2/b8 发布继续锁。
+- **第六批回访（12-24 投 3 发）**：eudk #1240 Open（该仓当日合并节奏，次日未出属正常）、dukeluo #26 Open——**CodeRabbit 机器人建议延期**（理由「数据集含商业链接不符合早期项目标准」，机器意见非人工裁决，不行动等人工复核）、dr-mushtaq #207 Open（快队列 35 合并/30 天，观察）。下轮重点：#1240/#207 出结果、#26 人工是否跟进。
+- **c10 持久副本核实在位**（workspace 根，12-24 03:50 版）。

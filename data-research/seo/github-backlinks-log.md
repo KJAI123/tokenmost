@@ -274,3 +274,47 @@ tokenmost.com 主站 HTTP 200（12-04 08:32 核）。
 ### 五、回执与原始数据
 
 `work/backlinks-1000/tokenmost/2026-12-23/`：patrol.md（逐仓判定+下一步）、summary.json（API 汇总）、api/ 38 个原始 JSON/raw 文件、patrol_api.py + verify_live.py（可复跑脚本，凭据 git credential fill 进程内使用）。
+
+## 12-24 第六批：轮查 17 发（1 关闭变化）+ 新投 3 PR（2026-12-24 执行，外链智能体）
+
+### 一、轮查结果（修正 12-23 台账口径）
+
+- **唯一状态变化**：DobroslavRadosavljevic/awesome-startup-deals **#17 于 12-18 23:11 UTC 被婉拒关闭**（未合并）——落在 12-16 与 12-23 两次轮查之间故漏记。维护者口径：Deal Aggregators 要「startup credit programs with founder eligibility」专目录，通用 API 额度/试用/折扣账本不合（与 #8 同型）。按纪律不重投；**closed 不收录累计 6 发**（#7/#49/#13/#8/#12/#17）。
+- **在途口径修正**：12-23 写「18 发」混入了已关闭 #17 与已合并 #80；12-24 实测在途 **16 发**（14 PR + 2 Issue），全部 0 新评论 0 新 review 0 CI 拒绝。加本轮新投 3 PR → **19 发**。
+- 观察点：#451（taishi-i）仍 open/clean，develop JSON 0 命中（未合并），下次周度再生成约 12-28 为 #370 教训验收点；#312（howardpen9）mergeable_state=behind（base 有新提交），CI「Validate PR」仍未被放行；#99 mergeable 暂态 null/unknown（GitHub 未算完）；#205 维护者 12-01 终审口径未变，留置不催。
+- **已收录 6 处 live 存活核查全 ✅**（本轮 raw 复抓）：ai-megalist #81（README 行+tools/tokenmost.md 200）、awesome-ai-coding #171、cssmagic #80（双语）、wool-gathering #1（**经受住每日自动更新**）、NoCost #56（tools.json）、starterpack #64（README 行）。live_verified = 6 维持。
+- ⚠️ **分支陷阱**：dalisoft/awesome-ai-coding 默认分支是 **master 非 main**（raw main 404；master 上收录行在位，仓 12-24 仍活跃）。旧收录位轮查分支名以 API `default_branch` 为准。
+
+### 二、候选侦察（新词族 17 组搜索，池 ~30 → 深查 10 → 投 3，第 5 发无合格候选如实留空）
+
+- **入选三查**：eudk/awesome-ai-tools 628★（CONTRIBUTING 严格+PR 模板+12-24 当日人工合并；Model comparison & pricing 节先例=Price Per Token/HandyAI）；dukeluo/awesome-awesome-ai 140★（AI Directories 节**星数降序**插入，30 天 2 外部合并，12-20 刚 audited）；dr-mushtaq/Awesome-AI-Tools-Resources 10★（30 天 35 合并，Important Github Repo 节 #202 目录引用先例）；steven2358/awesome-generative-ai 12.9k★（CONTRIBUTING 11-20 起 **PR 限协作者**→实测 POST /issues **404**、仓内最后外部 issue 停在 11-20、discussions=false——**三通道全关，淘汰**，未绕行）。
+- **淘汰与暂缓**：xioanchin/awesome-launch-platforms（5★ JSON 真源+当日 9 合并的高优仓，但硬门槛「clear way to submit products」不满足——tokenmost.com 无投稿通道，诚实弃投）；Sagargupta16/awesome-mcp-servers 847★（MCP 口径）；Zijian-Ni/awesome-ai-agents-2026 262★（自并+站点生成）；Kashan-2912/awesome-free-ai-credits（100% 对口但零合并，暂缓）；RomeroYang、alexxcastle、yanstu、gaohuazi（零合并/自动生成/自家博客）；289847729/free-ai-tokens（与我方数据集同名，避嫌）；haiying-ai/ai-freebie-radar 等（自身是产品非清单）。往轮暂缓 9 仓复核：全部仍无新人工合并（avinash 10-29 / wsxiaoys 03-02 / 0voice 04-18 / filipecalegario 04-16 / aishwaryanr 零合并等），维持暂缓。
+
+### 三、本轮提交（3 发，全部 PR；披露维护者身份；noreply 邮箱；凭据 git credential fill）
+
+| 仓 | 编号 | 落点 | diff | 状态 | 链接 |
+|---|---|---|---|---|---|
+| eudk/awesome-ai-tools（628★） | #1240 | Model comparison & pricing 节末（Price Per Token 行后，字母序收尾）；en.html；PR 模板全填（关系=creator，独立证据=cssmagic #80/dalisoft #171 收录+free-ai-tokens 日更） | README.md +1/−0（commit 8ce863b3） | 🔄 open（clean） | https://github.com/eudk/awesome-ai-tools/pull/1240 |
+| dukeluo/awesome-awesome-ai（140★） | #26 | AI Directories 表末行（星数降序最后位，5★ 如实披露走 criterion 4 早期例外；条目=KJAI123/tokenmost+双徽章） | README.md +1/−0（commit 55749750） | 🔄 open（unstable=CodeRabbit CI 进行中，机器人摘要评论 1 条） | https://github.com/dukeluo/awesome-awesome-ai/pull/26 |
+| dr-mushtaq/Awesome-AI-Tools-Resources（10★） | #207 | Important Github Repo 表（Awesome AI Startups 行后，#202 先例；条目=KJAI123/tokenmost，描述内嵌 en.html） | README.md +1/−0（commit 2ceb6b6） | 🔄 open（clean） | https://github.com/dr-mushtaq/Awesome-AI-Tools-Resources/pull/207 |
+
+- **口径**：条目行四版独立改写（无群发同句），统一「last-checked date」保守句式；数字仅在正文用「270+ published entries as of 2026-12-24」（deals.json 12-24 实抓 273 published/222 verified），未写「每日核验/过期自动下架」等未证表述；站内页统一 en.html。
+- **查重**：四仓 README tokenmost 0 命中、involves:KJAI123 均 0；上游 HEAD 提交前后 assert 一致；三发 diff 均已抓 .diff 核验为干净单行增量。
+- **边界**：未催审、未动旧 PR、未新号（fork 复用+新建均同一账号 KJAI123）、未付费、未发邮件；steven2358 探测两次 404 后停止，未绕行。
+
+### 四、工程坑沉淀（本轮）
+
+1. `github.com/.../pull/N.diff` 直抓 406/302——正解 `patch-diff.githubusercontent.com/raw/<owner>/<repo>/pull/N.diff` + `-L` + UA。
+2. **Issue 创建 404 ≠ has_issues:false**：steven2358 仓 has_issues=true 且 1413 open，仍对外 404（interaction 类限制）——通道可用性判定要「实测 POST + 最近外部 issue 时间」双证据。
+3. submit.py 复用时 WORKROOT 需 makedirs（clone 前置）。
+
+### 五、回执与原始数据
+
+`work/backlinks-1000/tokenmost/2026-12-24/`：batch.md（轮查+侦察+投放全记录）、batch-summary.json、patrol_summary.json + api/（轮查原始 JSON/raw）、patrol_api.py / scout_search.py / scout_vet.py（可复跑）、r1-r4 提交脚本 + receipt-pr-r1..r3.json、三个 PR 的 .diff 文件。
+
+### 六、下轮待办
+
+1. 轮查口径 **19 发**；重点：#1240（该仓当日合并节奏，或最快出结果）、#26（CodeRabbit 结论+维护者态度）、#207（快队列）、#451 合并后的 JSON grep + 12-28 前后周度再生成验收、#312 base 落后处理。
+2. 新收录位例行抽查（NoCost/starterpack/cssmagic）+ dalisoft 仓记住 master 分支。
+3. 30 天无信号池：#99（至 1-19）、#63、#2827——维持不催审。
+4. 第 5 发缺口候选重启条件：Kashan/alexxcastle/RomeroYang 出现首个合并记录；tokenmost 上线公开投稿通道后可重评 xioanchin。
