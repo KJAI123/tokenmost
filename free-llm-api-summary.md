@@ -93,6 +93,7 @@
 | [Qoder CN（阿里）](https://tokenmost.com/platform/qoder%E9%98%BF%E9%87%8C.html#deal-deep-qoder-cn-free) | 300 积分 | 2026-12-12 |
 | [潞晨云](https://tokenmost.com/platform/%E6%BD%9E%E6%99%A8%E4%BA%91.html#deal-deep-luchentech-welfare) | 潞晨云首充满 ¥10 送 ¥10 券，体验分享认证可领 ¥50 券 | 2026-12-07 |
 | [文心快码 Comate](https://tokenmost.com/platform/%E7%99%BE%E5%BA%A6.html#deal-deep-comate-signup) | 5,000 积分 | 2026-12-12 |
+| [秒悟 Meoo](https://tokenmost.com/platform/%E7%A7%92%E6%82%9F-meoo.html#deal-meoo-signup-5000credits) | 5,000 积分 | 2026-12-26 |
 | [讯飞开放平台](https://tokenmost.com/platform/%E8%AE%AF%E9%A3%9E.html#deal-deep-xfyun-spark-freepack-r6) | 200 万 Token | 2026-12-12 |
 | [ZCode](https://tokenmost.com/platform/zcode.html#deal-deep-zhipu-trialplan-r7) | 300 万 Token/日 · 500 万 Token/日 | 2026-12-12 |
 | [MonkeyCode](https://tokenmost.com/platform/monkeycode.html#deal-monkeycode-referral) | 5,000 积分 | 2026-12-12 |

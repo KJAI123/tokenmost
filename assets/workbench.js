@@ -219,6 +219,17 @@ const Workbench = (() => {
       }).join('')+'</div></section>';
   }
 
+  /* 置顶折扣链接同步到主板块行内按钮（v2.35 老板令：置顶有的行内也要有同款按钮）——与 pinnedInvites 同口径 */
+  function inviteRowLink(deal, now = new Date()) {
+    if (deal.placeholder || deal.published === false || !/^https:\/\//i.test(deal.url || '')
+      || typeof deal.pinned_invite_rank !== 'number' || TokenMath.phase(deal, now) !== 'active') return '';
+    const isInvite = deal.via === 'invite';
+    const label = isInvite ? msg('邀请链接', 'Invite link') : msg('折扣链接', 'Get offer');
+    const title = isInvite ? msg('打开 ' + deal.provider + ' 邀请链接', 'Open ' + deal.provider + ' invite link')
+      : msg('打开 ' + deal.provider + ' 折扣链接', 'Open ' + deal.provider + ' offer');
+    return `<a class="go cgo" href="${esc(safeUrl(deal.url))}" target="_blank" rel="noopener nofollow sponsored" title="${esc(title)}">${label}</a>`;
+  }
+
   /* 公网 IP 标注（v2.34 老板令，与聚合页 build_seo 六态口径一致） */
   function netChip(deal) {
     if (deal.category !== 'freecloud' || !deal.net) return '';
@@ -521,5 +532,5 @@ const Workbench = (() => {
     el('search').focus();
   });
 
-  return {msg, locale, groupRows, providerLogo, offerLogo, couponLink, sourceLinks, offerNotes, offerValue, headline, summary, groupSummary, gateLabel, requiresApplication, isFeatured, featuredDeals, pinnedInvites, featuredHeading, bestEase, netChip, easyClaimHeading, isEasyClaim, easeScore, subscriptionCell, timing, freshness, claimLabel, claimNotice, matches, expanded, groupLabel, toggleGroup, updateFilters, refreshNews};
+  return {msg, locale, groupRows, providerLogo, offerLogo, couponLink, inviteRowLink, sourceLinks, offerNotes, offerValue, headline, summary, groupSummary, gateLabel, requiresApplication, isFeatured, featuredDeals, pinnedInvites, featuredHeading, bestEase, netChip, easyClaimHeading, isEasyClaim, easeScore, subscriptionCell, timing, freshness, claimLabel, claimNotice, matches, expanded, groupLabel, toggleGroup, updateFilters, refreshNews};
 })();
