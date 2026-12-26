@@ -108,6 +108,7 @@
 | [七牛云](https://tokenmost.com/platform/%E4%B8%83%E7%89%9B%E4%BA%91.html#deal-qiniu-invite-3m) | 300 万 Token | 2026-12-12 |
 | [free-pi](https://tokenmost.com/platform/free-pi.html#deal-freepi-terminal-free) | 5,000 积分 | 2026-12-12 |
 | [讯飞 AStudio](https://tokenmost.com/platform/%E8%AE%AF%E9%A3%9E-astudio.html#deal-astudio-daily-100) | 1,000 积分 | 2026-12-05 |
+| [WPS 灵犀](https://tokenmost.com/platform/wps-%E7%81%B5%E7%8A%80.html#deal-wps-lingxi-invite-200zhidian) | 200 积分 | 2026-12-27 |
 | [秒悟](https://tokenmost.com/platform/%E7%A7%92%E6%82%9F.html#deal-miao-wu-daily-2000) | 5,000 积分 | 2026-12-12 |
 | [华为果办 OfficeAce](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E6%9E%9C%E5%8A%9E.html#deal-officeace-daily-100) | 300 积分 | 2026-12-12 |
 | [Telnyx](https://tokenmost.com/platform/telnyx.html#deal-telnyx-25usd) | $25 | 2026-12-05 |
