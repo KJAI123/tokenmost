@@ -32,43 +32,43 @@
 - **待复核** `deepseek-server-search-billing`（DeepSeek）：超过 14 天没有被核验通过（https://api-docs.deepseek.com/zh-cn/quick_start/pricing：条目没有可用数字锚点） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `experiential-core-free`（Experiential Labs）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free limits 10 RPM and 250K TPM per core model, with 1M toke」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **疑似已变** `xfyun-spark-x26-nov17`：原文证据句未在源页出现：「注册即可领开发者权益。 MaaS 星火 X2.6 10亿 Tokens 立即领取」 → 复看官方页；下次核验仍对不上会自动降为待复核
-- **源失联** `linuxdo-rss`：连续 121 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-deep-sensenova-xiaohuanxiong`：连续 3 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-runway-free-125`：连续 39 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `terms-96612fe5b9e2`：连续 59 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `tokenrouter-ds41free-model`：连续 13 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `linuxdo-rss`：连续 122 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-deep-sensenova-xiaohuanxiong`：连续 4 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-runway-free-125`：连续 40 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-96612fe5b9e2`：连续 60 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `tokenrouter-ds41free-model`：连续 14 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
 - **领取入口需检查** ace-music-daily-20：连续 24 次未确认可达（http_error）；权益保持原核验状态
 - **领取入口需检查** digitalplat-dpdns-free：连续 24 次未确认可达（access_limited）；权益保持原核验状态
 - **领取入口需检查** oracle-cloud-always-free：连续 24 次未确认可达（access_limited）；权益保持原核验状态
 - **领取入口需检查** comet-free：连续 24 次未确认可达（access_limited）；权益保持原核验状态
 - **领取入口需检查** perplexity-education-pro：连续 24 次未确认可达（access_limited）；权益保持原核验状态
 - **领取入口需检查** vultr-trial-250：连续 24 次未确认可达（access_limited）；权益保持原核验状态
-- **即将超期** `runway-free-125`：13 天没被核验通过（证据页抓不到（HTTPError: HTTP Error 403: Forbidden））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `somark-oxr-free-api`：13 天没被核验通过（证据页正文仅 26 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `quwork-free-points`：13 天没被核验通过（证据页正文仅 28 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `tencenthub-signup`：13 天没被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `openrouter-free`：12 天没被核验通过（锚点 2/2 命中；只有数字锚点且未开 auto_verify，不自动续期）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `anthropic-credits`：13 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `runway-free-125`：14 天没被核验通过（证据页抓不到（HTTPError: HTTP Error 403: Forbidden））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `somark-oxr-free-api`：14 天没被核验通过（证据页正文仅 26 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `quwork-free-points`：14 天没被核验通过（证据页正文仅 28 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `tencenthub-signup`：14 天没被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `openrouter-free`：13 天没被核验通过（锚点 2/2 命中；只有数字锚点且未开 auto_verify，不自动续期）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `anthropic-credits`：14 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-trae-intl-pricing`：11 天没被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-comate-autofree-r2`：13 天没被核验通过（证据页正文仅 25 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-comate-signup`：13 天没被核验通过（证据页正文仅 25 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-comate-autofree-r2`：14 天没被核验通过（证据页正文仅 25 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-comate-signup`：14 天没被核验通过（证据页正文仅 25 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-xai-grok-code-status`：17 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-zhipu-taobao-resale-warning`：13 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-zhipu-taobao-resale-warning`：14 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-gemini-cli-retired-r4`：17 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-together-nofree-r5`：17 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-kimi-k25-offline-r6`：17 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-grok-codefast-r6`：17 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `monkeycode-daily`：13 天没被核验通过（证据页正文仅 17 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `monkeycode-referral`：13 天没被核验通过（证据页正文仅 17 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `xiaomi-mimo-free5`：13 天没被核验通过（证据页正文仅 16 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `catpaw-meituan`：13 天没被核验通过（证据页正文仅 24 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `modelscope-gpu-free`：13 天没被核验通过（证据页正文仅 12 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `monkeycode-daily`：14 天没被核验通过（证据页正文仅 17 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `monkeycode-referral`：14 天没被核验通过（证据页正文仅 17 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `xiaomi-mimo-free5`：14 天没被核验通过（证据页正文仅 16 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `catpaw-meituan`：14 天没被核验通过（证据页正文仅 24 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `modelscope-gpu-free`：14 天没被核验通过（证据页正文仅 12 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `api-relay-distill-warning`：17 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `gemini-code-assist-individuals-sunsets`：17 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `workbuddy-invite-reward`：13 天没被核验通过（证据页正文仅 0 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `agentscope-qwenpaw-free`：13 天没被核验通过（证据页正文仅 53 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `autoclaw-invite-fission`：13 天没被核验通过（证据页正文仅 33 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `electronhub-free-weekly`：13 天没被核验通过（证据页正文仅 155 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `cleanapis-free-chat`：13 天没被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `tokenrouter-free-ds41flash`：13 天没被核验通过（证据页抓不到（HTTPError: HTTP Error 404: Not Found））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `workbuddy-invite-reward`：14 天没被核验通过（证据页正文仅 0 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `agentscope-qwenpaw-free`：14 天没被核验通过（证据页正文仅 53 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `autoclaw-invite-fission`：14 天没被核验通过（证据页正文仅 33 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `electronhub-free-weekly`：14 天没被核验通过（证据页正文仅 155 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `cleanapis-free-chat`：14 天没被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `tokenrouter-free-ds41flash`：14 天没被核验通过（证据页抓不到（HTTPError: HTTP Error 404: Not Found））→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `huawei-deveco-code`：11 天没被核验通过（证据页正文仅 4 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
