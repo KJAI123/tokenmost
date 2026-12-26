@@ -219,10 +219,11 @@ const Workbench = (() => {
       }).join('')+'</div></section>';
   }
 
-  /* 置顶折扣链接同步到主板块行内按钮（v2.35 老板令：置顶有的行内也要有同款按钮）——与 pinnedInvites 同口径 */
+  /* 折扣链接行内按钮（v2.35 老板令两连：置顶有的行内要有；老板码条目（boss_invite）也要有）——金色 cgo 同置顶板块 */
   function inviteRowLink(deal, now = new Date()) {
     if (deal.placeholder || deal.published === false || !/^https:\/\//i.test(deal.url || '')
-      || typeof deal.pinned_invite_rank !== 'number' || TokenMath.phase(deal, now) !== 'active') return '';
+      || (typeof deal.pinned_invite_rank !== 'number' && deal.boss_invite !== true)
+      || TokenMath.phase(deal, now) !== 'active') return '';
     const isInvite = deal.via === 'invite';
     const label = isInvite ? msg('邀请链接', 'Invite link') : msg('折扣链接', 'Get offer');
     const title = isInvite ? msg('打开 ' + deal.provider + ' 邀请链接', 'Open ' + deal.provider + ' invite link')
