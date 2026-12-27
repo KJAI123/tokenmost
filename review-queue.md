@@ -43,19 +43,19 @@
 - **待复核** `minimax-code-daily-400`（MiniMax Code）：源 quota-review-dec05-minimax-code-daily-400 页面于 2026-12-11 变更（连续 2 次观测一致） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `wps-lingxi-daily`（WPS 灵犀）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `ace-music-daily-20`（ACE Music）：超过 14 天未被任何数据源自动续期（源失联或未配置监控） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **疑似已变** `google-antigravity-cli-free`：原文证据句未在源页出现：「Free and Google AI Plus users (not on Google AI Pro or Ultra」 → 复看官方页；下次核验仍对不上会自动降为待复核
+- **待复核** `google-antigravity-cli-free`（Google Antigravity CLI）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free and Google AI Plus users (not on Google AI Pro or Ultra」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `deepseek-server-search-billing`（DeepSeek）：超过 14 天没有被核验通过（https://api-docs.deepseek.com/zh-cn/quick_start/pricing：条目没有可用数字锚点） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `electronhub-free-weekly`（Electron Hub）：超过 14 天没有被核验通过（证据页正文仅 155 字（JS 壳页）） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `cleanapis-free-chat`（Clean APIs）：超过 14 天没有被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上）） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `experiential-core-free`（Experiential Labs）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free limits 10 RPM and 250K TPM per core model, with 1M toke」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `xfyun-spark-x26-nov17`（讯飞星辰 MaaS）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「注册即可领开发者权益。 MaaS 星火 X2.6 10亿 Tokens 立即领取」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `tokenrouter-free-ds41flash`（TokenRouter）：超过 14 天没有被核验通过（证据页抓不到（HTTPError: HTTP Error 404: Not Found）） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **源失联** `linuxdo-rss`：连续 124 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-deep-sensenova-xiaohuanxiong`：连续 6 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-runway-free-125`：连续 42 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `scaleway-generative-new-customer`：连续 3 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `terms-96612fe5b9e2`：连续 62 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `tokenrouter-ds41free-model`：连续 16 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `linuxdo-rss`：连续 125 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-deep-sensenova-xiaohuanxiong`：连续 7 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-runway-free-125`：连续 43 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `scaleway-generative-new-customer`：连续 4 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-96612fe5b9e2`：连续 63 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `tokenrouter-ds41free-model`：连续 17 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
 - **领取入口需检查** ace-music-daily-20：连续 25 次未确认可达（http_error）；权益保持原核验状态
 - **领取入口需检查** cheapllm-beta-free：连续 3 次未确认可达（access_limited）；权益保持原核验状态
 - **领取入口需检查** digitalplat-dpdns-free：连续 25 次未确认可达（access_limited）；权益保持原核验状态
@@ -63,15 +63,16 @@
 - **领取入口需检查** comet-free：连续 25 次未确认可达（access_limited）；权益保持原核验状态
 - **领取入口需检查** perplexity-education-pro：连续 25 次未确认可达（access_limited）；权益保持原核验状态
 - **领取入口需检查** vultr-trial-250：连续 25 次未确认可达（access_limited）；权益保持原核验状态
-- **即将超期** `openrouter-free`：13 天没被核验通过（锚点 2/2 命中；只有数字锚点且未开 auto_verify，不自动续期）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `openrouter-free`：14 天没被核验通过（锚点 2/2 命中；只有数字锚点且未开 auto_verify，不自动续期）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `anthropic-credits`：15 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-trae-intl-pricing`：12 天没被核验通过（证据页正文仅 0 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-xai-grok-code-status`：18 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-trae-intl-pricing`：13 天没被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-xai-grok-code-status`：19 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-zhipu-taobao-resale-warning`：15 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-gemini-cli-retired-r4`：18 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-together-nofree-r5`：18 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-kimi-k25-offline-r6`：18 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-grok-codefast-r6`：18 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `api-relay-distill-warning`：18 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `gemini-code-assist-individuals-sunsets`：18 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `huawei-deveco-code`：12 天没被核验通过（证据页正文仅 4 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-gemini-cli-retired-r4`：19 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-together-nofree-r5`：19 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-kimi-k25-offline-r6`：19 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-grok-codefast-r6`：19 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `api-relay-distill-warning`：19 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `gemini-code-assist-individuals-sunsets`：19 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `huawei-deveco-code`：13 天没被核验通过（证据页正文仅 4 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **待补证据** `scaleway-generative-welcome`：源页都抓不到（HTTPError: HTTP Error 403: Forbidden） → 打开官方页核对，把原文句写进 `evidence: [{"url","quote"}]`；不实就改值或归档
