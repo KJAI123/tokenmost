@@ -11,6 +11,7 @@
 - **待复核** `xinghuo-signup`（讯飞星火）：源 xfyun-spark-docs 页面于 2026-12-10 变更（连续 2 次观测一致） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `tencenthub-signup`（腾讯云 TokenHub）：超过 14 天没有被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上）） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `modelscope-free-infer`（魔搭 ModelScope）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「魔粒余额充足即可调用任意次数」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
+- **待复核** `openrouter-free`（OpenRouter）：超过 14 天没有被核验通过（锚点 2/2 命中；只有数字锚点且未开 auto_verify，不自动续期） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `sensenova-lite`（商汤日日新）：每日核验未通过（连续 2 次）：https://www.sensenova.cn/token-plan：锚点未命中 1/2（6.8） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `deep-kimi-membership`（Kimi（月之暗面））：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「仅保留每 5 小时的滚动频率窗口；Go 档无 coding 额度，Plus 及以上档位可使用 Kimi Code」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `deep-minimax-mplan`（MiniMax）：源 quota-review-9ee8e8cdb5 页面于 2026-12-05 变更（连续 2 次观测一致） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
@@ -50,24 +51,23 @@
 - **待复核** `experiential-core-free`（Experiential Labs）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free limits 10 RPM and 250K TPM per core model, with 1M toke」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `xfyun-spark-x26-nov17`（讯飞星辰 MaaS）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「注册即可领开发者权益。 MaaS 星火 X2.6 10亿 Tokens 立即领取」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `tokenrouter-free-ds41flash`（TokenRouter）：超过 14 天没有被核验通过（证据页抓不到（HTTPError: HTTP Error 404: Not Found）） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **源失联** `linuxdo-rss`：连续 125 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-deep-sensenova-xiaohuanxiong`：连续 7 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-runway-free-125`：连续 43 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `scaleway-generative-new-customer`：连续 4 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `terms-96612fe5b9e2`：连续 63 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `tokenrouter-ds41free-model`：连续 17 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **领取入口需检查** ace-music-daily-20：连续 25 次未确认可达（http_error）；权益保持原核验状态
-- **领取入口需检查** cheapllm-beta-free：连续 3 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** digitalplat-dpdns-free：连续 25 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** oracle-cloud-always-free：连续 25 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** comet-free：连续 25 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** perplexity-education-pro：连续 25 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** vultr-trial-250：连续 25 次未确认可达（access_limited）；权益保持原核验状态
-- **即将超期** `openrouter-free`：14 天没被核验通过（锚点 2/2 命中；只有数字锚点且未开 auto_verify，不自动续期）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `anthropic-credits`：15 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **源失联** `linuxdo-rss`：连续 126 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-deep-sensenova-xiaohuanxiong`：连续 8 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-runway-free-125`：连续 44 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `scaleway-generative-new-customer`：连续 5 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-96612fe5b9e2`：连续 64 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `tokenrouter-ds41free-model`：连续 18 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **领取入口需检查** ace-music-daily-20：连续 26 次未确认可达（http_error）；权益保持原核验状态
+- **领取入口需检查** cheapllm-beta-free：连续 4 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** digitalplat-dpdns-free：连续 26 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** oracle-cloud-always-free：连续 26 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** comet-free：连续 26 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** perplexity-education-pro：连续 26 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** vultr-trial-250：连续 26 次未确认可达（access_limited）；权益保持原核验状态
+- **即将超期** `anthropic-credits`：16 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-trae-intl-pricing`：13 天没被核验通过（证据句要浏览器渲染才看得到（静态抓取对不上））→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-xai-grok-code-status`：19 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-zhipu-taobao-resale-warning`：15 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-zhipu-taobao-resale-warning`：16 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-gemini-cli-retired-r4`：19 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-together-nofree-r5`：19 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
 - **即将超期** `deep-kimi-k25-offline-r6`：19 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`

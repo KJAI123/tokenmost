@@ -7,7 +7,6 @@
 | 权益 | 额度 | 核验日期 |
 | --- | --- | --- |
 | [MegaSeek](https://tokenmost.com/platform/megaseek.html#deal-megaseek-free-daily) | 1 亿 Token/日 | 2026-12-25 |
-| [OpenRouter](https://tokenmost.com/platform/openrouter.html#deal-openrouter-free) | 50 次请求/日 | 2026-12-07 |
 | [Groq](https://tokenmost.com/platform/groq.html#deal-groq-free) | 20 万 Token/日 | 2026-12-20 |
 | [SambaNova](https://tokenmost.com/platform/sambanova.html#deal-sambanova-free) | 20 万 Token/日 | 2026-12-12 |
 | [Qoder CN（阿里）](https://tokenmost.com/platform/qoder%E9%98%BF%E9%87%8C.html#deal-qoder-cn-daily-credits) | 100 积分/日 | 2026-12-08 |

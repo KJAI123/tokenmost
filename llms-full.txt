@@ -219,7 +219,7 @@
 - 内容：OpenRouter 当前有 14 个 :free 模型，共用免费调用池
 - 规则：:free 模型共用一个请求池：累计购买不足 10 credits 的账号每分钟 20 次、每天 50 次；累计购买至少 10 credits 的账号每分钟 20 次、每天 1,000 次（为吸收充值手续费，高档从 9 credits 起给）。剩余日额用 GET /api/v1/key 的 free_model_daily_requests 查看，超限返回 429 并带 X-RateLimit-* 响应头。BYOK 请求不受这项限制。
 - 链接：https://openrouter.ai/models?max_price=0
-- 状态：已验证（核验时间 2026-12-13T02:09:11Z）
+- 状态：待复核（核验时间 2026-12-13T02:09:11Z）
 
 ## NVIDIA NIM｜长期免费
 - 内容：NVIDIA API Catalog 免费原型推理：按账号速率限流；Nemotron Lightning 普通与流式已实测
@@ -463,7 +463,7 @@
 - 内容：火山方舟 Coding Plan 提供 Lite 和 Pro 套餐，支持多个编程工具
 - 规则：同一套餐的额度在适用工具间共享，价格和实时限额看控制台
 - 链接：https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview
-- 状态：已验证（核验时间 2026-12-26T16:33:16Z）
+- 状态：已验证（核验时间 2026-12-28T02:15:35Z）
 
 ## 讯飞星辰 MaaS｜套餐订阅
 - 内容：讯飞星辰 Token Plan 标准档原价 ¥200/月，内含 2 万积分
