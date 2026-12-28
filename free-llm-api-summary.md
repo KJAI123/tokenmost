@@ -91,6 +91,7 @@
 | [商汤小浣熊](https://tokenmost.com/platform/%E5%95%86%E6%B1%A4.html#deal-deep-sensenova-xiaohuanxiong) | 9,000 积分 | 2026-12-12 |
 | [阿里云 云工开物](https://tokenmost.com/platform/%E9%98%BF%E9%87%8C%E4%BA%91.html#deal-aliyun-yungongkaiwu-student) | ¥300 | 2026-12-12 |
 | [Trae 国内版](https://tokenmost.com/platform/trae-%E5%9B%BD%E5%86%85%E7%89%88.html#deal-trae-land-2026-invite) | ¥21 | 2026-12-25 |
+| [Replit](https://tokenmost.com/platform/replit.html#deal-replit-holiday-pro-2months) | $200 | 2026-12-28 |
 | [Today AI](https://tokenmost.com/platform/today-ai.html#deal-today-ai-free) | 3 亿 Token | 2026-12-12 |
 | [七牛云](https://tokenmost.com/platform/%E4%B8%83%E7%89%9B%E4%BA%91.html#deal-qiniu-invite-3m) | 300 万 Token | 2026-12-12 |
 | [free-pi](https://tokenmost.com/platform/free-pi.html#deal-freepi-terminal-free) | 5,000 积分 | 2026-12-12 |
