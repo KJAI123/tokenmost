@@ -79,7 +79,6 @@
 | [FastGPT](https://tokenmost.com/platform/fastgpt.html#deal-fastgpt-free) | 100 积分 | 2026-12-12 |
 | [阿里云百炼](https://tokenmost.com/platform/%E9%98%BF%E9%87%8C%E4%BA%91.html#deal-deep-bailian-newuser-quota) | 100 万 Token · 59 项额度 | 2026-12-12 |
 | [Cerebras](https://tokenmost.com/platform/cerebras.html#deal-deep-cerebras-free-trial) | $5 | 2026-12-12 |
-| [火山方舟](https://tokenmost.com/platform/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8.html#deal-deep-volc-free-quota) | 仅适用安心体验模式的模型，按控制台实际可见项 | 2026-12-12 |
 | [Qoder CN（阿里）](https://tokenmost.com/platform/qoder%E9%98%BF%E9%87%8C.html#deal-deep-qoder-cn-free) | 300 积分 | 2026-12-12 |
 | [潞晨云](https://tokenmost.com/platform/%E6%BD%9E%E6%99%A8%E4%BA%91.html#deal-deep-luchentech-welfare) | 潞晨云首充满 ¥10 送 ¥10 券，体验分享认证可领 ¥50 券 | 2026-12-07 |
 | [秒悟 Meoo](https://tokenmost.com/platform/%E7%A7%92%E6%82%9F-meoo.html#deal-meoo-signup-5000credits) | 5,000 积分 | 2026-12-26 |
@@ -134,6 +133,5 @@
 | [Baseten](https://tokenmost.com/platform/baseten.html#deal-baseten-starter-30) | Baseten for Startups 初创计划：入选最高 $25,000 专用部署/训练积分 + $2,500 Model APIs 积分（申请制） | 2026-12-12 |
 | [Anthropic](https://tokenmost.com/platform/anthropic.html#deal-claude-for-oss) | Claude for OSS 开源维护者计划：合格开源维护者免费领 6 个月 Claude Ultra；期满赠送订阅结束（原有付费计划按原价恢复，否则回到免费计划） | 2026-12-12 |
 | [Microsoft for Startups](https://tokenmost.com/platform/%E5%88%9D%E5%88%9B%E9%A2%9D%E5%BA%A6.html#deal-azure-startups-5k) | 初创企业需信用卡、身份和企业验证 | 2026-12-12 |
-| [微信小程序成长计划](https://tokenmost.com/platform/%E5%BE%AE%E4%BF%A1%E4%BA%91%E5%BC%80%E5%8F%91.html#deal-wx-miniprogram-growth-1b) | 10 亿 Token | 2026-12-12 |
 
 来源 [TokenMost](https://tokenmost.com/free-llm-api-summary.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
