@@ -26,7 +26,7 @@
 | [DreamPrompting](https://tokenmost.com/platform/dreamprompting.html#deal-dreamprompting-free) | 50 万 Token/日 | 2026-12-07 |
 | [Suno](https://tokenmost.com/platform/suno.html#deal-suno-free-daily) | 50 积分/日 | 2026-12-12 |
 | [Manus](https://tokenmost.com/platform/manus.html#deal-manus-free-credits) | 300 积分/日 | 2026-12-12 |
-| [华为 DevEco Code](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA-deveco-code.html#deal-huawei-deveco-code) | 5000 万 Token/日 | 2026-12-30 |
+| [华为 DevEco Code](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA-deveco-code.html#deal-huawei-deveco-code) | 5 亿 Token/日 | 2026-12-31 |
 
 ## 月度额度
 
