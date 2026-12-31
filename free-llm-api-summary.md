@@ -12,11 +12,9 @@
 | [Qoder 国际版](https://tokenmost.com/platform/qoder%E9%98%BF%E9%87%8C.html#deal-deep-qoder-daily-credits) | 100 积分/日 | 2026-12-12 |
 | [豆包](https://tokenmost.com/platform/%E8%B1%86%E5%8C%85.html#deal-doubao-daily-quota) | 200 积分/日 | 2026-12-12 |
 | [Trae](https://tokenmost.com/platform/trae-%E5%9B%BD%E5%86%85%E7%89%88.html#deal-trae-free-tier) | 100 积分/日 | 2026-12-20 |
-| [七牛云](https://tokenmost.com/platform/%E4%B8%83%E7%89%9B%E4%BA%91.html#deal-qiniu-conatus-1e8) | 1 亿 Token/日 | 2026-12-12 |
 | [商汤小浣熊](https://tokenmost.com/platform/%E5%95%86%E6%B1%A4.html#deal-deep-sensenova-xiaohuanxiong) | 300 积分/日 | 2026-12-12 |
 | [WorkBuddy 国际版](https://tokenmost.com/platform/workbuddy-%E5%9B%BD%E9%99%85%E7%89%88.html#deal-workbuddy-intl-free) | 30 积分/日 | 2026-12-07 |
 | [华为云码道 CodeArts](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E4%BA%91%E7%A0%81%E9%81%93-codearts.html#deal-huawei-codearts-daily) | 50 积分/日 | 2026-12-04 |
-| [clixad](https://tokenmost.com/platform/clixad.html#deal-clixad-free) | 300,000 积分/日 | 2026-12-14 |
 | [讯飞 AStudio](https://tokenmost.com/platform/%E8%AE%AF%E9%A3%9E-astudio.html#deal-astudio-daily-100) | 100 积分/日 | 2026-12-05 |
 | [秒悟](https://tokenmost.com/platform/%E7%A7%92%E6%82%9F.html#deal-miao-wu-daily-2000) | 500 积分/日 | 2026-12-12 |
 | [华为果办 OfficeAce](https://tokenmost.com/platform/%E5%8D%8E%E4%B8%BA%E6%9E%9C%E5%8A%9E.html#deal-officeace-daily-100) | 50 积分/日 | 2026-12-12 |
@@ -63,7 +61,6 @@
 
 | 权益 | 额度 | 核验日期 |
 | --- | --- | --- |
-| [国家超算互联网](https://tokenmost.com/platform/%E5%9B%BD%E5%AE%B6%E8%B6%85%E7%AE%97%E4%BA%92%E8%81%94%E7%BD%91.html#deal-scnet-double11-100m) | 1 亿 Token | 2026-12-05 |
 | [百度千帆](https://tokenmost.com/platform/%E7%99%BE%E5%BA%A6%E5%8D%83%E5%B8%86.html#deal-qianfan-new-20cny) | ¥20 | 2026-12-05 |
 | [Zed](https://tokenmost.com/platform/zed.html#deal-zed-pro-trial-5usd) | $5 | 2026-12-12 |
 | [VModel](https://tokenmost.com/platform/vmodel.html#deal-vmodel-new-10usd) | $10 | 2026-12-05 |
@@ -72,8 +69,6 @@
 | [文心千帆](https://tokenmost.com/platform/%E7%99%BE%E5%BA%A6.html#deal-qianfan-signup) | 1700 万 Token | 2026-12-12 |
 | [Dify 自部署](https://tokenmost.com/platform/dify-%E8%87%AA%E9%83%A8%E7%BD%B2.html#deal-dify-selfhost) | 200 积分 | 2026-12-24 |
 | [恒源云](https://tokenmost.com/platform/%E6%81%92%E6%BA%90%E4%BA%91.html#deal-gpushare-invite) | ¥10 | 2026-12-07 |
-| [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-signup) | ¥16 | 2026-12-12 |
-| [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-referral) | 活动至 2026-12-31 · 邀请券到账后 180 天有效 | 2026-12-12 |
 | [GitHub Student Pack](https://tokenmost.com/platform/github.html#deal-github-student-pack) | $100 | 2026-12-07 |
 | [Kimi 开放平台](https://tokenmost.com/platform/kimi%E6%9C%88%E4%B9%8B%E6%9A%97%E9%9D%A2.html#deal-kimi-filefree) | 组织默认 10 GiB · 推理按 Token 计费 · 截止未知 | 2026-12-12 |
 | [FastGPT](https://tokenmost.com/platform/fastgpt.html#deal-fastgpt-free) | 100 积分 | 2026-12-12 |
@@ -118,7 +113,6 @@
 | [OhMyGPT](https://tokenmost.com/platform/ohmygpt.html#deal-ohmygpt-referral) | OhMyGPT 价目表零价行：GLM-4.7-Flash、GLM-4.6V-Flash 输入输出均免费（128K 上下文）；Gemini Decision 1、Jev 为输入付费、输出免费 | 2026-12-12 |
 | [硅基流动](https://tokenmost.com/platform/%E7%A1%85%E5%9F%BA%E6%B5%81%E5%8A%A8.html#deal-siliconflow-freemodels) | 硅基流动零价模型：BGE 向量/重排、Hunyuan-MT-7B、PaddleOCR-VL-1.5、Kolors、SenseVoiceSmall 等 | 2026-12-24 |
 | [阿里云百炼](https://tokenmost.com/platform/%E9%98%BF%E9%87%8C%E4%BA%91.html#deal-deep-bailian-limited-free) | 百炼限时免费模型：deepseek-r1-distill-qwen-1.5b、facechain-facedetect（北京），decision-model-preview 北京/新加坡限时免费、2026-12-14 下线；另有多款模型目前仅供免费体验，免费额度用完后不可调用（qwen-audio-turbo、wanx-x-painting、deepseek-r1-distill-llama-70b 等） | 2026-12-12 |
-| [OpenCode](https://tokenmost.com/platform/opencode.html#deal-opencode-zen-free) | 限时免费型号随官方目录滚动 · 免费对话限 OpenCode | 2026-12-12 |
 | [七牛云](https://tokenmost.com/platform/%E4%B8%83%E7%89%9B%E4%BA%91.html#deal-qiniu-kimi-k3-free) | 七牛云免费体验模型换防：Kimi-K3 Free 已转付费（输出 0.1 元/K，12-08 核）；现挂免费体验为 Nemotron 3 Ultra Free 与 Conatus Free | 2026-12-24 |
 | [OVHcloud](https://tokenmost.com/platform/ovhcloud.html#deal-ovh-ai-endpoints-free-models) | 免注册调用 Free 模型 · OpenAI 兼容 API · 文本/TTS/图像 · 模型列表随目录更新 | 2026-12-20 |
 | [dots Studio](https://tokenmost.com/platform/dots-studio.html#deal-dots-studio-note-preview) | 小红系 dots Studio 开源 dots3-note Preview（280B 总参/16B 激活、512K 上下文、文本视觉语音多模态，Apache 2.0），官方 API 开放平台可申请（+86 手机号或小红书扫码登录） | 2026-12-25 |

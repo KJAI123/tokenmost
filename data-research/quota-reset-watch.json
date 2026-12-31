@@ -1,7 +1,30 @@
 {
- "checked_at": "2026-12-31T10:56:54+08:00",
+ "checked_at": "2027-01-01T02:07:23+08:00",
  "source": "https://whenreset.app/api/v1/latest.json",
  "changes": [
+  {
+   "id": "codex",
+   "from": {
+    "date": "2026-12-20",
+    "type": "全局重置",
+    "scope": "官方宣布（Sam Altman X 帖，12-20）",
+    "sources": [
+     "https://x.com/sama/status/2132547936395403413",
+     "https://limittracker.com/zh"
+    ],
+    "official_verified": true
+   },
+   "to": {
+    "date": "2026-12-31",
+    "ts": "2026-12-31T12:13:28+08:00",
+    "type": "reset",
+    "sources": [
+     "https://x.com/thsottiaux/status/2138488687654748540",
+     "https://whenreset.app/api/"
+    ],
+    "pending_review": true
+   }
+  },
   {
    "id": "claude",
    "from": {
