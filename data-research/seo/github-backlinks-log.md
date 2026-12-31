@@ -318,3 +318,45 @@ tokenmost.com 主站 HTTP 200（12-04 08:32 核）。
 2. 新收录位例行抽查（NoCost/starterpack/cssmagic）+ dalisoft 仓记住 master 分支。
 3. 30 天无信号池：#99（至 1-19）、#63、#2827——维持不催审。
 4. 第 5 发缺口候选重启条件：Kashan/alexxcastle/RomeroYang 出现首个合并记录；tokenmost 上线公开投稿通道后可重评 xioanchin。
+
+## 01-01 第八轮：轮查 19 发（3 处状态变化，含 2 处历史漏计更正）+ 新投 2 PR（2027-01-01 执行，外链智能体只读轮查 + 主会话串行投稿）
+
+### 一、轮查结果（修正 12-24 台账口径）
+
+- **live_verified 累计 9 处**（merged 5 + 关闭=收录 4；存量 6 处 raw 逐字存活）：
+  - 新增 1：best-of-ai/ai-directories **#527** 12-31 12:54 UTC「关闭=收录」——dariubs 提交 d14457cb 一次并入 39 个目录后留言「closing this pull request as added」；main README L460 `- [TokenMost](https://tokenmost.com) - AI token free-credit & discount intelligence site, 260+ offers verified daily`（11-19 投稿原文措辞）。
+  - 历史漏计更正 2：PennyJoly/linktre-tools **#49**（630★，11-15 维护者自行提交 README 后留言「已收录」再关 PR；main README L225）与 guihuashaoxiang/FreeLLM-API-KeyHub **#13**（322★，11-28 维护者留言「已采纳…推荐工具区」后关 PR；main README L756）——台账自 11-23/11-28 起误记「closed 不收录」，实为已 live。教训：「维护者关 PR」要看留言和 raw 文件，不能一律记不收录。
+- **关闭不收录累计 6**：原 6（#7/#49/#13/#8/#12/#17）− 更正 2（#49/#13）+ 本轮 2 = **#7 / #8 / #12 / #17 / #136 / #450**。
+  - ShaikhWarsi/free-ai-tools **#136**：12-27 06:04 UTC 婉拒（「third-party offer tracker without sufficient established adoption」）。
+  - WangRongsheng/awesome-LLM-resources **#450**：12-27 08:52 UTC 无留言关闭；该仓 12-20 起关闭 201 个 PR、合并 0，批量清仓非针对我方。
+- **在途 16 发**（14 PR + 2 Issue）全部 0 新评论 / 0 review / 0 CI 拒绝；>10 天零响应 11 PR + 2 Issue，维持不催审。
+- 规则漂移：NoCost CONTRIBUTING/.github/AGENTS.md 自 12-23 未变（其后 10 个提交改 tools.json 均为追加，我方条目 JSON 级相同）；taishi-i #451 open/clean，12-21 后 develop/main 零提交、未发生新再生成（#370 验收点未到）；在途 17 仓规则文件仅 eudk 12-26 加一句「Star 完全可选」。
+- 账号维度：`author:KJAI123` 49 条中 TokenMost 线 31 条全部在册；另 14 条 open 属「海拔」产品线，不在本台账。
+
+### 二、待老板决断（4 项，均不紧急；答复前不动）
+
+1. AI-Catalog **#205**：维护者 12-01 终审婉拒、PR 留置 open（dirty），是否主动 close。
+2. cssmagic/Awesome-AI 维护者的求 Star 附言（12-10 编辑为中英双语，未写进规则）是否执行。
+3. dukeluo/awesome-awesome-ai **#26**：CodeRabbit 行内意见与该仓 CONTRIBUTING 第 4 条一致（早期仓须零商业链接），无人工跟进——是否主动撤回（不建议争辩）。
+4. ai-directories 我方行「260+ offers verified daily」为 11-19 旧措辞（现 281 published / 195 verified），是否提请修订（低优先级）。
+
+### 三、本轮提交（2 发 PR；披露维护者身份；noreply 邮箱；凭据 git credential fill；REST API fork + contents + pulls，零本地 git）
+
+| 仓 | 编号 | 落点 | diff | 状态 | 链接 |
+|---|---|---|---|---|---|
+| EmbraceAGI/awesome-chatgpt-zh（12,002★） | #417 | docs/ChatGPT_dev.md「大模型 API 与聚合网关」表末（Free LLM API Hub 行后；先例 PR #240 为项目维护者自荐、12-11 合并）；README L138「欢迎通过 issue 或 PR 提交…优质资源」，无 CONTRIBUTING；条目=站点根域链接（同表 OpenRouter/Requesty 行式，badge 列 `-`）+ 描述内带 free-ai-tokens 数据集 | ChatGPT_dev.md +1/−0（fork commit acd61c9e） | 🔄 open（刚投） | https://github.com/EmbraceAGI/awesome-chatgpt-zh/pull/417 |
+| lzwme/chatgpt-nav（77★） | #108 | site-info.json `siteInfo` 按 URL 排序位插入（tokenlynk.online → tokenmost.com → tokenrhythm.studio）；type=[AI 学习资源, AI 编程开发]；README L7「欢迎自荐」、L9-30 字段说明；先例 PR #90（外部作者，12-26 合并） | site-info.json +16/−0（fork commit 1f6f9835） | 🔄 open（刚投） | https://github.com/lzwme/chatgpt-nav/pull/108 |
+
+- 口径：描述只写「已发布 280+ 条权益，每条附官方页面与核验日期」（deals.json 01-01 实抓 281 published / 195 verified），不写「持续核验/过期自动下架」；两仓查重 0（README/site-info `tokenmost` 0 命中、`author:KJAI123` 0）；两个 fork 均为新建（`default_branch_only`），上游 HEAD 投前投后一致。
+- 未投留待下轮：aliammari1/awesome-ai-tools（128★，JSON 真源需 bun 生成+check:pr，队列 100）、kebbbnnn/Awesome-Free-Developer-Services（8★，Related Lists 节有 Free LLM API Hub 先例）、midudev/itsfree.dev（100★，需英西双语、ai 类目无目录型先例）；暂缓 9 / 排除 19 逐项依据见回执。
+- 在途口径：16 + 本轮 2 = **18 发**。
+
+### 四、回执与原始数据
+
+`/Users/a1234/Documents/Codex/2026-11-21/zhu/work/backlinks-1000/tokenmost/2027-01-01/`：patrol.md（A–E 节逐项判定，核验 2026-12-31 16:47–17:37 UTC）、summary.json、api/（683 个原始响应 + _manifest.json）、calls.jsonl（706 次只读调用）。注：12-23/12-24 两轮回执实际位于仓库内 `work/backlinks-1000/tokenmost/2026-12-23/`、`2026-12-24/`。
+
+### 五、下轮待办
+
+1. 轮查口径 **18 发**；重点：#417（12k★ 高价值；维护者 12-11 曾一次合并 8 个外部 PR）、#108（该仓 12-26 一批合并 11 个外部 PR，流转快）。
+2. #451 合并后 JSON grep + 下次周度再生成验收（#370 教训）；#99 至 1-19 满 30 天无人工信号则列等待池。
+3. 4 项待老板决断未答复前不动；新收录位例行抽查加 linktre-tools / FreeLLM-API-KeyHub / ai-directories 三处。
