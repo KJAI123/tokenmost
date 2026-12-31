@@ -24,7 +24,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from token_math import entries, free, quota, _active_days  # noqa: E402
+from token_math import entries, free, quota, _active_days, RATES, estimates, estimate_many  # noqa: E402
 from build_seo import native_value, slugify as platform_slug  # noqa: E402  与平台页同一套 slug/原值格式
 
 N = 15
@@ -40,6 +40,7 @@ NAME_EN = {
     "月之暗面": "Moonshot Kimi", "深度求索": "DeepSeek", "火山引擎": "Volcano Engine",
     "腾讯混元": "Tencent Hunyuan", "商汤": "SenseTime", "面壁智能": "ModelBest",
     "中国电信天翼云": "China Telecom TeleCloud", "移动云": "China Mobile Cloud",
+    "华为 DevEco Code": "Huawei DevEco Code",
 }
 HOST = "https://tokenmost.com"
 FAQ_QUESTION_ZH = "目前免费额度最大的平台有哪些？"
@@ -135,6 +136,54 @@ def collect():
     return rows[:N]
 
 
+def claimable_totals(t=None):
+    """收录总量：已发布、当前有效、非云服务器/情报源类权益的 30 天窗口合计，单位 Token。
+
+    口径（与「已核验首月参考」不同，这是全量口径）：官方标明 Token 的按原值（含 convert=False 的产品内额度）；
+    CNY/USD 金额按 DS Flash 空闲价（token_math.RATES）折算为购买力参考；积分/次数类只计 token_math.estimate_many
+    的免费权益保守估算。free = 其中符合 free() 口径（无需付费即可领取）的部分。
+    """
+    t = t or today()
+    deals = json.load(open(ROOT / "deals.json", encoding="utf-8"))
+    est = estimate_many(deals, t)["month"]["typical"] * 1e4
+    total = {"all": 0.0, "free": 0.0}
+    count = {"all": 0, "free": 0}
+    for d in deals:
+        if (d.get("published") is False or d.get("verify_status") == "expired"
+                or d.get("category") in ("freecloud", "intel_source") or d.get("type") in ("info", "warning", "status")):
+            continue
+        days = _active_days(d, t)
+        if not days:
+            continue
+        amount = 0.0
+        for q in entries(d):
+            period = q.get("period", "once")
+            units = days if period == "daily" else days / 7 if period == "weekly" else 1
+            if q.get("unit") == "tokens":
+                amount += q["amount"] * (q.get("equivalent_factor") or 1) * units
+            elif q.get("unit") in RATES:
+                amount += q["amount"] / RATES[q["unit"]] * 1e6 * units
+        is_free = free(d)
+        if not amount and not (is_free and estimates(d, t)):
+            continue
+        total["all"] += amount
+        count["all"] += 1
+        if is_free:
+            total["free"] += amount
+            count["free"] += 1
+    total["all"] += est
+    total["free"] += est
+    return {"all": total["all"], "free": total["free"], "n_all": count["all"], "n_free": count["free"]}
+
+
+def fmt_total(tokens):
+    return f"{tokens / 1e8:.0f} 亿 Token" if tokens >= 1e8 else fmt_wan(tokens / 1e4) + " Token"
+
+
+def fmt_total_en(tokens):
+    return f"{tokens / 1e9:.1f}B tokens" if tokens >= 1e9 else f"{tokens / 1e6:,.0f}M tokens"
+
+
 def leaders(rows, period):
     """某周期里 token 官方原值最大的记录（并列全列）。"""
     best, hits = 0, []
@@ -202,6 +251,20 @@ def render(rows, zh=True):
         lst.append({"@type": "ListItem", "position": len(items), "name": f'{r["provider"] if zh else en_name(r["provider"])} {r["native"] if zh else r["native_en"]}',
                     "url": f'{HOST}/platform/{quote(r["slug"])}.html#deal-{r["id"]}'})
     head = lead(rows, t, zh)
+    # 收录总量（全量口径，见 claimable_totals）：单独一段，不进 FAQ 答案
+    tot = claimable_totals()
+    total_zh = cjk_spacing(
+        f"收录总量：截至 {t}，本站收录且当前有效的 {tot['n_all']} 项权益按 30 天窗口合计约 <b>{fmt_total(tot['all'])}</b>"
+        "（官方标明 Token 的按原值，含产品内额度；金额类按 DS Flash 空闲价折算为购买力参考；积分/次数类按保守估算），"
+        f"其中无需付费即可领取的约 <b>{fmt_total(tot['free'])}</b>，"
+        "其余为需付费订阅的赠送额度、签到/上限类条件额度、申请制权益或付费计划自带的月度用量。")
+    total_en = (
+        f"Catalog total: as of {t}, the {tot['n_all']} offers listed as active add up to about <b>{fmt_total_en(tot['all'])}</b> "
+        "over a 30-day window (token amounts at face value, in-product quotas included; cash amounts converted at DS Flash idle prices "
+        "as a purchasing-power reference; credits and request counts at conservative estimates). "
+        f"About <b>{fmt_total_en(tot['free'])}</b> of that can be claimed without paying; "
+        "the rest is subscription-linked bonuses, conditional or capped allowances, application-based programs or usage bundled with paid plans.")
+    TOTAL_P = 'style="margin-top:10px"'
     ol = f'<ol style="padding-left:1.4em">{" ".join(items)}</ol>'
     fold_css = ('<style>#geo-facts summary{cursor:pointer;list-style:none}#geo-facts summary::-webkit-details-marker{display:none}'
                 '#geo-facts details[open] [data-fold="closed"]{display:none}#geo-facts details:not([open]) [data-fold="open"]{display:none}</style>')
@@ -213,6 +276,7 @@ def render(rows, zh=True):
                  '<span data-fold="open" style="font-size:.85rem;font-weight:600;color:var(--muted)">（点击收起）</span>'
                  '</summary>'
                  f'<p style="margin-top:10px">{head}下面按首月可领参考总量从高到低列出全部 {len(rows)} 项，数值均为平台官方原值：</p>{ol}'
+                 f'<p {TOTAL_P}>{total_zh}</p>'
                  f'<p {NOTE}>口径：以上为官方原值，每条附核验日期，带截止日的活动权益已注明。TokenMost 另按统一口径计算「首月参考」'
                  '（一次性 + 有效期内日额度×天数 + 月额度，金额折 DS Flash 购买力），该值仅用于排序，不是平台公布的额度。'
                  '领取条件与适用模型见 <a href="./free-llm-api-summary.html">月度额度汇总</a>、<a href="./free-ai-api.html">免费 API 额度对比</a>、'
@@ -237,6 +301,7 @@ def render(rows, zh=True):
                  '</summary>'
                  f"<p style=\"margin-top:10px\">{head} The {len(rows)} verified offers below are sorted by first-month reference volume; "
                  "every amount is the provider's own published value:</p>" + ol +
+                 f'<p {TOTAL_P}>{total_en}</p>' +
                  f'<p {NOTE}>Amounts above are native provider values, each with its verification date.{dataset} TokenMost separately '
                  'computes a first-month reference (one-time + daily x active days + monthly) used only for ordering; '
                  'it is not a provider-published quota. See the <a href="./free-ai-api.html">free API comparison</a> '
@@ -289,7 +354,9 @@ def main():
     if "--dry" in sys.argv:
         zh = render(rows, True)
         print(re.sub(r"<[^>]+>", "", zh["block"]).replace("\n", ""))
-        print(); print("FAQ:", zh["faq"]); print(); print(f"{len(rows)} rows"); return
+        print(); print("FAQ:", zh["faq"]); print(); print(f"{len(rows)} rows")
+        tot = claimable_totals()
+        print(f"totals: all {tot['all'] / 1e8:.2f} 亿 ({tot['n_all']} 项) | free {tot['free'] / 1e8:.2f} 亿 ({tot['n_free']} 项)"); return
     print("index.html:", inject(ROOT / "index.html", render(rows, True), True))
     print("en.html:", inject(ROOT / "en.html", render(rows, False), False))
     print(f"{len(rows)} 条已核验额度")
