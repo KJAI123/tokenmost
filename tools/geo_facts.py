@@ -140,12 +140,13 @@ def claimable_totals(t=None):
     """收录总量：已发布、当前有效、非云服务器/情报源类权益的 30 天窗口合计，单位 Token。
 
     口径（与「已核验首月参考」不同，这是全量口径）：官方标明 Token 的按原值（含 convert=False 的产品内额度）；
-    CNY/USD 金额按 DS Flash 空闲价（token_math.RATES）折算为购买力参考；积分/次数类只计 token_math.estimate_many
-    的免费权益保守估算。free = 其中符合 free() 口径（无需付费即可领取）的部分。
+    CNY/USD 金额按 DS Flash 空闲价（token_math.RATES）折算为购买力参考；积分/次数类只计 token_math
+    估算的免费权益高位情景（estimate_many 的 high 档，2027-01-01 老板令总量口径从保守 typical 上调）。
+    free = 其中符合 free() 口径（无需付费即可领取）的部分。
     """
     t = t or today()
     deals = json.load(open(ROOT / "deals.json", encoding="utf-8"))
-    est = estimate_many(deals, t)["month"]["typical"] * 1e4
+    est = estimate_many(deals, t)["month"]["high"] * 1e4
     total = {"all": 0.0, "free": 0.0}
     count = {"all": 0, "free": 0}
     for d in deals:
@@ -255,13 +256,13 @@ def render(rows, zh=True):
     tot = claimable_totals()
     total_zh = cjk_spacing(
         f"收录总量：截至 {t}，本站收录且当前有效的 {tot['n_all']} 项权益按 30 天窗口合计约 <b>{fmt_total(tot['all'])}</b>"
-        "（官方标明 Token 的按原值，含产品内额度；金额类按 DS Flash 空闲价折算为购买力参考；积分/次数类按保守估算），"
+        "（官方标明 Token 的按原值，含产品内额度；金额类按 DS Flash 空闲价折算为购买力参考；积分/次数类按站内估算的高位情景），"
         f"其中无需付费即可领取的约 <b>{fmt_total(tot['free'])}</b>，"
         "其余为需付费订阅的赠送额度、签到/上限类条件额度、申请制权益或付费计划自带的月度用量。")
     total_en = (
         f"Catalog total: as of {t}, the {tot['n_all']} offers listed as active add up to about <b>{fmt_total_en(tot['all'])}</b> "
         "over a 30-day window (token amounts at face value, in-product quotas included; cash amounts converted at DS Flash idle prices "
-        "as a purchasing-power reference; credits and request counts at conservative estimates). "
+        "as a purchasing-power reference; credits and request counts at the high scenario of TokenMost's own estimates). "
         f"About <b>{fmt_total_en(tot['free'])}</b> of that can be claimed without paying; "
         "the rest is subscription-linked bonuses, conditional or capped allowances, application-based programs or usage bundled with paid plans.")
     TOTAL_P = 'style="margin-top:10px"'

@@ -805,6 +805,13 @@
       <description>注册赠送 · 规则：已查官方四文档（连接模型/欢迎页/Q&amp;A/更新日志，2026-11-24）：连接模型文档现列新用户试用为期 5 天、每日 GLM-5.4 300万 + GLM-5.3-Flash 500万，期满失效并非长期额度；官方原文未明确自首次登录或首次使用何者起算，具体起算和额度以客户端为准。旧 welcome 页 500万/日（GLM-5.3+GLM-5-turbo）口径已不在已查官方页面显示，仅按来源历史保留；不能相加或按30天累计。（优惠以官方页面为准）</description>
     </item>
     <item>
+      <title>ZCode：ZCode 新年活动（ZCODE NEW YEAR）：活动期 GLM-5.4 每日 1 亿 Token</title>
+      <link>https://zcode.z.ai/cn</link>
+      <guid isPermaLink="false">zcode-newyear-1e8-daily</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>限时活动 · 规则：运营者账号端内实拍（2027-01-01）：Start Plan 供应商下端内显示 ZCODE NEW YEAR 活动块，GLM-5.4 今日余额 25,100,479 / 100,000,000（1M 上下文、视觉），过期时间 1 月 4 日 09:00；活动期内每日 1 亿 GLM-5.4，与 5 天新用户体验（deep-zhipu-trialplan-r7，800 万/日）分池独立、可并存；活动结束时间与是否续期以端内显示为准。（优惠以官方页面为准）</description>
+    </item>
+    <item>
       <title>智谱 BigModel：GLM-5.3-Flash API 每百万 Tokens 输入 ¥0.8、输出 ¥2.8、缓存命中 ¥0.23</title>
       <link>https://docs.bigmodel.cn/cn/guide/start/pricing</link>
       <guid isPermaLink="false">deep-zhipu-flash-correction-r7</guid>
@@ -840,11 +847,11 @@
       <description>套餐订阅 · 规则：需订阅并配置账单，仅限编码Agent流量；付费模型共享一个百分比额度，不能叠加：5小时=月额20%，每周=月额50%（周一 00:00 UTC 重置），月额随新付费账期重置。每模型月上限为整月仅用该模型时的账期覆盖额；请求数为官方估算，非保证；Extra Usage 开启后超额转按量余额扣费（Go Teams 默认开启），或改用免费模型。（优惠以官方页面为准）</description>
     </item>
     <item>
-      <title>OpenCode：OpenCode Console：限时免费型号随官方目录滚动，现含 DeepSeek V4.1 Flash Free、H</title>
+      <title>OpenCode：OpenCode 限时免费对话模型，需在 OpenCode 中选择</title>
       <link>https://opencode.ai/docs/console/models/#pricing</link>
       <guid isPermaLink="false">opencode-zen-free</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-      <description>免费模型 · 规则：按文档使用 Free 模型 ID；免费档对话模型只能在 OpenCode 里调用，其他客户端需用付费模型或 Go。官方价格表的零价行（2026-12-12）含 Big Pickle、Muse Ember 1.1 Free、Tidepool Alpha Free、Seaglass Alpha Free、Iceman Free、DeepSeek V4.1 Flash Free、Flint 1.1 Free、Hy4 flash Free、MiMo-V2.6-Flash Free、Nemotron 3.5 Lightning Free、Nemotron 3.5 Super VL Free、SubQ Savant 1.4 Free（有单独的每日请求上限）和 Jev 1.13 Free，均为限时免费；Jev 1.14、Jev 1.13、Gemini Decision 1 为输入付费、输出免费。限额及各型号数据政策见官方文档。（优惠以官方页面为准）</description>
+      <description>免费模型 · 规则：在 OpenCode 的 /models 中选择带 Free 标记的型号。其他客户端需要使用付费型号或 Go。免费型号会轮换，部分地区受限。（优惠以官方页面为准）</description>
     </item>
     <item>
       <title>Qoder：Qoder IDE 免费调用 DeepSeek V4.1-Flash-1017（10 月 17 日发布，763B，1M </title>
@@ -1435,11 +1442,11 @@
       <description>长期免费 · 规则：预览期限时免费（官方未公布截止）；隐形预览产品，功能与正式版可能有差异（优惠以官方页面为准）</description>
     </item>
     <item>
-      <title>clixad：Clixad 免费模型每日共享 300,000 Credits 池：Claude Haiku 5.5 / DeepSee</title>
+      <title>clixad：每日共享 150,000 积分，需同意广告，00:00 UTC 重置</title>
       <link>https://clixad.io/docs/models/</link>
       <guid isPermaLink="false">clixad-free</guid>
       <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-      <description>长期免费 · 规则：官方 docs/models 页（2026-12-13 更新）：一个账号一个池、非按模型配额——Gemini 3.5 Flash-Lite 一轮 1,463 credits、Claude Haiku 5.5 一轮 413，能撑多久看用哪几行；整池花在单一模型时免费轮数≈Claude Haiku 5.5 726 / DeepSeek V4.1 Flash 512 / Gemini 3.5 Flash-Lite 205；旧版客户端额度更低（/update 升级到当前版）；其余 budget 模型（GPT-5 Nano 等）按 credits 付费；网页搜索另收 1,050 credits。每天 00:00 UTC 重置。GitHub 登录后可用，用完等次日重置，继续调用花余额。（优惠以官方页面为准）</description>
+      <description>长期免费 · 规则：使用最新版终端或网页聊天，先同意按输入内容匹配广告。Claude Haiku 5.5 和 DeepSeek V4.1 Flash 共享同一账号额度，无需绑卡。Gemini 3.5 Flash-Lite 和 Gemini 3.8 Flash 同池优惠最晚至 2027 年 1 月 15 日。（优惠以官方页面为准）</description>
     </item>
     <item>
       <title>free-pi：free-pi：免费模型日额度动态调整</title>

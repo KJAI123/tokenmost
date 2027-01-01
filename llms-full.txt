@@ -681,6 +681,12 @@
 - 链接：https://zcode.z.ai/cn
 - 状态：已验证（核验时间 2026-12-31T17:59:30Z）
 
+## ZCode｜限时活动
+- 内容：ZCode 新年活动（ZCODE NEW YEAR）：活动期 GLM-5.4 每日 1 亿 Token——运营者端内实拍今日余额 25,100,479/100,000,000，过期时间 1 月 4 日 09:00
+- 规则：运营者账号端内实拍（2027-01-01）：Start Plan 供应商下端内显示 ZCODE NEW YEAR 活动块，GLM-5.4 今日余额 25,100,479 / 100,000,000（1M 上下文、视觉），过期时间 1 月 4 日 09:00；活动期内每日 1 亿 GLM-5.4，与 5 天新用户体验（deep-zhipu-trialplan-r7，800 万/日）分池独立、可并存；活动结束时间与是否续期以端内显示为准。
+- 链接：https://zcode.z.ai/cn
+- 状态：已验证（核验时间 2027-01-01T11:35:00+08:00）
+
 ## 智谱 BigModel｜price_low
 - 内容：GLM-5.3-Flash API 每百万 Tokens 输入 ¥0.8、输出 ¥2.8、缓存命中 ¥0.23
 - 规则：定价表的限时免费仅适用于缓存存储。标准推理价格按实际用量计费。
@@ -712,8 +718,8 @@
 - 状态：已验证（核验时间 2026-12-31T17:59:30Z）
 
 ## OpenCode｜免费模型
-- 内容：OpenCode Console：限时免费型号随官方目录滚动，现含 DeepSeek V4.1 Flash Free、Hy4 flash Free、MiMo-V2.6-Flash Free 等
-- 规则：按文档使用 Free 模型 ID；免费档对话模型只能在 OpenCode 里调用，其他客户端需用付费模型或 Go。官方价格表的零价行（2026-12-12）含 Big Pickle、Muse Ember 1.1 Free、Tidepool Alpha Free、Seaglass Alpha Free、Iceman Free、DeepSeek V4.1 Flash Free、Flint 1.1 Free、Hy4 flash Free、MiMo-V2.6-Flash Free、Nemotron 3.5 Lightning Free、Nemotron 3.5 Super VL Free、SubQ Savant 1.4 Free（有单独的每日请求上限）和 Jev 1.13 Free，均为限时免费；Jev 1.14、Jev 1.13、Gemini Decision 1 为输入付费、输出免费。限额及各型号数据政策见官方文档。
+- 内容：OpenCode 限时免费对话模型，需在 OpenCode 中选择
+- 规则：在 OpenCode 的 /models 中选择带 Free 标记的型号。其他客户端需要使用付费型号或 Go。免费型号会轮换，部分地区受限。
 - 链接：https://opencode.ai/docs/console/models/#pricing
 - 状态：待复核（核验时间 2026-12-29T18:11:52Z）
 
@@ -1223,8 +1229,8 @@
 - 状态：已验证（核验时间 2026-12-31T17:59:30Z）
 
 ## clixad｜长期免费
-- 内容：Clixad 免费模型每日共享 300,000 Credits 池：Claude Haiku 5.5 / DeepSeek V4.1 Flash / Gemini 3.5 Flash-Lite，Gemini 3.8 Flash 同池免费（两款 Gemini 至 2027-01-15）；每天 00:00 UTC 重置
-- 规则：官方 docs/models 页（2026-12-13 更新）：一个账号一个池、非按模型配额——Gemini 3.5 Flash-Lite 一轮 1,463 credits、Claude Haiku 5.5 一轮 413，能撑多久看用哪几行；整池花在单一模型时免费轮数≈Claude Haiku 5.5 726 / DeepSeek V4.1 Flash 512 / Gemini 3.5 Flash-Lite 205；旧版客户端额度更低（/update 升级到当前版）；其余 budget 模型（GPT-5 Nano 等）按 credits 付费；网页搜索另收 1,050 credits。每天 00:00 UTC 重置。GitHub 登录后可用，用完等次日重置，继续调用花余额。
+- 内容：每日共享 150,000 积分，需同意广告，00:00 UTC 重置
+- 规则：使用最新版终端或网页聊天，先同意按输入内容匹配广告。Claude Haiku 5.5 和 DeepSeek V4.1 Flash 共享同一账号额度，无需绑卡。Gemini 3.5 Flash-Lite 和 Gemini 3.8 Flash 同池优惠最晚至 2027 年 1 月 15 日。
 - 链接：https://clixad.io/docs/models/
 - 状态：待复核（核验时间 2026-12-29T18:11:52Z）
 

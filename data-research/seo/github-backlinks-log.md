@@ -345,7 +345,7 @@ tokenmost.com 主站 HTTP 200（12-04 08:32 核）。
 | 仓 | 编号 | 落点 | diff | 状态 | 链接 |
 |---|---|---|---|---|---|
 | EmbraceAGI/awesome-chatgpt-zh（12,002★） | #417 | docs/ChatGPT_dev.md「大模型 API 与聚合网关」表末（Free LLM API Hub 行后；先例 PR #240 为项目维护者自荐、12-11 合并）；README L138「欢迎通过 issue 或 PR 提交…优质资源」，无 CONTRIBUTING；条目=站点根域链接（同表 OpenRouter/Requesty 行式，badge 列 `-`）+ 描述内带 free-ai-tokens 数据集 | ChatGPT_dev.md +1/−0（fork commit acd61c9e） | 🔄 open（刚投） | https://github.com/EmbraceAGI/awesome-chatgpt-zh/pull/417 |
-| lzwme/chatgpt-nav（77★） | #108 | site-info.json `siteInfo` 按 URL 排序位插入（tokenlynk.online → tokenmost.com → tokenrhythm.studio）；type=[AI 学习资源, AI 编程开发]；README L7「欢迎自荐」、L9-30 字段说明；先例 PR #90（外部作者，12-26 合并） | site-info.json +16/−0（fork commit 1f6f9835） | 🔄 open（刚投） | https://github.com/lzwme/chatgpt-nav/pull/108 |
+| lzwme/chatgpt-nav（77★） | #108 | site-info.json `siteInfo` 按 URL 排序位插入（tokenlynk.online → tokenmost.com → tokenrhythm.studio）；type=[AI 学习资源, AI 编程开发]；README L7「欢迎自荐」、L9-30 字段说明；先例 PR #90（外部作者，12-26 合并） | site-info.json +15/−0（fork commit 1f6f9835） | 🔄 open（刚投） | https://github.com/lzwme/chatgpt-nav/pull/108 |
 
 - 口径：描述只写「已发布 280+ 条权益，每条附官方页面与核验日期」（deals.json 01-01 实抓 281 published / 195 verified），不写「持续核验/过期自动下架」；两仓查重 0（README/site-info `tokenmost` 0 命中、`author:KJAI123` 0）；两个 fork 均为新建（`default_branch_only`），上游 HEAD 投前投后一致。
 - 未投留待下轮：aliammari1/awesome-ai-tools（128★，JSON 真源需 bun 生成+check:pr，队列 100）、kebbbnnn/Awesome-Free-Developer-Services（8★，Related Lists 节有 Free LLM API Hub 先例）、midudev/itsfree.dev（100★，需英西双语、ai 类目无目录型先例）；暂缓 9 / 排除 19 逐项依据见回执。
