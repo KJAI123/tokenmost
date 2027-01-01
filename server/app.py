@@ -267,13 +267,26 @@ def api_stats():
 
 NEWS_FEEDS = {
     "zh": [("量子位", "https://www.qbitai.com/feed"),
-           ("InfoQ", "https://www.infoq.cn/feed.xml"),
-           ("雷峰网", "https://www.leiphone.com/feed")],
+           ("机器之心", "https://www.jiqizhixin.com/rss"),
+           ("IT之家·AI", "https://www.ithome.com/rss/"),
+           ("雷峰网", "https://www.leiphone.com/feed"),
+           ("InfoQ AI", "https://www.infoq.cn/feed.xml")],
     "en": [("TechCrunch AI", "https://techcrunch.com/category/artificial-intelligence/feed/"),
            ("The Verge AI", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
-           ("Hacker News", "https://hnrss.org/front_page")],
+           ("OpenAI", "https://openai.com/news/rss.xml")],
 }
-NEWS_KEEP = 12          # 每语言保留条数
+# 每源在轮播里最多出现条数（防单源霸屏）；api_news 端按源交错输出
+NEWS_PER_SOURCE = 4
+# 主题过滤：仅对「全科技站/泛技术站」源启用——标题命中任一 AI 关键词才入库（专用 AI 源不过滤）
+# 2027-01-01 实测：机器之心 /rss 返回 HTML（反爬）、36氪 /feed 反爬，均不入列表；服务器端抓取失败会静默跳过
+NEWS_TOPIC_FILTERS = {
+    "IT之家·AI": ("AI", "人工智能", "大模型", "LLM", "GPT", "GLM", "DeepSeek", "Kimi", "千问", "通义", "豆包",
+                  "文心", "智能体", "Agent", "Token", "额度", "算力", "英伟达", "OpenAI",
+                  "Anthropic", "Claude", "Gemini", "Sora", "智谱", "月之暗面", "MiniMax", "混元", "火山方舟"),
+    "InfoQ AI": ("AI", "人工智能", "大模型", "LLM", "GPT", "GLM", "DeepSeek", "Kimi", "智能体", "Agent",
+                 "Token", "算力", "英伟达", "OpenAI", "Anthropic", "Claude", "Gemini", "开源模型", "推理"),
+}
+NEWS_KEEP = 48          # 每语言入库保留条数（api_news 端再做每源限流+交错）
 NEWS_INTERVAL = 1800    # 抓取间隔 30 分钟
 
 def _news_grab():
@@ -291,13 +304,17 @@ def _news_grab():
                 if b"<!ENTITY" in raw[:65536]:  # XML 实体扩展防护：新闻 feed 不需要 DTD 实体
                     raise ValueError("feed 含 DTD 实体，已拒绝解析")
                 root = ET.fromstring(raw)
-                for n in root.findall('.//{*}item')[:20] + root.findall('.//{*}entry')[:20]:
+                keywords = NEWS_TOPIC_FILTERS.get(src)
+                kept = 0
+                for n in root.findall('.//{*}item')[:30] + root.findall('.//{*}entry')[:30]:
                     title = (n.findtext('{*}title') or '').strip()
                     link = ''
                     ln = n.find('{*}link')
                     if ln is not None:
                         link = (ln.get('href') or ln.text or '').strip()
                     if not title or not link:
+                        continue
+                    if keywords and not any(k in title for k in keywords):  # 泛技术站只收 AI 相关标题
                         continue
                     ts = int(datetime.datetime.utcnow().timestamp() * 1000)
                     for dt in ('{*}pubDate', '{*}published', '{*}updated'):
@@ -310,6 +327,9 @@ def _news_grab():
                                 pass
                             break
                     items.append((ts, lang, src, title[:140], link[:300]))
+                    kept += 1
+                    if kept >= NEWS_PER_SOURCE * 2:  # 单次抓取每源最多入库 2×PER_SOURCE 条，防全量刷入
+                        break
             except Exception:
                 continue
         try:
@@ -332,9 +352,22 @@ def _news_loop():
 def api_news(lang: str = "zh"):
     lang = lang if lang in ("zh", "en") else "zh"
     c = conn()
-    rows = c.execute("SELECT ts,source,title,url FROM news WHERE lang=? ORDER BY ts DESC LIMIT ?",
-                     (lang, NEWS_KEEP)).fetchall()
+    # 每源取最新 NEWS_PER_SOURCE 条，再按源交错（round-robin）输出——保证多源多样性，防单源霸屏
+    sources = [src for src, _ in NEWS_FEEDS.get(lang, [])]
+    per_source = {src: c.execute("SELECT ts,source,title,url FROM news WHERE lang=? AND source=? ORDER BY ts DESC LIMIT ?",
+                                 (lang, src, NEWS_PER_SOURCE)).fetchall() for src in sources}
     c.close()
+    rows, seen = [], set()
+    idx = 0
+    while len(rows) < NEWS_KEEP:
+        added = False
+        for src in sources:
+            pool = per_source.get(src) or []
+            if idx < len(pool) and len(rows) < NEWS_KEEP and pool[idx]["url"] not in seen:
+                rows.append(pool[idx]); seen.add(pool[idx]["url"]); added = True
+        if not added:
+            break
+        idx += 1
     return {"lang": lang, "items": [dict(r) for r in rows]}
 
 @app.post("/api/auth/register")
