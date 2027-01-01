@@ -5,7 +5,7 @@
 
 - **待复核** `runway-free-125`（Runway）：超过 14 天没有被核验通过（证据页抓不到（HTTPError: HTTP Error 403: Forbidden）） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `somark-oxr-free-api`（SoMark OXR）：超过 14 天没有被核验通过（证据页正文仅 26 字（JS 壳页）） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **疑似已变** `cheapllm-beta-free`：原文证据句未在源页出现：「deepseek-v4.1-flash-1017 Credit only, no free tier: $0.06 pe」 → 复看官方页；下次核验仍对不上会自动降为待复核
+- **待复核** `cheapllm-beta-free`（cheapllm.shop）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「deepseek-v4.1-flash-1017 Credit only, no free tier: $0.06 pe」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `quwork-free-points`（QuWork）：超过 14 天没有被核验通过（证据页正文仅 28 字（JS 壳页）） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `deepseek-offpeak`（DeepSeek）：超过 14 天没有被核验通过（https://api-docs.deepseek.com/zh-cn/quick_start/pricing：条目没有可用数字锚点） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `kimi-voucher`（Kimi 开放平台）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「完成首次充值后可领取 15 元代金券（注册或仅完成认证不会自动发放）」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
@@ -57,27 +57,30 @@
 - **待复核** `experiential-core-free`（Experiential Labs）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free limits 10 RPM and 250K TPM per core model, with 1M toke」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `xfyun-spark-x26-nov17`（讯飞星辰 MaaS）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「注册即可领开发者权益。 MaaS 星火 X2.6 10亿 Tokens 立即领取」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `tokenrouter-free-ds41flash`（TokenRouter）：超过 14 天没有被核验通过（证据页抓不到（HTTPError: HTTP Error 404: Not Found）） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **源失联** `ark-collab`：连续 3 次失败（URLError: <urlopen error _ssl.c:994: The handshake operation timed out>）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `linuxdo-rss`：连续 134 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-codearts-skill-1000`：连续 8 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-runway-free-125`：连续 52 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `scaleway-generative-new-customer`：连续 6 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `tokenrouter-ds41free-model`：连续 26 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **领取入口需检查** ace-music-daily-20：连续 29 次未确认可达（http_error）；权益保持原核验状态
-- **领取入口需检查** cheapllm-beta-free：连续 7 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** digitalplat-dpdns-free：连续 29 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** oracle-cloud-always-free：连续 29 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** comet-free：连续 29 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** perplexity-education-pro：连续 29 次未确认可达（access_limited）；权益保持原核验状态
-- **领取入口需检查** vultr-trial-250：连续 29 次未确认可达（access_limited）；权益保持原核验状态
-- **即将超期** `google-ai-studio`：11 天没被核验通过（证据页正文仅 60 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `anthropic-credits`：20 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-xai-grok-code-status`：23 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-zhipu-taobao-resale-warning`：20 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-gemini-cli-retired-r4`：23 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-together-nofree-r5`：23 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-kimi-k25-offline-r6`：23 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `deep-grok-codefast-r6`：23 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `doubao-pro-invite`：11 天没被核验通过（证据页正文仅 2 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `api-relay-distill-warning`：23 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
-- **即将超期** `gemini-code-assist-individuals-sunsets`：23 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **源失联** `ark-collab`：连续 4 次失败（URLError: <urlopen error _ssl.c:994: The handshake operation timed out>）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `ark-freequota`：连续 3 次失败（URLError: <urlopen error _ssl.c:994: The handshake operation timed out>）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `linuxdo-rss`：连续 135 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-codearts-skill-1000`：连续 9 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-runway-free-125`：连续 53 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `scaleway-generative-new-customer`：连续 7 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-96612fe5b9e2`：连续 3 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `tokenrouter-ds41free-model`：连续 27 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **领取入口需检查** ace-music-daily-20：连续 30 次未确认可达（http_error）；权益保持原核验状态
+- **领取入口需检查** cheapllm-beta-free：连续 8 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** digitalplat-dpdns-free：连续 30 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** oracle-cloud-always-free：连续 30 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** comet-free：连续 30 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** perplexity-education-pro：连续 30 次未确认可达（access_limited）；权益保持原核验状态
+- **领取入口需检查** vultr-trial-250：连续 30 次未确认可达（access_limited）；权益保持原核验状态
+- **即将超期** `google-ai-studio`：12 天没被核验通过（证据页正文仅 60 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `anthropic-credits`：21 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-xai-grok-code-status`：24 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-zhipu-taobao-resale-warning`：21 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-gemini-cli-retired-r4`：24 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-together-nofree-r5`：24 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-kimi-k25-offline-r6`：24 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `deep-grok-codefast-r6`：24 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `doubao-pro-invite`：12 天没被核验通过（证据页正文仅 2 字（JS 壳页））→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `api-relay-distill-warning`：24 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **即将超期** `gemini-code-assist-individuals-sunsets`：24 天没被核验通过（本次没查到）→ 用浏览器复看官方页，把原文句写进 `evidence`
+- **待补证据** `scaleway-generative-welcome`：源页都抓不到（HTTPError: HTTP Error 403: Forbidden） → 打开官方页核对，把原文句写进 `evidence: [{"url","quote"}]`；不实就改值或归档
