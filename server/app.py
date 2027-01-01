@@ -285,6 +285,9 @@ NEWS_TOPIC_FILTERS = {
                   "Anthropic", "Claude", "Gemini", "Sora", "智谱", "月之暗面", "MiniMax", "混元", "火山方舟"),
     "InfoQ AI": ("AI", "人工智能", "大模型", "LLM", "GPT", "GLM", "DeepSeek", "Kimi", "智能体", "Agent",
                  "Token", "算力", "英伟达", "OpenAI", "Anthropic", "Claude", "Gemini", "开源模型", "推理"),
+    "雷峰网": ("AI", "人工智能", "大模型", "LLM", "GPT", "GLM", "DeepSeek", "Kimi", "智能体", "Agent",
+              "Token", "算力", "英伟达", "OpenAI", "Anthropic", "Claude", "Gemini", "开源模型", "推理",
+              "机器人", "自动驾驶", "芯片"),
 }
 NEWS_KEEP = 48          # 每语言入库保留条数（api_news 端再做每源限流+交错）
 NEWS_INTERVAL = 1800    # 抓取间隔 30 分钟
