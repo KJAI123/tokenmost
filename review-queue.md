@@ -57,14 +57,12 @@
 - **待复核** `experiential-core-free`（Experiential Labs）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「Free limits 10 RPM and 250K TPM per core model, with 1M toke」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `xfyun-spark-x26-nov17`（讯飞星辰 MaaS）：每日核验未通过（连续 2 次）：原文证据句未在源页出现：「注册即可领开发者权益。 MaaS 星火 X2.6 10亿 Tokens 立即领取」 → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
 - **待复核** `tokenrouter-free-ds41flash`（TokenRouter）：超过 14 天没有被核验通过（证据页抓不到（HTTPError: HTTP Error 404: Not Found）） → 核实后更新 value/notes、把官方原文句写进 `evidence`，再改 `verify_status:"verified"`
-- **源失联** `ark-collab`：连续 4 次失败（URLError: <urlopen error _ssl.c:994: The handshake operation timed out>）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `ark-freequota`：连续 3 次失败（URLError: <urlopen error _ssl.c:994: The handshake operation timed out>）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `linuxdo-rss`：连续 135 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-codearts-skill-1000`：连续 9 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `quota-review-dec05-runway-free-125`：连续 53 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `scaleway-generative-new-customer`：连续 7 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `terms-96612fe5b9e2`：连续 3 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
-- **源失联** `tokenrouter-ds41free-model`：连续 27 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `linuxdo-rss`：连续 136 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-codearts-skill-1000`：连续 10 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `quota-review-dec05-runway-free-125`：连续 54 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `scaleway-generative-new-customer`：连续 8 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `terms-96612fe5b9e2`：连续 4 次失败（HTTPError: HTTP Error 403: Forbidden）→ 检查 URL 是否失效，或从 tools/sources.json 移除
+- **源失联** `tokenrouter-ds41free-model`：连续 28 次失败（HTTPError: HTTP Error 404: Not Found）→ 检查 URL 是否失效，或从 tools/sources.json 移除
 - **领取入口需检查** ace-music-daily-20：连续 30 次未确认可达（http_error）；权益保持原核验状态
 - **领取入口需检查** cheapllm-beta-free：连续 8 次未确认可达（access_limited）；权益保持原核验状态
 - **领取入口需检查** digitalplat-dpdns-free：连续 30 次未确认可达（access_limited）；权益保持原核验状态
